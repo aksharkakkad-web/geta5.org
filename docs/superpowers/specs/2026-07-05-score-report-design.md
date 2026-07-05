@@ -6,9 +6,9 @@
 
 ## Purpose
 
-Let students self-report their AP exam scores (1–5) for the classes they took, with
-a screenshot as proof, tied to a $25 gift-card giveaway. Reports land in Supabase so
-the owner can review them directly. A student can report scores for multiple classes.
+Let students self-report their AP exam score (1–5) with a screenshot as proof, tied to
+a $25 gift-card giveaway. Reports land in Supabase so the owner can review them directly.
+One report per student (re-submitting updates it).
 
 ## Requirements
 
@@ -19,11 +19,8 @@ the owner can review them directly. A student can report scores for multiple cla
   subsequent reports so the student types it only once.
 - A **"posted a review/video for geta5"** checkbox that (per owner) doubles a student's
   chances. Verification and winner selection are manual, done by the owner — no in-app logic.
-- **Raffle-ticket framing:** each reported score = **1 raffle ticket**; checking the
-  review/video box makes that report worth **2 tickets**. The UI shows a running ticket
-  tally and per-report ticket count. This is purely presentational — no ticket data is
-  stored; the count is derived from the student's reports (`posted_review` doubles).
-- Support reporting **multiple classes** — one report per subject per user.
+- **One report per student.** Re-submitting overwrites the existing report (upsert on
+  `user_id`). No multiple-classes list.
 - Data must be visible in the owner's Supabase project (table + storage). **No in-app
   admin panel** — the owner uses the Supabase dashboard.
 
@@ -32,7 +29,8 @@ the owner can review them directly. A student can report scores for multiple cla
 - Automated winner selection / drawing / gift-card issuance.
 - Review-link verification or OCR of screenshots.
 - In-app admin dashboard section (owner reviews in Supabase directly).
-- Editing/deleting past reports beyond re-submitting a subject (upsert overwrites).
+- Reporting multiple classes — one report per student only.
+- Editing/deleting past reports beyond re-submitting (upsert overwrites).
 
 ## Architecture
 
@@ -65,8 +63,8 @@ never pass through an API route. The DB row stores only the file path.
 | `created_at` | timestamptz | not null, default `now()` |
 | `updated_at` | timestamptz | not null, default `now()` |
 
-- Unique constraint on `(user_id, subject)` — one report per class; re-submitting upserts
-  (updates score/phone/screenshot/posted_review and bumps `updated_at`).
+- Unique constraint on `user_id` — one report per student; re-submitting upserts
+  (updates subject/score/phone/screenshot/posted_review and bumps `updated_at`).
 - Table RLS:
   - INSERT / UPDATE: `user_id = auth.uid()`.
   - SELECT: `user_id = auth.uid()` (a student sees only their own reports; the owner reads
@@ -85,7 +83,7 @@ never pass through an API route. The DB row stores only the file path.
      `phone` non-empty, digits/`+`/`-`/`()`/spaces only, ≤ 32 chars; `posted_review`
      boolean; `screenshot_path` is a string that starts with `{user.id}/` (prevents
      pointing at another user's file).
-   - Upsert into `score_reports` on `(user_id, subject)`. RLS enforces ownership.
+   - Upsert into `score_reports` on `user_id`. RLS enforces ownership.
    - Return `{ ok: true }` or an error status.
 
 ## UI — `/score-report`
@@ -105,12 +103,9 @@ Auth-gated with the existing `AuthGuard` component. Built to
   - Checkbox: "I posted a review/video about geta5 (doubles my chances)".
   - Submit button with pending/success/error states. On success, persist the phone to
     `localStorage`.
-- **Raffle-ticket messaging:** near the form, "Each score you report earns a raffle ticket
-  🎟️ — post a review/video to double it." A running tally ("You have N raffle tickets")
-  reflects the student's reports (1 per report, 2 if `posted_review`).
-- **Your reported scores:** a list below the form showing each subject the user has already
-  reported (subject · score · date · ticket count for that report). Selecting a subject
-  already in the list re-submits (upsert). Choosing a new subject adds another class.
+- **Already-submitted state:** if the student already has a report, the page shows their
+  current submission (subject · score · date · whether the review boost is applied) with
+  the form pre-filled so they can update it (upsert overwrites).
 - Entry point: link in the global nav/header.
 
 ### localStorage
@@ -122,11 +117,11 @@ Auth-gated with the existing `AuthGuard` component. Built to
 ## Testing
 
 - Server route: rejects unauthenticated (401); rejects invalid score / unknown subject /
-  bad phone / foreign `screenshot_path`; rate-limits; upserts correctly on repeat subject.
+  bad phone / foreign `screenshot_path`; rate-limits; upserts correctly on repeat submit.
 - Storage RLS: a user cannot upload into another user's folder; cannot read others' proofs.
 - Table RLS: a user cannot read another user's reports.
 - UI: required-field enforcement (screenshot + phone + score + subject); upload preview;
-  multiple-class flow; re-submit overwrites; success/error surfaced.
+  re-submit overwrites the existing report; success/error surfaced.
 - Auth gate: page redirects/blocks when logged out.
 
 ## Open Items
