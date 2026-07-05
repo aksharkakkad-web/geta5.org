@@ -15,8 +15,14 @@ the owner can review them directly. A student can report scores for multiple cla
 - Auth required (Supabase email/password login) — every report is tied to an account.
 - Screenshot proof is **required** for every submission (private storage).
 - Collect a **phone number** for giveaway contact. No gift-card preference collected.
+  Phone is saved to `localStorage` after the first submission and **autofilled** on
+  subsequent reports so the student types it only once.
 - A **"posted a review/video for geta5"** checkbox that (per owner) doubles a student's
   chances. Verification and winner selection are manual, done by the owner — no in-app logic.
+- **Raffle-ticket framing:** each reported score = **1 raffle ticket**; checking the
+  review/video box makes that report worth **2 tickets**. The UI shows a running ticket
+  tally and per-report ticket count. This is purely presentational — no ticket data is
+  stored; the count is derived from the student's reports (`posted_review` doubles).
 - Support reporting **multiple classes** — one report per subject per user.
 - Data must be visible in the owner's Supabase project (table + storage). **No in-app
   admin panel** — the owner uses the Supabase dashboard.
@@ -92,15 +98,26 @@ Auth-gated with the existing `AuthGuard` component. Built to
 - **Form:**
   - Subject dropdown (live subjects, from the subjects util).
   - Score dropdown — 1, 2, 3, 4, 5.
-  - Phone number input.
+  - Phone number input — prefilled from `localStorage` (`ascendly_score_report_phone`)
+    if a previous report saved one; still editable.
   - Screenshot upload — image only, **required**, with an inline preview and a
     client-side size/type check before upload.
   - Checkbox: "I posted a review/video about geta5 (doubles my chances)".
-  - Submit button with pending/success/error states.
+  - Submit button with pending/success/error states. On success, persist the phone to
+    `localStorage`.
+- **Raffle-ticket messaging:** near the form, "Each score you report earns a raffle ticket
+  🎟️ — post a review/video to double it." A running tally ("You have N raffle tickets")
+  reflects the student's reports (1 per report, 2 if `posted_review`).
 - **Your reported scores:** a list below the form showing each subject the user has already
-  reported (subject · score · date). Selecting a subject already in the list re-submits
-  (upsert). Choosing a new subject adds another class.
+  reported (subject · score · date · ticket count for that report). Selecting a subject
+  already in the list re-submits (upsert). Choosing a new subject adds another class.
 - Entry point: link in the global nav/header.
+
+### localStorage
+
+- `ascendly_score_report_phone`: string — the last phone number the student entered; used
+  to autofill the phone field on return. (Add to the canonical `LS_KEYS` list in
+  `utils/localStorage.ts` and the CLAUDE.md localStorage inventory during implementation.)
 
 ## Testing
 
