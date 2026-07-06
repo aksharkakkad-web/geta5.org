@@ -51,4 +51,5 @@ export const LS_KEYS = {
   totalSeconds: 'ascendly_total_seconds',
   frqTimedMode: 'ascendly_frq_timed_mode',
   frqCompletions: (subject: string) => `ascendly_frq_completion_${subject}`,
+  scoreReportPhone: 'ascendly_score_report_phone',
 } as const

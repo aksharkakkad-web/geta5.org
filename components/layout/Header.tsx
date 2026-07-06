@@ -104,6 +104,14 @@ export function Header() {
         >
           Feedback
         </Link>
+        <Link
+          href="/score-report"
+          style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.15s ease' }}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+          onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
+        >
+          Report Score
+        </Link>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
