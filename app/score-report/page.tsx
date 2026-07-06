@@ -407,7 +407,7 @@ function ScoreReportForm() {
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
             <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Used geta5 to study?</strong>{' '}
             Report your score for a chance to win a <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>$25 gift card of your choice</strong>.
-            Post a review or video about geta5 and double your chances.
+            Opt in to a quick interview or a short review video about geta5 to double your chances.
           </p>
         </div>
 
@@ -582,8 +582,8 @@ function ScoreReportForm() {
                   style={{ marginTop: 2, width: 18, height: 18, accentColor: '#6366f1', cursor: 'pointer' }}
                 />
                 <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                  I posted a review or video about geta5{' '}
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>(doubles my chances)</span>
+                  I&apos;m down to be interviewed or send a short review video about geta5.{' '}
+                  <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>This doubles my chances of winning.</span>
                 </span>
               </label>
 
