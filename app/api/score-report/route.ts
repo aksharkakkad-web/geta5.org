@@ -40,8 +40,7 @@ export async function POST(req: Request) {
   }
 
   let body: {
-    subject?: unknown
-    score?: unknown
+    scores?: unknown
     phone?: unknown
     posted_review?: unknown
     screenshot_path?: unknown
@@ -53,16 +52,31 @@ export async function POST(req: Request) {
     return Response.json({ error: 'invalid' }, { status: 400 })
   }
 
-  const { subject, score, phone, posted_review, screenshot_path, note } = body
+  const { scores, phone, posted_review, screenshot_path, note } = body
 
-  // Subject must be a known slug
-  if (typeof subject !== 'string' || !VALID_SUBJECTS.has(subject)) {
+  // scores must be a non-empty array of { subject, score } — one per class,
+  // known subject slug, integer 1–5, no duplicate subjects.
+  if (!Array.isArray(scores) || scores.length === 0 || scores.length > 15) {
     return Response.json({ error: 'invalid' }, { status: 400 })
   }
-
-  // Score must be an integer 1–5
-  if (typeof score !== 'number' || !Number.isInteger(score) || score < 1 || score > 5) {
-    return Response.json({ error: 'invalid' }, { status: 400 })
+  const seenSubjects = new Set<string>()
+  const cleanScores: { subject: string; score: number }[] = []
+  for (const entry of scores) {
+    if (typeof entry !== 'object' || entry === null) {
+      return Response.json({ error: 'invalid' }, { status: 400 })
+    }
+    const { subject, score } = entry as { subject?: unknown; score?: unknown }
+    if (typeof subject !== 'string' || !VALID_SUBJECTS.has(subject)) {
+      return Response.json({ error: 'invalid' }, { status: 400 })
+    }
+    if (typeof score !== 'number' || !Number.isInteger(score) || score < 1 || score > 5) {
+      return Response.json({ error: 'invalid' }, { status: 400 })
+    }
+    if (seenSubjects.has(subject)) {
+      return Response.json({ error: 'invalid' }, { status: 400 })
+    }
+    seenSubjects.add(subject)
+    cleanScores.push({ subject, score })
   }
 
   // Phone required, constrained charset/length
@@ -104,8 +118,7 @@ export async function POST(req: Request) {
     .upsert(
       {
         user_id: user.id,
-        subject,
-        score,
+        scores: cleanScores,
         phone: phone.trim(),
         screenshot_path,
         posted_review: posted_review === true,

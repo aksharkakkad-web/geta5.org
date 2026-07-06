@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Gift, UploadCloud, CheckCircle2, X } from 'lucide-react'
+import { Gift, UploadCloud, CheckCircle2, X, Plus, Trash2 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { AuthGuard } from '@/components/auth/AuthGuard'
-import { getAllSubjects, getSubject } from '@/utils/subjects'
+import { getAllSubjects } from '@/utils/subjects'
 import { createClient as createBrowserClient } from '@/lib/supabase-browser'
 import { lsGet, lsSet, LS_KEYS } from '@/utils/localStorage'
 
@@ -14,6 +14,8 @@ const PHONE_RE = /^[0-9+\-()\s]{7,32}$/
 
 const SUBJECTS = getAllSubjects()
 const SCORES = [1, 2, 3, 4, 5] as const
+
+type ClassScore = { subject: string; score: number | '' }
 
 // ── Shared styles ─────────────────────────────────────────────────────────────
 
@@ -86,13 +88,114 @@ function SuccessState({ onEdit }: { onEdit: () => void }) {
   )
 }
 
+// ── One class + score row ─────────────────────────────────────────────────────
+
+function ClassScoreRow({
+  entry, index, takenSubjects, canRemove, onSubjectChange, onScoreChange, onRemove,
+}: {
+  entry: ClassScore
+  index: number
+  takenSubjects: string[]
+  canRemove: boolean
+  onSubjectChange: (index: number, subject: string) => void
+  onScoreChange: (index: number, score: number) => void
+  onRemove: (index: number) => void
+}) {
+  // A subject is selectable here if it's this row's value or not taken elsewhere
+  const options = SUBJECTS.filter(s => s.slug === entry.subject || !takenSubjects.includes(s.slug))
+
+  return (
+    <div style={{
+      display: 'flex', flexDirection: 'column', gap: 10,
+      padding: '14px', borderRadius: 12,
+      border: '1px solid var(--bg-border)', background: 'var(--bg-secondary)',
+    }}>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <select
+          aria-label="Class"
+          value={entry.subject}
+          onChange={e => onSubjectChange(index, e.target.value)}
+          style={{ ...inputBase, cursor: 'pointer', flex: 1 }}
+          onFocus={focusInput}
+          onBlur={blurInput}
+        >
+          <option value="" disabled>Select a class…</option>
+          {options.map(s => (
+            <option key={s.slug} value={s.slug}>{s.name}</option>
+          ))}
+        </select>
+        {canRemove && (
+          <button
+            type="button"
+            onClick={() => onRemove(index)}
+            aria-label="Remove class"
+            style={{
+              flexShrink: 0, width: 40, height: 40, borderRadius: 10,
+              border: '1px solid var(--border-interactive)', background: 'transparent',
+              color: 'var(--text-muted)', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', cursor: 'pointer',
+              transition: 'border-color 150ms ease, color 150ms ease',
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.borderColor = '#ef4444'
+              e.currentTarget.style.color = '#ef4444'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.borderColor = 'var(--border-interactive)'
+              e.currentTarget.style.color = 'var(--text-muted)'
+            }}
+          >
+            <Trash2 size={16} aria-hidden />
+          </button>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', gap: 6 }} role="group" aria-label="Score">
+        {SCORES.map(n => {
+          const selected = entry.score === n
+          return (
+            <button
+              key={n}
+              type="button"
+              onClick={() => onScoreChange(index, n)}
+              aria-pressed={selected}
+              style={{
+                flex: '1 1 0', minWidth: 44, padding: '10px 0', borderRadius: 10,
+                border: selected ? 'none' : '1px solid var(--border-interactive)',
+                background: selected ? ACCENT_GRADIENT : 'transparent',
+                color: selected ? '#fff' : 'var(--text-secondary)',
+                fontSize: '1rem', fontWeight: 600, cursor: 'pointer',
+                fontFamily: 'var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                transition: 'background 150ms ease, color 150ms ease, border-color 150ms ease',
+              }}
+              onMouseEnter={e => {
+                if (!selected) {
+                  e.currentTarget.style.borderColor = 'var(--border-interactive-hover)'
+                  e.currentTarget.style.color = 'var(--text-primary)'
+                }
+              }}
+              onMouseLeave={e => {
+                if (!selected) {
+                  e.currentTarget.style.borderColor = 'var(--border-interactive)'
+                  e.currentTarget.style.color = 'var(--text-secondary)'
+                }
+              }}
+            >
+              {n}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 // ── Form ──────────────────────────────────────────────────────────────────────
 
 function ScoreReportForm() {
   const { user } = useAuth()
 
-  const [subject, setSubject] = useState('')
-  const [score, setScore] = useState<number | ''>('')
+  const [entries, setEntries] = useState<ClassScore[]>([{ subject: '', score: '' }])
   const [phone, setPhone] = useState('')
   const [note, setNote] = useState('')
   const [postedReview, setPostedReview] = useState(false)
@@ -122,13 +225,20 @@ function ScoreReportForm() {
         const supabase = createBrowserClient()
         const { data } = await supabase
           .from('score_reports')
-          .select('subject,score,phone,posted_review,note')
+          .select('scores,phone,posted_review,note')
           .eq('user_id', user.id)
           .maybeSingle()
         if (cancelled || !data) return
         setHasExisting(true)
-        setSubject(data.subject ?? '')
-        setScore(typeof data.score === 'number' ? data.score : '')
+        const loaded = Array.isArray(data.scores)
+          ? (data.scores as unknown[])
+              .filter((e): e is { subject: string; score: number } =>
+                typeof e === 'object' && e !== null &&
+                typeof (e as { subject?: unknown }).subject === 'string' &&
+                typeof (e as { score?: unknown }).score === 'number')
+              .map(e => ({ subject: e.subject, score: e.score as number | '' }))
+          : []
+        if (loaded.length > 0) setEntries(loaded)
         setPostedReview(!!data.posted_review)
         if (data.phone) setPhone(data.phone)
         if (data.note) setNote(data.note)
@@ -173,8 +283,29 @@ function ScoreReportForm() {
     if (fileInputRef.current) fileInputRef.current.value = ''
   }, [])
 
+  // ── Class/score entry helpers ───────────────────────────────────────────────
+  const selectedSubjects = entries.map(e => e.subject).filter(Boolean)
+  const allSubjectsUsed = selectedSubjects.length >= SUBJECTS.length
+
+  const setEntrySubject = useCallback((index: number, subject: string) => {
+    setEntries(prev => prev.map((e, i) => (i === index ? { ...e, subject } : e)))
+  }, [])
+  const setEntryScore = useCallback((index: number, score: number) => {
+    setEntries(prev => prev.map((e, i) => (i === index ? { ...e, score } : e)))
+  }, [])
+  const addEntry = useCallback(() => {
+    setEntries(prev => [...prev, { subject: '', score: '' }])
+  }, [])
+  const removeEntry = useCallback((index: number) => {
+    setEntries(prev => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== index)))
+  }, [])
+
   const phoneValid = PHONE_RE.test(phone.trim())
-  const canSubmit = subject !== '' && score !== '' && phoneValid && !!file
+  const entriesValid =
+    entries.length > 0 &&
+    entries.every(e => e.subject !== '' && e.score !== '') &&
+    new Set(entries.map(e => e.subject)).size === entries.length
+  const canSubmit = entriesValid && phoneValid && !!file
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault()
@@ -187,7 +318,7 @@ function ScoreReportForm() {
       const supabase = createBrowserClient()
       const rawExt = (file.name.split('.').pop() ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
       const ext = rawExt || 'png'
-      const path = `${user.id}/${subject}-${Date.now()}.${ext}`
+      const path = `${user.id}/report-${Date.now()}.${ext}`
 
       const { error: upErr } = await supabase.storage
         .from('score-proofs')
@@ -202,8 +333,7 @@ function ScoreReportForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          subject,
-          score,
+          scores: entries.map(e => ({ subject: e.subject, score: e.score })),
           phone: phone.trim(),
           posted_review: postedReview,
           screenshot_path: path,
@@ -232,9 +362,7 @@ function ScoreReportForm() {
     } finally {
       setSubmitting(false)
     }
-  }, [canSubmit, submitting, user, file, subject, score, phone, postedReview, note])
-
-  const subjectName = subject ? (getSubject(subject)?.name ?? subject) : ''
+  }, [canSubmit, submitting, user, file, entries, phone, postedReview, note])
 
   return (
     <main style={{
@@ -301,67 +429,51 @@ function ScoreReportForm() {
                   padding: '10px 14px', borderRadius: 10, background: 'var(--bg-secondary)',
                   border: '1px solid var(--bg-border)',
                 }}>
-                  You already reported a score{subjectName ? ` for ${subjectName}` : ''}. Submitting again updates it.
+                  You already reported your scores. Submitting again replaces them.
                 </p>
               )}
 
-              {/* Subject */}
+              {/* Classes + scores */}
               <div>
-                <label htmlFor="sr-subject" style={labelStyle}>Class</label>
-                <select
-                  id="sr-subject"
-                  value={subject}
-                  onChange={e => setSubject(e.target.value)}
-                  style={{ ...inputBase, cursor: 'pointer' }}
-                  onFocus={focusInput}
-                  onBlur={blurInput}
-                >
-                  <option value="" disabled>Select a class…</option>
-                  {SUBJECTS.map(s => (
-                    <option key={s.slug} value={s.slug}>{s.name}</option>
+                <div style={labelStyle}>Your classes &amp; scores</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {entries.map((entry, index) => (
+                    <ClassScoreRow
+                      key={index}
+                      entry={entry}
+                      index={index}
+                      takenSubjects={selectedSubjects}
+                      canRemove={entries.length > 1}
+                      onSubjectChange={setEntrySubject}
+                      onScoreChange={setEntryScore}
+                      onRemove={removeEntry}
+                    />
                   ))}
-                </select>
-              </div>
-
-              {/* Score */}
-              <div>
-                <div style={labelStyle} role="group" aria-label="Your score">Your score</div>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {SCORES.map(n => {
-                    const selected = score === n
-                    return (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setScore(n)}
-                        aria-pressed={selected}
-                        style={{
-                          flex: '1 1 0', minWidth: 56, padding: '12px 0', borderRadius: 10,
-                          border: selected ? 'none' : '1px solid var(--border-interactive)',
-                          background: selected ? ACCENT_GRADIENT : 'transparent',
-                          color: selected ? '#fff' : 'var(--text-secondary)',
-                          fontSize: '1.05rem', fontWeight: 600, cursor: 'pointer',
-                          fontFamily: 'var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-                          transition: 'background 150ms ease, color 150ms ease, border-color 150ms ease',
-                        }}
-                        onMouseEnter={e => {
-                          if (!selected) {
-                            e.currentTarget.style.borderColor = 'var(--border-interactive-hover)'
-                            e.currentTarget.style.color = 'var(--text-primary)'
-                          }
-                        }}
-                        onMouseLeave={e => {
-                          if (!selected) {
-                            e.currentTarget.style.borderColor = 'var(--border-interactive)'
-                            e.currentTarget.style.color = 'var(--text-secondary)'
-                          }
-                        }}
-                      >
-                        {n}
-                      </button>
-                    )
-                  })}
                 </div>
+                {!allSubjectsUsed && (
+                  <button
+                    type="button"
+                    onClick={addEntry}
+                    style={{
+                      marginTop: 12, display: 'inline-flex', alignItems: 'center', gap: 6,
+                      background: 'none', border: '1px dashed var(--border-interactive)',
+                      borderRadius: 10, padding: '10px 14px', color: 'var(--text-secondary)',
+                      fontSize: '0.875rem', fontWeight: 500, cursor: 'pointer',
+                      fontFamily: 'var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                      transition: 'border-color 150ms ease, color 150ms ease',
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.borderColor = 'var(--border-interactive-hover)'
+                      e.currentTarget.style.color = 'var(--text-primary)'
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.borderColor = 'var(--border-interactive)'
+                      e.currentTarget.style.color = 'var(--text-secondary)'
+                    }}
+                  >
+                    <Plus size={16} aria-hidden /> Add another class
+                  </button>
+                )}
               </div>
 
               {/* Phone */}
