@@ -27,15 +27,14 @@ export async function generateMetadata({ params }: SubjectPageProps): Promise<Me
 }
 
 function getDaysUntilExam(examDate: string): number {
-  const exam = new Date(examDate)
   const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  exam.setHours(0, 0, 0, 0)
-  return Math.ceil((exam.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+  const todayCalendarDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  return (Date.parse(examDate) - todayCalendarDate) / (1000 * 60 * 60 * 24)
 }
 
 function formatExamDate(examDate: string): string {
   return new Date(examDate).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -150,7 +149,8 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
             AP Exam: {examDateFormatted}
             {daysUntil > 0 && ` · ${daysUntil} days to go`}
-            {daysUntil <= 0 && ' · Exam has passed'}
+            {daysUntil === 0 && ' · Exam day'}
+            {daysUntil < 0 && ' · Exam has passed'}
           </p>
         </div>
 

@@ -1,0 +1,72 @@
+/* SAQ composition only. Shared tokens, controls and learning primitives stay authoritative. */
+.frq-main,.frq-preview { max-width:var(--g5-layout-wide) }
+.frq-main { padding-block:var(--g5-space-4) var(--g5-space-5) }
+.frq-main:focus,.frq-prompt:focus { outline:none }
+.frq-scope { display:flex; justify-content:space-between; align-items:center; gap:var(--g5-space-4); margin-bottom:var(--g5-space-3); border-block:1px solid var(--g5-color-line) }
+.frq-scope > div { min-width:0 }
+.frq-scope p { margin:0 }
+.frq-scope p + p { margin-top:var(--g5-space-1) }
+.frq-scope > a { flex-shrink:0 }
+.frq-card { padding:0; gap:0; overflow:hidden; box-shadow:var(--g5-shadow-card-hover) }
+.frq-toolbar { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-4); padding:var(--g5-space-4) var(--g5-space-6); border-bottom:1px solid var(--g5-color-line) }
+.frq-counter,.frq-pane-heading h2 { font-weight:650 }
+.frq-workspace { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0; align-items:stretch }
+.frq-source.g5-learning-source { background:var(--g5-color-surface); border:0; border-right:1px solid var(--g5-color-line); border-radius:0; padding:var(--g5-space-5) var(--g5-space-6) }
+.frq-pane-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-3); margin-bottom:var(--g5-space-3) }
+.frq-pane-heading a { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap }
+.frq-pane-heading a,.frq-source-links a { color:var(--g5-color-link); text-underline-offset:3px }
+.frq-pane-heading a:hover,.frq-source-links a:hover { color:var(--g5-color-link-hover) }
+.frq-source-content { max-height:320px; font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body); scrollbar-gutter:stable; padding-right:var(--g5-space-3) }
+.frq-passage { margin:0; white-space:pre-line }
+.frq-attribution { display:grid; gap:var(--g5-space-1); margin-top:var(--g5-space-4); padding-top:var(--g5-space-3); border-top:1px solid var(--g5-color-line); line-height:var(--g5-leading-body) }
+.frq-author { font-size:var(--g5-type-body-size); font-weight:650 }
+.frq-source-links summary { min-height:44px; padding-block:var(--g5-space-3); font-weight:650; cursor:pointer }
+.frq-response { min-width:0; display:flex; flex-direction:column }
+.frq-part-nav { display:flex; gap:var(--g5-space-6); padding-inline:var(--g5-space-6); border-bottom:1px solid var(--g5-color-line) }
+.frq-part-button.g5-button { border:0; border-bottom:3px solid transparent; border-radius:0; min-height:64px; padding:var(--g5-space-3) var(--g5-space-2); background:transparent; box-shadow:none; color:var(--g5-color-muted) }
+.g5-learning .frq-part-button[aria-current="step"] { background:transparent; border-color:var(--g5-color-selected-border); color:var(--g5-color-link) }
+.frq-part-button:hover { color:var(--g5-color-ink) }
+.frq-response-content { padding:var(--g5-space-5) var(--g5-space-6) var(--g5-space-3); flex:1 }
+.frq-prompt-heading { display:flex; align-items:start; justify-content:space-between; gap:var(--g5-space-4); margin-bottom:var(--g5-space-5) }
+.frq-prompt { font-size:var(--g5-type-reading-size); line-height:1.5; font-weight:650; letter-spacing:0 }
+.frq-points { white-space:nowrap; padding-top:var(--g5-space-1) }
+.frq-writing-view .g5-label { display:block; font-size:var(--g5-type-caption-size); color:var(--g5-color-muted); font-weight:500; margin-bottom:var(--g5-space-2) }
+.g5-learning .frq-writing-view textarea.g5-input { min-height:230px; line-height:var(--g5-leading-body) }
+.frq-word-count { text-align:right; margin-top:var(--g5-space-2) }
+.frq-response-actions { padding:var(--g5-space-4) var(--g5-space-6); border-top:1px solid var(--g5-color-line); display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-3) }
+.frq-response-actions button { flex-shrink:0 }
+.frq-pane-switch { display:none }
+.frq-review-label { margin:0 0 var(--g5-space-2) }
+.frq-written-response { white-space:pre-wrap; overflow-wrap:anywhere; max-height:180px; overflow:auto }
+.frq-written-response:empty { color:var(--g5-color-muted) }
+.frq-criterion { margin-top:var(--g5-space-5); padding-top:var(--g5-space-4); border-top:1px solid var(--g5-color-line) }
+.frq-criterion h3 { font-weight:650; margin:0 0 var(--g5-space-2) }
+.frq-criterion p { font-size:var(--g5-type-caption-size) }
+.frq-self-check { margin:var(--g5-space-3) 0 0; padding:0; border:0; display:flex; flex-wrap:wrap; column-gap:var(--g5-space-4) }
+.frq-self-check .g5-check-row { min-height:44px; font-size:var(--g5-type-caption-size); margin:0; gap:var(--g5-space-2) }
+.frq-source-links { padding:0 var(--g5-space-6); border-top:1px solid var(--g5-color-line); font-size:var(--g5-type-caption-size) }
+.frq-source-links details > a { display:inline-flex; align-items:center; min-height:44px }
+.frq-preview { padding-bottom:var(--g5-space-6) }
+.frq-preview summary { font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.frq-recovery { gap:var(--g5-space-4) }
+.frq-recovery > :is(p,h2) { margin:0 }
+.frq-recovery > a { align-self:start }
+@media(max-width:760px) {
+  .frq-main { padding-top:var(--g5-space-2) }
+  .frq-scope { align-items:flex-start }
+  .frq-scope > a { white-space:nowrap; padding-inline:var(--g5-space-2) }
+  .frq-toolbar { padding:var(--g5-space-3) var(--g5-space-4) }
+  .frq-pane-switch { display:flex; padding:var(--g5-space-3) var(--g5-space-4); gap:var(--g5-space-2); border-bottom:1px solid var(--g5-color-line) }
+  .frq-pane-switch button { flex:1 }
+  .frq-workspace { grid-template-columns:minmax(0,1fr) }
+  .frq-source.g5-learning-source { border:0; padding:var(--g5-space-4) }
+  .frq-source-content { max-height:none }
+  .frq-part-nav { padding-inline:var(--g5-space-4); gap:var(--g5-space-4) }
+  .frq-part-button.g5-button { flex:1; min-height:52px }
+  .frq-response-content { padding:var(--g5-space-4) }
+  .frq-prompt-heading { gap:var(--g5-space-2) }
+  .frq-prompt { font-size:var(--g5-type-body-size) }
+  .frq-response-actions { padding:var(--g5-space-4); flex-wrap:wrap }
+  .frq-response-actions button { margin-left:auto }
+  .frq-source-links { padding-inline:var(--g5-space-4) }
+}

@@ -1,0 +1,30 @@
+/* One completion composition, with activity-specific meaning supplied by explicit fixtures. */
+.completion-main,.completion-preview { max-width:850px }
+.completion-main { padding-top:var(--g5-space-6); padding-bottom:var(--g5-space-5) }
+.completion-main:focus,.completion-title:focus { outline:none }
+.completion-card { align-items:center; text-align:center; padding:var(--g5-space-8) var(--g5-space-10); gap:var(--g5-space-3); box-shadow:var(--g5-shadow-card-hover) }
+.completion-art { width:320px; max-width:100%; height:300px; object-fit:contain; display:block; pointer-events:none; user-select:none }
+.completion-title { margin:0; max-width:24ch }
+.completion-summary { margin:0; max-width:44ch; font-size:var(--g5-type-reading-size); line-height:var(--g5-leading-body) }
+.completion-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--g5-space-3); width:100%; margin-top:var(--g5-space-2); padding-top:var(--g5-space-2) }
+.completion-preview { padding-bottom:var(--g5-space-8) }
+.completion-preview summary { font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.completion-preview-controls { display:grid; grid-template-columns:1fr 1fr; gap:var(--g5-space-4); margin-top:var(--g5-space-4) }
+.completion-preview-controls .g5-field { min-width:0 }
+.completion-preview-controls select { font-size:var(--g5-type-body-size) }
+.completion-review-list { display:grid; gap:0; margin:0; padding:0; list-style:none }
+.completion-review-item { display:flex; justify-content:space-between; align-items:start; gap:var(--g5-space-5); padding-block:var(--g5-space-3); border-top:1px solid var(--g5-color-line) }
+.completion-review-item:first-child { border-top:0 }
+.completion-review-label { min-width:0; overflow-wrap:anywhere }
+.completion-review-state { flex-shrink:0; max-width:45%; text-align:right; font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.completion-review-description { display:block; margin-top:var(--g5-space-1); font-size:var(--g5-type-caption-size); color:var(--g5-color-muted); line-height:var(--g5-leading-body) }
+.completion-dialog-note { margin-bottom:var(--g5-space-4) }
+@media(max-width:760px) {
+  .completion-main { padding-top:var(--g5-space-5) }
+  .completion-card { padding:var(--g5-space-6) var(--g5-space-5) }
+  .completion-art { width:280px; height:260px }
+  .completion-actions { flex-direction:column; align-items:stretch }
+  .completion-actions .g5-button { width:100% }
+  .completion-preview-controls { grid-template-columns:minmax(0,1fr) }
+  .completion-review-item { gap:var(--g5-space-3) }
+}

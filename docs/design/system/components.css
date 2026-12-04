@@ -1,0 +1,227 @@
+/* Shared V2 primitives. Load tokens.css first.
+   Legacy aliases apply only inside .g5-class-picker, preserving its templates.
+   Quiet/danger buttons, notices beyond the existing error, progress, skeleton,
+   card links and generic dialogs are starter proposals for screen calibration. */
+:root {
+  font-family:var(--g5-font-sans);
+  color:var(--g5-color-ink);
+  background:var(--g5-color-canvas);
+  font-synthesis:none;
+}
+* { box-sizing:border-box }
+body { margin:0; min-height:100dvh; font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body) }
+button,input,select,textarea { font:inherit }
+button,a,label { touch-action:manipulation }
+button { cursor:pointer }
+button:disabled { cursor:default }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {
+  outline:3px solid var(--g5-color-focus); outline-offset:4px;
+}
+svg { display:block }
+button svg { width:20px; height:20px; flex-shrink:0 }
+[hidden] { display:none!important }
+
+.g5-page { width:100%; max-width:var(--g5-layout-page); margin-inline:auto; padding-inline:var(--g5-layout-gutter) }
+.g5-page--wide { max-width:var(--g5-layout-wide) }
+.g5-reading { max-width:var(--g5-layout-reading); font-size:var(--g5-type-reading-size); line-height:1.7 }
+.g5-stack { display:flex; flex-direction:column; gap:var(--g5-stack-gap,var(--g5-space-4)) }
+.g5-cluster { display:flex; flex-wrap:wrap; align-items:center; gap:var(--g5-cluster-gap,var(--g5-space-3)) }
+.g5-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:var(--g5-grid-gap) }
+.g5-grid > * { min-width:0 }
+.g5-grid--courses { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.g5-section { display:flex; flex-direction:column; min-width:0; gap:var(--g5-space-6) }
+.g5-section + .g5-section { margin-block-start:var(--g5-section-gap) }
+.g5-section-header { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--g5-space-3) var(--g5-space-6) }
+.g5-section-header > * { min-width:0 }
+.g5-title { margin:0; font-size:var(--g5-type-title-size); font-weight:750; line-height:var(--g5-leading-heading); letter-spacing:-1px }
+.g5-heading { margin:0; font-size:var(--g5-type-heading-size); font-weight:750; line-height:1.4; letter-spacing:-.5px }
+.g5-body { margin:0; font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body) }
+.g5-caption { margin:0; font-size:var(--g5-type-caption-size); line-height:1.5 }
+:is(.g5-muted,:where(.g5-class-picker) .muted) { color:var(--g5-color-muted) }
+
+:is(.g5-wordmark,:where(.g5-class-picker) .brand,:where(.g5-class-picker) .dialog-wordmark) {
+  font-size:24px; font-weight:800; line-height:1.1; letter-spacing:-.9px; color:var(--g5-color-ink); text-decoration:none;
+}
+:is(.g5-wordmark-five,:where(.g5-class-picker) .brand-five) { color:var(--g5-color-brand) }
+
+:is(.g5-button,:where(.g5-class-picker) .button) {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:var(--g5-button-height); padding:11px 20px;
+  border:1px solid var(--g5-color-line); border-radius:var(--g5-button-radius);
+  background:var(--g5-color-surface); color:var(--g5-color-ink);
+  font-size:var(--g5-button-font-size); font-weight:650; line-height:1.4; text-decoration:none;
+}
+:is(.g5-button,:where(.g5-class-picker) .button):hover { background:var(--g5-color-canvas); border-color:var(--g5-color-control) }
+:is(.g5-button--primary,:where(.g5-class-picker) .button.primary) {
+  background:var(--g5-color-action); border-color:var(--g5-color-action); color:var(--g5-color-action-ink);
+  box-shadow:0 3px 0 var(--g5-color-action-depth); font-weight:750;
+}
+:is(.g5-button--primary,:where(.g5-class-picker) .button.primary):hover { background:var(--g5-color-action-hover); border-color:var(--g5-color-action-hover) }
+:is(.g5-button--quiet,:where(.g5-class-picker) .text-button) {
+  border:0; background:none; padding:10px 2px; min-height:44px; color:var(--g5-color-link);
+  font-size:var(--g5-button-font-size); font-weight:650; text-decoration:underline; text-underline-offset:4px;
+  box-shadow:none;
+}
+:is(.g5-button--quiet,:where(.g5-class-picker) .text-button):hover { background:none; color:var(--g5-color-link-hover) }
+.g5-button--danger { background:var(--g5-color-error-bg); color:var(--g5-color-error); border-color:var(--g5-color-error-border) }
+.g5-button--danger:hover { background:var(--g5-color-error-bg); border-color:var(--g5-color-error) }
+:is(.g5-icon-button,:where(.g5-class-picker) .icon-button) {
+  display:grid; place-items:center; min-width:44px; min-height:44px; padding:0;
+  border:0; border-radius:var(--g5-button-radius); background:none; color:var(--g5-color-muted);
+}
+:is(.g5-icon-button,:where(.g5-class-picker) .icon-button):hover { background:var(--g5-color-canvas) }
+:is(.g5-icon-button,:where(.g5-class-picker) .icon-button) svg { width:20px; height:20px }
+:is(.g5-button,.g5-icon-button,:where(.g5-class-picker) .button,:where(.g5-class-picker) .text-button,:where(.g5-class-picker) .icon-button) {
+  transition:background-color var(--g5-motion-fast),border-color var(--g5-motion-fast),transform var(--g5-motion-fast) var(--g5-motion-ease-out),box-shadow var(--g5-motion-fast);
+}
+:is(.g5-button,.g5-icon-button,:where(.g5-class-picker) .button,:where(.g5-class-picker) .text-button,:where(.g5-class-picker) .icon-button):active { transform:translateY(2px) }
+:is(.g5-button--primary,:where(.g5-class-picker) .button.primary):active { box-shadow:0 1px 0 var(--g5-color-action-depth) }
+:is(.g5-button,.g5-icon-button,:where(.g5-class-picker) .button,:where(.g5-class-picker) .text-button,:where(.g5-class-picker) .icon-button):disabled {
+  background:var(--g5-color-disabled); border-color:var(--g5-color-disabled); color:var(--g5-color-disabled-ink);
+  transform:none; animation:none; box-shadow:none;
+}
+:is(.g5-button--primary,:where(.g5-class-picker) .button.primary):disabled {
+  background:var(--g5-color-disabled); border-color:var(--g5-color-disabled); color:var(--g5-color-disabled-ink); box-shadow:none;
+}
+
+/* Center the combined label/icon group. Buttons remain intrinsic-width unless
+   the block modifier is requested; the picker retains its compact type. */
+.g5-button {
+  position:relative; align-self:flex-start; justify-self:start;
+  width:fit-content; max-width:100%; min-width:0; min-height:var(--g5-button-height);
+  padding:var(--g5-button-padding-block) var(--g5-button-padding-inline);
+  gap:var(--g5-button-icon-gap); line-height:1.25; text-align:center; overflow-wrap:anywhere;
+}
+.g5-button--block { align-self:stretch; justify-self:stretch; width:100% }
+.g5-button-label { display:block; min-width:0 }
+.g5-button > :is(svg,.g5-button-icon) {
+  display:inline-flex; align-items:center; justify-content:center;
+  position:static; inset:auto; width:var(--g5-button-icon-size); height:var(--g5-button-icon-size);
+  flex:0 0 var(--g5-button-icon-size); transform:none; pointer-events:none;
+}
+.g5-button > .g5-button-icon--start { order:-1 }
+.g5-icon-button { min-width:var(--g5-button-height); min-height:var(--g5-button-height) }
+/* Explicitly replace the previous absolute-arrow treatment for picker buttons. */
+.g5-class-picker .button > svg {
+  position:static; inset:auto; width:var(--g5-button-icon-size); height:var(--g5-button-icon-size);
+  flex:0 0 var(--g5-button-icon-size); transform:none; pointer-events:none;
+}
+
+
+:is(.g5-card,:where(.g5-class-picker) .dashboard-card) {
+  padding:26px; background:var(--g5-color-surface); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-lg);
+}
+.g5-card-link {
+  display:block; color:var(--g5-color-ink); text-decoration:none;
+  transition:background-color var(--g5-motion-fast),border-color var(--g5-motion-fast),transform var(--g5-motion-standard) var(--g5-motion-ease-out),box-shadow var(--g5-motion-fast);
+}
+.g5-card-link:hover { background:var(--g5-color-hover); border-color:var(--g5-color-hover-border); transform:translateY(-2px); box-shadow:var(--g5-shadow-card-hover) }
+.g5-card-link:active { transform:translateY(1px) }
+
+/* Destinations reuse the character-led course-card composition. */
+.g5-destination-copy { display:flex; flex-direction:column; gap:var(--g5-space-2); min-width:0 }
+.g5-destination .g5-destination-copy :is(h3,p) { margin:0 }
+.g5-destination h3 { font-size:var(--g5-type-heading-size); line-height:1.35 }
+.g5-destination .g5-card-footer { justify-content:space-between; color:var(--g5-color-link); font-weight:650 }
+
+/* Composition slots avoid nested card padding. Use a real anchor for a whole
+   linked card; decorative art is aria-hidden in markup and never interactive. */
+.g5-card { position:relative; display:flex; flex-direction:column; min-width:0; gap:var(--g5-card-gap); padding:var(--g5-card-padding) }
+.g5-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--g5-space-3); min-width:0 }
+.g5-card-body { flex:1; min-width:0 }
+.g5-card-footer { display:flex; flex-wrap:wrap; align-items:center; gap:var(--g5-space-3); margin-block-start:auto; padding-block-start:var(--g5-space-4); border-top:1px solid var(--g5-color-line) }
+.g5-course-card { min-height:244px; isolation:isolate; overflow:hidden }
+.g5-course-card-copy { flex:1; min-width:0; min-height:var(--g5-course-card-art-size); padding-inline-end:calc(var(--g5-course-card-art-size) + var(--g5-card-gap)) }
+.g5-course-card-art { position:absolute; inset-block-start:var(--g5-card-padding); inset-inline-end:var(--g5-card-padding); display:grid; place-items:center; width:var(--g5-course-card-art-size); height:var(--g5-course-card-art-size); pointer-events:none; user-select:none }
+.g5-course-card-art :is(img,svg) { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none }
+
+:is(.g5-choice,:where(.g5-class-picker) .course-choice) {
+  display:flex; align-items:center; gap:13px; min-height:var(--g5-choice-height); padding:15px;
+  border:2px solid var(--g5-color-line); border-radius:var(--g5-choice-radius); background:var(--g5-color-surface);
+  font-size:var(--g5-choice-font-size); font-weight:650; line-height:1.45; cursor:pointer;
+  transition:background-color var(--g5-motion-fast),border-color var(--g5-motion-fast),transform var(--g5-motion-standard) var(--g5-motion-ease-out);
+}
+:is(.g5-choice,:where(.g5-class-picker) .course-choice):hover { background:var(--g5-color-hover); border-color:var(--g5-color-hover-border); transform:translateY(-1px) }
+:is(.g5-choice,:where(.g5-class-picker) .course-choice):active { transform:scale(.99) }
+:is(.g5-choice,:where(.g5-class-picker) .course-choice):has(input:checked) { background:var(--g5-color-selected); border-color:var(--g5-color-selected-border) }
+:is(.g5-choice,:where(.g5-class-picker) .course-choice):has(input:focus-visible) { outline:3px solid var(--g5-color-focus); outline-offset:3px }
+:is(.g5-choice,:where(.g5-class-picker) .course-choice) input {
+  width:19px; height:19px; margin:0; flex-shrink:0; accent-color:var(--g5-color-link); cursor:pointer;
+}
+:is(.g5-choice,:where(.g5-class-picker) .course-choice) input:focus-visible { outline:none }
+.g5-choice:has(input:disabled) { background:var(--g5-color-disabled); color:var(--g5-color-disabled-ink); cursor:default; transform:none }
+.g5-choice input:disabled { cursor:default }
+
+.g5-field { display:flex; flex-direction:column; align-items:stretch; gap:var(--g5-space-2); min-width:0 }
+:is(.g5-label,:where(.g5-class-picker) .field-label) { display:block; font-size:var(--g5-type-body-size); font-weight:650 }
+:is(.g5-input,:where(.g5-class-picker) .code-input) {
+  display:block; width:100%; min-height:var(--g5-input-height); padding:12px 15px;
+  border:1px solid var(--g5-color-control); border-radius:var(--g5-input-radius);
+  font-size:17px; color:var(--g5-color-ink); background:var(--g5-color-surface);
+}
+:is(.g5-input,:where(.g5-class-picker) .code-input)::placeholder { color:var(--g5-color-muted) }
+.g5-input[aria-invalid="true"] { border-color:var(--g5-color-error) }
+.g5-input:disabled { background:var(--g5-color-disabled); color:var(--g5-color-disabled-ink) }
+:is(.g5-help,:where(.g5-class-picker) .help) { margin:0; font-size:var(--g5-type-caption-size); line-height:1.6; color:var(--g5-color-muted) }
+:is(.g5-notice,:where(.g5-class-picker) .error) {
+  padding:12px 15px; border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-sm);
+  background:var(--g5-color-surface); color:var(--g5-color-ink); font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body);
+}
+.g5-notice--success { background:var(--g5-color-success-bg); color:var(--g5-color-success); border-color:var(--g5-color-success-border) }
+:is(.g5-notice--error,:where(.g5-class-picker) .error) { background:var(--g5-color-error-bg); color:var(--g5-color-error); border-color:var(--g5-color-error-border) }
+.g5-notice--warning { background:var(--g5-color-warning-bg); color:var(--g5-color-warning); border-color:var(--g5-color-warning-border) }
+.g5-notice--info { background:var(--g5-color-info-bg); color:var(--g5-color-info); border-color:var(--g5-color-info-border) }
+.g5-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-pill); background:var(--g5-color-selected); color:var(--g5-color-link); font-size:var(--g5-type-caption-size); font-weight:650; line-height:1.5 }
+.g5-progress { display:block; width:100%; height:10px; overflow:hidden; border:0; border-radius:var(--g5-radius-pill); background:var(--g5-color-line); accent-color:var(--g5-color-link) }
+.g5-progress::-webkit-progress-bar { background:var(--g5-color-line); border-radius:inherit }
+.g5-progress::-webkit-progress-value { background:var(--g5-color-link); border-radius:inherit }
+.g5-progress::-moz-progress-bar { background:var(--g5-color-link); border-radius:inherit }
+.g5-skeleton { display:block; min-height:1em; border-radius:var(--g5-radius-sm); background:var(--g5-color-line) }
+
+:is(.g5-dialog,:where(.g5-class-picker) .setup-dialog) {
+  width:min(var(--g5-layout-dialog),calc(100vw - 40px)); max-height:calc(100dvh - 80px); padding:0;
+  border:1px solid var(--g5-color-line); border-radius:var(--g5-dialog-radius); background:var(--g5-color-surface);
+  color:var(--g5-color-ink); box-shadow:var(--g5-shadow-dialog); overflow:hidden;
+}
+:is(.g5-dialog,:where(.g5-class-picker) .setup-dialog)::backdrop { background:var(--g5-color-backdrop); backdrop-filter:blur(3px) }
+.g5-dialog-shell { display:flex; flex-direction:column; max-height:calc(100dvh - 82px); min-height:0; border-radius:inherit; overflow:hidden }
+.g5-dialog-header { padding:30px 36px 20px; flex-shrink:0 }
+.g5-dialog-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 36px 24px; scrollbar-width:thin }
+.g5-dialog-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:19px 36px 23px; border-top:1px solid var(--g5-color-line); background:var(--g5-color-surface); flex-shrink:0 }
+@media(max-width:1000px) {
+  .g5-grid--courses { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .g5-grid { grid-template-columns:minmax(0,1fr) }
+  .g5-grid--courses { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .g5-section-header { align-items:flex-start; flex-direction:column }
+  .g5-dialog { width:calc(100vw - 32px); max-height:calc(100dvh - 40px) }
+  .g5-dialog-shell { max-height:calc(100dvh - 42px) }
+  .g5-dialog-header { padding:25px 26px 18px }
+  .g5-dialog-body { padding:4px 26px 20px }
+  .g5-dialog-footer { padding:17px 26px 21px }
+}
+@media(max-width:600px) {
+  .g5-grid--courses { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:480px) {
+  .g5-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 20px) }
+  .g5-dialog-shell { max-height:calc(100dvh - 22px) }
+  .g5-dialog-header { padding:22px 22px 17px }
+  .g5-dialog-body { padding:3px 22px 18px }
+  .g5-dialog-footer { padding:15px 22px 20px; gap:10px }
+  .g5-choice { min-height:62px }
+}
+@media(max-height:600px) {
+  .g5-dialog,.g5-dialog-shell { max-height:calc(100dvh - 24px) }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important }
+  :is(.g5-button,.g5-icon-button,.g5-choice,.g5-card-link,.g5-dialog,.g5-dialog *,:where(.g5-class-picker) .button,:where(.g5-class-picker) .text-button,:where(.g5-class-picker) .icon-button,:where(.g5-class-picker) .course-choice) { animation:none!important; transition:none!important }
+  :is(.g5-button,.g5-icon-button,.g5-choice,.g5-card-link,.g5-dialog,:where(.g5-class-picker) .button,:where(.g5-class-picker) .text-button,:where(.g5-class-picker) .icon-button,:where(.g5-class-picker) .course-choice) { transform:none!important }
+}
+
+/* Routine action feedback belongs beside its control, without a colored card. */
+.g5-status { margin:0; font-size:var(--g5-type-caption-size); line-height:1.5; color:var(--g5-color-muted) }
+.g5-status--success { color:var(--g5-color-success) }
+.g5-status--error { color:var(--g5-color-error) }

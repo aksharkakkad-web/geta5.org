@@ -1,0 +1,53 @@
+dialog.g5-dialog.v2-signin-dialog {
+  width: min(calc(100% - 32px), 448px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.v2-signin-dialog[open] {
+  animation: v2-signin-enter var(--g5-motion-standard) var(--g5-motion-ease-out) both;
+}
+
+@keyframes v2-signin-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.v2-signin-top {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.v2-signin-top img { object-fit: contain; }
+.v2-signin-top .g5-icon-button { position: absolute; inset: 0 0 auto auto; }
+
+.v2-signin-copy {
+  display: grid;
+  gap: 6px;
+  margin-block: 0 14px;
+  text-align: center;
+}
+
+.v2-signin-copy :is(h2, p), .v2-signin-actions p { margin: 0; }
+.v2-signin-actions { display: grid; gap: 8px; }
+.v2-signin-actions .v2-signin-google {
+  background: var(--g5-color-surface);
+  color: #1f1f1f;
+  border-color: #747775;
+}
+.v2-signin-actions .v2-signin-google:hover { background: var(--g5-color-canvas); }
+.v2-signin-actions .v2-signin-google[aria-disabled="true"] {
+  background: var(--g5-color-disabled);
+  color: var(--g5-color-disabled-ink);
+  border-color: var(--g5-color-disabled);
+  cursor: wait;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-signin-dialog[open] { animation: none; }
+}

@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
+import { isFullSwitch, legacyRefusal } from '@/lib/v2/full-switch'
 
 export async function GET() {
+  // The legacy client would overwrite unsynced local counters with the stored values.
+  if (isFullSwitch()) return legacyRefusal('legacy_study_retired')
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

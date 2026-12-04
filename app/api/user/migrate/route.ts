@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
+import { isFullSwitch, legacyRefusal, LEGACY_FROZEN_CODE } from '@/lib/v2/full-switch'
 
 interface MasteryPayload {
   subject: string
@@ -17,6 +18,7 @@ interface MigrationPayload {
 }
 
 export async function POST(req: NextRequest) {
+  if (isFullSwitch()) return legacyRefusal('legacy_study_retired')
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -34,7 +36,7 @@ export async function POST(req: NextRequest) {
     existingStats?.total_questions ?? 0
   )
 
-  await supabase
+  const { error: statsError } = await supabase
     .from('user_stats')
     .upsert({
       user_id: user.id,
@@ -43,6 +45,8 @@ export async function POST(req: NextRequest) {
       streak_last_date: payload.streakLastDate,
       updated_at: new Date().toISOString(),
     }, { onConflict: 'user_id' })
+  // Not accepted: a non-2xx response keeps the browser from marking its import done.
+  if (statsError?.code === LEGACY_FROZEN_CODE) return legacyRefusal('legacy_write_frozen')
 
   for (const m of payload.mastery) {
     const { data: existing } = await supabase
@@ -53,7 +57,7 @@ export async function POST(req: NextRequest) {
       .eq('unit', m.unit)
       .single()
 
-    await supabase
+    const { error: progressError } = await supabase
       .from('user_progress')
       .upsert({
         user_id: user.id,
@@ -64,6 +68,7 @@ export async function POST(req: NextRequest) {
         total_attempts: (existing?.total_attempts ?? 0) + m.totalAttempts,
         updated_at: new Date().toISOString(),
       }, { onConflict: 'user_id,subject,unit' })
+    if (progressError?.code === LEGACY_FROZEN_CODE) return legacyRefusal('legacy_write_frozen')
   }
 
   return NextResponse.json({ ok: true })

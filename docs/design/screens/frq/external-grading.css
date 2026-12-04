@@ -1,0 +1,39 @@
+/* Shared copy-out grading composition; all controls import the V2 system. */
+.frq-external-grading{display:grid;gap:var(--g5-space-3);min-width:0}
+.frq-external-grading > p{margin:0}
+.frq-external-grading [data-copy-status]:empty{display:none}
+.frq-grading-invite{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:440px;width:100%;margin-inline:auto}
+.frq-grading-invite > button{align-self:center;justify-self:center;margin:8px auto 0;width:max-content;max-width:100%}
+.frq-review-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;padding-block:4px}
+.frq-review-tools button{appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;border:0;background:none;padding:4px 0;font:inherit;font-size:var(--g5-type-caption-size);color:var(--g5-color-muted);cursor:pointer}
+.frq-review-tools button:hover{color:var(--g5-color-link)}
+.frq-review-tools button:focus-visible{outline:3px solid var(--g5-color-focus);outline-offset:4px;border-radius:4px}
+.frq-review-tools svg{width:16px;height:16px;flex-shrink:0}
+.frq-external-score{display:none}
+.frq-external-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--g5-space-3);border-top:1px solid var(--g5-color-line);padding-top:var(--g5-space-3)}
+.frq-external-result{max-width:744px;margin:var(--g5-space-5) auto}
+.frq-review-dialog{width:min(680px,calc(100vw - 32px));padding:0;max-height:85dvh}
+.frq-score-dialog{width:min(420px,calc(100vw - 32px));padding:0}
+.frq-external-grading dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--g5-color-line)}
+.frq-external-grading dialog h3{margin:0}
+.frq-dialog-body{padding:24px;overflow:auto;max-height:60dvh}
+.frq-dialog-body > p:first-child{margin-top:0}
+.frq-external-grading dialog footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--g5-color-line)}
+.frq-external-grading dialog label{position:static;display:block;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal}
+.frq-external-grading textarea{width:100%;min-height:320px;resize:vertical;font-size:var(--g5-type-caption-size);line-height:1.6;margin-top:12px}
+.frq-external-grading [data-responses]{display:grid;gap:20px}
+.frq-external-grading [data-responses] section + section{border-top:1px solid var(--g5-color-line);padding-top:20px}
+.frq-external-response{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}
+.frq-score-entry{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.frq-score-entry input{width:124px;text-align:center;font-size:36px;min-height:80px;font-weight:650;font-variant-numeric:tabular-nums}
+.frq-score-entry span{font-size:24px;color:var(--g5-color-muted)}
+.frq-score-dialog[open]{animation:frq-score-arrive 200ms ease-out}
+@keyframes frq-score-arrive{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:480px){.frq-external-actions > button{flex:1}.frq-external-grading dialog header,.frq-dialog-body,.frq-external-grading dialog footer{padding:16px}}
+@media(prefers-reduced-motion:reduce){.frq-score-dialog[open]{animation:none}}
+.frq-external-grading .frq-score-entry input.g5-input{flex:0 0 124px;width:124px;min-width:0;max-width:124px}
+.frq-score-entry > span{flex:0 0 auto;white-space:nowrap}
+.frq-score-entry input{appearance:textfield}
+.frq-score-entry input::-webkit-inner-spin-button,.frq-score-entry input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+.frq-grading-invite img.frq-grading-composite{display:block;width:100%;height:auto;object-fit:contain}

@@ -10,11 +10,12 @@ export interface Subject {
   units: SubjectUnit[]
 }
 
+// The regular administration dates from https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates.
 const SUBJECTS: Subject[] = [
   {
     slug: 'ap-psychology',
     name: 'AP Psychology',
-    examDate: '2026-05-12T12:00:00',
+    examDate: '2027-05-14',
     units: [
       { number: 1, name: 'Biological Bases of Behavior' },
       { number: 2, name: 'Cognition' },
@@ -26,7 +27,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-world-history',
     name: 'AP World History',
-    examDate: '2026-05-07T08:00:00',
+    examDate: '2027-05-06',
     units: [
       { number: 1, name: 'The Global Tapestry' },
       { number: 2, name: 'Networks of Exchange' },
@@ -42,7 +43,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-government',
     name: 'AP Government',
-    examDate: '2026-05-05T12:00:00',
+    examDate: '2027-05-04',
     units: [
       { number: 1, name: 'Foundations of American Democracy' },
       { number: 2, name: 'Interactions Among Branches of Government' },
@@ -54,7 +55,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-calculus-ab',
     name: 'AP Calculus AB',
-    examDate: '2026-05-11T08:00:00',
+    examDate: '2027-05-10',
     units: [
       { number: 1, name: 'Limits and Continuity' },
       { number: 2, name: 'Differentiation: Definition and Fundamental Properties' },
@@ -69,7 +70,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-precalculus',
     name: 'AP Precalculus',
-    examDate: '2026-05-12T08:00:00',
+    examDate: '2027-05-11',
     units: [
       { number: 1, name: 'Polynomial and Rational Functions' },
       { number: 2, name: 'Exponential and Logarithmic Functions' },
@@ -79,7 +80,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-csp',
     name: 'AP Computer Science Principles',
-    examDate: '2026-05-14T12:00:00',
+    examDate: '2027-05-14',
     units: [
       { number: 1, name: 'Creative Development' },
       { number: 2, name: 'Data' },
@@ -91,7 +92,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-calculus-bc',
     name: 'AP Calculus BC',
-    examDate: '2026-05-11T08:00:00',
+    examDate: '2027-05-10',
     units: [
       { number: 1, name: 'Limits and Continuity' },
       { number: 2, name: 'Differentiation: Definition and Fundamental Properties' },
@@ -108,7 +109,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-chemistry',
     name: 'AP Chemistry',
-    examDate: '2026-05-05T08:00:00',
+    examDate: '2027-05-06',
     units: [
       { number: 1, name: 'Atomic Structure and Properties' },
       { number: 2, name: 'Molecular and Ionic Compound Structure and Properties' },
@@ -124,7 +125,7 @@ const SUBJECTS: Subject[] = [
   {
     slug: 'ap-comparative-government',
     name: 'AP Comp Gov',
-    examDate: '2026-05-05T12:00:00',
+    examDate: '2027-05-14',
     units: [
       { number: 1, name: 'Political Systems, Regimes, and Governments' },
       { number: 2, name: 'Political Institutions' },

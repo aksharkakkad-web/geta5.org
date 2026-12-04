@@ -1,0 +1,74 @@
+/* Expressive V2 candidates; load after experience.css. Effects stay decorative
+   and inside their reserved art areas. No idle bob or repeating animation. */
+.g5-tutor-entry .g5-tutor-avatar { width:72px; height:72px; flex:0 0 72px }
+.g5-tutor-entry .g5-tutor-intro { gap:var(--g5-space-4); min-width:0 }
+.g5-expression-tutor-art { position:relative; display:block; width:72px; height:72px; flex:0 0 72px; isolation:isolate }
+.g5-expression-tutor-art > img { display:block; width:100%; height:100%; object-fit:contain }
+.g5-expression-tutor-art > .g5-expression-greeting { position:absolute; inset:0; opacity:0; transition:opacity 140ms ease-out }
+.g5-tutor-entry[data-g5-expression-state="active"] .g5-expression-greeting,
+.g5-tutor-entry[data-g5-expression-state="static"] .g5-expression-greeting { opacity:1 }
+.g5-tutor-entry[data-g5-expression-state="active"] .g5-tutor-avatar,
+.g5-tutor-entry[data-g5-expression-state="static"] .g5-tutor-avatar { visibility:hidden }
+.g5-expression-cue { z-index:4; position:absolute; width:36px; height:28px; right:-11px; top:-8px; opacity:0; overflow:visible; pointer-events:none; color:var(--g5-color-link) }
+.g5-expression-cue .g5-expression-cue-outline { fill:var(--g5-color-surface); stroke:currentColor; stroke-width:2 }
+.g5-expression-cue circle { fill:currentColor }
+.g5-tutor-entry[data-g5-expression-state="static"] .g5-expression-cue { opacity:1 }
+/* Larger art makes the object gestures readable without moving task copy. */
+.g5-panda-loader-art { width:160px; height:160px }
+.g5-completion .g5-celebration-art { width:120px; height:120px; z-index:2 }
+.g5-completion--five .g5-celebration-art { right:var(--g5-space-4); top:var(--g5-space-6) }
+.g5-completion-copy { max-width:calc(100% - 136px); min-height:112px; position:relative; z-index:3 }
+.g5-completion .g5-button { position:relative; z-index:3 }
+.g5-completion--pump .g5-button { max-width:calc(100% - 136px) }
+.g5-expression-card-burst { position:absolute; inset:0 0 auto; width:100%; height:calc(100% - 82px); overflow:hidden; pointer-events:none; user-select:none; z-index:0 }
+.g5-expression-effects { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; user-select:none }
+.g5-expression-particle,.g5-expression-mark,.g5-expression-paw,.g5-expression-rays { opacity:0 }
+.g5-expression-gold { fill:var(--g5-color-celebration-gold); stroke:var(--g5-color-celebration-gold-shade); stroke-width:3; stroke-linejoin:round }
+.g5-expression-green { fill:var(--g5-color-brand); stroke:var(--g5-color-link); stroke-width:2 }
+.g5-expression-rays { fill:none; stroke:var(--g5-color-warning); stroke-width:7; stroke-linecap:round; transform-origin:310px 145px }
+.g5-expression-paw { fill:var(--g5-color-selected); stroke:var(--g5-color-link); stroke-width:4; transform-origin:310px 145px }
+.g5-expression-mark { transform-origin:192px 266px }
+.g5-expression-particle { transform-box:fill-box; transform-origin:center }
+.g5-completion[data-g5-expression-state="complete"] .g5-expression-mark,
+.g5-completion[data-g5-expression-state="static"] .g5-expression-mark { opacity:1 }
+.g5-completion--five[data-g5-expression-state="complete"] .g5-expression-mark,
+.g5-completion--five[data-g5-expression-state="static"] .g5-expression-mark { opacity:0 }
+.g5-completion--five[data-g5-expression-state="static"] .g5-expression-rays { opacity:.8 }
+.g5-expression-tutor-art .g5-expression-effects { z-index:3 }
+/* Replace the historical whole-sprite snack crossfade. */
+.g5-panda-loader-art img { animation:none!important }
+.g5-panda-loader-art .g5-expression-snack > img { opacity:1!important }
+.g5-panda-loader-art > img:nth-of-type(2) { opacity:0!important }
+.g5-expression-snack { position:absolute; inset:0; width:100%; height:100%; visibility:hidden; pointer-events:none; user-select:none }
+.g5-expression-snack > img,.g5-expression-snack > svg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+.g5-expression-snack-body { z-index:1 }
+.g5-expression-snack-stick { z-index:2; overflow:hidden }
+.g5-expression-snack-paws { z-index:3; transform-origin:50% 60% }
+.g5-expression-snack-face { z-index:4; overflow:hidden }
+.g5-panda-loader-art[data-g5-snack-ready] > .g5-expression-snack { visibility:visible }
+.g5-panda-loader-art[data-g5-snack-ready] > img { visibility:hidden }
+.g5-snack-stem { stroke:var(--g5-color-action); stroke-width:13; stroke-linecap:butt; stroke-dasharray:120 200 }
+.g5-snack-node { stroke:var(--g5-color-link); stroke-width:2; opacity:.65 }
+.g5-snack-bite { fill:var(--g5-color-action); stroke:var(--g5-color-link); stroke-width:1 }
+.g5-snack-mouth-closed { fill:none; stroke:var(--g5-color-mascot-pupil,var(--g5-color-ink)); stroke-width:4; stroke-linecap:round }
+.g5-snack-mouth-open { opacity:0; fill:var(--g5-color-mascot-pupil,var(--g5-color-ink)); transform-origin:209px 160px }
+.g5-snack-flake { fill:var(--g5-color-brand); opacity:0; transform-box:fill-box; transform-origin:center }
+.g5-panda-loader-art[data-g5-expression-state="complete"] .g5-expression-snack-paws { transform:translate(3.515625%,-6.09375%) }
+.g5-panda-loader-art[data-g5-expression-state="complete"] .g5-snack-stem { stroke-dasharray:93 200 }
+.g5-panda-loader-art[data-g5-expression-state="complete"] .g5-snack-node:last-child { opacity:0 }
+/* Chat states are quiet static cues. The conversation owns their meaning. */
+[data-g5-chat-panda] { position:relative; display:inline-block; isolation:isolate }
+.g5-expression-chat-cue { position:absolute; inset:-8% -13% auto auto; width:34%; height:34%; pointer-events:none; overflow:visible; color:var(--g5-color-link); fill:currentColor }
+.g5-expression-chat-cue > g { display:none }
+[data-g5-chat-state="thinking"] .g5-expression-chat-thinking,
+[data-g5-chat-state="listening"] .g5-expression-chat-listening,
+[data-g5-chat-state="speaking"] .g5-expression-chat-speaking { display:block }
+@media(max-width:480px) {
+ .g5-tutor-entry .g5-tutor-avatar,.g5-expression-tutor-art { width:64px; height:64px; flex-basis:64px }
+}
+@media(prefers-reduced-motion:reduce) {
+ .g5-expression-tutor-art *,.g5-expression-cue,.g5-expression-effects *,.g5-expression-snack * { animation:none!important; transition:none!important }
+ .g5-expression-particle { opacity:0!important }
+ .g5-completion .g5-expression-mark { opacity:1 }
+ .g5-completion--five .g5-expression-mark { opacity:0 }
+}

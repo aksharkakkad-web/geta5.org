@@ -1,0 +1,85 @@
+/* Learning component proposals. Import tokens.css and components.css first.
+   Layout fixtures only; shared controls, colors and type remain authoritative. */
+.g5-learning-workbench { padding-block:var(--g5-space-8); gap:var(--g5-space-12) }
+.g5-learning :is(h1,h2,h3,h4,p,figure,dl) { margin-block:0 }
+.g5-learning h3 { font-size:var(--g5-type-heading-size); line-height:var(--g5-leading-heading) }
+.g5-learning h4 { font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body) }
+.g5-learning section[id],.g5-learning article [id] { scroll-margin-top:var(--g5-space-6) }
+.g5-learning :is(section,article,header,fieldset,nav,.g5-stack,.g5-field) { min-width:0 }
+.g5-learning-between { justify-content:space-between }
+.g5-learning-fixture { padding:var(--g5-space-4) var(--g5-space-5); border-inline-start:3px solid var(--g5-color-control); background:var(--g5-color-surface); border-radius:var(--g5-radius-sm) }
+.g5-learning-local-nav { padding-block:var(--g5-space-3); border-block:1px solid var(--g5-color-line); gap:var(--g5-space-2) var(--g5-space-5) }
+.g5-learning-local-nav a,.g5-learning-toc a { display:flex; align-items:center; min-height:44px }
+.g5-learning-select { display:flex; align-items:center; gap:var(--g5-space-2); flex-wrap:wrap; font-size:var(--g5-type-caption-size); color:var(--g5-color-muted); max-width:100% }
+.g5-learning-select .g5-input { width:auto; max-width:100%; font-size:var(--g5-type-body-size); min-height:46px }
+.g5-learning-reader-layout { display:grid; grid-template-columns:220px minmax(0,1fr); align-items:start; gap:var(--g5-space-6) }
+.g5-learning-toc { position:sticky; top:var(--g5-space-6); gap:var(--g5-space-1) }
+.g5-learning-prose { max-width:var(--g5-layout-reading); font-size:var(--g5-type-reading-size); line-height:1.7; gap:var(--g5-space-6); overflow-wrap:anywhere }
+.g5-learning-prose :is(header,aside,details,#guide-long) > * + * { margin-block-start:var(--g5-space-3) }
+.g5-learning-prose dfn { font-style:normal; font-weight:650; text-decoration:underline dotted; text-underline-offset:4px }
+.g5-learning-prose :is(ol,ul) { padding-inline-start:var(--g5-space-6) }
+.g5-learning-inset,.g5-learning-stimulus { padding:var(--g5-space-4); border:1px solid var(--g5-color-line); background:var(--g5-color-canvas); border-radius:var(--g5-radius-sm) }
+.g5-learning-example { padding:var(--g5-space-5); border-inline-start:3px solid var(--g5-color-selected-border); background:var(--g5-color-selected); border-radius:var(--g5-radius-sm) }
+.g5-learning details { border-top:1px solid var(--g5-color-line); padding-top:var(--g5-space-3) }
+.g5-learning summary { cursor:pointer; min-height:44px; padding-block:var(--g5-space-2); font-size:var(--g5-type-body-size); font-weight:650 }
+.g5-learning details > :not(summary) { margin-block-start:var(--g5-space-3) }
+.g5-learning-figure { display:grid; gap:var(--g5-space-2) }
+.g5-learning-figure svg,#figure-zoom-content svg { width:100%; height:auto; background:var(--g5-color-canvas); border-radius:var(--g5-radius-sm) }
+.g5-learning-figure svg rect,#figure-zoom-content svg rect { fill:var(--g5-color-selected); stroke:var(--g5-color-control); stroke-width:2 }
+.g5-learning-figure svg path,#figure-zoom-content svg path { fill:none; stroke:var(--g5-color-ink); stroke-width:2 }
+.g5-learning-figure svg text,#figure-zoom-content svg text { fill:var(--g5-color-ink); text-anchor:middle; font-size:20px; font-family:var(--g5-font-sans) }
+.g5-learning-figure figcaption { font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.g5-learning-table-scroll { overflow:auto; max-width:100%; border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-sm) }
+.g5-learning-table { width:100%; border-collapse:collapse; text-align:start; font-size:var(--g5-type-body-size) }
+.g5-learning-table :is(th,td) { padding:var(--g5-space-3); border-bottom:1px solid var(--g5-color-line); vertical-align:top; min-width:140px; text-align:start }
+.g5-learning-table th { background:var(--g5-color-canvas); font-weight:650 }
+.g5-learning-table caption { caption-side:bottom; padding:var(--g5-space-3); text-align:start; font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.g5-learning-video { border-top:1px solid var(--g5-color-line); padding-top:var(--g5-space-5) }
+.g5-learning-poster { aspect-ratio:16/9; display:grid; place-items:center; background:var(--g5-color-canvas); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-md); color:var(--g5-color-muted); text-align:center; padding:var(--g5-space-4) }
+.g5-learning-video[data-state="loading"] .g5-learning-poster { background:var(--g5-color-disabled) }
+.g5-learning-fieldset { border:0; padding:0; margin:0; display:grid; gap:var(--g5-space-3) }
+.g5-learning-fieldset legend { font-weight:650; margin-bottom:var(--g5-space-3); max-width:100%; font-size:var(--g5-type-body-size) }
+.g5-learning-choice-copy { display:flex; flex-direction:column; gap:var(--g5-space-1) }
+.g5-learning-feedback { min-height:1.6em; font-weight:650; overflow-wrap:anywhere }
+.g5-learning-feedback[data-result="correct"] { color:var(--g5-color-success) }
+.g5-learning-feedback[data-result="incorrect"] { color:var(--g5-color-error) }
+.g5-learning-feedback[data-result="partial"] { color:var(--g5-color-warning) }
+.g5-learning-choice-result { display:block; font-size:var(--g5-type-caption-size) }
+.g5-learning [aria-current="step"],.g5-learning button[aria-pressed="true"] { background:var(--g5-color-selected); border-color:var(--g5-color-selected-border); color:var(--g5-color-ink) }
+.g5-learning-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:var(--g5-space-6); align-items:start }
+.g5-learning-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:var(--g5-space-3); padding-block:var(--g5-space-4); border-block:1px solid var(--g5-color-line) }
+.g5-learning-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; gap:var(--g5-space-6) }
+.g5-learning-source { background:var(--g5-color-canvas); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-sm); padding:var(--g5-space-4) }
+.g5-learning-source-content { max-height:580px; overflow:auto; overscroll-behavior:contain; padding-inline-end:var(--g5-space-2); font-size:var(--g5-type-reading-size); line-height:1.7; overflow-wrap:anywhere }
+.g5-learning-source-content > * + *,.g5-learning-response .g5-field + .g5-field { margin-block-start:var(--g5-space-4) }
+.g5-learning-source-content table { font-size:var(--g5-type-caption-size) }
+.g5-learning-metadata { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--g5-space-2) var(--g5-space-4); font-size:var(--g5-type-caption-size) }
+.g5-learning-metadata dt { font-weight:650 }
+.g5-learning-metadata dd { margin:0; overflow-wrap:anywhere }
+.g5-learning textarea.g5-input { width:100%; min-height:140px; resize:vertical; line-height:var(--g5-leading-body) }
+.g5-learning input.g5-input { width:100% }
+.g5-learning-response textarea.g5-input { min-height:200px }
+.g5-learning-math-preview { display:block; min-height:60px; padding-block:var(--g5-space-3); overflow-wrap:anywhere; white-space:pre-wrap }
+.g5-learning-sketch { display:block; width:100%; height:auto; aspect-ratio:28/15; background:var(--g5-color-canvas); border:1px solid var(--g5-color-control); border-radius:var(--g5-radius-sm); touch-action:none; cursor:crosshair }
+.g5-learning-code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:2 }
+.g5-learning-timer { display:flex; flex-direction:column; font-variant-numeric:tabular-nums }
+.g5-learning-timer output { font-size:var(--g5-type-heading-size); font-weight:650 }
+.g5-learning-counts { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--g5-space-3); font-variant-numeric:tabular-nums }
+.g5-learning-counts dd { margin:0; font-weight:650 }
+.g5-learning-footer { border-top:1px solid var(--g5-color-line); padding-block:var(--g5-space-6); display:grid; gap:var(--g5-space-3) }
+.g5-learning #frq-pane { min-width:140px }
+@media (min-width:761px) { .g5-learning label:has(>#frq-pane) { display:none } }
+@media (max-width:1000px) { .g5-learning-reader-layout { grid-template-columns:180px minmax(0,1fr) } }
+@media (max-width:760px) {
+  .g5-learning-workbench { gap:var(--g5-space-10) }
+  .g5-learning-reader-layout,.g5-learning-split,.g5-learning-workspace { grid-template-columns:minmax(0,1fr) }
+  .g5-learning-toc { position:static }
+  .g5-learning-workspace[data-pane="response"] > .g5-learning-source,.g5-learning-workspace[data-pane="source"] > .g5-learning-response { display:none }
+  .g5-learning-source-content { max-height:65dvh }
+  .g5-learning .g5-section-header { align-items:start }
+  .g5-learning-select { width:100% }
+  .g5-learning-select .g5-input { flex:1; min-width:0 }
+  .g5-learning-table :is(th,td) { min-width:125px }
+  .g5-learning-toolbar { align-items:stretch }
+}
+@media (prefers-reduced-motion:reduce) { .g5-learning *, .g5-learning *::before,.g5-learning *::after { scroll-behavior:auto; transition:none!important; animation:none!important } }

@@ -1,0 +1,45 @@
+/* Separate DBQ candidate; locked SAQ layout remains unchanged. */
+.dbq-course-bar { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-4); padding-block:0; border-block:1px solid var(--g5-color-line); margin-bottom:var(--g5-space-3) }
+.dbq-prompt-bar { padding:var(--g5-space-5) var(--g5-space-6); border-bottom:1px solid var(--g5-color-line) }
+.dbq-prompt-bar h2 { font-size:var(--g5-type-reading-size); line-height:var(--g5-leading-body); font-weight:650; letter-spacing:0 }
+.dbq-documents { min-width:0; padding:0 var(--g5-space-6) var(--g5-space-5); border:0; border-right:1px solid var(--g5-color-line); border-radius:0; background:var(--g5-color-surface) }
+.dbq-document-nav { display:flex; align-items:center; gap:var(--g5-space-1); border-bottom:1px solid var(--g5-color-line); padding-block:var(--g5-space-2) }
+.dbq-document-nav .g5-button { border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; box-shadow:none; padding-inline:var(--g5-space-3); min-width:44px; color:var(--g5-color-muted) }
+.dbq-document-nav .g5-button[aria-current='step'] { color:var(--g5-color-link); background:transparent; border-color:var(--g5-color-selected-border) }
+.dbq-document-heading { display:flex; justify-content:space-between; align-items:center; gap:var(--g5-space-3); padding-block:var(--g5-space-4) }
+.dbq-document-heading h3 { font-weight:650 }
+.dbq-document-scroll { max-height:400px; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding-right:var(--g5-space-3); overflow-wrap:anywhere }
+.g5-learning .dbq-document-source { margin:0 0 var(--g5-space-3); padding:0 0 var(--g5-space-3); border-bottom:1px solid var(--g5-color-line); color:var(--g5-color-ink); font-size:var(--g5-type-body-size); font-weight:400; font-style:italic; line-height:var(--g5-leading-body); text-align:left; text-indent:0; white-space:normal }
+.g5-learning .dbq-document-source strong { font-style:normal; font-weight:650 }
+.g5-learning .dbq-document-hint { margin:0; text-align:right; color:var(--g5-color-muted); font-size:var(--g5-type-caption-size); line-height:var(--g5-leading-body) }
+.dbq-document-body { margin:0; font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body); white-space:normal }
+.dbq-document-image { width:100%; height:auto; display:block }
+.dbq-image-zoom { margin-top:var(--g5-space-2) }
+.dbq-response-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-4); border-bottom:1px solid var(--g5-color-line); min-height:66px; padding:var(--g5-space-3) var(--g5-space-6) }
+.dbq-response-heading h3 { font-weight:650 }
+.dbq-response-body { padding:var(--g5-space-5) var(--g5-space-6) var(--g5-space-3); flex:1 }
+.g5-learning .dbq-response-body textarea.g5-input { min-height:360px; resize:vertical }
+.dbq-review-essay { white-space:pre-wrap; overflow-wrap:anywhere; max-height:200px; overflow:auto; margin:0 0 var(--g5-space-4) }
+.dbq-check-list { display:grid; gap:var(--g5-space-4) }
+.dbq-check-row { display:grid; grid-template-columns:minmax(0,1fr) 135px; gap:var(--g5-space-4); align-items:start; padding-top:var(--g5-space-4); border-top:1px solid var(--g5-color-line) }
+.dbq-check-row label { font-size:var(--g5-type-caption-size); line-height:var(--g5-leading-body) }
+.dbq-check-row .g5-input { min-height:46px; font-size:var(--g5-type-caption-size); padding-inline:var(--g5-space-2) }
+.dbq-rubric-note { margin:0 0 var(--g5-space-4); font-size:var(--g5-type-caption-size); color:var(--g5-color-muted) }
+.dbq-zoom-dialog { max-width:min(1000px,calc(100vw - 32px)) }
+.dbq-zoom-image { display:block; width:100%; height:auto }
+.dbq-zoom-caption { margin-top:var(--g5-space-4) }
+.dbq-prompt-bar h2:focus,.dbq-document-heading h3:focus,.dbq-response-heading h3:focus { outline:none }
+@media(max-width:760px) {
+  .dbq-course-bar { align-items:flex-start }
+  .dbq-course-bar > a { flex-shrink:0; white-space:nowrap }
+  .dbq-prompt-bar { padding:var(--g5-space-4) }
+  .dbq-prompt-bar h2 { font-size:var(--g5-type-body-size) }
+  .dbq-documents { border:0; padding:0 var(--g5-space-4) var(--g5-space-4) }
+  .dbq-document-nav { display:grid; grid-template-columns:repeat(4,minmax(44px,1fr)); gap:var(--g5-space-1) }
+  .dbq-document-nav .g5-button { min-width:44px; padding-inline:var(--g5-space-2) }
+  .dbq-document-scroll { max-height:none; padding-right:0 }
+  .dbq-response-heading { min-height:52px; padding-inline:var(--g5-space-4) }
+  .dbq-response-body { padding:var(--g5-space-4) }
+  .dbq-check-row { grid-template-columns:minmax(0,1fr); gap:var(--g5-space-2) }
+  .dbq-check-row select { max-width:170px }
+}
