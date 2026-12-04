@@ -1,0 +1,90 @@
+/* Local vocabulary composition. Shared controls and tokens stay authoritative. */
+.vocab-main,.vocab-preview { max-width:960px }
+.vocab-main { padding-block:var(--g5-space-4) var(--g5-space-5) }
+.vocab-main:focus { outline:none }
+.vocab-scope { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-4); border-block:1px solid var(--g5-color-line); margin-bottom:var(--g5-space-3) }
+.vocab-scope > div { min-width:0 }
+.vocab-scope a { flex-shrink:0 }
+.vocab-scope p + p { margin-top:var(--g5-space-1) }
+.vocab-workspace { padding:0; gap:0; overflow:hidden; box-shadow:var(--g5-shadow-card-hover) }
+.vocab-tabs { display:flex; gap:var(--g5-space-6); padding:0 var(--g5-space-6); border-bottom:1px solid var(--g5-color-line) }
+.vocab-tab { min-width:0; width:auto; min-height:48px; padding:var(--g5-space-3) var(--g5-space-1); border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--g5-color-muted); font-weight:500; box-shadow:none }
+.vocab-tab:hover { background:transparent; border-color:transparent; border-bottom-color:var(--g5-color-line); color:var(--g5-color-ink) }
+.vocab-tab:active { transform:none }
+.vocab-tab[aria-selected='true'] { color:var(--g5-color-link); background:transparent; border-bottom-color:var(--g5-color-link); font-weight:650 }
+.vocab-progress-row { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-3); padding:var(--g5-space-3) var(--g5-space-6) }
+.vocab-progress-row > :first-child { font-weight:650 }
+#practice-progress { height:4px; border-radius:0 }
+.vocab-recall-progress { height:4px; border-radius:0 }
+.vocab-recall-content { max-width:744px; margin-inline:auto; padding:var(--g5-space-6); display:grid; gap:var(--g5-space-6) }
+.vocab-recall-definition { font-size:var(--g5-type-heading-size); font-weight:600; line-height:1.55; margin:0; text-wrap:pretty }
+.vocab-recall-content input { width:100% }
+.vocab-recall-content input[readonly] { background:var(--g5-color-canvas) }
+.vocab-recall-content input[data-result="correct"] { background:var(--g5-color-success-bg); border-color:var(--g5-color-success-border); color:var(--g5-color-success) }
+.vocab-recall-content input[data-result="incorrect"] { background:var(--g5-color-error-bg); border-color:var(--g5-color-error-border); color:var(--g5-color-error) }
+.vocab-recall-feedback { display:grid; gap:var(--g5-space-3); padding-top:var(--g5-space-4); border-top:1px solid var(--g5-color-line) }
+.vocab-recall-feedback :is(p,h2) { margin:0 }
+.vocab-recall-feedback > button { justify-self:start }
+.vocab-recall-actions { display:flex; justify-content:flex-end; gap:var(--g5-space-3); margin-top:var(--g5-space-4); padding:0 var(--g5-space-6) }
+#recall-results-title:focus,#recall-prompt:focus { outline:none }
+.vocab-flip-stage { perspective:1000px; max-width:744px; margin:var(--g5-space-6) auto; padding-inline:var(--g5-space-6) }
+.vocab-flip-inner { display:grid; transform-style:preserve-3d; transition:transform var(--g5-motion-reveal) ease; transform:rotateY(0deg) }
+.vocab-flip-inner[data-flipped='true'] { transform:rotateY(180deg) }
+.vocab-flip-inner[data-reset] { transition:none }
+.vocab-flip-face { grid-area:1 / 1; min-width:0; min-height:320px; width:100%; padding:var(--g5-space-6); align-items:center; justify-content:center; text-align:center; backface-visibility:hidden; -webkit-backface-visibility:hidden; gap:var(--g5-space-4) }
+.vocab-flip-front { cursor:pointer; font:inherit; color:var(--g5-color-ink) }
+.vocab-flip-front:hover { border-color:var(--g5-color-hover-border); background:var(--g5-color-hover) }
+.vocab-flip-front:focus-visible { outline:3px solid var(--g5-color-focus); outline-offset:4px }
+.vocab-definition { font-size:calc(var(--g5-type-heading-size) * 1.25); font-weight:600; line-height:1.4; text-wrap:pretty }
+.vocab-flip-back { transform:rotateY(180deg); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; align-items:stretch }
+.vocab-answer-area { display:grid; place-items:center; min-width:0; container-type:inline-size }
+.vocab-answer { margin:0; font-size:clamp(var(--g5-type-title-size),6.5cqw,calc(var(--g5-type-title-size) * 1.6)); line-height:1.1; letter-spacing:normal; overflow-wrap:anywhere; text-wrap:balance; max-width:100% }
+.vocab-answer:focus,#results-title:focus { outline:none }
+.vocab-rating-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--g5-space-3); width:100%; margin-top:0 }
+.vocab-rating-actions > button { width:100% }
+.vocab-bank { display:grid; gap:var(--g5-space-4); padding:var(--g5-space-6) }
+.vocab-bank > .g5-field { max-width:560px }
+.vocab-bank-list { margin:0 }
+.vocab-bank-entry { padding-block:var(--g5-space-5); border-top:1px solid var(--g5-color-line) }
+.vocab-bank-entry dt { font-size:var(--g5-type-reading-size); font-weight:650; margin-bottom:var(--g5-space-2) }
+.vocab-bank-entry dd { font-size:var(--g5-type-body-size); line-height:var(--g5-leading-body); margin:0 }
+.vocab-bank-empty { display:grid; justify-items:start; gap:var(--g5-space-4); padding-block:var(--g5-space-6) }
+.vocab-results { display:grid; gap:var(--g5-space-6); padding:var(--g5-space-8); max-width:744px; margin-inline:auto }
+.vocab-results > p { margin:0 }
+.vocab-results h3 { font-weight:650; margin-bottom:var(--g5-space-4) }
+.vocab-counts { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--g5-space-3) var(--g5-space-6); margin:0; font-size:var(--g5-type-body-size) }
+.vocab-counts dd { margin:0; font-weight:650; font-variant-numeric:tabular-nums }
+.vocab-preview { padding-bottom:var(--g5-space-6) }
+.vocab-recovery > a { align-self:start }
+.vocab-recovery > :is(p,h2) { margin:0 }
+@media(max-width:760px) {
+ .vocab-scope { align-items:flex-start }
+ .vocab-scope a { padding-inline:var(--g5-space-2); white-space:nowrap }
+ .vocab-tabs,.vocab-progress-row { padding-inline:var(--g5-space-4) }
+ .vocab-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--g5-space-2) }
+ .vocab-tab { font-size:var(--g5-type-caption-size); padding:var(--g5-space-3) 0; min-height:48px }
+ .vocab-recall-content { padding:var(--g5-space-5) var(--g5-space-4); gap:var(--g5-space-5) }
+ .vocab-recall-definition { font-size:var(--g5-type-reading-size) }
+ .vocab-recall-actions { margin-top:var(--g5-space-3); padding:0 var(--g5-space-4) }
+ .vocab-bank,.vocab-results { padding:var(--g5-space-5) var(--g5-space-4) }
+ .vocab-flip-stage { margin-block:var(--g5-space-4); padding-inline:var(--g5-space-4) }
+ .vocab-flip-face { min-height:340px; padding:var(--g5-space-5) var(--g5-space-4) }
+ .vocab-definition { font-size:calc(var(--g5-type-reading-size) * 1.15) }
+ .vocab-rating-actions { gap:var(--g5-space-2) }
+ .vocab-rating-actions > button { min-width:0; padding-inline:var(--g5-space-2) }
+}
+@media(prefers-reduced-motion:reduce) { .vocab-flip-inner { transition:none } }
+
+.vocab-recall-actions:has(#recall-correct:not([hidden])) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--g5-space-3) }
+.vocab-recall-actions:has(#recall-correct:not([hidden])) > button { width:100%; min-width:0 }
+
+
+/* Completion hierarchy shared with the question result screens. */
+.vocab-results{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:28px 24px}
+.vocab-results[hidden]{display:none}
+.vocab-results > :is(h2,p){margin:0}
+.vocab-result-details{width:100%;max-width:480px;text-align:left}
+.vocab-result-details summary{cursor:pointer;min-height:44px;padding:12px 0}
+.vocab-results .g5-cluster{justify-content:center}
+
+.vocab-results > a.g5-button{align-self:center}

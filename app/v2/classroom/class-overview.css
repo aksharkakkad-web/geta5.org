@@ -1,0 +1,114 @@
+/* Class overview and all-classes index. Extends the v6 teacher table, metric and
+   heading patterns in classroom.css; uses only shared V2 tokens. */
+
+.v2-overview,
+.v2-overview-index { min-width: 0; display: grid; gap: 15px; align-content: start; }
+
+/* Summary figures — three quiet disclosure buttons in the v6 metric strip. */
+.v2-overview-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--g5-color-line);
+  background: var(--g5-color-canvas);
+}
+.v2-overview-figure {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--g5-color-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+.v2-overview-figure + .v2-overview-figure { border-inline-start: 1px solid var(--g5-color-line); }
+.v2-overview-figure:hover { background: var(--g5-color-hover); }
+.v2-overview-figure:focus-visible { outline: 3px solid var(--g5-color-focus); outline-offset: -3px; }
+.v2-overview-figure[aria-expanded="true"] { background: var(--g5-color-selected); box-shadow: inset 0 -2px 0 var(--g5-color-link); }
+.v2-overview-figure .v2-teacher-metric-value[data-tone="missing"] { color: var(--g5-color-error); }
+.v2-overview-figure-hint { margin-top: 4px; color: var(--g5-color-link); font-weight: 650; }
+
+.v2-overview-panel { display: grid; gap: 10px; min-width: 0; }
+.v2-overview-panel[hidden] { display: none; }
+.v2-classroom .v2-overview-panel h2,
+.v2-classroom .v2-overview-students h2 { font-size: 20px; font-weight: 750; }
+.v2-classroom .v2-overview-links a {
+  color: var(--g5-color-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--g5-color-control);
+  text-underline-offset: 3px;
+}
+.v2-classroom .v2-overview-links a:hover { text-decoration-color: currentColor; }
+.v2-overview-toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 14px; }
+
+/* Tables */
+.v2-overview-table .v2-overview-primary { min-width: 0; overflow-wrap: anywhere; }
+.v2-overview-table .v2-overview-primary .g5-caption { display: block; }
+.v2-overview-release-table th:first-child,
+.v2-overview-student-table th:first-child { width: 32%; }
+.v2-overview-topic-table th:first-child { width: 36%; }
+.v2-overview-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.v2-overview-links a { color: var(--g5-color-ink); text-decoration-color: var(--g5-color-control); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.v2-overview-links a:hover { text-decoration-color: currentColor; }
+.v2-overview-student-work summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--g5-color-ink); }
+.v2-overview-student-work[open] summary { margin-bottom: 4px; }
+.v2-overview-student-work > div + div { margin-top: 6px; }
+
+/* Missing work grouped by student */
+.v2-overview-missing { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--g5-color-line); }
+.v2-overview-missing > li {
+  display: grid;
+  grid-template-columns: minmax(160px, 30%) minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--g5-color-line);
+}
+.v2-overview-missing-name { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+
+/* All-classes index */
+.v2-classroom .v2-overview-index-course { margin-bottom: 4px; color: var(--g5-color-muted); font-weight: 700; font-size: var(--g5-type-caption-size, .8rem); }
+.v2-overview-index-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--g5-color-line); }
+.v2-overview-index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 18px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--g5-color-line);
+}
+.v2-overview-index-name,
+.v2-overview-index-figure { display: grid; gap: 2px; min-width: 0; }
+.v2-overview-index-figure strong { font-variant-numeric: tabular-nums; }
+.v2-overview-index-row:has([aria-current]) { background: var(--g5-color-selected); }
+.v2-overview-index-group + .v2-overview-index-group { margin-top: 10px; }
+
+@media (max-width: 870px) {
+  .v2-overview-index-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .v2-overview-index-name { grid-column: 1 / -1; }
+}
+
+@media (max-width: 690px) {
+  .v2-overview-figures { grid-template-columns: minmax(0, 1fr); }
+  .v2-overview-figure { padding: 10px 9px; }
+  .v2-overview-figure + .v2-overview-figure { border-inline-start: 0; border-top: 1px solid var(--g5-color-line); }
+  .v2-overview-missing > li { grid-template-columns: minmax(0, 1fr); }
+
+  .v2-overview-table,
+  .v2-overview-table thead,
+  .v2-overview-table tbody { display: block; }
+  .v2-overview-table thead th { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .v2-overview-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; border-bottom: 1px solid var(--g5-color-line); }
+  .v2-classroom .v2-overview-table td { border: 0; padding: 5px 6px; }
+  .v2-overview-table .v2-overview-primary { grid-column: 1 / -1; }
+  .v2-classroom .v2-overview-table .v2-teacher-numeric { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-overview-figure { transition: none; }
+}

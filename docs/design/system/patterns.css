@@ -1,0 +1,71 @@
+/* Shared app and classroom patterns. Import tokens.css and components.css first. */
+.g5-app-header { border-bottom:1px solid var(--g5-color-line); background:var(--g5-color-surface) }
+.g5-app-header-inner { display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-4); padding-block:var(--g5-space-4); flex-wrap:wrap }
+.g5-app-header a,.g5-pattern-nav a,.g5-breadcrumb a { color:var(--g5-color-link); text-underline-offset:4px }
+.g5-app-header .g5-wordmark { color:var(--g5-color-ink) }
+.g5-pattern-page { padding-block:var(--g5-space-10) var(--g5-space-12) }
+.g5-pattern-hero { max-width:var(--g5-layout-reading); margin-bottom:var(--g5-space-6) }
+.g5-pattern-nav { display:flex; flex-wrap:wrap; gap:var(--g5-space-2) var(--g5-space-5); padding-block:var(--g5-space-3); border-block:1px solid var(--g5-color-line); margin-bottom:var(--g5-space-10) }
+.g5-pattern-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650 }
+.g5-pattern-section { scroll-margin-top:var(--g5-space-6); margin-block:var(--g5-space-10) }
+.g5-pattern-section > header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--g5-space-3); margin-bottom:var(--g5-space-5) }
+.g5-pattern-section > header p { max-width:60ch }
+.g5-pattern-section p { margin-block:0 }
+.g5-pattern-section h3 { margin:0; font-size:var(--g5-type-heading-size); line-height:1.4 }
+.g5-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:var(--g5-space-2); margin:0; padding:0; list-style:none; font-size:var(--g5-type-caption-size) }
+.g5-breadcrumb li + li::before { content:'/'; margin-inline-end:var(--g5-space-2); color:var(--g5-color-muted) }
+.g5-scope-summary { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--g5-space-3); padding-block:var(--g5-space-4); border-block:1px solid var(--g5-color-line) }
+.g5-disclosure { position:relative; min-width:0 }
+.g5-disclosure > summary { list-style:none; display:flex; align-items:center; gap:var(--g5-space-2); padding:var(--g5-space-3); min-height:44px; cursor:pointer; border-radius:var(--g5-radius-sm); font-weight:650 }
+.g5-disclosure > summary::-webkit-details-marker { display:none }
+.g5-disclosure > summary::after { content:'⌄'; color:var(--g5-color-muted) }
+.g5-disclosure > summary:hover { background:var(--g5-color-hover) }
+.g5-disclosure-menu { position:absolute; z-index:5; right:0; top:100%; width:240px; max-width:calc(100vw - 2 * var(--g5-layout-gutter)); padding:var(--g5-space-2); background:var(--g5-color-surface); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-md); box-shadow:var(--g5-shadow-card-hover) }
+.g5-disclosure-menu :is(a,button) { display:flex; align-items:center; min-height:44px; width:100%; border:0; border-radius:var(--g5-radius-sm); padding:var(--g5-space-3); text-align:left; text-decoration:none; background:none; color:var(--g5-color-ink); font:inherit }
+.g5-disclosure-menu :is(a,button):hover { background:var(--g5-color-hover) }
+.g5-mini-label { font-size:var(--g5-type-caption-size); font-weight:650; color:var(--g5-color-muted) }
+.g5-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--g5-space-4) }
+.g5-form-grid > * { min-width:0 }
+.g5-fieldset { min-width:0; padding:0; margin:0; border:0; display:grid; gap:var(--g5-space-3) }
+.g5-fieldset legend { font-weight:650; padding:0 0 var(--g5-space-3) }
+.g5-check-row { display:flex; align-items:center; min-height:44px; gap:var(--g5-space-3); cursor:pointer }
+.g5-check-row input { width:20px; height:20px; accent-color:var(--g5-color-link); flex-shrink:0 }
+.g5-search { display:flex; align-items:center; gap:var(--g5-space-2) }
+.g5-search .g5-input { min-width:0 }
+.g5-accordion { border-block-end:1px solid var(--g5-color-line) }
+.g5-accordion > summary { padding-block:var(--g5-space-4); font-weight:650; cursor:pointer; min-height:44px }
+.g5-accordion > div { padding-block:0 var(--g5-space-4) }
+.g5-table-region { overflow:auto; max-width:100%; border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-md); outline-offset:4px }
+.g5-table { width:100%; border-collapse:collapse; text-align:left; font-size:var(--g5-type-caption-size) }
+.g5-table caption { text-align:left; padding:var(--g5-space-4); font-weight:650; font-size:var(--g5-type-body-size) }
+.g5-table :is(th,td) { padding:var(--g5-space-3) var(--g5-space-4); vertical-align:middle; border-top:1px solid var(--g5-color-line) }
+.g5-table th { font-weight:650; background:var(--g5-color-canvas) }
+.g5-table td { line-height:1.5 }
+.g5-table--roster { min-width:640px }
+.g5-table-sort { border:0; background:none; color:inherit; font:inherit; font-weight:650; padding:var(--g5-space-2) 0; min-height:44px; text-align:left }
+.g5-table-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--g5-space-3) }
+.g5-avatar { display:inline-grid; place-items:center; width:36px; height:36px; border-radius:var(--g5-radius-pill); background:var(--g5-color-selected); color:var(--g5-color-link); font-weight:650; flex-shrink:0 }
+.g5-definition-list { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--g5-space-2) var(--g5-space-4); margin:0 }
+.g5-definition-list dt { color:var(--g5-color-muted) }
+.g5-definition-list dd { margin:0; overflow-wrap:anywhere }
+.g5-empty { display:grid; justify-items:start; gap:var(--g5-space-3); padding-block:var(--g5-space-5); max-width:60ch }
+.g5-inline-error { color:var(--g5-color-error); margin:0; font-size:var(--g5-type-caption-size) }
+.g5-recovery { border-inline-start:3px solid var(--g5-color-control); padding-inline-start:var(--g5-space-4); display:grid; gap:var(--g5-space-3) }
+.g5-recovery[data-kind='error'] { border-color:var(--g5-color-error) }
+.g5-pattern-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--g5-space-3); justify-content:flex-end }
+.g5-pattern-dialog-copy { max-width:60ch }
+.g5-drawer { margin-inline:auto 0; margin-block:0; width:min(480px,100vw); height:100dvh; max-height:100dvh; border-radius:var(--g5-radius-lg) 0 0 var(--g5-radius-lg) }
+.g5-drawer .g5-dialog-shell { height:100%; max-height:100dvh }
+.g5-pattern-tooltip { position:relative; display:inline-flex }
+.g5-pattern-tooltip > span[role='tooltip'] { visibility:hidden; opacity:0; position:absolute; bottom:calc(100% + var(--g5-space-2)); left:0; padding:var(--g5-space-3); width:240px; max-width:calc(100vw - 2 * var(--g5-layout-gutter)); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-sm); background:var(--g5-color-surface); box-shadow:var(--g5-shadow-card-hover); font-size:var(--g5-type-caption-size); z-index:4; transition:opacity var(--g5-motion-fast) }
+.g5-pattern-tooltip:focus-within > span[role='tooltip'],.g5-pattern-tooltip:hover > span[role='tooltip'] { visibility:visible; opacity:1 }
+.g5-pattern-tooltip[data-dismissed='true'] > span[role='tooltip'] { visibility:hidden; opacity:0 }
+.g5-toast { position:fixed; bottom:var(--g5-space-5); left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 2 * var(--g5-layout-gutter)); z-index:10; padding:var(--g5-space-3) var(--g5-space-5); border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-md); background:var(--g5-color-surface); box-shadow:var(--g5-shadow-card-hover) }
+.g5-task[data-state='overdue'] .g5-due { color:var(--g5-color-error) }
+.g5-task[data-state='withdrawn'] { background:var(--g5-color-canvas) }
+@media(max-width:760px) { .g5-form-grid { grid-template-columns:1fr } }
+@media(max-width:480px) { .g5-definition-list { grid-template-columns:1fr; gap:var(--g5-space-1) } .g5-definition-list dd { margin-bottom:var(--g5-space-3) } .g5-pattern-actions { justify-content:flex-start } }
+@media(prefers-reduced-motion:reduce) { .g5-pattern-tooltip > span[role='tooltip'] { transition:none } }
+/* Align overlay headings and close controls without changing reading padding. */
+.g5-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--g5-space-3) }
+.g5-dialog-header .g5-icon-button { margin-block-start:calc(-1 * var(--g5-space-2)); margin-inline-end:calc(-1 * var(--g5-space-2)); flex-shrink:0 }

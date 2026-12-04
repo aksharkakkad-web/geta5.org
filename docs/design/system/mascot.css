@@ -1,0 +1,28 @@
+/* Shared 2D idle eye rig. Geometry matches panda-eye-base.webp only. */
+.g5-mascot { position:relative; display:block; isolation:isolate; flex-shrink:0 }
+.g5-mascot > img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain }
+.g5-eye-rig { position:absolute; inset:0; z-index:2; pointer-events:none; user-select:none }
+.g5-eye-rig > img { display:block; width:100%; height:100%; object-fit:contain }
+.g5-eye { position:absolute; width:var(--g5-eye-width,9.1%); height:var(--g5-eye-height,9.5%); border-radius:50%; overflow:hidden; transform:translate(-50%,-50%) }
+.g5-eye--left { left:var(--g5-eye-left-x,44.1%); top:var(--g5-eye-left-y,34.2%) }
+.g5-eye--right { left:var(--g5-eye-right-x,64.9%); top:var(--g5-eye-right-y,33.0%) }
+.g5-eye-pupil { position:absolute; left:50%; top:50%; width:57%; height:71%; border-radius:50%; background:var(--g5-color-mascot-pupil);
+  transform:translate(-50%,-50%) translate(var(--g5-gaze-x,0px),var(--g5-gaze-y,0px));
+  transition:transform var(--g5-mascot-look-duration) var(--g5-motion-ease-out) }
+.g5-eye-pupil::after { content:""; position:absolute; width:26%; height:24%; border-radius:50%; background:var(--g5-color-surface); right:16%; top:18% }
+.g5-bamboo { position:absolute; width:42px; height:130px; left:-9px; top:-14px; z-index:0; overflow:visible;
+  color:var(--g5-color-brand); transform-origin:50% 96%; pointer-events:none;
+  transition:transform 420ms var(--g5-motion-ease-out) }
+.g5-bamboo-leaves { transform-origin:50% 45%; transition:transform 420ms var(--g5-motion-ease-out) }
+.g5-life-scene:is(:hover,:focus-within) .g5-bamboo { transform:rotate(-3deg) }
+.g5-life-scene:is(:hover,:focus-within) .g5-bamboo-leaves { transform:rotate(4deg) }
+@media(prefers-reduced-motion:reduce) {
+  .g5-eye-rig { display:none!important }
+  .g5-bamboo,.g5-bamboo-leaves,.g5-course-card-art > .g5-mascot { transition:none!important; transform:none!important }
+}
+
+.g5-course-card-art > .g5-mascot { width:100%; height:100% }
+.g5-course-card-art .g5-bamboo { width:30px; height:100px; left:-6px; top:-7px }
+
+/* Registered course-art geometry; arbitrary poses must not reuse the default eye map. */
+.g5-mascot--chemistry { --g5-eye-left-x:42.65%; --g5-eye-left-y:37.52%; --g5-eye-right-x:63.03%; --g5-eye-right-y:34.75%; --g5-eye-width:9.8%; --g5-eye-height:10.5% }

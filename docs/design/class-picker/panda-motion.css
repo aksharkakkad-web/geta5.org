@@ -1,0 +1,50 @@
+/* A finite, decorative welcome. The real mascot button remains the stable target. */
+.mascot-stage[data-panda-state="entering"] .mascot-arrival,
+.mascot-stage[data-panda-state="entering"]::before,
+.mascot-stage[data-panda-state="entering"]::after { opacity:0 }
+.mascot-stage[data-panda-state="resting"] .mascot-arrival { opacity:1 }
+.mascot-stage .panda-blink,.mascot-stage .panda-look-left { opacity:0 }
+.mascot-stage[data-panda-gaze="left"][data-panda-expression="idle"] .panda-idle { opacity:0 }
+.mascot-stage[data-panda-gaze="left"][data-panda-expression="idle"] .panda-look-left { opacity:1 }
+.mascot-stage[data-panda-expression="blink"] .panda-idle { opacity:0 }
+.mascot-stage[data-panda-expression="blink"] .panda-blink { opacity:1 }
+.mascot-stage[data-panda-expression="chew-closed"] .panda-idle,
+.mascot-stage[data-panda-expression="chew-open"] .panda-idle { opacity:0 }
+.mascot-stage[data-panda-expression="chew-closed"] .panda-chew-closed,
+.mascot-stage[data-panda-expression="chew-open"] .panda-chew-open { opacity:1 }
+.panda-welcome-scene {
+  position:fixed; inset:0; width:100vw; height:100dvh; overflow:hidden;
+  pointer-events:none; user-select:none; z-index:4; contain:strict;
+}
+.panda-welcome-bamboo {
+  position:absolute; top:-24px; width:76px; transform-origin:50% 0;
+  will-change:transform; overflow:visible;
+}
+.panda-welcome-actor {
+  position:absolute; left:0; top:0; transform-origin:49.6% 50%;
+  will-change:transform,opacity; opacity:0;
+}
+.panda-welcome-actor img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  pointer-events:none; user-select:none; opacity:0;
+}
+.panda-welcome-actor[data-pose="climb"] .intro-climb-a { animation:panda-grip-a .36s steps(1,end) 3 both }
+.panda-welcome-actor[data-pose="climb"] .intro-climb-b { animation:panda-grip-b .36s steps(1,end) 3 both }
+.panda-welcome-actor[data-pose="climb-still"] .intro-climb-a { opacity:1 }
+.panda-welcome-seat {
+  position:absolute; opacity:0; transform-origin:49.6% 94%;
+  will-change:transform,opacity;
+}
+.panda-welcome-seat img { display:block; width:100%; height:100%; object-fit:contain }
+.panda-welcome-shadow {
+  position:absolute; width:70px; height:6px; border-radius:50%;
+  background:#5d9328; opacity:0; transform-origin:center;
+}
+@keyframes panda-grip-a { 0%,100% { opacity:1 } 50% { opacity:0 } }
+@keyframes panda-grip-b { 0%,100% { opacity:0 } 50% { opacity:1 } }
+@media(prefers-reduced-motion:reduce) {
+  .panda-welcome-scene { display:none!important }
+  .mascot-stage[data-panda-state="entering"] .mascot-arrival { opacity:1 }
+  .mascot-stage[data-panda-state="entering"]::before { opacity:1 }
+  .mascot-stage[data-panda-state="entering"]::after { opacity:.48 }
+}

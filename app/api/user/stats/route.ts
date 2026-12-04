@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
+import { isFullSwitch, legacyRefusal, LEGACY_FROZEN_CODE } from '@/lib/v2/full-switch'
 
 export async function POST(req: NextRequest) {
+  if (isFullSwitch()) return legacyRefusal('legacy_study_retired')
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -27,6 +29,7 @@ export async function POST(req: NextRequest) {
       { onConflict: 'user_id' }
     )
 
+  if (error?.code === LEGACY_FROZEN_CODE) return legacyRefusal('legacy_write_frozen')
   if (error) {
     console.error('user/stats upsert error:', error.message)
     return NextResponse.json({ ok: false }, { status: 200 })

@@ -1,0 +1,8 @@
+/* Native WebGL rim over the existing CSS fallback. Panda stays independently
+   positioned above the transparent center by conversation.css. */
+#voice-controls.voice-orb > .g5-voice-orb-canvas {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  z-index:1; visibility:hidden; pointer-events:none; background:transparent;
+}
+#voice-controls.voice-orb[data-g5-orb-ready="true"] > .g5-voice-orb-canvas { visibility:visible }
+#voice-controls.voice-orb[data-g5-orb-ready="true"] > :is(.orb-surface,.orb-halo) { display:none!important; animation:none!important }

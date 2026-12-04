@@ -1,0 +1,30 @@
+/* Chemistry reaction candidate. Load after mascot.css. Course link owns all
+   interaction; registered body/support/paw layers stay pointer-transparent. */
+.g5-course-card:is(:hover,:focus-within) .g5-course-card-art > [data-g5-chemistry-action] { transform:none }
+[data-g5-chemistry-action] > :is(.g5-chemistry-support,.g5-chemistry-paw,.g5-chemistry-reaction) {
+  position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; user-select:none;
+}
+[data-g5-chemistry-action] > :is(.g5-chemistry-support,.g5-chemistry-paw) { visibility:hidden }
+[data-g5-chemistry-action] > .g5-chemistry-support { z-index:3 }
+[data-g5-chemistry-action] > .g5-chemistry-paw { z-index:5; transform-origin:24.22% 53.125% }
+[data-g5-chemistry-action] > :is(.g5-chemistry-support,.g5-chemistry-paw) > img { display:block; width:100%; height:100%; object-fit:contain }
+[data-g5-chemistry-action][data-g5-chemistry-pending] > .g5-eye-rig { visibility:hidden }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  [data-g5-chemistry-action][data-g5-chemistry-ready]:has(> .g5-eye-rig:not([hidden])) > :is(.g5-chemistry-support,.g5-chemistry-paw) { visibility:visible }
+  [data-g5-chemistry-action][data-g5-chemistry-ready]:has(> .g5-eye-rig:not([hidden])) > img { visibility:hidden }
+}
+[data-g5-chemistry-action] > .g5-chemistry-reaction { z-index:6; overflow:hidden }
+[data-g5-chemistry-action] :is(.g5-chemistry-bubble,.g5-chemistry-foam,.g5-chemistry-spill,.g5-chemistry-liquid,.g5-chemistry-pellet) { opacity:0 }
+[data-g5-chemistry-action] .g5-chemistry-liquid { fill:var(--g5-color-action) }
+[data-g5-chemistry-action] :is(.g5-chemistry-foam,.g5-chemistry-spill) { fill:var(--g5-color-selected); stroke:var(--g5-color-link); stroke-width:2; stroke-linejoin:round; transform-origin:205px 188px }
+[data-g5-chemistry-action] .g5-chemistry-foam circle { fill:var(--g5-color-action); stroke:none }
+[data-g5-chemistry-action] .g5-chemistry-bubble { fill:var(--g5-color-selected); stroke:var(--g5-color-link); stroke-width:2.5; transform-box:fill-box; transform-origin:center }
+[data-g5-chemistry-action] .g5-chemistry-pellet { fill:var(--g5-color-warning-bg); stroke:var(--g5-color-warning); stroke-width:2 }
+[data-g5-chemistry-action][data-g5-chemistry-state="active"] .g5-eye-pupil { transform:translate(-50%,-50%) translateY(18%) }
+/* A static fizz cue accompanies the complete illustration on reduced/coarse
+   pointers or while the replacement art is pending. */
+[data-g5-chemistry-action][data-g5-chemistry-state="static"] .g5-chemistry-foam { opacity:.9; transform:scale(.75,.45) }
+@media(prefers-reduced-motion:reduce) {
+  [data-g5-chemistry-action] :is(.g5-chemistry-paw,.g5-chemistry-support,.g5-chemistry-bubble,.g5-chemistry-foam,.g5-chemistry-spill,.g5-chemistry-liquid,.g5-chemistry-pellet) { animation:none!important; transition:none!important }
+  [data-g5-chemistry-action] .g5-eye-pupil { transition:none!important }
+}
