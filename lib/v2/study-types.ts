@@ -20,6 +20,11 @@ export type McqContent = {
   }[]
 }
 export type VocabContent = { practiceIds: string[]; cards: { id: string; prompt: string; answer: string }[] }
+export type MixedVocab = {
+  version: string
+  topics: string[]
+  sources: Record<string, { topic: string; version: string }>
+}
 /** Ordered guide content. Table cells hold single-line inline Markdown; the first column is the row header. */
 export type GuideBlock =
   | { type: 'markdown'; markdown: string }

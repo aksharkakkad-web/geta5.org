@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { isFullSwitch } from '@/lib/v2/full-switch'
 import { v2CourseComingSoon } from '@/lib/v2/shell'
 import { isStudyActivity, parseStudyScope, type StudyActivities } from '@/lib/v2/study-types'
-import { resolveStudyMaterial } from '@/lib/v2/study-server'
+import { buildMixedVocab, chooseStudyMaterial, getServerStudyPackages, resolveStudyMaterial } from '@/lib/v2/study-server'
 import { guideResources } from '@/lib/v2/guide-resources'
 import { loadWorldUnitGuide, unitGuidesEnabled } from '@/lib/v2/unit-guide'
 import { StudyScreen } from '@/components/v2/study/StudyScreen'
@@ -31,8 +31,12 @@ export default async function StudyPage({
   const preferredTopic = search.topic === undefined && revision === undefined &&
     typeof search.preferredTopic === 'string' && scope?.topics.includes(search.preferredTopic)
     ? search.preferredTopic : undefined
+  const mixedPackets = scope && activity === 'vocab' && search.order === 'mixed' && revision === undefined
+    ? await getServerStudyPackages() : undefined
   const material = scope
-    ? await resolveStudyMaterial(scope, activity, requested, revision, preferredTopic)
+    ? mixedPackets
+      ? { ...chooseStudyMaterial(mixedPackets, scope, activity), archived: false }
+      : await resolveStudyMaterial(scope, activity, requested, revision, preferredTopic)
     : { current: null, topics: [], unavailable: [], archived: false }
   const current = material.current
   const currentTopic = current ? {
@@ -41,14 +45,16 @@ export default async function StudyPage({
   const content: Partial<StudyActivities> = {}
   const activeWorldGuide = activity === 'guide' && current?.course === 'world' && revision === undefined && unitGuidesEnabled()
   let unitGuide: Awaited<ReturnType<typeof loadWorldUnitGuide>> = null
+  const canReadVocab = activity === 'vocab' && current ? await mayReadRestrictedMaterial() : false
+  const mixedVocab = mixedPackets && scope ? buildMixedVocab(mixedPackets, scope, canReadVocab) : undefined
 
   if (current) {
     if (activity === 'mcq') content.mcq = current.activities.mcq
     else if (activity === 'vocab') {
       const vocab = current.activities.vocab!
-      content.vocab = await mayReadRestrictedMaterial() ? vocab : {
+      content.vocab = mixedVocab?.content ?? (canReadVocab ? vocab : {
         ...vocab, cards: vocab.cards.filter(({ id }) => vocab.practiceIds.includes(id)),
-      }
+      })
     } else if (await mayReadRestrictedMaterial()) {
       if (activity === 'guide') {
         if (activeWorldGuide) unitGuide = await loadWorldUnitGuide(current.topic)
@@ -60,7 +66,7 @@ export default async function StudyPage({
 
   const initialVocabMode = search.mode === 'flashcards' || search.mode === 'bank' ? search.mode : 'recall'
   return <StudyScreen
-    key={activity + JSON.stringify(scope) + currentTopic?.topic + currentTopic?.version + initialVocabMode}
+    key={JSON.stringify([activity, scope, currentTopic?.topic, currentTopic?.version, mixedVocab?.scope.version, initialVocabMode])}
     activity={activity}
     scope={scope}
     currentTopic={currentTopic}
@@ -83,5 +89,6 @@ export default async function StudyPage({
       ? guideResources(current.course, current.topic, current.version, current.activities.vocab)
       : undefined}
     initialVocabMode={initialVocabMode}
+    mixedVocab={mixedVocab?.scope}
   />
 }

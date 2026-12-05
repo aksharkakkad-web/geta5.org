@@ -93,19 +93,24 @@ a.v2-course-card:active { transform: scale(.99); }
 @keyframes v2-arrival { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: none; } }
 .v2-topic-picker { padding-block-start: clamp(18px, 3vw, 32px); padding-block-end: 24px; }
 .v2-units { padding: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
-.v2-units-header { padding: 12px clamp(16px, 3vw, 28px); margin: 0; flex-wrap: wrap; }
+.v2-units-header { padding: 6px clamp(16px, 3vw, 28px); margin: 0; flex-wrap: wrap; }
+.v2-units-header p { margin: 0; }
+.v2-units-header .g5-button:disabled { background: transparent; border-color: transparent; text-decoration: none; }
 .v2-units > .v2-units-error { margin: 0; padding: 12px clamp(16px, 3vw, 28px); }
 .v2-topic-tray {
-  position: sticky; inset-block-end: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; inset-block-end: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end;
   gap: 10px; margin-block-start: -1px; padding: 10px clamp(16px, 3vw, 28px) calc(10px + env(safe-area-inset-bottom));
   border: 1px solid var(--g5-color-line); border-radius: 0 0 var(--g5-radius-lg) var(--g5-radius-lg);
   background: var(--g5-color-surface); box-shadow: 0 -5px 16px color-mix(in srgb, var(--g5-color-ink) 9%, transparent);
 }
+.v2-topic-tray strong { font-size: var(--g5-type-caption-size); color: var(--g5-color-muted); font-weight: 600; }
 html:has(.v2-topic-tray) { scroll-padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }
 .v2-unit { border-top: 1px solid var(--g5-color-line); }
 .v2-unit-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 5px clamp(16px, 3vw, 28px); }
 .v2-unit-main label, .v2-topics label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .v2-unit-main input, .v2-topics input { flex: 0 0 auto; }
+.v2-unit-toggle { min-block-size: 44px; min-inline-size: 44px; }
+.v2-unit-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
 .v2-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--g5-motion-ease-out, ease-out); }
 .v2-reveal[data-open=true] { grid-template-rows: 1fr; }
 .v2-reveal-clip, .v2-details-clip { min-height: 0; overflow: clip; }

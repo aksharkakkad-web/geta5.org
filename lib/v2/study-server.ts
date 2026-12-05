@@ -1,7 +1,8 @@
 import { lstat, readdir, readFile, stat } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { stagingStudyPackage } from './study-catalog'
-import { assignableMcqs, courseKey, findStudyItem, isHttpsUrl, isLabeledStimulusImage, isOfficialReferenceUrl, isStudyActivity, topicKey, type StudyActivity, type StudyActivities, type StudyPackage, type StudyScope, type StudyTopic } from './study-types'
+import { assignableMcqs, courseKey, findStudyItem, isHttpsUrl, isLabeledStimulusImage, isOfficialReferenceUrl, isStudyActivity, topicKey, type MixedVocab, type StudyActivity, type StudyActivities, type StudyPackage, type StudyScope, type StudyTopic, type VocabContent } from './study-types'
 
 const contentRoot = path.join(process.cwd(), 'content', 'v2-study')
 const archiveRoot = path.join(process.cwd(), 'content', 'v2-study-archive')
@@ -291,4 +292,30 @@ export async function resolveStudyMaterial(scope: StudyScope, activity: StudyAct
 
 export async function getServerAssignableMcqs(course: string, topics: string[]) {
   return (await getServerStudyPackages()).filter((packet) => packet.course === course && topics.includes(packet.topic)).flatMap(assignableMcqs)
+}
+
+export function buildMixedVocab(packets: StudyPackage[], scope: StudyScope, includeWordBank: boolean) {
+  const selected = scope.topics.flatMap(topic => packets.filter(packet =>
+    packet.course === scope.course && packet.topic === topic && packet.activities.vocab))
+  if (selected.length < 2) return undefined
+
+  const cards = new Map<string, VocabContent['cards'][number]>()
+  const sources = new Map<string, MixedVocab['sources'][string]>()
+  for (const { topic, version, activities } of selected) {
+    const vocab = activities.vocab!
+    for (const id of vocab.practiceIds) {
+      if (!sources.has(id)) sources.set(id, { topic, version })
+    }
+    for (const card of vocab.cards) if (!cards.has(card.id)) cards.set(card.id, card)
+  }
+  const practiceIds = [...sources.keys()]
+  const version = 'mixed-' + createHash('sha256')
+    .update(JSON.stringify(selected.map(packet => [packet.topic, packet.version]))).digest('hex')
+  return {
+    content: {
+      cards: [...cards.values()].filter(card => includeWordBank || sources.has(card.id)),
+      practiceIds,
+    },
+    scope: { version, topics: selected.map(packet => packet.topic), sources: Object.fromEntries(sources) } satisfies MixedVocab,
+  }
 }

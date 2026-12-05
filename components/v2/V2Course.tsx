@@ -4,11 +4,11 @@ import Link from 'next/link'
 import { v2Route } from '@/lib/v2/routes'
 import { useEffect, useRef, useState, type FocusEvent } from 'react'
 import { useRouter } from 'next/navigation'
+import { ChevronDown } from 'lucide-react'
 import type { Unit } from '@/lib/v2/course-outline'
 import { v2Art, v2Courses } from '@/lib/v2/shell'
 import { V2Header } from './V2Chrome'
 import { V2ChangingCount, V2Reveal, V2SceneBackdrop } from './V2Interaction'
-import { useStudyDraft } from './V2Provider'
 import { useWorldTopicProgress } from './useWorldTopicProgress'
 
 function UnitRow({ unit, selected, defaultOpen, world, preferredTopic, onChange }: {
@@ -38,9 +38,9 @@ function UnitRow({ unit, selected, defaultOpen, world, preferredTopic, onChange 
         <input ref={box} type="checkbox" checked={all} onChange={toggleUnit} />
         <span><strong>Unit {unit.id}</strong> · {unit.title}</span>
       </label>
-      <button className="g5-button g5-button--quiet" type="button" aria-expanded={open} aria-controls={`unit-${unit.id}-topics`}
+      <button className="g5-icon-button v2-unit-toggle" type="button" aria-expanded={open} aria-controls={`unit-${unit.id}-topics`}
         aria-label={`${open ? 'Hide' : 'Show'} topics for Unit ${unit.id}`} onClick={() => setExpanded(!open)}>
-        {open ? 'Hide topics' : 'Show topics'}
+        <ChevronDown aria-hidden />
       </button>
     </div>
     <V2Reveal id={`unit-${unit.id}-topics`} open={open}>
@@ -74,14 +74,10 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
   fullSwitch?: boolean
 }) {
   const router = useRouter()
-  const [selection, setSelected] = useState<string[] | null>(initial.length ? initial : null)
+  const [selected, setSelected] = useState(initial)
   const tray = useRef<HTMLElement>(null)
-  const saved = useStudyDraft<unknown>({ activity: 'material', course: courseId, topics: 'selection' }, [])
   const valid = units.flatMap(unit => unit.topics.map(topic => topic.id))
-  const savedTopics = saved.ready && Array.isArray(saved.draft) ? saved.draft : []
-  const savedSelection = valid.filter(id => savedTopics.includes(id))
-  const selected = selection ?? savedSelection
-  const visibleTopic = preferredTopic ?? initial[0] ?? savedSelection[0]
+  const visibleTopic = preferredTopic ?? initial[0]
   const course = v2Courses.find(item => item.id === courseId)
   const activitiesRoute = (topics: string[]) => {
     const params = new URLSearchParams({ course: courseId, topics: topics.join(',') })
@@ -91,7 +87,6 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
 
   function advance() {
     const order = valid.filter(id => selected.includes(id))
-    saved.setDraft(order)
     router.push(activitiesRoute(order))
   }
 
@@ -113,7 +108,6 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
       <div className="v2-cover-title"><div>
         {units.length > 0 && course && <p className="g5-caption g5-muted">{course.name}</p>}
         <h1 className="g5-title">{units.length ? 'Choose topics' : course?.name ?? 'Choose material'}</h1>
-        {units.length > 0 && <p className="g5-muted">Pick a few topics or a whole unit.</p>}
       </div>
         {course && <img src={v2Art + course.art} alt="" />}
       </div>
@@ -124,13 +118,13 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
       </section> : <>
         <section className="v2-panel v2-units" aria-labelledby="v2-units-title" onFocusCapture={revealFocusedTopic}>
           <header className="v2-section-title v2-units-header">
-            <div><h2 className="g5-heading" id="v2-units-title">Units and topics</h2><p className="g5-caption g5-muted">Check a unit to select all its topics.</p></div>
-            <button className="g5-button g5-button--quiet" type="button" onClick={() => setSelected([])}>Clear</button>
+            <h2 className="sr-only" id="v2-units-title">Units and topics</h2>
+            <p className="g5-caption g5-muted">Select a unit or individual topics.</p>
+            <button className="g5-button g5-button--quiet" type="button" disabled={!selected.length} onClick={() => setSelected([])}>Clear</button>
           </header>
           {units.map((unit, index) => <UnitRow key={unit.id} unit={unit} selected={selected} onChange={setSelected} world={courseId === 'world'}
             preferredTopic={preferredTopic}
             defaultOpen={(!initial.length && index === 0) || unit.topics.some(topic => topic.id === visibleTopic)} />)}
-          {saved.saveError && <p role="status" className="v2-alert v2-units-error">{saved.saveError}</p>}
         </section>
         <footer className="v2-topic-tray" ref={tray}>
           <strong aria-live="polite" aria-atomic="true"><V2ChangingCount value={selected.length} /> topic{selected.length === 1 ? '' : 's'} selected</strong>

@@ -3,39 +3,27 @@
 import Link from 'next/link'
 import { usesCleanV2Routes, v2Route } from '@/lib/v2/routes'
 import { useEffect, useState } from 'react'
-import worldOutline from '@/docs/design/screens/course/course-data.js'
 import { v2AccountHeaders } from '@/lib/v2/account-context-client'
 import type { ClassroomSnapshot } from '@/lib/v2/classroom-model'
 import { v2Art, v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
 import { V2Header } from './V2Chrome'
 import { V2SceneBackdrop } from './V2Interaction'
-import { useStudyDraft, useV2 } from './V2Provider'
+import { useV2 } from './V2Provider'
 
 const threeDays = 72 * 60 * 60 * 1000
 const dateFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })
 const yearFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const clockFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
-const worldTopics = worldOutline.flatMap(unit => unit.topics)
-
 function WorldStudyCard({ name, art }: { name: string; art: string }) {
-  const saved = useStudyDraft<unknown>({ activity: 'material', course: 'world', topics: 'selection' }, [])
-  const savedIds = new Set(saved.ready && Array.isArray(saved.draft) ? saved.draft : [])
-  const topics = worldTopics.filter(topic => savedIds.has(topic.id))
   const picker = v2Route('/v2/course?course=world')
-  const continuation = topics.length ? v2Route('/v2/activities?' + new URLSearchParams({
-    course: 'world', topics: topics.map(topic => topic.id).join(','),
-  })) : null
 
   return <article className="v2-panel v2-world-study" aria-labelledby="v2-world-title">
     <div className="v2-world-study-copy">
       <h2 id="v2-world-title">{name}</h2>
-      {topics.length === 1 && <p className="g5-muted">{topics[0].id} {topics[0].title}</p>}
-      {topics.length > 1 && <p className="g5-muted">{topics.length} saved topics</p>}
       <div className="v2-actions">
-        <Link className="g5-button g5-button--primary" href={continuation ?? picker}>
-          {continuation ? 'Continue studying' : 'Start studying'} <span aria-hidden="true">→</span>
+        <Link className="g5-button g5-button--primary" href={picker}>
+          Choose topics <span aria-hidden="true">→</span>
         </Link>
-        {continuation && <Link className="g5-button g5-button--quiet" href={picker}>Browse topics</Link>}
       </div>
     </div>
     <img src={v2Art + art} alt="" />
