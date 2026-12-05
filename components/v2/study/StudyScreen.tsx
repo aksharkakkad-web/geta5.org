@@ -177,7 +177,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       : authOnly && !authenticated ? <V2AuthGate href={guideReturnHref ?? href} />
       : activity === 'mcq' && content.mcq ? <McqStudy {...props} content={content.mcq} />
       : vocab && content.vocab ? <VocabStudy {...props} content={content.vocab} initialMode={initialVocabMode}
-        mixed={mixedVocab} availableTopics={availableTopics} onModeChange={setVocabMode} topicMenu={vocabTopicMenu} />
+        mixed={mixedVocab} onModeChange={setVocabMode} topicMenu={vocabTopicMenu} />
       : activity === 'guide' && unitGuide ? <UnitGuideStudy guide={unitGuide} startTopic={unitGuideStart} />
       : activity === 'guide' && content.guide ? <GuideStudy content={content.guide} resources={guideResources} />
       : written && content[activity]
