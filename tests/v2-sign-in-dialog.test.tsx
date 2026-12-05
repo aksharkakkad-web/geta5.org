@@ -74,7 +74,7 @@ function action(dialog: HTMLDialogElement, label: string) {
 test('opening and dismissing the guide sign-in prompt keeps the current page, focus, and previous return target', async () => {
   await checkDialog(async ({ host, trigger, dialog }) => {
     const place = window.location.href
-    expect(document.activeElement).toBe(action(dialog, 'Continue with Google'))
+    expect(document.activeElement).toBe(action(dialog, 'Sign in with Google'))
     expect(document.getElementById(dialog.getAttribute('aria-describedby')!)?.textContent).toContain('study guide')
     expect(mockGoogle).not.toHaveBeenCalled()
     await act(async () => action(dialog, 'Keep browsing').click())
@@ -89,7 +89,7 @@ test('Google runs once after an explicit action, saves the destination, and offe
   let cancelGoogle!: (result: { error: Error }) => void
   mockGoogle.mockReturnValue(new Promise(resolve => { cancelGoogle = resolve }))
   await checkDialog(async ({ dialog }) => {
-    const google = action(dialog, 'Continue with Google')
+    const google = action(dialog, 'Sign in with Google')
     await act(async () => google.click())
     await act(async () => google.click())
     expect(mockGoogle).toHaveBeenCalledTimes(1)

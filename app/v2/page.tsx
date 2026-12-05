@@ -14,6 +14,6 @@ export function generateMetadata(): Metadata {
   }
 }
 
-export default async function V2Page({ searchParams }: { searchParams: Promise<{ replay?: string }> }) {
-  return <V2Welcome replay={(await searchParams).replay === '1'} />
+export default function V2Page() {
+  return <V2Welcome />
 }

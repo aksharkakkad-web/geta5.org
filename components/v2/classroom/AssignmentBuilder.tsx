@@ -1,9 +1,10 @@
 'use client'
 
 import { v2Route } from '@/lib/v2/routes'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { classroomError, classroomRequest, courseName, localDate, localInputValue, toInstant } from '@/lib/v2/classroom-client'
-import { classroomFormats, classroomFormatLimits, classroomLabels, dashboardStart, isWrittenQuestion, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassPeriod, type Schedule } from '@/lib/v2/classroom-model'
+import { classroomFormats, classroomFormatLimits, classroomLabels, dashboardStart, isWrittenQuestion, type AssignmentDraftQuestion, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassPeriod, type Schedule } from '@/lib/v2/classroom-model'
+import AssignmentQuestionEditor from './AssignmentQuestionEditor'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
 import StimulusTable from '@/components/v2/study/StimulusTable'
@@ -21,9 +22,20 @@ type Request = {
   dbqCount: number
   leqCount: number
   schedules: Schedule[]
+  questionDraft?: AssignmentDraftQuestion[]
 }
 type Preview = { title: string; instructions: string; course: string; schedules: Schedule[]; questions: ClassroomQuestion[]; version: string }
 type Review = { input: Request; data: Preview; publishKey: string }
+
+function draftQuestions(review: Review): AssignmentDraftQuestion[] {
+  return review.input.questionDraft ?? review.data.questions.map(({ id, version }) => ({ kind: 'bank', id, version }))
+}
+
+function sameMaterial(left: Request, right: Request) {
+  return left.course === right.course && left.topics.length === right.topics.length && left.topics.every(topic => right.topics.includes(topic))
+    && left.count === right.count && left.vocabCount === right.vocabCount && left.saqCount === right.saqCount
+    && left.dbqCount === right.dbqCount && left.leqCount === right.leqCount
+}
 
 function initialSchedule(): ScheduleDraft {
   return {
@@ -43,13 +55,19 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
   const [counts, setCounts] = useState<Record<ClassroomFormat, string>>({ mcq: '0', vocab: '0', saq: '0', dbq: '0', leq: '0' })
   const [schedules, setSchedules] = useState<Record<string, ScheduleDraft>>({})
   const [review, setReview] = useState<Review | null>(null)
-  const [pending, setPending] = useState(false)
+  const [editingSetup, setEditingSetup] = useState(true)
+  const [editor, setEditor] = useState<{ index: number | null } | null>(null)
+  const [pending, setPending] = useState<'setup' | 'questions' | 'publish' | null>(null)
   const [error, setError] = useState('')
+  const questionsHeading = useRef<HTMLHeadingElement>(null)
   const periods = classes.filter(period => period.course === course)
   const courses = Array.from(new Set(classes.map(period => period.course)))
   const available = (inventory?.units.flatMap(unit => unit.topics) || []).filter(topic => topics.includes(topic.id))
   const maxFor = (format: ClassroomFormat) =>
     Math.min(classroomFormatLimits[format], available.reduce((sum, topic) => sum + topic.counts[format], 0))
+  const visibleReview = editingSetup ? null : review
+  const editingIndex = editor?.index
+  const questionBeingEdited = visibleReview && editingIndex != null ? visibleReview.data.questions[editingIndex] : undefined
 
   useEffect(() => {
     let ignore = false
@@ -67,9 +85,9 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
     event.preventDefault()
     if (pending) return
     setError('')
-    setPending(true)
+    setPending('setup')
     try {
-      const input = {
+      const input: Request = {
         title, instructions, course,
         topics,
         count: Number(counts.mcq),
@@ -86,18 +104,46 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
         setError('Select the material and at least one class period.')
         return
       }
+      if (review?.input.questionDraft && sameMaterial(review.input, input)) {
+        input.questionDraft = review.input.questionDraft
+      } else if (!input.count && !input.vocabCount && !input.saqCount && !input.dbqCount && !input.leqCount) {
+        input.questionDraft = []
+      }
       const data = await classroomRequest<Preview>('', { action: 'preview', ...input })
       setReview({ input, data, publishKey: crypto.randomUUID() })
+      setEditingSetup(false)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : classroomError(cause))
     } finally {
-      setPending(false)
+      setPending(null)
     }
   }
 
-  async function publish() {
+  async function updateQuestions(questionDraft: AssignmentDraftQuestion[], removed = false) {
     if (!review || pending) return
-    setPending(true)
+    const input = { ...review.input, questionDraft }
+    setPending('questions')
+    setError('')
+    try {
+      const data = await classroomRequest<Preview>('', { action: 'preview', ...input })
+      setReview({ input, data, publishKey: crypto.randomUUID() })
+      setEditor(null)
+      if (removed) questionsHeading.current?.focus({ preventScroll: true })
+    } catch (cause) {
+      setError(classroomError(cause))
+    } finally {
+      setPending(null)
+    }
+  }
+
+  function openEditor(index: number | null) {
+    setError('')
+    setEditor({ index })
+  }
+
+  async function publish() {
+    if (!review?.data.questions.length || pending) return
+    setPending('publish')
     setError('')
     try {
       await classroomRequest('', { action: 'publish', ...review.input, version: review.data.version, publishKey: review.publishKey })
@@ -105,7 +151,7 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
     } catch (cause) {
       setError(classroomError(cause))
     } finally {
-      setPending(false)
+      setPending(null)
     }
   }
 
@@ -113,12 +159,12 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
     <div className="v2-classroom-heading">
       <div>
         <a className="g5-link" href={v2Route('/v2/classroom?teacher=1')}>My classes</a>
-        <h1>{review ? 'Review assignment' : 'New assignment'}</h1>
+        <h1>{visibleReview ? 'Review assignment' : 'New assignment'}</h1>
       </div>
     </div>
-    {error && <p role="alert" className="v2-classroom-alert">{error}</p>}
+    {error && !editor && <p role="alert" className="v2-classroom-alert">{error}</p>}
     {!classes.length && <p className="v2-panel">Create a period before making an assignment.</p>}
-    {!!classes.length && !review && <form onSubmit={preview} className="v2-panel v2-classroom-form">
+    {!!classes.length && editingSetup && <form onSubmit={preview} className="v2-panel v2-classroom-form">
       <div className="v2-classroom-fields">
         <label>Title
           <input className="g5-input" required maxLength={90} value={title} onChange={event => setTitle(event.target.value)} />
@@ -160,6 +206,8 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
         </fieldset>
         <fieldset>
           <legend>Workload</legend>
+          <p className="g5-muted">Choose questions from GetA5 or keep the counts at zero to add your own.</p>
+          {review?.input.questionDraft?.length ? <p className="g5-muted">Changing the material or workload starts a new question list.</p> : null}
           <div className="v2-classroom-fields">
             {classroomFormats.map(format => <label key={format}>{classroomLabels[format]}
               <input className="g5-input" type="number" min={0} max={maxFor(format)} required
@@ -199,20 +247,27 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
         })}
       </fieldset>
       <div className="v2-actions">
-        <button className="g5-button g5-button--primary" type="submit" disabled={pending || !topics.length}>{pending ? 'Loading preview…' : 'Review assignment'}</button>
+        <button className="g5-button g5-button--primary" type="submit" disabled={!!pending || !topics.length}>{pending ? 'Loading preview…' : 'Review assignment'}</button>
       </div>
     </form>}
-    {review && <section className="v2-panel v2-classroom-form">
-      <div><h2>{review.data.title}</h2><p className="g5-muted">{courseName(review.data.course)} · {review.data.questions.length} {review.data.questions.length === 1 ? 'question' : 'questions'}</p></div>
-      {review.data.instructions && <p>{review.data.instructions}</p>}
+    {visibleReview && <section className="v2-panel v2-classroom-form">
+      <div><h2>{visibleReview.data.title}</h2><p className="g5-muted">{courseName(visibleReview.data.course)}</p></div>
+      {visibleReview.data.instructions && <p>{visibleReview.data.instructions}</p>}
       <section className="v2-classroom-list" aria-label="Period schedules">
-        {review.data.schedules.map(schedule => <div className="v2-classroom-row" key={schedule.classId}>
+        {visibleReview.data.schedules.map(schedule => <div className="v2-classroom-row" key={schedule.classId}>
           <strong>{classes.find(period => period.id === schedule.classId)?.name}</strong>
           <div><span>Visible {localDate(schedule.releaseAt)}</span><br /><span>Due {localDate(schedule.dueAt)}</span>{schedule.dashboardFrom && <><br /><span>Show in To do from {localDate(new Date(dashboardStart(schedule)).toISOString())}</span></>}</div>
         </div>)}
       </section>
+      <div className="v2-classroom-row">
+        <h3 ref={questionsHeading} tabIndex={-1}>{visibleReview.data.questions.length} {visibleReview.data.questions.length === 1 ? 'question' : 'questions'}</h3>
+        <button className="g5-button" type="button" disabled={!!pending || visibleReview.data.questions.length >= 100}
+          onClick={() => openEditor(null)}>Add question</button>
+      </div>
+      {pending === 'questions' && !editor && <p role="status">Updating questions…</p>}
+      {!visibleReview.data.questions.length && <p className="g5-muted">Add at least one question to publish the assignment.</p>}
       <div className="v2-classroom-list">
-        {review.data.questions.map((question, index) => <details key={question.id} className="v2-classroom-detail">
+        {visibleReview.data.questions.map((question, index) => <details key={question.id} className="v2-classroom-detail">
           <summary>Question {index + 1} · {question.prompt}</summary>
           {'stimulusImage' in question && question.stimulusImage
             && <div className="v2-classroom-stimulus"><StimulusImage image={question.stimulusImage} /></div>}
@@ -222,16 +277,32 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
               ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={question.passage} /></div>
               : 'stimulus' in question && question.stimulus && <p className="v2-classroom-stimulus">{question.stimulus}</p>}
           {isWrittenQuestion(question)
-            ? <><ClassroomDocuments documents={question.documents} /><ol>{question.parts.map(part => <li key={part.id}>{part.prompt}</li>)}</ol></>
+            ? <><ClassroomDocuments documents={question.documents} />
+              {(question.activity === 'saq' || question.parts.length !== 1 || question.parts[0].prompt !== question.prompt)
+                && <ol>{question.parts.map(part => <li key={part.id}>{part.prompt}</li>)}</ol>}</>
             : question.activity === 'vocab'
               ? <p>Expected term: {question.correctTerm}</p>
               : <ul>{question.choices.map(option => <li key={option.id}>{option.id}. {option.text}{option.id === question.correctChoiceId && ' (correct answer)'}</li>)}</ul>}
+          <div className="v2-actions">
+            <button className="g5-button" type="button" disabled={!!pending} aria-label={`Edit question ${index + 1}`} onClick={() => openEditor(index)}>Edit</button>
+            <button className="g5-button g5-button--quiet" type="button" disabled={!!pending} aria-label={`Remove question ${index + 1}`}
+              onClick={() => void updateQuestions(draftQuestions(visibleReview).filter((_, itemIndex) => itemIndex !== index), true)}>Remove</button>
+          </div>
         </details>)}
       </div>
       <div className="v2-actions">
-        <button className="g5-button" type="button" disabled={pending} onClick={() => { setReview(null); setError('') }}>Back to edit</button>
-        <button className="g5-button g5-button--primary" type="button" disabled={pending} onClick={() => void publish()}>{pending ? 'Publishing…' : 'Publish assignment'}</button>
+        <button className="g5-button" type="button" disabled={!!pending} onClick={() => { setEditingSetup(true); setError('') }}>Edit assignment details</button>
+        <button className="g5-button g5-button--primary" type="button" disabled={!!pending || !visibleReview.data.questions.length}
+          onClick={() => void publish()}>{pending === 'publish' ? 'Publishing…' : 'Publish assignment'}</button>
       </div>
+      {editor && <AssignmentQuestionEditor topics={available} pending={pending === 'questions'} error={error}
+        editing={questionBeingEdited && editingIndex != null ? {
+          index: editingIndex, question: questionBeingEdited, draft: draftQuestions(visibleReview)[editingIndex],
+        } : undefined}
+        onClose={() => { setEditor(null); setError('') }} onSave={draft => {
+          const current = draftQuestions(visibleReview)
+          void updateQuestions(editingIndex == null ? [...current, draft] : current.map((item, index) => index === editingIndex ? draft : item))
+        }} />}
     </section>}
   </>
 }

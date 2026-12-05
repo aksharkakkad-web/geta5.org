@@ -19,9 +19,10 @@ const headers = { 'Cache-Control': 'private, no-store' }
 
 const errors: Record<string, [number, string]> = {
   unauthorized: [401, 'Sign in to use classes.'],
-  teacher_required: [403, 'Teacher access is approved separately from your GetA5 account.'],
+  teacher_required: [403, 'Open the teacher workspace to enable classroom tools.'],
   duplicate_class: [409, 'You already have a class with this name for that course.'],
   invalid_code: [404, 'This class code was not found. Check it with your teacher.'],
+  not_found: [404, 'This class or join request is no longer available.'],
   join_rate_limited: [429, 'Too many attempts. Wait 15 minutes and then try again.'],
   invalid_period: [400, 'Select periods from your classes in the same course.'],
   unavailable: [404, 'This class or assignment is unavailable.'],
@@ -66,6 +67,13 @@ async function call(ctx: DbContext, action: string, input: object = {}) {
     p_data: input,
   })
   return settle(action, data, error)
+}
+
+async function callJoinRequests(ctx: DbContext, action: string, input: object = {}) {
+  const { data, error } = await ctx.db.rpc('v2_classroom_join_requests', {
+    p_actor: ctx.actor, p_action: action, p_data: input,
+  })
+  return send(settle(action, data, error))
 }
 
 // Read-only class analytics live in their own RPC so the legacy request
@@ -159,6 +167,8 @@ export async function GET(request: NextRequest) {
     const params = request.nextUrl.searchParams
     const action = params.get('view') || 'snapshot'
     if (action === 'snapshot') return send(await call(ctx, action))
+    if (action === 'pending-joins') return await callJoinRequests(ctx, 'pending')
+    if (action === 'join-requests') return await callJoinRequests(ctx, 'list', { classId: readId(params.get('classId')) })
     if (action === 'roster') return send(await call(ctx, action, { classId: readId(params.get('id')) }))
     if (action === 'work') return send(await call(ctx, action, { releaseId: readId(params.get('id')) }))
     if (action === 'edit-settings') return send(await call(ctx, action, { releaseId: readId(params.get('id')) }))
@@ -236,6 +246,10 @@ export async function POST(request: NextRequest) {
     if (new TextEncoder().encode(rawBody).length > 524_288) return errorResponse('size', 413, 'This request is too large.')
     const input = record(JSON.parse(rawBody))
     const action = input.action
+    if (action === 'enable-teacher') {
+      const { data, error } = await ctx.db.rpc('v2_enable_classroom_tools', { p_actor: ctx.actor })
+      return send(settle(action, data, error))
+    }
     if (action === 'create-class') {
       return send(await call(ctx, action, { course: readCourse(input.course), name: readText(input.name, 'Class name', 60) }))
     }
@@ -265,10 +279,11 @@ export async function POST(request: NextRequest) {
     if (action === 'join') {
       const code = readText(input.code, 'Join code', 32).toUpperCase().replace(/[\s-]/g, '')
       if (!/^[A-F0-9]{16}$/.test(code)) return errorResponse('invalid_code', ...errors.invalid_code)
-      return send(await call(ctx, action, {
-        code,
-        displayName: readText(input.displayName, 'Name', 60),
-      }))
+      return await callJoinRequests(ctx, 'request', { code })
+    }
+    if (action === 'decide-join') {
+      if (typeof input.approve !== 'boolean') throw new ClassroomInputError('Choose whether to approve the join request.')
+      return await callJoinRequests(ctx, 'decide', { classId: readId(input.classId), requestId: readId(input.requestId), approve: input.approve })
     }
     if (action === 'save' || action === 'submit') {
       return send(await call(ctx, action, {
@@ -291,7 +306,7 @@ export async function POST(request: NextRequest) {
       if (!actor.teacher) return errorResponse('teacher_required', ...errors.teacher_required)
       const course = readCourse(input.course)
       const topics = readTopics(input.topics)
-      const snapshot = buildAssignmentSnapshot(input, await classroomCatalog(course, topics))
+      const snapshot = buildAssignmentSnapshot(input, await classroomCatalog(course, topics), { allowEmptyDraft: action === 'preview' })
       const classIds = new Set(actor.classes.filter(period => period.course === course).map(period => period.id))
       if (snapshot.schedules.some(period => !classIds.has(period.classId))) {
         return errorResponse('invalid_period', ...errors.invalid_period)

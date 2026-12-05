@@ -9,7 +9,9 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl
   const returnTo = safeV2Return(searchParams.get('returnTo'))
   const mode = searchParams.get('mode')
+  const type = searchParams.get('type')
   const recovery = mode === 'reset'
+  const confirmation = mode === 'confirm' || type === 'signup' || type === 'email'
   const accountPath = v2Route(legacyV2AccountPath)
   const account = new URL(accountPath, v2RequestOrigin(request))
   account.searchParams.set('returnTo', returnTo)
@@ -26,11 +28,11 @@ export async function GET(request: NextRequest) {
     ? await supabase.auth.exchangeCodeForSession(code)
     : tokenHash && recovery
       ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
-      : tokenHash && (searchParams.get('type') === 'email' || searchParams.get('type') === 'signup')
+      : tokenHash && (type === 'email' || type === 'signup')
         ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' })
         : null
   if (!result || result.error || !result.data.user || !result.data.session) {
-    account.searchParams.set('error', recovery ? 'expired' : 'callback')
+    account.searchParams.set('error', recovery ? 'expired' : confirmation ? 'confirmation' : 'callback')
     if (recovery) account.searchParams.set('mode', 'forgot')
     return NextResponse.redirect(account)
   }

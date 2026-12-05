@@ -121,9 +121,11 @@ export default function StudentWork({ id }: { id: string }) {
         <ol>{work.questions.map(item => <li key={item.id}>
           <strong>{item.prompt}</strong>
           {isWrittenQuestion(item)
-            ? <>{item.passage && <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>}
+            ? <>{item.passage ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>
+              : item.stimulus && <p className="v2-classroom-stimulus">{item.stimulus}</p>}
               <ClassroomDocuments documents={item.documents} />{item.parts.map(part => <div key={part.id} className="v2-classroom-written-part">
-                <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</strong>
+                {item.activity === 'saq' || item.parts.length !== 1 || part.prompt !== item.prompt
+                  ? <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</strong> : null}
                 <p>{(work.answers[item.id] as WrittenAnswer)?.[part.id] || 'No answer'}</p>
               </div>)}</>
             : item.activity === 'vocab' ? <>
@@ -196,7 +198,8 @@ export default function StudentWork({ id }: { id: string }) {
             <legend>{question.prompt}</legend>
             {isWrittenQuestion(question)
               ? question.parts.map(part => <label className="v2-classroom-written-part" key={part.id}>
-                <span>{question.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</span>
+                <span>{question.activity === 'saq' ? `${part.id.toUpperCase()}. ${part.prompt}`
+                  : question.parts.length === 1 && part.prompt === question.prompt ? 'Your response' : part.prompt}</span>
                 <textarea className="g5-input" rows={question.activity === 'saq' ? 5 : 12} maxLength={question.activity === 'saq' ? 12000 : 20000}
                   value={(answers[question.id] as WrittenAnswer | undefined)?.[part.id] || ''}
                   onChange={event => {

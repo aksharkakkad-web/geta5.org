@@ -1,0 +1,9 @@
+<h2>Confirm your GetA5 email</h2>
+<p>Confirm your email to finish setting up your GetA5 account.</p>
+{{ $prefix := printf "%s/v2/account/callback?returnTo=" .SiteURL }}
+{{ $target := .RedirectTo }}
+{{ if and (ge (len $target) (len $prefix)) (eq (slice $target 0 (len $prefix)) $prefix) }}
+  <p><a href="{{ $target }}&amp;type=email&amp;token_hash={{ .TokenHash }}">Confirm your email</a></p>
+{{ else }}
+  <p><a href="{{ .ConfirmationURL }}">Confirm your email</a></p>
+{{ end }}
