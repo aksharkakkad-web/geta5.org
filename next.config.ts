@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   rewrites: async () => ({ beforeFiles: worldLaunchRewrites(), afterFiles: [], fallback: [] }),
   outputFileTracingIncludes: {
     '/v2/**/*': ['./content/v2-study/**/*.json', './content/v2-study-archive/**/*.json'],
+    '/v2/study/**/*': ['./content/v2-unit-guides/world/*.md'],
     '/api/v2/progress/**/*': ['./content/v2-study/**/*.json', './content/v2-study-archive/**/*.json'],
     '/api/v2/classroom': ['./content/v2-study/**/*.json'],
     '/v2-assets/**/*': [

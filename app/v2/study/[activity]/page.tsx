@@ -5,6 +5,7 @@ import { v2CourseComingSoon } from '@/lib/v2/shell'
 import { isStudyActivity, parseStudyScope, type StudyActivities } from '@/lib/v2/study-types'
 import { resolveStudyMaterial } from '@/lib/v2/study-server'
 import { guideResources } from '@/lib/v2/guide-resources'
+import { loadWorldUnitGuide, unitGuidesEnabled } from '@/lib/v2/unit-guide'
 import { StudyScreen } from '@/components/v2/study/StudyScreen'
 import { mayReadRestrictedMaterial } from '../access'
 import '@/components/v2/study/study.css'
@@ -38,6 +39,8 @@ export default async function StudyPage({
     course: current.course, topic: current.topic, version: current.version, title: current.title, staging: current.staging,
   } : undefined
   const content: Partial<StudyActivities> = {}
+  const activeWorldGuide = activity === 'guide' && current?.course === 'world' && revision === undefined && unitGuidesEnabled()
+  let unitGuide: Awaited<ReturnType<typeof loadWorldUnitGuide>> = null
 
   if (current) {
     if (activity === 'mcq') content.mcq = current.activities.mcq
@@ -47,7 +50,10 @@ export default async function StudyPage({
         ...vocab, cards: vocab.cards.filter(({ id }) => vocab.practiceIds.includes(id)),
       }
     } else if (await mayReadRestrictedMaterial()) {
-      if (activity === 'guide') content.guide = current.activities.guide
+      if (activity === 'guide') {
+        if (activeWorldGuide) unitGuide = await loadWorldUnitGuide(current.topic)
+        if (!unitGuide) content.guide = current.activities.guide
+      }
       else content[activity] = current.activities[activity]
     }
   }
@@ -64,6 +70,15 @@ export default async function StudyPage({
     availableTopics={material.topics}
     unavailableTopics={material.unavailable}
     content={content}
+    unitGuide={unitGuide ?? undefined}
+    unitGuideStart={unitGuide && currentTopic && search.view !== 'overview' &&
+      (requested || !unitGuide.topics.every(topic => scope?.topics.includes(topic.id))) ? currentTopic.topic : undefined}
+    guideReturnHref={activeWorldGuide && scope ? v2Route('/v2/study/guide?' + new URLSearchParams({
+      course: scope.course,
+      topics: scope.topics.join(','),
+      ...(requested ? { topic: requested } : preferredTopic ? { preferredTopic } : {}),
+      ...(search.view === 'overview' ? { view: 'overview' } : {}),
+    })) : undefined}
     guideResources={current && content.guide
       ? guideResources(current.course, current.topic, current.version, current.activities.vocab)
       : undefined}

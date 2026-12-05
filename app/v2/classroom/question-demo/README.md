@@ -1,6 +1,6 @@
 # Assignment question picker demo
 
-Run the app in development with Supabase environment variables unset, then open `/v2/classroom/question-demo`. Review first at 1366 × 768 CSS pixels and 100% browser zoom. The page uses the existing V2 shell, bamboo backdrop, classroom styles and GetA5 tokens. The import dialog reuses the student guide's static Ollie illustration. The route returns 404 outside development.
+Run the app in development with Supabase environment variables unset, then open `/v2/classroom/question-demo`. Review first at 1366 × 768 CSS pixels and 100% browser zoom. The page uses the existing V2 shell, bamboo backdrop, classroom styles and GetA5 tokens. The import dialog reuses the student guide's static Ollie illustration. To test remotely, use a protected Vercel Preview with `GETA5_V2_ENABLED=1` and `GETA5_V2_TEACHER_DEMO=1`. The production route returns 404.
 
 - Start with GetA5 questions or add your own. The GetA5 topic picker preselects all 10 starter questions. The draft opens with the selected topics and shows two main actions, Add questions and Review assignment. The question bank opens from Add questions or when replacing an item. The bank includes the starter set and three alternates from existing unit banks. Add all adds the unused questions matching the current filters.
 - From either the starting screen or the draft, teachers can write a multiple-choice question or written prompt, or choose Use a quiz or reading. Questions added this way belong to the current draft. All material is for demonstration.

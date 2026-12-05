@@ -5,9 +5,11 @@ import { bank, initialIds } from './fixtures'
 import './question-demo.css'
 
 export const metadata = { title: 'New assignment | GetA5 teacher demo' }
+export const dynamic = 'force-dynamic'
 
 export default function QuestionDemoPage() {
-  if (process.env.NODE_ENV !== 'development') notFound()
+  const hostedPreview = process.env.VERCEL_ENV === 'preview' && process.env.GETA5_V2_TEACHER_DEMO === '1'
+  if (process.env.NODE_ENV !== 'development' && !hostedPreview) notFound()
 
   return <main className="v2-main v2-classroom v2-question-demo">
     <V2Backdrop />
