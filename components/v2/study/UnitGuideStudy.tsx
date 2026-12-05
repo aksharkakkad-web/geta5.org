@@ -4,12 +4,25 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronDown, ExternalLink, List } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
-import { GuideVideoFrame } from './GuideStudy'
+import type { GuideContent } from '@/lib/v2/study-types'
+import { CalcGuideSections, GuideVideoFrame } from './GuideStudy'
+import { CalcMath } from './CalcMath'
 
 const overview = 'unit-overview'
 const topicAnchor = (id: string) => 'topic-' + id.replace('.', '-')
 
-export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide; startTopic?: string }) {
+export type CalcUnitGuide = {
+  course: 'calc-ab'
+  unit: number
+  title: string
+  intro: string
+  synthesis: string
+  sources: { title: string; url: string }[]
+  topics: { id: string; title: string; content: GuideContent; practiceHref: string }[]
+}
+
+export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcUnitGuide; startTopic?: string }) {
+  const calcGuide = 'course' in guide ? guide : null
   const firstAnchor = startTopic ? topicAnchor(startTopic) : overview
   const [active, setActive] = useState(firstAnchor)
   const contents = useRef<HTMLDetailsElement>(null)
@@ -62,13 +75,13 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide; startT
       <div className="g5-learning-prose guide-prose unit-guide-prose" ref={reading}>
         <section id={overview} data-unit-section className="unit-guide-intro" tabIndex={-1}>
           <h2>Unit overview</h2>
-          <ReactMarkdown skipHtml>{guide.intro}</ReactMarkdown>
+          {calcGuide ? <CalcMath>{guide.intro}</CalcMath> : <ReactMarkdown skipHtml>{guide.intro}</ReactMarkdown>}
           <a className="g5-button" href={'#' + topicAnchor(guide.topics[0].id)}>Start with {guide.topics[0].id} <ArrowDown size={16} aria-hidden /></a>
         </section>
         {guide.topics.map((topic, index) => {
           const anchor = topicAnchor(topic.id)
           const next = guide.topics[index + 1]
-          const video = topic.video
+          const video = 'video' in topic ? topic.video : undefined
           const videoScope = video?.scope === 'unit-short' ? 'Quick unit review' : video?.scope === 'unit' ? 'Unit review' : 'Topic review'
           return <section className="unit-guide-topic" id={anchor} data-unit-section tabIndex={-1} key={topic.id}>
             <header className="unit-guide-topic-header">
@@ -79,6 +92,19 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide; startT
                 <List size={16} aria-hidden /> Contents
               </a>
             </header>
+            {'content' in topic ? <>
+              {topic.content.youtubeId && <section className="unit-guide-video" aria-label={'Video for topic ' + topic.id}>
+                <div className="unit-guide-video-heading">
+                  <h3>FlippedMath lesson</h3>
+                  <a href={'https://www.youtube.com/watch?v=' + topic.content.youtubeId} target="_blank" rel="noopener noreferrer">
+                    YouTube <ExternalLink size={13} aria-hidden />
+                  </a>
+                </div>
+                <GuideVideoFrame videoId={topic.content.youtubeId} title={'FlippedMath · ' + topic.id + ' ' + topic.title} />
+              </section>}
+              <CalcGuideSections content={topic.content} />
+              <a className="g5-button" href={topic.practiceHref}>Practice {topic.id}</a>
+            </> : <>
             <nav className="unit-guide-topic-nav" aria-label={'On this topic, ' + topic.id}>
               <a href={'#' + anchor + '-reading'}>Read</a>
               <a href={'#' + anchor + '-recap'}>Quiz recap</a>
@@ -104,11 +130,19 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide; startT
               <summary>Sources <ChevronDown size={18} aria-hidden /></summary>
               <ReactMarkdown skipHtml>{topic.sources}</ReactMarkdown>
             </details>
+            </>}
             {next && <a className="g5-button g5-button--quiet unit-guide-next" href={'#' + topicAnchor(next.id)}>
               Next topic <span>{next.id}</span> <ArrowDown size={16} aria-hidden />
             </a>}
           </section>
         })}
+        {calcGuide && <>
+          <section className="guide-section"><h2>Unit review</h2><CalcMath>{calcGuide.synthesis}</CalcMath></section>
+          <details className="guide-reference-panel">
+            <summary>Sources <ChevronDown size={18} aria-hidden /></summary>
+            <ul>{calcGuide.sources.map(({ url, title }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></li>)}</ul>
+          </details>
+        </>}
       </div>
       <footer className="g5-learning-footer guide-reading-footer">
         <a className="g5-button g5-button--quiet" href={'#' + overview}><ArrowUp size={16} aria-hidden /> Back to overview</a>

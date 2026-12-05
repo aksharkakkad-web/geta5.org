@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.3",
+  "title": "Rates of Change in Applied Contexts Other Than Motion",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "name-the-input",
+          "title": "Choose what you are differentiating with respect to",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A rate can be per hour, per degree, per meter, or per item produced. Ask which variable the question is changing. If a shop's cost is $C(q)$ dollars for $q$ cases, $C'(q)$ is the **marginal cost** in dollars per case. If production also depends on time, $C'(q)$ and the time rate of cost answer different questions.\n\nA small change in output can be estimated by multiplying the derivative by the change in input. Near $q=a$,\n\n$$C(a+h)-C(a)\\approx C'(a)h.$$\n\nFrom a table, use a nearby secant to estimate a derivative. Its calculation is exact for an average rate on that interval and generally approximate for the instantaneous rate. If the question gives the formula, differentiate to get the instantaneous rate directly."
+            }
+          ]
+        },
+        {
+          "id": "stock-model",
+          "title": "Approximate a rate from a table",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A shelf holds $N(t)$ bags after $t$ hours. The stock count is $96$ bags at $t=4$ and $88$ bags at $t=6$. Use the readings on either side of $t=5$ to estimate its rate there.\n\n$$N'(5)\\approx\\frac{N(6)-N(4)}{6-4}=\\frac{88-96}{2}=-4\\ \\text{bags per hour}.$$\n\nThe stock is estimated to be falling at $4$ bags per hour at that instant. If deliveries and sales are both happening, this estimate describes the **net** effect on inventory. It gives no separate count of deliveries or sales."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "wIzh3fBlY-Y"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.3-marginal-cost",
+          "kind": "concept",
+          "prompt": "If $C'(80)=12$ dollars per unit, what does that estimate about production near $80$ units?",
+          "answer": "One additional unit near that level costs about $12$ dollars. The derivative describes a local rate of change of the total cost."
+        },
+        {
+          "id": "calc-ab-card-4.3-rate-with-respect-to-which-variable",
+          "kind": "concept",
+          "prompt": "A graph has temperature on the vertical axis and height on the horizontal axis. What does a slope of $-0.6$ degrees per meter mean?",
+          "answer": "Near that height, temperature decreases about $0.6$ degrees for each additional meter upward. The rate is with respect to height."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.3-marginal-cost",
+          "prompt": "A model gives the cost of producing $q$ boxes as $C(q)=80+3q+\\frac{q^2}{20}$ dollars. Find the marginal cost at $q=40$ boxes.",
+          "answer": "$C'(q)=3+q/10$, so $C'(40)=3+40/10=7$ dollars per box. Near 40 boxes, producing one more box adds about $7$ dollars to the total cost.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Marginal cost in dollars per box"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.3-estimate-from-water",
+          "prompt": "At $t=2$ hours, a tank has $84$ liters. At $t=4$ hours, it has $91$ liters. Estimate the instantaneous rate at $t=3$ using these readings. Explain whether the result is exact as an instantaneous rate.",
+          "answer": "The secant slope is $(91-84)/(4-2)=7/2$ liters per hour. It is the exact average rate from $t=2$ to $t=4$ and an estimate of the instantaneous rate at $t=3$. Different tank histories can have the same readings.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.3-marginal-cost": [
+      [
+        "7"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.3-ba7df1c2b481"
+}

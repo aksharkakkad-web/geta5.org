@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.2",
+  "title": "Extreme Value Theorem, Global Versus Local Extrema, and Critical Points",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "scope",
+          "title": "What extrema mean and when they exist",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An **absolute** maximum or minimum compares an output with every output in the stated domain. A **local** extremum compares it with nearby outputs. Distinguish the input where an extremum occurs from the value attained there.\n\nThe Extreme Value Theorem says a function continuous on a closed, bounded interval $[a,b]$ attains an absolute maximum and minimum. It does not tell you where. If a hypothesis fails, inspect the actual range. For example, $f(x)=2-x$ on $[0,2)$ attains its maximum $2$ at $x=0$, but it has no minimum because the output $0$ is never reached."
+            }
+          ]
+        },
+        {
+          "id": "critical",
+          "title": "Find candidates in the function’s domain",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "At a smooth interior extremum, $f'(c)=0$. If the graph has a corner or cusp, $f'(c)$ can be undefined even though $f(c)$ exists. An interior input in either case is a **critical number**. A hole or vertical asymptote is not a critical number because the original function has no value there. List interval endpoints separately for an absolute-extrema problem."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "What you know at an interior input $c$",
+                "What it means"
+              ],
+              "rows": [
+                [
+                  "$f'(c)=0$ and $f(c)$ exists",
+                  "Critical number, check the neighboring behavior"
+                ],
+                [
+                  "$f'(c)$ is undefined and $f(c)$ exists",
+                  "Critical number, check the neighboring behavior"
+                ],
+                [
+                  "$f(c)$ is undefined",
+                  "Not a candidate for an attained extremum"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "For $p(x)=x^3$, $p'(0)=0$, yet $p$ rises on both sides of zero. The critical number did not create a turning point. For $q(x)=\\lvert x-3\\rvert$, the slopes at either side of $3$ disagree, but $q(3)=0$ is the lowest output."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ZIqfI2QVLRI"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.2-evt-conditions",
+          "kind": "concept",
+          "prompt": "What hypotheses guarantee both an absolute maximum and an absolute minimum?",
+          "answer": "Continuity on a closed, bounded interval $[a,b]$ guarantees that both are attained. An open endpoint or break in continuity can prevent an extreme value from being reached."
+        },
+        {
+          "id": "calc-ab-card-5.2-critical-number-test",
+          "kind": "concept",
+          "prompt": "Which inputs are critical numbers of $f$, and does a critical number have to be an extremum?",
+          "answer": "They are inputs in the domain where $f'(x)=0$ or $f'(x)$ is undefined. A critical number is a candidate. For $f(x)=x^3$, zero is critical and the graph rises through it."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-2-ev-conditions",
+          "prompt": "Does $g(x)=3x+2$ on $(1,4]$ attain its absolute maximum and minimum? Give any values attained and explain any missing one.",
+          "answer": "It attains a maximum of $g(4)=14$. Its values approach $5$ from above as $x$ approaches $1$ from the right, but $1$ is excluded. There is no absolute minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-2-critical-corner",
+          "prompt": "Find the critical input of $h(x)=\\lvert x+2\\rvert+5$.",
+          "answer": "At $x=-2$ the slope changes from $-1$ to $1$, so the derivative is undefined while $h(-2)=5$ exists. Everywhere else the derivative is nonzero.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Critical input"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-2-critical-corner": [
+      [
+        "-2"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.2-73bd7a6ac563"
+}

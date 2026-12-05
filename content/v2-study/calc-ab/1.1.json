@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.1",
+  "title": "Can Change Occur at an Instant?",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Measure a rate over smaller intervals",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On a position graph, the **average rate of change** is the slope between two points. If $s(t)$ is position, the average velocity from $t=a$ to $t=a+h$ is $\\frac{s(a+h)-s(a)}{h}$. The numerator is change in position. The denominator is how long that change took. Metres divided by seconds give metres per second.\n\nTo estimate **instantaneous velocity**, shrink that interval toward $a$. The slopes of the secant lines can approach a single value, the tangent slope. The limit lets us ask what happens when $h$ gets arbitrarily close to zero while $h$ is still nonzero."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Find the velocity at one second",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $s(t)=t^2+2t$ metres. At $t=1$, $s(1)=3$. At $t=1+h$, $s(1+h)=3+4h+h^2$. For $h\\ne0$, the average velocity is $\\frac{3+4h+h^2-3}{h}=4+h$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time step $h$",
+                "Average velocity in metres per second"
+              ],
+              "rows": [
+                [
+                  "$-0.1$",
+                  "$4+(-0.1)=3.9$"
+                ],
+                [
+                  "$0.1$",
+                  "$4+0.1=4.1$"
+                ],
+                [
+                  "$0.01$",
+                  "$4+0.01=4.01$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Both sides approach $4$. The velocity at $t=1$ is $4$ metres per second. Canceling $h$ used only nonzero steps, which is exactly what the approaching intervals give us."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "antLFMkVfXI"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.1-instantaneous-velocity",
+          "kind": "formula",
+          "prompt": "How do average velocities give the instantaneous velocity at time $a$?",
+          "answer": "Take $\\lim_{h\\to0}\\frac{s(a+h)-s(a)}{h}$ if it exists. For $s(t)=t^2$ at $a=3$, the average velocity is $6+h$ and the limit is $6$."
+        },
+        {
+          "id": "calc-ab-card-1.1-secant-to-tangent",
+          "kind": "concept",
+          "prompt": "On a position graph, what changes as the second point of a secant approaches the first?",
+          "answer": "The secant slope measures an average velocity over a shrinking interval. If those slopes approach one value, that value is the tangent slope and instantaneous velocity."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.1-guide-01",
+          "prompt": "Position is $s(t)=t^2+3t$ metres. What is the average velocity from $t=2$ to $t=4$ in metres per second?",
+          "answer": "$s(4)=28$ and $s(2)=10$, so the average velocity is $(28-10)/(4-2)=9$ metres per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.1-guide-02",
+          "prompt": "For $s(t)=t^2+3t$, explain how to find the instantaneous velocity at $t=2$ using a limit.",
+          "answer": "$s(2+h)-s(2)=7h+h^2$. For $h\\ne0$, dividing by $h$ gives $7+h$. As $h\\to0$, the average velocity approaches $7$ metres per second.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.1-guide-01": [
+      [
+        "9"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.1-47b55940e0aa"
+}

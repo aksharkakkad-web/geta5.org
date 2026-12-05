@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.9",
+  "title": "The Quotient Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "quotient",
+          "title": "Keep the numerator order and square the denominator",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $q=u/v$ with $v\\ne0$, the **quotient rule** gives\n\n$$\nq'=\\frac{vu'-uv'}{v^2}.\n$$\n\nRead the numerator as bottom times derivative of top, then subtract top times derivative of bottom. This order follows from differentiating $vq=u$ by the product rule. You get $v'q+vq'=u'$ and then solve for $q'$. The equation $q=u/v$ supplies the second factor of $v$ in the denominator."
+            }
+          ]
+        },
+        {
+          "id": "rational",
+          "title": "Watch the sign when you subtract",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $q(x)=(x^2+1)/(x+2)$, with $x\\ne-2$. Its derivative is\n\n$$\nq'(x)=\\frac{(x+2)(2x)-(x^2+1)(1)}{(x+2)^2}\n     =\\frac{x^2+4x-1}{(x+2)^2}.\n$$\n\nAt $x=0$, the numerator is $2(0)-1(1)=-1$ and the denominator is $2^2=4$, giving $q'(0)=-1/4$. Keep the subtraction in view before substituting."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "qF96Ayj5mgE"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.9-quotient-rule",
+          "kind": "formula",
+          "prompt": "Write the quotient rule and name its domain requirement.",
+          "answer": "For differentiable $f,g$ with $g\\ne0$, $(f/g)'=(f'g-fg')/g^2$. For $f=x$ and $g=x+2$, this becomes $2/(x+2)^2$ at $x\\ne-2$."
+        },
+        {
+          "id": "calc-ab-card-2.9-simplify-first",
+          "kind": "concept",
+          "prompt": "When can you simplify a quotient before taking its derivative, and what must you preserve?",
+          "answer": "You can differentiate a simpler equivalent expression at points where the original is defined. Keep the original domain so canceling a factor does not fill a hole."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-29-table",
+          "prompt": "At $x=1$, $u(1)=4$, $u'(1)=3$, $v(1)=2$, and $v'(1)=-1$. Find $(u/v)'(1)$.",
+          "answer": "$\\frac{2(3)-4(-1)}{2^2}=\\frac{6+4}{4}=5/2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-29-hole",
+          "prompt": "Suppose $g(x)=(x^2-1)/(x-1)$. Simplifying gives $x+1$. Can you say that $g'(1)=1$?",
+          "answer": "The simplification applies for $x\\ne1$. The original quotient is undefined at $1$, so its derivative is undefined there too. Its derivative equals $1$ at every other real input.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-29-table": [
+      [
+        "5/2",
+        "2.5"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.9-0a0cedda02b9"
+}

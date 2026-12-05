@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.9",
+  "title": "Disc Method: Revolving Around the x- or y- Axis",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use a solid circular slice when the region reaches the axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When a region rotates about a coordinate axis, a strip perpendicular to that axis sweeps a circular cross-section. If the strip starts on the axis of rotation, the circle has no hole and the slice is a **disk**. Find the distance from the axis to its outside edge. That distance is the radius $R$ and the slice area is $\\pi R^2$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Axis of rotation",
+                "Slice",
+                "Radius from axis"
+              ],
+              "rows": [
+                [
+                  "$x$-axis, $y=0$",
+                  "Vertical, thickness $dx$",
+                  "Vertical distance $\\lvert y\\rvert$"
+                ],
+                [
+                  "$y$-axis, $x=0$",
+                  "Horizontal, thickness $dy$",
+                  "Horizontal distance $\\lvert x\\rvert$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The integration bounds match the thickness variable. Squaring the radius makes the slice area positive, including when a graph lies below or to the left of its axis."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Match each radius with its variable",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=x^2$ and $y=0$ for $0\\le x\\le2$ about the $x$-axis. A vertical strip touches the axis. Its length is $R=x^2$, so at $x=2$ the slice radius is $4$ and the slice area is $16\\pi$. Integrate $V=\\pi\\int_0^2(x^2)^2\\,dx=\\pi[x^5/5]_0^2=32\\pi/5$.\n\nFor a separate example about the $y$-axis, take the region from $x=0$ to $x=\\sqrt y$ for $0\\le y\\le4$. Now a horizontal strip touches the axis, and $R=\\sqrt y$. This gives $V=\\pi\\int_0^4 y\\,dy=8\\pi$ cubic units."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d782f4d5ea4c865cb2e7bacf8315d48dfdbc75c53f9d3a2310559fcf7dc38da3.png",
+              "alt": "The region lies under the parabola from x zero to two. A vertical sample segment from (1.5,0) to (1.5,2.25) touches the horizontal rotation axis.",
+              "caption": "When the highlighted segment rotates about the horizontal axis, its length becomes the disk radius."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "bbqmCGWtcDM"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.9-disk-about-axis",
+          "kind": "formula",
+          "prompt": "What volume formula applies when perpendicular slices rotate into solid disks of radius $R$?",
+          "answer": "$V=\\pi\\int_a^b R(x)^2\\,dx$ for vertical disks about the $x$-axis, or the analogous $dy$ integral about the $y$-axis. For $R(x)=x$ on $[0,2]$, the volume is $8\\pi/3$."
+        },
+        {
+          "id": "calc-ab-card-8.9-perpendicular-disk-orientation",
+          "kind": "concept",
+          "prompt": "When rotating about the $y$-axis with solid disks, which way do you slice, and which variable do you integrate?",
+          "answer": "Use horizontal slices, perpendicular to the vertical axis. The disk thickness is $dy$ and the radius is a horizontal distance."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-9-x-axis",
+          "prompt": "Rotate the region between $y=2x$ and $y=0$ for $0\\le x\\le1$ about the $x$-axis. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The radius is $2x$ and the slice thickness is $dx$. The volume is $\\pi\\int_0^1 4x^2\\,dx=4\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-9-y-axis",
+          "prompt": "Rotate the region between $x=0$ and $x=y+1$ for $0\\le y\\le2$ about the $y$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "Horizontal disks have radii $y+1$. Integrating gives $\\pi[(y+1)^3/3]_0^2=26\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-9-x-axis": [
+      [
+        "4/3"
+      ]
+    ],
+    "calc-ab-8-9-y-axis": [
+      [
+        "26/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.9-02771e0d1851"
+}

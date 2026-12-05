@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.8",
+  "title": "Exponential Models with Differential Equations",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "exponential",
+          "title": "Connect a proportional rate to an exponential function",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If the instantaneous rate is proportional to the current amount $A$, write $A\\prime=kA$. Thus for a positive amount, $A\\prime/A=k$ is a constant **relative rate**. The units of $k$ are inverse time, so $kt$ is unitless. Positive $k$ gives growth, negative $k$ gives decay, and $k=0$ gives a constant amount. A zero starting amount stays zero under this model.\n\nFor nonzero $A$, integrate $\\frac{1}{A}\\,dA=k\\,dt$ to get $\\ln|A|=kt+C$. With $A(0)=A_0$, the particular solution is $A(t)=A_0e^{kt}$. If the starting value is given at $t=t_0$, use $A(t)=A(t_0)e^{k(t-t_0)}$ so that the exponent is zero at the starting time."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Rate statement",
+                "Model",
+                "Equal time intervals"
+              ],
+              "rows": [
+                [
+                  "Constant amount added per hour",
+                  "$A\\prime=c$",
+                  "Same amount added"
+                ],
+                [
+                  "Constant fraction of the current amount added per hour",
+                  "$A\\prime=kA$",
+                  "Same growth factor"
+                ],
+                [
+                  "Constant fraction of the current amount removed per hour",
+                  "$A\\prime=-kA$ for $k>0$",
+                  "Same decay factor"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "Use a second measurement or a half-life",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An amount starts at $160$ grams and takes $3$ hours to halve. Substitute $A(3)=80$ into $A(t)=160e^{kt}$: $80=160e^{3k}$, so $e^{3k}=1/2$ and $k=\\frac{\\ln(1/2)}{3}$. You can write the same model as $A(t)=160(1/2)^{t/3}$. At $t=6$, two half-life intervals have passed, giving $160(1/2)^2=40$ grams.\n\nFor a doubling time $D$ in a growth model, set $e^{kD}=2$. For a half-life $H$ in a decay model, set $e^{kH}=1/2$. A statement like “increases by $5$ grams each hour” gives a constant absolute rate and a linear model. An exponential model gives the same **multiplier** over consecutive intervals of equal length."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/ff0c4356947a24c344d68f06d6b1c319e932a484c0cbde69e24ccc1c9358d4bb.png",
+              "alt": "A decreasing, concave-up exponential curve begins at (0,160) and goes through (3,80), (6,40), and (9,20). The equal time steps give smaller and smaller decreases in amount.",
+              "caption": "With a half-life of $3$ hours, the amount halves over each $3$-hour interval."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "whbcQMVsJF0"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.8-exponential-growth-decay",
+          "kind": "formula",
+          "prompt": "What solution models $Q'=kQ$ with $Q(t_0)=Q_0$, and how does the sign of $k$ matter for positive $Q_0$?",
+          "answer": "$Q(t)=Q_0e^{k(t-t_0)}$. Positive $k$ gives growth, negative $k$ gives decay and zero leaves the amount constant."
+        },
+        {
+          "id": "calc-ab-card-7.8-constant-percent-versus-fixed-amount",
+          "kind": "concept",
+          "prompt": "Why does losing $10\\%$ of the current amount per equal time interval suggest exponential decay?",
+          "answer": "Each interval leaves the same fraction of what was present at its start. Repeated multiplication by that fraction gives exponential behavior."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-8-time-shift",
+          "prompt": "An exponentially growing quantity is $30$ units at $t=2$ hours and $60$ units at $t=5$ hours. Find its size at $t=11$ hours.",
+          "answer": "The amount doubles over the $3$ hours from $2$ to $5$. Six more hours gives two doublings, so $A(11)=60\\cdot2^2=240$ units. Equivalently, use $A(t)=30\\cdot 2^{(t-2)/3}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Amount at 11 hours"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-8-rate-in-context",
+          "prompt": "An amount follows $A(t)=120e^{-0.4t}$, where $t$ is in hours and $A$ is in grams. Find its initial signed rate and explain what the factor $-0.4$ means.",
+          "answer": "Differentiation gives $A\\prime(t)=-0.4A(t)$, so $A\\prime(0)=-0.4(120)=-48$ grams per hour. The relative instantaneous rate is $-0.4$ per hour. That means the signed rate always equals $-0.4$ times the current mass. The mass after one hour is $120e^{-0.4}$, so the amount lost over the entire hour is not $40\\%$ of the initial mass.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Initial rate in grams per hour"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-8-time-shift": [
+      [
+        "240"
+      ]
+    ],
+    "calc-ab-7-7-8-rate-in-context": [
+      [
+        "-48"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.8-d1300bdd5c1f"
+}

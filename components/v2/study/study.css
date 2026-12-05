@@ -320,3 +320,47 @@
 .study-screen .mcq-stimulus .g5-learning-table { font-size:var(--g5-type-body-size); line-height:1.45 }
 .study-screen .mcq-stimulus .g5-learning-table :is(th,td) { overflow-wrap:break-word }
 .study-screen .mcq-stimulus .g5-learning-table-scroll:focus-visible { outline:2px solid var(--g5-color-link); outline-offset:2px }
+
+/* Calc AB visual math and typed practice */
+.study-screen .calc-study-practice { width: min(100%, 50rem); margin-inline: auto }
+.calc-study-progress { justify-content: space-between }
+.calc-study-progress p, .calc-study-prompt, .calc-study-math-entry p { margin: 0 }
+.calc-study-prompt { font-size: var(--g5-type-reading-size); line-height: 1.65 }
+.calc-study-fields { display: grid; gap: var(--g5-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)) }
+.calc-study-math-entry { display: grid; min-width: 0; gap: var(--g5-space-2) }
+.calc-study-math-entry math-field {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  padding: var(--g5-space-3);
+  border: 1px solid var(--g5-color-control);
+  border-radius: var(--g5-radius-sm);
+  color: var(--g5-color-ink);
+  background: var(--g5-color-surface);
+  font-size: 1.25rem;
+  cursor: text;
+  --caret-color: var(--g5-color-link);
+  --placeholder-color: var(--g5-color-link);
+  --selection-background-color: var(--g5-color-selected);
+}
+.calc-study-math-entry math-field:focus-within { outline: 3px solid var(--g5-color-focus); outline-offset: 2px }
+.calc-study-math-entry math-field::part(menu-toggle) { display: none }
+.calc-study-symbols {
+  display: flex;
+  gap: var(--g5-space-1);
+  min-width: 0;
+  overflow-x: auto;
+  padding: var(--g5-space-2);
+  scrollbar-width: thin;
+}
+.calc-study-symbols .g5-button { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: var(--g5-space-1) }
+.calc-study-feedback { border-top: 1px solid var(--g5-color-line); padding-block-start: var(--g5-space-3) }
+.calc-study-feedback .calc-study-result { font-weight: 700; color: var(--g5-color-error) }
+.calc-study-feedback .calc-study-result[data-correct="true"] { color: var(--g5-color-link) }
+.calc-study-actions { display: flex; flex-wrap: wrap; gap: var(--g5-space-2) }
+.calc-study-actions > :last-child { margin-inline-start: auto }
+.calc-study-figure img { display: block; width: auto; max-width: 100%; max-height: 28rem; object-fit: contain }
+.calc-study-figure-grid { display: grid; gap: var(--g5-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) }
+.calc-study-choice-image img { display: block; width: auto; max-width: 100%; max-height: 15rem; object-fit: contain }
+.study-screen.calc-study .vocab-answer-area .vocab-term { font-size: var(--g5-type-reading-size); line-height: 1.6 }
+.calc-study .katex-display, .calc-study-practice .katex-display { overflow-x: auto; overflow-y: hidden }

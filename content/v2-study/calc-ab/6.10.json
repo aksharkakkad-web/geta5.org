@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.10",
+  "title": "Integrating Functions Using Long Division and Completing the Square",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "long-division",
+          "title": "Integrating Functions Using Long Division and Completing the Square",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When a rational function has numerator degree at least as large as denominator degree, long division exposes simpler terms. Write the numerator as denominator times quotient plus remainder. For a linear denominator, a leftover constant-over-linear term gives a logarithm.\n\nFor $\\int (x^2+3x+4)/(x+1)\\,dx$, divide to get $x^2+3x+4=(x+1)(x+2)+2$. The integrand becomes $x+2+2/(x+1)$. Integrate to get $\\frac{x^2}{2}+2x+2\\ln\\lvert x+1\\rvert+C$ on intervals avoiding $-1$. Multiplying the quotient by the denominator and adding the remainder checks the rewrite."
+            }
+          ]
+        },
+        {
+          "id": "square",
+          "title": "Look for an inverse trig form",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "In $\\int dx/(x^2-4x+13)$, complete the square to get $(x-2)^2+9$ in the denominator. An expression with a square plus a positive constant can fit the derivative $1/(1+u^2)$ of $\\arctan u$. Set $u=(x-2)/3$, so $dx=3\\,du$. The denominator becomes $9(1+u^2)$. Thus the integral is\n$$\\frac13\\int\\frac{du}{1+u^2}=\\frac13\\arctan\\!\\left(\\frac{x-2}{3}\\right)+C.$$\n\nWith a square root of a positive constant minus a square in the denominator, look for the arcsine pattern $1/\\sqrt{1-u^2}$. For example, $\\sqrt{4-(x-1)^2}$ suggests $u=(x-1)/2$. Check the scale factor from the substitution and the interval where the integrand is defined."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "lgj-y22SmXk"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.10-when-long-division-helps",
+          "kind": "concept",
+          "prompt": "When can division simplify a rational integrand before integration?",
+          "answer": "If the numerator degree is at least the denominator degree, long division rewrites the quotient as a polynomial plus a lower-degree remainder over the denominator."
+        },
+        {
+          "id": "calc-ab-card-6.10-arctangent-after-square",
+          "kind": "formula",
+          "prompt": "How does completing the square help integrate $\\int dx/(x^2+4x+13)$?",
+          "answer": "The denominator is $(x+2)^2+9$. Set $u=(x+2)/3$ to get $\\frac13\\int du/(1+u^2)=\\frac13\\arctan((x+2)/3)+C$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-10-division",
+          "prompt": "Find $\\int (2x^2+x+1)/(x+1)\\,dx$ on an interval where $x\\ne-1$.",
+          "answer": "Since $(x+1)(2x-1)+2=2x^2+x+1$, integrate $2x-1+2/(x+1)$. The result is $x^2-x+2\\ln\\lvert x+1\\rvert+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "calc-ab-6-10-complete-square",
+          "prompt": "Find $\\int dx/(x^2+2x+5)$ by completing the square.",
+          "answer": "The denominator is $(x+1)^2+4$. With $u=(x+1)/2$, $dx=2\\,du$, so the integral is $\\frac12\\int du/(1+u^2)=\\frac12\\arctan((x+1)/2)+C$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-6.10-ef4183c5a737"
+}

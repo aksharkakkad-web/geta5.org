@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "3.1",
+  "title": "The Chain Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "layers",
+          "title": "Find the layers before differentiating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **composition** uses one function’s output as another function’s input. In $\\sin(x^3+4)$, the inside function makes $x^3+4$, and the outside function takes its sine. The chain rule accounts for how fast *both* layers change:\n\n$$(f\\circ g)'(x)=f'(g(x))\\cdot g'(x).$$\n\nDifferentiate the outside and leave its input unchanged for that step. Then multiply by the derivative of the inside. Here, $\\frac{d}{dx}\\sin(x^3+4)=\\cos(x^3+4)\\cdot 3x^2$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Expression",
+                "Outside derivative at the inside input",
+                "Inside derivative"
+              ],
+              "rows": [
+                [
+                  "$(2x-1)^4$",
+                  "$4(2x-1)^3$",
+                  "$2$"
+                ],
+                [
+                  "$\\ln(5+x^2)$",
+                  "$\\frac{1}{5+x^2}$",
+                  "$2x$"
+                ],
+                [
+                  "$e^{\\cos x}$",
+                  "$e^{\\cos x}$",
+                  "$-\\sin x$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "This works because a small change in $x$ changes the inside by roughly $g'(x)$ times that amount. The outside then scales that change by $f'(g(x))$."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Multiply every layer’s rate",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the slope of $y=(2x-1)^4+1$ at $x=1$. The sum rule handles the $+1$, whose derivative is zero. Apply the chain rule to the power.\n\n$$y'=4(2x-1)^3\\cdot 2=8(2x-1)^3.$$\n\nNow put $1$ in place of $x$. $y'(1)=8(2\\cdot1-1)^3=8$. The original function gives $y(1)=(2\\cdot1-1)^4+1=2$, so the tangent touches at $(1,2)$.\n\nWhen more layers are nested, keep going until every layer has contributed its derivative. In $\\cos((x^2+3)^5)$, the layers are cosine, fifth power, and $x^2+3$:\n\n$$\\frac{d}{dx}\\cos((x^2+3)^5)=-\\sin((x^2+3)^5)\\cdot5(x^2+3)^4\\cdot2x.$$"
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d3e4f2d47afc6e088606bc50fc05542219cfe295fb56764ad9851cd9dccffb95.png",
+              "alt": "The increasing right portion of the graph y equals (2x minus 1) to the fourth power plus 1, with marked point (1, 2) and a tangent line rising to the right.",
+              "caption": "The slope of the quartic at x = 1 is 8. The short straight line has the same slope there."
+            }
+          ]
+        },
+        {
+          "id": "tables",
+          "title": "Start at the inside output when using a table",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $h(x)=f(g(x))$, suppose a table gives $g(2)=-1$, $g'(2)=3$, and $f'(-1)=4$. First find the output $g(2)=-1$. Then look up $f'$ at that output. So $h'(2)=f'(-1)\\cdot g'(2)=4\\cdot3=12$.\n\nA product such as $f(x)g(x)$ puts two functions side by side. A composition such as $f(g(x))$ puts the output of one into the other. A question can combine both, as in $x^2\\sin(3x)$, which starts with the product rule and uses the chain rule inside one factor."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "1w6t_LkyJFU"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-3.1-chain-rule",
+          "kind": "formula",
+          "prompt": "Write the chain rule and use it on $(1+2x)^4$.",
+          "answer": "If $g$ is differentiable at $x$ and $f$ at $g(x)$, $(f(g(x)))'=f'(g(x))g'(x)$. The outer derivative gives $4(1+2x)^3$ and the inner derivative gives $2$, so the slope is $8(1+2x)^3$."
+        },
+        {
+          "id": "calc-ab-card-3.1-outer-inner",
+          "kind": "concept",
+          "prompt": "How do you identify the outer and inner functions in $\\cos(x^3)$?",
+          "answer": "The last operation is cosine, so it is outer. Its input is $x^3$, so the derivative is $-\\sin(x^3)\\cdot3x^2$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-3.1-chain-at-one",
+          "prompt": "If $p(x)=(3x^2-2)^4$, find $p'(1)$.",
+          "answer": "The power gives $4(3x^2-2)^3$ and the inside gives $6x$, so $p'(1)=4(3\\cdot1^2-2)^3(6\\cdot1)=24$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of p′(1)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-3.1-nested-exponential",
+          "prompt": "Differentiate $y=e^{\\sin(2x)}$. Explain where each factor comes from.",
+          "answer": "$y'=e^{\\sin(2x)}\\cos(2x)\\cdot2$. The factors come from differentiating the exponential, the sine, and the input $2x$, in that order.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-3.1-chain-at-one": [
+      [
+        "24"
+      ]
+    ]
+  },
+  "version": "calc-ab-3.1-3a2402842221"
+}

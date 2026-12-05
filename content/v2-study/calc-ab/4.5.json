@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.5",
+  "title": "Solving Related Rates Problems",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Set up the situation and keep rates signed",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Start by marking the changing quantities on a sketch. Write the known rate, the requested rate, and the snapshot values with units. If a measurement is decreasing, give its rate a negative sign. Connect the quantities with a geometry equation or a model. After differentiating, use the original equation to find any missing snapshot value.\n\nIf the model has an extra variable or rate, look for a second relation. In a cone with fixed shape, similar triangles can express the water surface radius in terms of depth. For a cone with height $15$ cm and top radius $5$ cm, $r/h=5/15$, so $V=\\frac13\\pi r^2h=\\frac{\\pi}{27}h^3$. A given $dV/dt$ can then be related directly to $dh/dt$."
+            }
+          ]
+        },
+        {
+          "id": "two-changing-distances",
+          "title": "Find a rate from a right triangle",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A walker is directly east of a trail junction and a cyclist is directly north of it. Let $x$ and $y$ be their respective distances from the junction and $D$ the distance between them. At one instant, $x=6$ m and $y=8$ m. The walker is heading toward the junction at $1$ m/s while the cyclist is heading away at $2$ m/s.\n\nThe right triangle gives $D^2=x^2+y^2$ and $D=\\sqrt{6^2+8^2}=10$ m at this instant. Differentiating the relation gives $2DD'=2xx'+2yy'$. Substitute the signed rates $x'=-1$ and $y'=2$.\n\n$$D'=\\frac{6(-1)+8(2)}{10}=\\frac{-6+16}{10}=1\\ \\text{m/s}.$$\n\nTheir separation is increasing at $1$ meter per second. Their motions contribute in different directions to the distance rate, so the sign comes from the equation."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/53f2f2f7c981593e166a91ae2f96213b61e53fb7d769f537b6099723a573ce7f.png",
+              "alt": "A right triangle connects the junction at the origin, the walker at coordinates six, zero, and the cyclist at coordinates zero, eight.",
+              "caption": "At the measured instant, the east and north legs are $x=6$ m and $y=8$ m. The diagonal between the walker and cyclist is $D=10$ m."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "tpQM5-r5pgg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.5-solve-a-related-rate",
+          "kind": "formula",
+          "prompt": "For $x^2+y^2=L^2$ with fixed $L$, what equation links $dx/dt$ and $dy/dt$?",
+          "answer": "Differentiate to get $2x\\,dx/dt+2y\\,dy/dt=0$. At $x=3$, $y=4$ and $dx/dt=-2$, it follows that $dy/dt=3/2$."
+        },
+        {
+          "id": "calc-ab-card-4.5-keep-rate-signs",
+          "kind": "concept",
+          "prompt": "Why should a quantity described as falling appear with a negative rate in a related-rates calculation?",
+          "answer": "The sign records direction. Include the negative sign in the equation and interpret the calculated sign of the requested rate after solving."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.5-crossing-distance",
+          "prompt": "Two robots leave a junction along perpendicular tracks. At an instant they are $9$ m and $12$ m from the junction. The first moves away at $2$ m/s and the second moves toward the junction at $1$ m/s. Find the rate at which the distance between them is changing.",
+          "answer": "$D=\\sqrt{9^2+12^2}=15$ m and $D'=(9\\cdot2+12(-1))/15=6/15=2/5$ m/s. Their separation is increasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Distance rate in m/s"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.5-spherical-rate",
+          "prompt": "Air leaves a spherical balloon at $72\\pi$ cubic centimeters per second. When the radius is $3$ centimeters, how fast is the radius changing? Show the equation and explain the sign.",
+          "answer": "$V=\\frac43\\pi r^3$ gives $V'=4\\pi r^2r'$. With $V'=-72\\pi$ and $r=3$, $r'=(-72\\pi)/(36\\pi)=-2$ cm/s. The negative rate means the radius is shrinking.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Radius rate in cm/s"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.5-crossing-distance": [
+      [
+        "2/5"
+      ]
+    ],
+    "calc-ab-4.5-spherical-rate": [
+      [
+        "-2"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.5-3a2345cc1404"
+}

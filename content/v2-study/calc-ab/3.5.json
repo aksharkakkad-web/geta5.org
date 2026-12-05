@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "3.5",
+  "title": "Selecting Procedures for Calculating Derivatives",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "last-step",
+          "title": "Ask what operation builds the whole expression",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Read the expression as if you were building it from pieces. The **last operation** tells you which differentiation rule starts the problem. Then choose rules for the pieces."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Whole expression",
+                "First move"
+              ],
+              "rows": [
+                [
+                  "$x^2+\\sin(4x)$",
+                  "Use the sum rule, then the chain rule on the sine"
+                ],
+                [
+                  "$x^2\\sin(4x)$",
+                  "Use the product rule, then the chain rule on the sine"
+                ],
+                [
+                  "$\\frac{x^2}{1+\\sin(4x)}$",
+                  "Use the quotient rule, then differentiate its pieces"
+                ],
+                [
+                  "$\\sin^2(4x)$",
+                  "Rewrite as $(\\sin(4x))^2$ and use the chain rule on all layers"
+                ],
+                [
+                  "$x^2+xy+y^2=8$",
+                  "Differentiate both sides with respect to $x$"
+                ],
+                [
+                  "$f^{-1}(x)$ for a known one-to-one $f$",
+                  "Use the inverse-slope rule when the matching slope is nonzero"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Work through the pieces one at a time",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "To find $h'(0)$ for $h(x)=\\frac{\\sqrt{1+x^2}}{x+2}$, start with the **quotient rule**. Set $u=\\sqrt{1+x^2}$ and $v=x+2$, so $h'=\\frac{u'v-uv'}{v^2}$. Find $u'$ with the chain rule:\n\n$$u'=\\frac{1}{2\\sqrt{1+x^2}}\\cdot2x=\\frac{x}{\\sqrt{1+x^2}},\\qquad v'=1.$$\n\nEvaluate each piece at $x=0$: $u(0)=1$, $u'(0)=0$, $v(0)=2$, and $v'(0)=1$. Now $h'(0)=\\frac{0\\cdot2-1\\cdot1}{2^2}=-\\frac14$. When a question asks about one input, this can be quicker than simplifying the full derivative."
+            }
+          ]
+        },
+        {
+          "id": "rewrite",
+          "title": "Simplify when it saves work",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $x\\ne3$, $\\frac{x^2-9}{x-3}=x+3$, so the derivative is $1$ on that domain. The original still has a hole at $x=3$, where its derivative is undefined.\n\nA rewritten form can reveal a simpler rule. For instance, $\\frac{4}{x^3}=4x^{-3}$ for $x\\ne0$, so the power rule gives $-12x^{-4}$ immediately. A fraction with a varying sum in the denominator may stay easier to read as a quotient. Compare the forms before choosing."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "uLEl-CMLC-M"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-3.5-choose-by-last-operation",
+          "kind": "concept",
+          "prompt": "Which rule do you apply first to $(x^2+1)e^{x^3}$, and where does the chain rule enter?",
+          "answer": "Use the product rule across the factors. Use the chain rule inside the term that differentiates $e^{x^3}$."
+        },
+        {
+          "id": "calc-ab-card-3.5-rewrite-before-choosing",
+          "kind": "concept",
+          "prompt": "Which approach is simpler for $(x^3+2x)/x$ where $x\\ne0$?",
+          "answer": "Simplify it to $x^2+2$ on its original domain and use the power rule. The derivative is $2x$ at allowed inputs."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-3.5-product-and-chain",
+          "prompt": "For $p(x)=(1+x^2)e^{-x}$, identify the first rule you need and find $p'(1)$.",
+          "answer": "Begin with the product rule. The chain rule gives $(e^{-x})'=-e^{-x}$, so $p'(1)=(2\\cdot1)e^{-1}-(1+1^2)e^{-1}=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of p′(1)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-3.5-cancel-with-domain",
+          "prompt": "Choose an efficient method to differentiate $q(x)=\\frac{(x+1)^2-4}{x-1}$. Where does your derivative formula apply?",
+          "answer": "Factor the numerator as $(x-1)(x+3)$. On the original domain $x\\ne1$, $q(x)=x+3$ and $q'(x)=1$. At $x=1$ the original function is undefined.",
+          "response": "expression"
+        }
+      ]
+    },
+    "mcq": {
+      "questions": [
+        {
+          "id": "fm-ab-3.5-packet-001",
+          "question": "If $f(x)=x^2\\ln x$, then $f'(x)=$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$2$",
+              "is_correct": false,
+              "explanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+            },
+            {
+              "id": "B",
+              "text": "$x+2\\ln x$",
+              "is_correct": false,
+              "explanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+            },
+            {
+              "id": "C",
+              "text": "$2x\\ln x$",
+              "is_correct": false,
+              "explanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+            },
+            {
+              "id": "D",
+              "text": "$1+2x\\ln x$",
+              "is_correct": false,
+              "explanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+            },
+            {
+              "id": "E",
+              "text": "$x+2x\\ln x$",
+              "is_correct": true,
+              "explanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+            }
+          ],
+          "reviewedExplanation": "The product rule gives $2x\\ln x+x^2(1/x)=2x\\ln x+x$ on $x>0$."
+        },
+        {
+          "id": "fm-ab-3.5-packet-004",
+          "question": "What is the slope of the line tangent to the curve $y=\\arctan(2x)$ at the point when $x=\\frac12$?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac14$",
+              "is_correct": false,
+              "explanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac12$",
+              "is_correct": false,
+              "explanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+            },
+            {
+              "id": "C",
+              "text": "$1$",
+              "is_correct": true,
+              "explanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+            },
+            {
+              "id": "D",
+              "text": "$2$",
+              "is_correct": false,
+              "explanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+            },
+            {
+              "id": "E",
+              "text": "$4$",
+              "is_correct": false,
+              "explanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+            }
+          ],
+          "reviewedExplanation": "The derivative is $2/(1+(2x)^2)$. Substituting $x=1/2$ gives $1$."
+        },
+        {
+          "id": "fm-ab-3.5-packet-010",
+          "question": "$\\frac{d}{dx}(\\sin^{-1}x+2\\sqrt{x})=$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$-\\frac1{\\sin^2 x}+\\frac1{\\sqrt{x}}$",
+              "is_correct": false,
+              "explanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac1{\\sqrt{1-x^2}}+4\\sqrt[3]{x}$",
+              "is_correct": false,
+              "explanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac1{\\sqrt{1-x^2}}+\\frac1{\\sqrt{x}}$",
+              "is_correct": true,
+              "explanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac1{\\sqrt{x^2-1}}+4\\sqrt[3]{x}$",
+              "is_correct": false,
+              "explanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac1{\\sqrt{x^2-1}}+\\frac1{\\sqrt{x}}$",
+              "is_correct": false,
+              "explanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+            }
+          ],
+          "reviewedExplanation": "Differentiate the two terms separately: arcsine gives $1/\\sqrt{1-x^2}$ and $2\\sqrt{x}$ gives $1/\\sqrt{x}$."
+        },
+        {
+          "id": "fm-ab-3.5-ca1-002",
+          "question": "If $f(x)=\\sin^3(x)$, then $f'\\left(\\frac{\\pi}{3}\\right)$ is",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac18$",
+              "is_correct": false,
+              "explanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac32$",
+              "is_correct": false,
+              "explanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac94$",
+              "is_correct": false,
+              "explanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{3\\sqrt3}{8}$",
+              "is_correct": false,
+              "explanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac98$",
+              "is_correct": true,
+              "explanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+            }
+          ],
+          "reviewedExplanation": "The chain rule gives $3\\sin^2(x)\\cos(x)$. Substituting $\\sin(\\pi/3)=\\sqrt3/2$ and $\\cos(\\pi/3)=1/2$ gives $9/8$."
+        },
+        {
+          "id": "fm-ab-3.5-ca1-004",
+          "question": "If $f(x)=\\frac{\\sin\\sqrt{x}}{\\sqrt{x}}$, then $f'(x)$ is",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{\\cos\\sqrt{x}}{2x}-\\frac{\\sin\\sqrt{x}}{2\\sqrt{x^3}}$",
+              "is_correct": true,
+              "explanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{\\cos\\sqrt{x}-\\sin\\sqrt{x}}{2x}$",
+              "is_correct": false,
+              "explanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{\\sqrt{x}\\cos\\sqrt{x}-\\frac{\\sin\\sqrt{x}}{2\\sqrt{x}}}{x}$",
+              "is_correct": false,
+              "explanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+            },
+            {
+              "id": "D",
+              "text": "$\\cos\\sqrt{x}$",
+              "is_correct": false,
+              "explanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{\\frac{\\cos\\sqrt{x}}2+\\frac{\\sin\\sqrt{x}}{2\\sqrt{x}}}{x}$",
+              "is_correct": false,
+              "explanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+            }
+          ],
+          "reviewedExplanation": "Differentiate $\\sin(\\sqrt{x})x^{-1/2}$ with the product and chain rules. The terms are $\\cos(\\sqrt{x})/(2x)$ and $-\\sin(\\sqrt{x})/(2x^{3/2})$."
+        },
+        {
+          "id": "fm-ab-3.5-ca1-005",
+          "question": "If $f(x)=\\sin^{-1}x$, then $f'\\left(-\\frac{\\sqrt3}2\\right)=$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{2\\pi}{3}$",
+              "is_correct": false,
+              "explanation": "The derivative of arcsine is $1/\\sqrt{1-x^2}$. At $x=-\\sqrt3/2$ its denominator is $\\sqrt{1-3/4}=1/2$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{5\\pi}6$",
+              "is_correct": false,
+              "explanation": "The derivative of arcsine is $1/\\sqrt{1-x^2}$. At $x=-\\sqrt3/2$ its denominator is $\\sqrt{1-3/4}=1/2$."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac47$",
+              "is_correct": false,
+              "explanation": "The derivative of arcsine is $1/\\sqrt{1-x^2}$. At $x=-\\sqrt3/2$ its denominator is $\\sqrt{1-3/4}=1/2$."
+            },
+            {
+              "id": "D",
+              "text": "$2$",
+              "is_correct": true,
+              "explanation": "The derivative of arcsine is $1/\\sqrt{1-x^2}$. At $x=-\\sqrt3/2$ its denominator is $\\sqrt{1-3/4}=1/2$."
+            }
+          ],
+          "reviewedExplanation": "The derivative of arcsine is $1/\\sqrt{1-x^2}$. At $x=-\\sqrt3/2$ its denominator is $\\sqrt{1-3/4}=1/2$."
+        },
+        {
+          "id": "fm-ab-3.5-ca2-001",
+          "question": "If $x^2-2xy+3y^2=8$, then $\\frac{dy}{dx}=$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{8+2y-2x}{6y-2x}$",
+              "is_correct": false,
+              "explanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{3y-x}{y-x}$",
+              "is_correct": false,
+              "explanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{2x-2y}{6y-2x}$",
+              "is_correct": false,
+              "explanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac13$",
+              "is_correct": false,
+              "explanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{y-x}{3y-x}$",
+              "is_correct": true,
+              "explanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+            }
+          ],
+          "reviewedExplanation": "Implicit differentiation gives $(6y-2x)y'=2y-2x$. Divide and cancel the common factor of two."
+        },
+        {
+          "id": "fm-ab-3.5-ca2-003",
+          "question": "If $f(x)=\\arcsin x$, then $\\lim_{x\\to\\frac12}\\frac{f(x)-f\\left(\\frac12\\right)}{x-\\frac12}$ is",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$0$",
+              "is_correct": false,
+              "explanation": "This limit is $f'(1/2)$. The inverse sine derivative gives $1/\\sqrt{1-1/4}=2/\\sqrt3$."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{\\pi}{6}$",
+              "is_correct": false,
+              "explanation": "This limit is $f'(1/2)$. The inverse sine derivative gives $1/\\sqrt{1-1/4}=2/\\sqrt3$."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac2{\\sqrt3}$",
+              "is_correct": true,
+              "explanation": "This limit is $f'(1/2)$. The inverse sine derivative gives $1/\\sqrt{1-1/4}=2/\\sqrt3$."
+            },
+            {
+              "id": "D",
+              "text": "nonexistent",
+              "is_correct": false,
+              "explanation": "This limit is $f'(1/2)$. The inverse sine derivative gives $1/\\sqrt{1-1/4}=2/\\sqrt3$."
+            }
+          ],
+          "reviewedExplanation": "This limit is $f'(1/2)$. The inverse sine derivative gives $1/\\sqrt{1-1/4}=2/\\sqrt3$."
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-3.5-product-and-chain": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "version": "calc-ab-3.5-3627501fe000"
+}

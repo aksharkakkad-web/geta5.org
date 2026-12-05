@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.8",
+  "title": "Determining Limits Using the Squeeze Theorem",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Trap the output between two known limits",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **squeeze theorem** works when a function stays between a lower and upper bound near the target. If both bounds approach the same number $L$, the middle function also approaches $L$. The inequalities need to hold near the target, and values right at the target do not affect the result.\n\nWhen sine or cosine appears inside an oscillating expression, start with its range $[-1,1]$. Multiply by the shrinking factor carefully. Using a nonnegative factor keeps the direction of both inequalities."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A shrinking envelope controls oscillation",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $x\\ne0$, $-1\\le\\sin(1/x)\\le1$. Because $x^2\\ge0$, multiplying gives $-x^2\\le x^2\\sin(1/x)\\le x^2$. At $x=0$ both bounds approach zero. The squeeze theorem gives $\\lim_{x\\to0}x^2\\sin(1/x)=0$.\n\nThe middle graph keeps oscillating close to zero. It has less vertical space to move because the bounds shrink. Another useful squeeze result is $\\lim_{u\\to0}\\sin(u)/u=1$ when $u$ is measured in radians. For $\\sin(3x)/x$, write it as $3\\sin(3x)/(3x)$ and use the result with $u=3x$ to get $3$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/98c13b8eff0d086bbe8132e989f7d16d89031801b32b49c2e09f3378e2099272.png",
+              "alt": "Two parabolas approach zero from opposite vertical directions. Oscillating branches stay between them on both sides of x equals zero.",
+              "caption": "The oscillating curve stays between $-x^2$ and $x^2$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "6IwCydD8IMQ"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.8-squeeze-condition",
+          "kind": "formula",
+          "prompt": "What conditions let you squeeze a function to a limit $L$?",
+          "answer": "If $g(x)\\le f(x)\\le h(x)$ near $a$ and both bounding functions tend to $L$, then $f(x)\\to L$. For instance, bounds $-x^2$ and $x^2$ both tend to $0$ at $x=0$."
+        },
+        {
+          "id": "calc-ab-card-1.8-oscillation-with-shrinking-amplitude",
+          "kind": "concept",
+          "prompt": "Why does $x\\cos(1/x)$ approach $0$ as $x\\to0$ even though the cosine keeps oscillating?",
+          "answer": "Its magnitude is at most $\\lvert x\\rvert$ because cosine stays between $-1$ and $1$. That bound shrinks to zero, forcing the product to zero."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.8-guide-01",
+          "prompt": "Use the squeeze theorem to find $\\lim_{x\\to0}\\bigl(3+x^2\\cos(2/x)\\bigr)$.",
+          "answer": "The expression lies between $3-x^2$ and $3+x^2$. Both bounds approach $3$, so the limit is $3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.8-guide-02",
+          "prompt": "Why does bounding $\\sin(1/x)$ between $-1$ and $1$ fail to show that it has a limit at zero?",
+          "answer": "The proposed bounds approach different numbers, $-1$ and $1$. In fact the sine reaches each of those values arbitrarily close to zero, so the limit does not exist.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.8-guide-01": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.8-3f9cf759a2bc"
+}

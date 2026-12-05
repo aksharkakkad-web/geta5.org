@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.12",
+  "title": "Washer Method: Revolving Around Other Axes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Identify near and far edges from the actual axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For an offset axis, draw the line of rotation and one perpendicular strip. Use the distance to the farther endpoint for $R$, the distance to the nearer endpoint for $r$, and $\\pi(R^2-r^2)$ for the cross-sectional area. For a horizontal axis $y=k$, distances have the form $\\lvert y_{\\text{edge}}-k\\rvert$ and the slice thickness is $dx$. For a vertical axis $x=h$, distances have the form $\\lvert x_{\\text{edge}}-h\\rvert$ and the slice thickness is $dy$.\n\nWhen an axis lies **above a region**, its bottom is farther away. When the axis lies **to the right**, its left edge is farther away. Recheck the ordering and whether the strip reaches the axis if the region changes shape."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A shifted axis above the region",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=x$ and $y=x+1$ for $0\\le x\\le2$ about $y=5$. At $x=1$, the endpoints are $y=1$ and $y=2$. Their distances to the axis are $4$ and $3$, respectively, so the lower curve gives the outer radius.\n\nFor general $x$, $R=5-x$ and $r=5-(x+1)=4-x$. Thus $V=\\pi\\int_0^2[(5-x)^2-(4-x)^2]\\,dx=\\pi\\int_0^2(9-2x)\\,dx=\\pi(18-4)=14\\pi$.\n\nIf the same region rotates about $y=-1$, the upper edge is now farther. The radii become $R=x+2$ and $r=x+1$, and $V=\\pi\\int_0^2(2x+3)\\,dx=10\\pi$. The region stayed the same, but the distances to the axis changed."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4bb81013aa0e6d605671e1235dff3c12a4b355919f7390c3052c28024ece7140.png",
+              "alt": "Two parallel rising lines enclose a slanted band between x zero and two. The horizontal rotation axis is at height five. A vertical measurement at x one spans from the lower line at one to the axis at five, with the upper edge at height two.",
+              "caption": "At $x=1$, the top edge is 3 units from $y=5$ and the bottom edge is 4 units from it."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "-syuzvTJV4o"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.12-offset-washer-radii",
+          "kind": "formula",
+          "prompt": "A vertical strip runs from $y=1$ to $y=3$ and rotates around $y=6$. What radii and cross-sectional area result?",
+          "answer": "The lower edge is farther: $R=6-1=5$ and $r=6-3=3$. The washer area is $\\pi(25-9)=16\\pi$."
+        },
+        {
+          "id": "calc-ab-card-8.12-outer-radius-is-distance",
+          "kind": "concept",
+          "prompt": "How can shifting the axis above a region make the lower curve determine the outer radius?",
+          "answer": "The outer radius is the greater distance to the axis. Above the region, its lower boundary is farther away than its upper boundary."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-12-axis-above",
+          "prompt": "Rotate the region between $y=1$ and $y=x+2$ for $0\\le x\\le1$ about $y=5$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The axis lies above both boundaries. The outer radius is $5-1=4$ and the inner radius is $5-(x+2)=3-x$. Thus $V=\\pi\\int_0^1(7+6x-x^2)\\,dx=29\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-12-axis-left",
+          "prompt": "Rotate the region between $x=y$ and $x=y+2$ for $0\\le y\\le2$ about $x=-2$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "Use horizontal strips. The farther edge is $x=y+2$, giving $R=y+4$. The nearer edge is $x=y$, giving $r=y+2$. Then $V=\\pi\\int_0^2(4y+12)\\,dy=32\\pi$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-12-axis-above": [
+      [
+        "29/3"
+      ]
+    ],
+    "calc-ab-8-12-axis-left": [
+      [
+        "32"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.12-7dcec89a575f"
+}

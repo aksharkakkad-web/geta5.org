@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.11",
+  "title": "Solving Optimization Problems",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "solve",
+          "title": "Find candidates and justify the best feasible choice",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Once you have a one-variable objective, differentiate it. Find feasible interior inputs where the derivative is zero or undefined. For a continuous objective on a closed feasible interval, compare their objective values with both endpoints. On an open or unbounded interval, you can often show that the objective decreases up to a candidate and increases after it, or the reverse. Consider the limits at any excluded endpoints if you are using a comparison approach.\n\nFinish with a sentence that answers the question in context. Give the input and the best objective value when both are useful. A length and an area have different units."
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Optimize the garden area",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "From Topic 5.10, $A(x)=28x-2x^2$, so $A'(x)=28-4x$. Solve $28-4x=0$ to get $x=7$. This is the only critical input between $0$ and $14$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Candidate $x$ in meters",
+                "Area in square meters"
+              ],
+              "rows": [
+                [
+                  "$0$",
+                  "$0$"
+                ],
+                [
+                  "$7$",
+                  "$28(7)-2(7)^2=196-98=98$"
+                ],
+                [
+                  "$14$",
+                  "$0$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The best garden is $7$ meters deep and $28-2(7)=14$ meters long along the wall. Its area is $98$ square meters. The endpoint comparison justifies the maximum, and both dimensions are positive."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/bc6f5a041e35d9eb938e7abb9a504d5c4e31267b25b05317d99db53877012e57.png",
+              "alt": "A concave-down parabola passes through the two marked zero-area endpoints and reaches the marked maximum at x equals seven.",
+              "caption": "The area peaks at the feasible interior candidate x = 7."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "pHSNPkbpcfk"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.11-optimize-and-verify",
+          "kind": "formula",
+          "prompt": "For $A(w)=w(14-w)$ on $[0,14]$, how do you establish the absolute maximum area?",
+          "answer": "Solve $A'(w)=14-2w=0$ to get $w=7$. Compare $A(0)=0$, $A(7)=49$ and $A(14)=0$. The maximum area is $49$ square units."
+        },
+        {
+          "id": "calc-ab-card-5.11-feasible-critical-point",
+          "kind": "concept",
+          "prompt": "Why might a critical number from your optimization equation be irrelevant to the answer?",
+          "answer": "The model has a feasible domain. A critical number outside it describes an impossible input for the original problem. Check allowed endpoints or limiting behavior too."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-11-square-area",
+          "prompt": "A rectangular dog run has $40$ m of fencing for all four sides. What is the largest possible area in square meters?",
+          "answer": "With width $x$, the length is $20-x$. Then $A=20x-x^2$ and $A'=20-2x=0$ gives $x=10$. At $x=0,20$ the area is zero. The dimensions are $10$ by $10$ m and the maximum area is $100$ square meters.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Maximum area in square meters"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-11-minimum-cost",
+          "prompt": "A model gives total effort $E(x)=x+9/x$ for a positive speed setting $x$. Find the setting that minimizes effort and justify that it is a global minimum.",
+          "answer": "For $x>0$, $E'(x)=1-9/x^2$. The only feasible zero is $x=3$. For $0<x<3$, the derivative is negative. For $x>3$, it is positive. Thus $x=3$ has the lowest effort over the full domain, with $E(3)=6$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-11-square-area": [
+      [
+        "100"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.11-5a8edd15a4e1"
+}

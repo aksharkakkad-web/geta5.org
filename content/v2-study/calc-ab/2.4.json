@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.4",
+  "title": "Connecting Differentiability and Continuity",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "connection",
+          "title": "Continuity is the first check",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $f$ is **differentiable** at an interior input $a$, it is continuous there. To see why, write\n$$\nf(a+h)-f(a)=h\\frac{f(a+h)-f(a)}h.\n$$\nAs $h\\to0$, the quotient tends to the finite number $f'(a)$, so the product tends to $0$. The output therefore tends to $f(a)$.\n\nA discontinuity rules out differentiability. For a continuous function, compare the left-hand and right-hand limits of the difference quotient. A finite match gives the slope. Unequal slopes or infinite slope behavior leave no finite derivative."
+            }
+          ]
+        },
+        {
+          "id": "diagnose",
+          "title": "Inspect the behavior on both sides",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "What to check",
+                "Result at the feature"
+              ],
+              "rows": [
+                [
+                  "Jump or hole",
+                  "Whether nearby outputs tend to the function value",
+                  "A discontinuity makes the derivative undefined."
+                ],
+                [
+                  "Corner",
+                  "Whether the one-sided slopes match",
+                  "Finite, unequal slopes make the derivative undefined."
+                ],
+                [
+                  "Cusp or vertical tangent",
+                  "Whether the secant slopes approach a finite number",
+                  "Infinite slope behavior makes the derivative undefined."
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Let $g(x)=\\lvert x-1\\rvert+2$. It is continuous at $x=1$ with $g(1)=2$. Its slope to the left is $-1$ and to the right is $1$. The slopes disagree, so $g'(1)$ is undefined. For a vertical tangent example, the difference quotient for $x^{1/3}$ at $0$ is $1/h^{2/3}$, which grows without bound from both sides."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/1189539f8e328c90ce026847c2a54ee7334c225ccc8b089c937ca69d842625a8.png",
+              "alt": "A V-shaped graph is unbroken at its lowest point, one comma two. The segment to the left falls with slope negative one. The segment to the right rises with slope one.",
+              "caption": "The graph of $g(x)=\\lvert x-1\\rvert+2$ has a corner at $(1,2)$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "W3xgy5OrwtA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.4-derivative-implies-continuity",
+          "kind": "concept",
+          "prompt": "If $f$ is differentiable at $x=c$, what must be true of $f$ at that point?",
+          "answer": "It must be continuous at $c$. A finite difference-quotient limit forces $f(c+h)-f(c)$ to approach zero as $h\\to0$."
+        },
+        {
+          "id": "calc-ab-card-2.4-continuous-corner",
+          "kind": "concept",
+          "prompt": "Why is $f(x)=\\lvert x\\rvert$ continuous at zero but not differentiable there?",
+          "answer": "The function approaches its value $0$ from both sides. Its left slope is $-1$ and right slope is $1$, so the derivative limit does not exist."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-24-join",
+          "prompt": "Let $g(x)=kx+1$ for $x<1$ and $g(x)=x^2+2$ for $x\\ge1$. Find the value of $k$ that makes $g$ differentiable at $x=1$.",
+          "answer": "Continuity requires $k+1=g(1)=3$, so $k=2$. With that value, both one-sided slopes equal $2$: the line's slope is $2$ and the quadratic's slope at $1$ is $2(1)=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-24-mismatch",
+          "prompt": "At $x=0$, can a continuous piecewise-linear graph have a left-hand slope of $4$ and a right-hand slope of $7$? Is it differentiable there?",
+          "answer": "Yes, the two line pieces can meet at the same point and make the graph continuous. The slopes approach different numbers, so the derivative does not exist.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-24-join": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.4-58df8a60823f"
+}

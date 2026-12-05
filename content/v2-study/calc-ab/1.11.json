@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.11",
+  "title": "Defining Continuity at a Point",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Check all three conditions at the point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "At an interior input $a$, continuity means the values near $a$ tend to the actual value at $a$. Check these three conditions in order.\n\n1. $f(a)$ is defined.\n2. $\\lim_{x\\to a}f(x)$ exists as a finite number.\n3. $\\lim_{x\\to a}f(x)=f(a)$.\n\nA filled dot checks only the first condition. Matching branches check the second. All three must hold."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Check a piecewise join",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $f(x)=2x+1$ for $x<2$ and $f(x)=x^2+1$ for $x\\ge2$. The second rule gives $f(2)=2^2+1=5$. The left limit uses the first rule and is $2(2)+1=5$. The right limit uses the second and is $2^2+1=5$. Both sides approach the defined value $5$, so $f$ is continuous at $2$.\n\nIf the value at $2$ alone were changed to $6$, both side limits would stay $5$. The third condition would fail."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ufcSuOwXirg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.11-continuity-check",
+          "kind": "formula",
+          "prompt": "What three checks establish continuity at an interior point $x=a$?",
+          "answer": "$f(a)$ is defined, $\\lim_{x\\to a}f(x)$ exists, and the limit equals $f(a)$. A hole filled at a different height fails the third check."
+        },
+        {
+          "id": "calc-ab-card-1.11-continuous-looking-branch",
+          "kind": "concept",
+          "prompt": "Why can two continuous formulas form a discontinuous piecewise function at their joining point?",
+          "answer": "Each formula can be continuous on its own branch while the left limit, right limit, and assigned value disagree at the join."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.11-guide-01",
+          "prompt": "Let $f(x)=3x-1$ for $x\\ne2$ and $f(2)=k$. What value of $k$ makes $f$ continuous at $2$?",
+          "answer": "The nearby values approach $3(2)-1=5$. Continuity requires $f(2)=5$, so $k=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.11-guide-02",
+          "prompt": "Let $g(x)=x+4$ for $x<1$ and $g(x)=3x+1$ for $x\\ge1$. Check continuity at $1$.",
+          "answer": "$g(1)=4$ is defined. The right limit is $4$, but the left limit is $1+4=5$. The two-sided limit does not exist, so $g$ is discontinuous at $1$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.11-guide-01": [
+      [
+        "5"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.11-af24f528b02a"
+}

@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.4",
+  "title": "Using the First Derivative Test to Determine Relative Local Extrema",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "overview",
+          "title": "What makes a point a local high or low?",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **local maximum** occurs at an input where the function's value is at least as large as the other values nearby. A **local minimum** occurs where the function's value is at least as small as the nearby values. AP also calls these relative extrema. A hill can be a local high even if another hill farther away is taller.\n\nThe First Derivative Test locates and classifies these highs and lows. The sign of $f'$ tells you how $f$ moves on each side of a possible turning point. If $f$ rises toward the point and falls after it, you have a local maximum. A local minimum reverses that motion."
+            }
+          ]
+        },
+        {
+          "id": "critical-numbers",
+          "title": "Where to look for a turning point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **critical number** is an input $c$ in the domain of $f$ where $f'(c)=0$ or $f'(c)$ is undefined. This lesson uses critical numbers in the interior of the interval so you can compare behavior on both sides.\n\n- Smooth points: At an interior local extremum where $f$ is differentiable, the tangent must be horizontal, so $f'(c)=0$.\n- Corners or cusps: The function can be continuous at a turning point even when the derivative is undefined there. For example, $h(x)=\\lvert x+4\\rvert$ decreases on the left of $-4$ and increases on the right, so it has a local minimum at $x=-4$.\n- Gaps: A break in the domain can split a sign chart. At $x=2$, the function $p(x)=1/(x-2)$ has no value, so it cannot have an extremum there.\n\nTo find candidates from a formula for $f$, start with its domain and calculate $f'$. From a graph of $f'$, look for intercepts and places where the derivative is undefined while $f$ is defined."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/88f881693aa3e940540b8d2742b6ab5c3a4a052ad2c2884fb1ab601f5999a2fb.png",
+              "alt": "An upward-opening parabola bottoms out at a filled point at zero and flattens there."
+            },
+            {
+              "src": "/study-media/0698d75d68b75f3f2a27c793d2f3cd997f570d300b2a3dd3d57e43828e0dbe8f.png",
+              "alt": "Two straight lines meet at a filled point at zero, making a V with different slopes on each side."
+            },
+            {
+              "src": "/study-media/ce22911e3a60f0c9f0647ab12c2c835f86096996ed94d49eabb39173f933f53d.png",
+              "alt": "Two curved branches meet at a filled point at zero, with slopes that approach negative infinity on the left and positive infinity on the right."
+            },
+            {
+              "src": "/study-media/1815849d032fb3de10405d6609f9941a5f8ca9029d017581d3f2114d5b1a9b16.png",
+              "alt": "An upward-opening parabola has an open circle at zero. No function value is defined at that input."
+            }
+          ]
+        },
+        {
+          "id": "sign-test",
+          "title": "Read the sign of the derivative on both sides",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For a point $c$ where $f$ is continuous and differentiable immediately to either side, read the signs from left to right. On an interval, $f'>0$ means $f$ increases and $f'<0$ means $f$ decreases."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$f'$ to the left",
+                "$f'$ to the right",
+                "What $f$ does",
+                "Conclusion at $c$"
+              ],
+              "rows": [
+                [
+                  "Positive",
+                  "Negative",
+                  "Rises, then falls",
+                  "Local maximum"
+                ],
+                [
+                  "Negative",
+                  "Positive",
+                  "Falls, then rises",
+                  "Local minimum"
+                ],
+                [
+                  "Positive",
+                  "Positive",
+                  "Keeps rising",
+                  "Neither"
+                ],
+                [
+                  "Negative",
+                  "Negative",
+                  "Keeps falling",
+                  "Neither"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "### Build the sign chart yourself\n\nSay $f'(x)=(x+1)(x-2)$ and $f$ is defined and continuous everywhere. You have a formula, so start with a blank number line.\n\n1. **Mark the breakpoints.** The derivative is zero at $-1$ and $2$. It is defined everywhere, so those are the only marks.\n2. **Test each interval.** Choose any convenient number to the left of $-1$, between $-1$ and $2$, and to the right of $2$. Replace every $x$ in $f'(x)$ with your test number. For the first interval, use $x=-2$: $f'(-2)=((-2)+1)((-2)-2)=(-1)(-4)=4$. Since $4$ is positive, write $+$ over that interval.\n3. **Read the changes.** Write $+$ or $-$ over each interval. At $x=-1$ the signs go $+$ to $-$, so $f$ has a local maximum there. At $x=2$ they go $-$ to $+$, so $f$ has a local minimum."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Interval",
+                "Test input",
+                "What you get from $f'$",
+                "Sign"
+              ],
+              "rows": [
+                [
+                  "$(-\\infty,-1)$",
+                  "$-2$",
+                  "$f'(-2)=((-2)+1)((-2)-2)=4$",
+                  "$+$"
+                ],
+                [
+                  "$(-1,2)$",
+                  "$0$",
+                  "$f'(0)=(0+1)(0-2)=-2$",
+                  "$-$"
+                ],
+                [
+                  "$(2,\\infty)$",
+                  "$3$",
+                  "$f'(3)=(3+1)(3-2)=4$",
+                  "$+$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "In another problem, also split the number line wherever $f'$ is undefined or $f$ has a break in its domain. Check that $f$ actually has a value at a candidate before calling it a high or low point."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/04d177b841bdf04234db7c03870cb1ac064f09bef6b7386c2247f216f181658e.png",
+              "alt": "The derivative is positive before negative one, negative between negative one and two, and positive after two."
+            }
+          ]
+        },
+        {
+          "id": "given-derivative",
+          "title": "If you already have a graph or table",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "- **Graph of $f'$:** Above the horizontal axis means $+$. Below it means $-$. Copy those signs onto your number line.\n- **Table of signs on intervals:** Copy the signs the table gives you. A few sampled values only tell you the sign at those inputs.\n\nIf a calculator is allowed, it can help find a hard-to-solve zero. Use the zero to split your chart, then check the sign on each side."
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked example: a crossing and a touch",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose $f$ is differentiable everywhere and $f'(x)=(x+2)(x-1)^2(x-3)$. The zeros at $-2$, $1$, and $3$ divide the number line into four intervals. Inside each interval $(x-1)^2$ is positive, so the sign comes from the two remaining factors."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Interval",
+                "Example input",
+                "Sign of $f'$",
+                "Motion of $f$"
+              ],
+              "rows": [
+                [
+                  "$(-\\infty,-2)$",
+                  "$-3$",
+                  "Positive",
+                  "Rising"
+                ],
+                [
+                  "$(-2,1)$",
+                  "$0$",
+                  "Negative",
+                  "Falling"
+                ],
+                [
+                  "$(1,3)$",
+                  "$2$",
+                  "Negative",
+                  "Falling"
+                ],
+                [
+                  "$(3,\\infty)$",
+                  "$4$",
+                  "Positive",
+                  "Rising"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "1. At $x=-2$, $f'$ changes from positive to negative, so $f$ has a local maximum.\n2. At $x=1$, $f'$ is negative on both sides. The squared factor reaches zero without changing sign. $f$ keeps decreasing through a horizontal tangent.\n3. At $x=3$, $f'$ changes from negative to positive, so $f$ has a local minimum.\n\nTry it in your notebook. Sketch one possible graph of $f$ with those three features. Give it a crest at $-2$, a brief flattening while descending at $1$, and a valley at $3$. Its vertical placement is free because the derivative gives slopes and the problem supplies no value of $f$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/b9b1fdb3b88731d11479f0d7902175afaefb993c95a8f222ed862f38884fce2a.png",
+              "alt": "The derivative crosses from positive to negative at negative two, touches zero at one, and crosses from negative to positive at three.",
+              "caption": "The graph shows the derivative. It crosses zero at −2 and 3 and touches zero from below at 1."
+            }
+          ]
+        },
+        {
+          "id": "justify",
+          "title": "Write the classification and the reason",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For a justification, state the location, classification, and sign change in a complete sentence. For example, “$f$ has a local minimum at $x=3$ because $f'(x)$ changes from negative to positive there.” If the question asks for the minimum value, evaluate $f(3)$ when you have enough information to do so. The location is an $x$-coordinate and the value is a $y$-coordinate.\n\nA horizontal tangent supplies a candidate. To finish the test, compare signs. For $f(x)=x^3$, $f'(0)=0$ and $f'$ is positive on both sides, so $f$ rises through $0$. Keep this example in mind when a graph of $f'$ touches the axis."
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "title": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "- [College Board CED, Topic 5.4 and FUN-4.A.2](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=102)\n- [FlippedMath Version 1, Topic 5.4](https://calculus.flippedmath.com/54-using-the-first-derivative-test-to-determine-relative-local-extrema.html)\n- [OpenStax Calculus Volume 1, §4.5 Derivatives and the Shape of a Graph](https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph)"
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "REWoDT08SR4"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.4-local-maximum-sign-change",
+          "kind": "concept",
+          "prompt": "For a function continuous at $c$, what sign change in $f'$ identifies a local maximum, and why?",
+          "answer": "Positive to negative. The function rises toward $c$ from the left and falls away on the right."
+        },
+        {
+          "id": "calc-ab-card-5.4-stationary-point-versus-turn",
+          "kind": "concept",
+          "prompt": "A function has $f'(x)=-3(x-1)^2$. Is there a local maximum or minimum at $x=1$?",
+          "answer": "Plug a test input into $f'$ on each side: $f'(0)=-3$ and $f'(2)=-3$. There are no other zeros or breaks in $f'$, so the sign chart is negative on both sides of $1$. The function keeps decreasing through its horizontal tangent, so there is no local extremum there."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-4-three-candidates",
+          "prompt": "Suppose $f$ is differentiable and $f'(x)=(x+4)(x-2)^2(x-5)$. Classify the critical numbers $-4$, $2$, and $5$.",
+          "answer": "The squared factor is positive away from $2$. The signs are $+,-,-,+$ from left to right, so $-4$ is a local maximum, $2$ is neither, and $5$ is a local minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-4-corner-test",
+          "prompt": "For $q(x)=2\\lvert x-4\\rvert+x$, find the input where a local minimum occurs and explain the sign change.",
+          "answer": "For $x<4$, $q(x)=8-x$ and the slope is $-1$. For $x>4$, $q(x)=3x-8$ and the slope is $3$. Since $q$ is continuous and decreases before rising, the local minimum occurs at $x=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum input"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-4-corner-test": [
+      [
+        "4"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.4-9c475f5b3601"
+}

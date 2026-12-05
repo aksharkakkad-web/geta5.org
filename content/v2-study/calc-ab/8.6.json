@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.6",
+  "title": "Area Between Curves - More than Two Intersections",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Split when the order changes",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The integral $\\int_a^b(f(x)-g(x))\\,dx$ adds positive and negative contributions. Geometric area adds all pieces positively. Start with all intersections inside the interval. Test the sign of $f-g$ between them and put the higher curve first on each piece. You can use $A=\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx$ if a calculator is allowed, but split it into known signs for a hand calculation.\n\nA touch intersection where the order stays the same does not force a change in the integrand. With horizontal strips, use the same logic with right minus left and split at the relevant $y$-values. In problems involving several boundary curves, a split may also occur when the active top, bottom, left, or right boundary changes."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Two lobes whose signed areas cancel",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^3-x$ and $g(x)=0$ on $[-1,1]$, the intersections are $-1$, $0$, and $1$. At $x=-1/2$, $f(x)=3/8>0$. At $x=1/2$, $f(x)=-3/8<0$. Therefore $A=\\int_{-1}^0(x^3-x)\\,dx+\\int_0^1(x-x^3)\\,dx=1/4+1/4=1/2$ square unit.\n\nThe unsplit signed integral is zero, because the two lobes cancel. Always ask whether the question wants signed change or geometric area."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/f08c1c56aeb1e963dd06afff0f4c5304b5985ba68f926302213b71c069e857d9.png",
+              "alt": "The graph of x cubed minus x crosses the horizontal axis at negative one, zero, and one. It forms one positive lobe and one negative lobe.",
+              "caption": "The cubic is above the axis on the left lobe and below it on the right lobe."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Jc_vGvs_ksE"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.6-intersections-and-switches",
+          "kind": "concept",
+          "prompt": "When two curves intersect several times, why do you test which is above between intersections?",
+          "answer": "Their order can change at an intersection. Testing a point in each segment tells you which difference represents nonnegative slice height."
+        },
+        {
+          "id": "calc-ab-card-8.6-sum-positive-lobes",
+          "kind": "formula",
+          "prompt": "Write one geometric-area formula valid even when the two vertical boundaries exchange order.",
+          "answer": "Use $\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx$ for the enclosed strips over that interval. To evaluate, split wherever the order changes and subtract the lower curve from the upper one on each piece."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-6-three-pieces",
+          "prompt": "Find the total area between $y=x^2-1$ and $y=0$ on $[-2,2]$.",
+          "answer": "Split at $x=-1$ and $1$. The two outside pieces each have area $[x^3/3-x]_1^2=4/3$ by symmetry. The middle piece has area $\\int_{-1}^{1}(1-x^2)\\,dx=4/3$. The total is $4$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Total area"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-6-order-switch",
+          "prompt": "Find the area between $y=x^3$ and $y=x$ on $[0,2]$.",
+          "answer": "They cross at the interior point $x=1$. The line is above on $[0,1]$ and the cubic is above on $[1,2]$. The areas are $\\int_0^1(x-x^3)\\,dx=1/4$ and $\\int_1^2(x^3-x)\\,dx=9/4$. Total area is $5/2$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Total area"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-6-three-pieces": [
+      [
+        "4"
+      ]
+    ],
+    "calc-ab-8-6-order-switch": [
+      [
+        "5/2",
+        "2.5"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.6-f2f2175ef1a1"
+}

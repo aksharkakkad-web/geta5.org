@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.2",
+  "title": "Defining the Derivative of a Function and Using Derivative Notation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "notation",
+          "title": "Turn a limiting slope into a function",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **derivative at an input** $a$ is $f'(a)=\\lim_{h\\to0}(f(a+h)-f(a))/h$, when that limit exists. The equivalent form $\\lim_{x\\to a}(f(x)-f(a))/(x-a)$ is handy when the expression already uses a moving input $x$.\n\nKeep $x$ free to get a slope formula. For $y=f(x)$, the same derivative function can be written $f'(x)$, $y'$, or $\\frac{dy}{dx}$. A value such as $f'(2)$ is one slope. The point on the original curve used to draw that tangent is $(2,f(2))$.\n\nFor $f(x)=x^2+1$, expand $f(x+h)=(x+h)^2+1$ to get\n$$\nf'(x)=\\lim_{h\\to0}\\frac{(x+h)^2+1-(x^2+1)}{h}\n     =\\lim_{h\\to0}(2x+h)=2x.\n$$\n\nThe cancellation is legal for $h\\ne0$. Substitute $h=0$ into the simplified expression only after canceling."
+            }
+          ]
+        },
+        {
+          "id": "tangent",
+          "title": "Build the tangent line from the point and slope",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "At $x=2$, the curve $f(x)=x^2+1$ has height $f(2)=2^2+1=5$ and slope $f'(2)=2(2)=4$. Put those into point-slope form to get $y-5=4(x-2)$.\n\nThe derivative can also appear as a sentence or a table entry. Saying “the depth is increasing at $4$ cm per minute at time $2$” supplies the derivative at that time. It still takes a separate depth value to locate the point on the depth graph."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "tfdPnsp9bck"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.2-derivative-definition",
+          "kind": "formula",
+          "prompt": "Write the limit definition of $f'(a)$ using a change $h$.",
+          "answer": "$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$ when the limit exists and is finite. For $f(x)=3x+1$, the quotient is always $3$ for $h\\ne0$."
+        },
+        {
+          "id": "calc-ab-card-2.2-point-and-slope",
+          "kind": "concept",
+          "prompt": "What does $f'(4)=2$ tell you about the graph, and what other value gives the tangent line?",
+          "answer": "At $x=4$ the tangent slope is $2$. You also need its point $(4,f(4))$ to write the line."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-22-limit",
+          "prompt": "Identify the function and input encoded by $\\lim_{x\\to4}\\frac{\\sqrt{x}-2}{x-4}$. Find the limit by rationalizing.",
+          "answer": "It is $f'(4)$ for $f(x)=\\sqrt{x}$. Multiply by $(\\sqrt{x}+2)/(\\sqrt{x}+2)$ and cancel $x-4$ for $x\\ne4$. The remaining expression tends to $1/(2+2)=1/4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-22-tangent",
+          "prompt": "Suppose $f(3)=-2$ and $f'(3)=5$. Write the tangent line at $x=3$ and explain the role of each number.",
+          "answer": "$y+2=5(x-3)$. The point is $(3,-2)$ and the slope is $5$. The derivative describes how quickly the output changes at that point.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-22-limit": [
+      [
+        "1/4",
+        "0.25"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.2-5daa167fb521"
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.10",
+  "title": "Exploring Types of Discontinuities",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Classify what breaks continuity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "First compare the left and right behavior at the target. If there is a common finite limit, compare it with the function value."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Behavior near the target"
+              ],
+              "rows": [
+                [
+                  "Removable",
+                  "A common finite limit exists, but the value is missing or different"
+                ],
+                [
+                  "Jump",
+                  "The one-sided limits are finite and different"
+                ],
+                [
+                  "Infinite",
+                  "At least one side grows without bound"
+                ],
+                [
+                  "Oscillatory",
+                  "The values keep varying without approaching one height"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A removable discontinuity can be fixed by changing a single function value. A jump, vertical asymptote, or persistent oscillation requires a change to the nearby behavior itself."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Spot a jump even with a filled point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $h(x)=1$ for $x<0$ and $h(x)=3$ for $x\\ge0$. The left limit is $1$ and the right limit is $3$. There is a jump at $x=0$. The assignment $h(0)=3$ makes the function match the right side there. No assignment makes it match both sides.\n\nCompare with $r(x)=(x^2-1)/(x-1)$ at $x=1$. Near $1$ the quotient is $x+1$, so both sides approach $2$. Assigning $r(1)=2$ fills the hole."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/85b050f4dd6bb98b734d83c650d25fe9d9b8fd856d1f20a1bbfccd6690d30828.png",
+              "alt": "The left branch is horizontal at height 1 and ends in an open circle at zero. The right branch is horizontal at height 3 and starts in a filled point at zero.",
+              "caption": "At a jump, the left branch and right branch approach different heights."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "F6ydE70SeeU"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.10-removable-or-jump",
+          "kind": "concept",
+          "prompt": "One graph has matching finite side limits and a hole. Another has left and right limits $2$ and $5$. Name the discontinuities and the difference.",
+          "answer": "The hole is removable by filling in the common limit. The second graph has a jump. A single new point cannot make different side limits agree."
+        },
+        {
+          "id": "calc-ab-card-1.10-infinite-discontinuity",
+          "kind": "concept",
+          "prompt": "How does a vertical asymptote differ from a jump discontinuity?",
+          "answer": "At a vertical asymptote, at least one one-sided limit is infinite. At a jump, both one-sided limits are finite and different."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.10-guide-01",
+          "prompt": "Classify the discontinuity at $x=2$ for $f(x)=(x^2-4)/(x-2)$.",
+          "answer": "It is removable. The expression is $x+2$ for $x\\ne2$, so the limit is $4$, but the original expression has no value at $2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-1.10-guide-02",
+          "prompt": "One side of a graph approaches $-\\infty$ at $x=1$. The other side approaches $2$. Can defining $f(1)=2$ make the function continuous there?",
+          "answer": "No. The left and right behavior already prevents a finite two-sided limit. A single point value cannot stop a branch from becoming unbounded.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-1.10-a529e4451382"
+}

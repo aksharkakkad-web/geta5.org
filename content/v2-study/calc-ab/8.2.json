@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.2",
+  "title": "Position, Velocity, and Acceleration Using Integrals",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Choose position, displacement, or distance",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For a particle, position is $s(t)$, velocity is $v(t)=s'(t)$, and acceleration is $a(t)=v'(t)$. Integration goes in the opposite direction. Add an initial value when you need the actual position or velocity."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Asked for",
+                "Set up"
+              ],
+              "rows": [
+                [
+                  "Velocity at $t=b$",
+                  "$v(b)=v(a)+\\int_a^b a(t)\\,dt$"
+                ],
+                [
+                  "Displacement from $a$ to $b$",
+                  "$s(b)-s(a)=\\int_a^b v(t)\\,dt$"
+                ],
+                [
+                  "Position at $t=b$",
+                  "$s(b)=s(a)+\\int_a^b v(t)\\,dt$"
+                ],
+                [
+                  "Total distance traveled",
+                  "$\\int_a^b \\lvert v(t)\\rvert\\,dt$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**Velocity gives direction.** A negative velocity produces negative displacement, but distance still grows. Split the distance integral at times where $v$ changes sign, then add the magnitudes of the signed pieces. A zero where $v$ touches the axis and keeps its sign does not reverse motion."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Follow a particle that turns around",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A particle starts at $s(0)=7$ meters, with $v(t)=2t-4$ meters per second for $0\\le t\\le5$. Find the turning time from $2t-4=0$, so $t=2$. Use the antiderivative $t^2-4t$. The first interval contributes $[t^2-4t]_0^2=-4$ meters. The second contributes $[t^2-4t]_2^5=5-(-4)=9$ meters.\n\n- **Displacement** is $-4+9=5$ meters.\n- **Final position** is $7+5=12$ meters.\n- **Distance** is $4+9=13$ meters.\n\nYou get the same velocity from $v(0)=-4$ and acceleration $a(t)=2$: $v(t)=-4+\\int_0^t 2\\,du=-4+2t$. Use a dummy variable such as $u$ inside an integral whose upper limit is $t$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/39386e193ede52b0952ef613059ed657d3edfb815df737de17639dee42750e3c.png",
+              "alt": "Velocity rises linearly from negative four at time zero to six at time five, crossing zero at time two.",
+              "caption": "The portion below the axis contributes $-4$ to displacement. The portion above it contributes $9$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "V2GyKVCysHk"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.2-distance-and-displacement",
+          "kind": "formula",
+          "prompt": "Which integrals give displacement and total distance for a particle with velocity $v$ on $[a,b]$?",
+          "answer": "Displacement is $\\int_a^b v(t)\\,dt$. Total distance is $\\int_a^b\\lvert v(t)\\rvert\\,dt$. If the particle travels $5$ meters forward then $2$ back, these are $3$ meters and $7$ meters."
+        },
+        {
+          "id": "calc-ab-card-8.2-velocity-from-acceleration",
+          "kind": "concept",
+          "prompt": "If you know acceleration over time and the starting velocity, how do you recover the velocity at a later time?",
+          "answer": "Add accumulated acceleration to the starting velocity: $v(t)=v(t_0)+\\int_{t_0}^t a(s)\\,ds$. The integral is a change in velocity."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-2-turnaround",
+          "prompt": "A particle moves with $v(t)=3t-6$ on $[0,4]$. Find its displacement and total distance.",
+          "answer": "The velocity changes sign at $t=2$. The integrals are $-6$ on $[0,2]$ and $6$ on $[2,4]$. Their sum is $0$ for displacement. The sum of magnitudes is $12$ for distance.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Displacement"
+            },
+            {
+              "label": "Total distance"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-2-from-accel",
+          "prompt": "A particle has acceleration $a(t)=2t$ and $v(1)=-3$. Find $v(3)$.",
+          "answer": "$v(3)=-3+\\int_1^3 2t\\,dt=-3+(9-1)=5$. The integral gives an $8$-unit increase in velocity.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Velocity at t = 3"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-2-turnaround": [
+      [
+        "0"
+      ],
+      [
+        "12"
+      ]
+    ],
+    "calc-ab-8-2-from-accel": [
+      [
+        "5"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.2-61438fe963dd"
+}

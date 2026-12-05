@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · GetA5</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/v2-assets/system/tokens.css">
+<link rel="stylesheet" href="/v2-assets/system/components.css">
+<link rel="stylesheet" href="/v2-assets/system/learning.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+.calc-pilot { padding-block: var(--g5-space-8) var(--g5-space-12); }
+.calc-pilot :where(h1, h2, h3, p, figure) { margin: 0; }
+.calc-pilot a { color: var(--g5-color-link); text-underline-offset: 3px; }
+.calc-pilot :where(section, h2, article)[id] { scroll-margin-block-start: var(--g5-space-6); }
+.calc-pilot-title { margin-block: var(--g5-space-5) var(--g5-space-2); font-size: clamp(27px, 3.5vw, 42px); font-weight: 650; line-height: 1.18; }
+.calc-topic-nav { margin-block-end: var(--g5-space-4); }
+.calc-topic-nav a[aria-current="page"] { font-weight: 650; }
+.calc-pilot h2.g5-heading, .calc-practice-group > h3.g5-heading { font-weight: 650; }
+.calc-activity-nav { padding-block: var(--g5-space-3); border-block: 1px solid var(--g5-color-line); }
+.calc-activity { margin-block-start: var(--g5-space-8); min-width: 0; }
+.calc-activity > h2 { margin-block-end: var(--g5-space-4); }
+.calc-video { margin-block-start: var(--g5-space-6); gap: var(--g5-space-3); }
+.calc-video iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(--g5-radius-md); }
+.calc-guide-toc { position: sticky; top: var(--g5-space-6); max-height: calc(100dvh - var(--g5-space-12)); overflow: auto; border-radius: var(--g5-radius-md); }
+.calc-contents { padding: var(--g5-space-4); }
+.calc-contents[open] > nav { display: grid; gap: var(--g5-space-1); }
+.calc-contents nav a { display: block; padding: var(--g5-space-2); color: var(--g5-color-ink); text-decoration: none; border-radius: var(--g5-radius-sm); }
+.calc-contents nav a:hover, .calc-contents nav a[aria-current="location"] { background: var(--g5-color-selected); color: var(--g5-color-link); }
+.calc-guide-reading > .g5-learning-prose { width: 100%; }
+.calc-guide-section + .calc-guide-section { margin-block-start: var(--g5-space-8); }
+.calc-guide-section h3 { font-size: clamp(19px, 2vw, 23px); font-weight: 650; line-height: 1.3; }
+.calc-guide-section > * + *, .calc-prose-block > * + * { margin-block-start: var(--g5-space-3); }
+.calc-guide-section strong { font-weight: 620; }
+.calc-sources { margin-block-start: var(--g5-space-6); }
+.calc-guide-figure { border: 1px solid var(--g5-color-line); border-radius: var(--g5-radius-md); padding: var(--g5-space-3); background: var(--g5-color-canvas); }
+.calc-guide-figure > svg { width: 100%; height: auto; }
+.calc-guide-figure text { fill: var(--g5-color-ink); font-size: 15px; }
+.calc-sign-chart text { text-anchor: middle; font-size: 23px; }
+.calc-guide-figure figcaption { color: var(--g5-color-muted); font-size: var(--g5-type-caption-size); }
+.calc-axis { fill: none; stroke: var(--g5-color-control); stroke-width: 1.3; }
+.calc-curve { fill: none; stroke: var(--g5-color-link); stroke-width: 3.2; stroke-linejoin: round; }
+.calc-curve-1 { stroke: var(--g5-color-info); }
+.calc-curve-2 { stroke: var(--g5-color-warning); }
+.calc-curve-3 { stroke: var(--g5-color-error); }
+.calc-formula-unit > details > summary { font-weight: 650; }
+.calc-formula-topic { display: grid; gap: var(--g5-space-3); }
+.calc-formula-topic + .calc-formula-topic { border-top: 1px solid var(--g5-color-line); padding-top: var(--g5-space-5); }
+.calc-formula-card { background: var(--g5-color-canvas); }
+.calc-formula-card > summary { font-weight: 600; }
+.calc-formula-kind { display: block; margin-bottom: var(--g5-space-1); font-weight: 500; }
+.calc-course-grid .g5-button { align-self: start; margin-block-start: auto; }
+.calc-unit-overview > * + * { margin-block-start: var(--g5-space-3); }
+.calc-course-practice .calc-question { margin-block-start: var(--g5-space-3); }
+.calc-course-practice .calc-question h4 { margin: 0; font-weight: 650; }
+.calc-course-practice .calc-question .feedback:empty { display: none; }
+.calc-plot-point { fill: var(--g5-color-link); }
+.calc-plot-hole { fill: var(--g5-color-canvas); stroke: var(--g5-color-link); stroke-width: 3; }
+.calc-critical-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g5-space-3); }
+.calc-critical-example { min-width: 0; }
+.calc-critical-example h4 { margin: 0 0 var(--g5-space-2); font-weight: 600; }
+.calc-critical-example .calc-guide-figure text { font-size: 22px; }
+.calc-subunit > .calc-video { margin-block: var(--g5-space-4) var(--g5-space-6); }
+.calc-subunit + .calc-subunit { border-top: 1px solid var(--g5-color-line); margin-block-start: var(--g5-space-8); padding-block-start: var(--g5-space-8); }
+.calc-subunit-practice { margin-block-start: var(--g5-space-4); }
+.calc-practice { max-width: var(--g5-layout-reading); margin-inline: auto; min-width: 0; }
+.calc-practice-group { margin-block-start: var(--g5-space-6); }
+.calc-practice-group > h3 { margin-block-end: var(--g5-space-3); }
+.calc-question + .calc-question, .calc-flashcard + .calc-flashcard { margin-block-start: var(--g5-space-3); }
+.calc-question h3 { font-size: var(--g5-type-body-size); font-weight: 650; }
+.calc-question-text { font-size: var(--g5-type-reading-size); line-height: 1.62; min-width: 0; }
+.calc-question-text > * + * { margin-block-start: var(--g5-space-3); }
+.calc-question-text .g5-learning-table :is(th, td) { min-width: 104px; white-space: nowrap; }
+.calc-question-figure { display: block; max-width: 100%; width: auto; max-height: 260px; object-fit: contain; height: auto; }
+.calc-bank-mcq .g5-button { margin-block-start: var(--g5-space-3); }
+.calc-bank-option { justify-content: flex-start; }
+.calc-bank-option .calc-question-figure { max-height: 220px; }
+.calc-answer-row { align-items: end; }
+.calc-answer-field { display: grid; gap: var(--g5-space-2); width: min(220px, 100%); min-width: 0; }
+.calc-answer-keys { display: flex; flex-wrap: wrap; gap: var(--g5-space-1); }
+.calc-answer-keys .g5-button { min-width: 44px; min-height: 44px; padding: var(--g5-space-2); }
+.calc-expression > :not(summary) { margin-block-start: var(--g5-space-3); }
+.calc-expression-workspace { display: grid; gap: var(--g5-space-3); padding: var(--g5-space-4); background: var(--g5-color-canvas); border: 1px solid var(--g5-color-line); border-radius: var(--g5-radius-md); }
+.calc-expression-title { font-weight: 650; }
+.calc-expression-workspace > [data-expression-host] { min-width: 0; }
+.calc-pilot math-field {
+  display: block;
+  width: 100%;
+  min-height: 68px;
+  padding: var(--g5-space-3);
+  color: var(--g5-color-ink);
+  font-size: 1.25rem;
+  cursor: text;
+  background: var(--g5-color-surface);
+  border: 1px solid var(--g5-color-control);
+  border-radius: var(--g5-radius-sm);
+  --caret-color: var(--g5-color-link);
+  --placeholder-color: var(--g5-color-link);
+  --selection-background-color: var(--g5-color-selected);
+}
+.calc-pilot math-field:focus-within { outline: 3px solid var(--g5-color-focus); outline-offset: 2px; }
+.calc-pilot math-field::part(menu-toggle) { display: none; }
+.calc-answer-field math-field { min-height: 52px; padding: var(--g5-space-2); }
+.calc-expression-templates {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--g5-space-1);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--g5-space-2);
+  scrollbar-width: thin;
+}
+.calc-expression-templates .g5-button {
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--g5-space-1);
+}
+.calc-question details, .calc-flashcard details { border-top: 1px solid var(--g5-color-line); padding-block-start: var(--g5-space-2); }
+.calc-question svg[role="img"] { max-width: 100%; height: auto; }
+.calc-practice .feedback:empty { display: none; }
+.feedback { margin-block-start: var(--g5-space-3); }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+.calc-footer { margin-block-start: var(--g5-space-10); }
+@media (max-width: 760px) {
+  .calc-guide-toc { position: static; max-height: none; }
+  .calc-pilot { padding-block-start: var(--g5-space-5); }
+  .calc-course-grid { grid-template-columns: minmax(0, 1fr); }
+  .calc-critical-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<!-- calc-main-start -->
+<main class="g5-page g5-learning calc-pilot">
+  <nav class="g5-cluster calc-topic-nav" aria-label="Calculus AB topics">
+    <a href="unit-5.html">Unit 5 guide</a>
+    <a href="5.4.html">5.4 First derivative test</a>
+    <a href="5.5.html">5.5 Absolute extrema</a>
+  </nav>
+  <p class="g5-caption g5-muted">AP Calculus AB · Unit 5</p>
+  <h1 class="g5-heading calc-pilot-title">{{TITLE}}</h1>
+  <nav class="g5-cluster calc-activity-nav" aria-label="Study activities">
+    <a href="#guide">Study guide</a><a href="#formulas">Formulas &amp; Concepts</a><a href="#practice">Practice</a>
+  </nav>
+  <section class="g5-card calc-video" aria-labelledby="video-heading">
+    <div class="g5-card-header">
+      <div><h2 class="g5-heading" id="video-heading">Topic video</h2><p class="g5-caption g5-muted">The Algebros</p></div>
+      <a href="https://www.youtube.com/watch?v={{VIDEO}}" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <iframe title="FlippedMath topic video · {{TITLE}}"
+      src="https://www.youtube-nocookie.com/embed/{{VIDEO}}?playsinline=1"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </section>
+  {{GUIDE}}
+  {{SKETCH}}
+  <section id="practice" class="calc-activity calc-practice">
+    <h2 class="g5-heading">Practice</h2>
+    {{QUESTIONS}}
+  </section>
+  {{VARIANTS}}
+  <footer class="calc-footer">
+    <p class="g5-caption g5-muted">Practice questions used with permission from <a href="{{LESSON}}">The Algebros</a>.</p>
+    <p><a href="https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions">Released AP Calculus AB FRQs and scoring guidelines</a></p>
+  </footer>
+</main>
+<!-- calc-main-end -->
+<script>
+function revealAnchor() {
+  if (!location.hash) return;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  let parent = target.parentElement;
+  let opened = false;
+  const unit = target.matches('.calc-formula-unit') ? target.querySelector('details') : null;
+  if (unit && !unit.open) {
+    unit.open = true;
+    opened = true;
+  }
+  while (parent) {
+    if (parent.tagName === 'DETAILS' && !parent.open) {
+      parent.open = true;
+      opened = true;
+    }
+    parent = parent.parentElement;
+  }
+  if (opened) requestAnimationFrame(() => target.scrollIntoView());
+}
+revealAnchor();
+window.addEventListener('hashchange', revealAnchor);
+const currentTopic = document.querySelector('.calc-topic-nav a[href="{{TOPIC}}.html"]');
+currentTopic?.setAttribute('aria-current', 'page');
+const toc = document.querySelector('.calc-contents');
+if (toc) {
+  const links = [...toc.querySelectorAll('a')];
+  const phone = matchMedia('(max-width: 760px)');
+  toc.open = !phone.matches;
+  links.forEach(link => link.addEventListener('click', () => {
+    links.forEach(entry => entry.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'location');
+    if (phone.matches) toc.open = false;
+  }));
+}
+function rational(input) {
+  const text = input.trim().replace(/−/g, '-');
+  if (text.length > 60) return null;
+  const fraction = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(text);
+  if (fraction) {
+    const numerator = BigInt(fraction[1]);
+    const denominator = BigInt(fraction[2]);
+    return denominator === 0n ? null : [numerator, denominator];
+  }
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+  const [whole, decimal = ''] = text.split('.');
+  return [BigInt((whole + decimal) || '0'), 10n ** BigInt(decimal.length)];
+}
+if (document.querySelector('.numeric, .calc-expression')) import('./calc-notation.js');
+document.querySelectorAll('.numeric').forEach(form => {
+  const inputs = [...form.querySelectorAll('input[data-accepted]')];
+  const feedback = form.querySelector('.feedback');
+  form.addEventListener('input', () => { feedback.textContent = ''; });
+  form.querySelectorAll('.calc-answer-field').forEach(field => {
+    const input = field.querySelector('input');
+    field.querySelectorAll('button[data-insert]').forEach(key => {
+      key.addEventListener('click', event => {
+        if (input.hidden) return;
+        input.setRangeText(key.dataset.insert, input.selectionStart, input.selectionEnd, 'end');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        if (event.detail > 0) input.focus();
+      });
+    });
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const responses = inputs.map(input => rational(input.value));
+    const invalid = responses.indexOf(null);
+    if (invalid !== -1) {
+      feedback.textContent = 'Enter a number, decimal, or fraction in each blank.';
+      const input = inputs[invalid];
+      (input.closest('.calc-answer-field').querySelector('math-field') ?? input).focus();
+      return;
+    }
+    const correct = inputs.filter((input, index) => {
+      const response = responses[index];
+      return JSON.parse(input.dataset.accepted).some(value => {
+        const key = rational(value);
+        return key && response[0] * key[1] === key[0] * response[1];
+      });
+    }).length;
+    feedback.textContent = correct === inputs.length ? 'Correct.'
+      : inputs.length > 1 ? correct + ' of ' + inputs.length + ' correct. Try again.' : 'Try again.';
+  });
+});
+document.querySelectorAll('.choices').forEach(group => {
+  group.addEventListener('click', event => {
+    if (!event.target.matches('[data-choice]')) return;
+    const correct = event.target.dataset.choice === group.dataset.key;
+    group.nextElementSibling.textContent = correct
+      ? 'Correct. ' + (group.dataset.explanation || '')
+      : 'Try again.';
+  });
+});
+document.querySelectorAll('.calc-bank-mcq').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = new FormData(form).get('answer');
+    form.querySelector('.feedback').textContent = choice === form.dataset.key ? 'Correct.' : 'Try again.';
+  });
+});
+const variants = [...document.querySelectorAll('.variant')];
+let active = 0;
+document.querySelector('#next-variant')?.addEventListener('click', () => {
+  variants[active].hidden = true;
+  active = (active + 1) % variants.length;
+  variants[active].querySelector('.feedback').textContent = '';
+  variants[active].hidden = false;
+  variants[active].querySelector('button').focus();
+});
+</script>
+</html>

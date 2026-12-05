@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.5",
+  "title": "Area Between Curves (with respect to y)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Make a horizontal strip",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **horizontal** strip has length $x_{\\text{right}}(y)-x_{\\text{left}}(y)$ and thickness $dy$. The bounds are $y$-values, ordered from the lowest point to the highest point of the part you are integrating. Then $A=\\int_c^d[x_{\\text{right}}(y)-x_{\\text{left}}(y)]\\,dy$.\n\nIf a curve is given as $y=f(x)$, solve for $x$ and choose the branch shown by the region. For example, $y=x^2$ gives $x=-\\sqrt y$ on the left and $x=\\sqrt y$ on the right. Horizontal strips are useful when they describe the whole region with fewer pieces. If the boundary changes along the way, split at the relevant $y$-value."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A region best measured left to right",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The region lies between $x=y^2+1$ and $x=5$. Solve $y^2+1=5$ to get $y=-2,2$. At $y=0$, the left boundary is $x=1$ and the right boundary is $x=5$. The slice length is $5-(y^2+1)=4-y^2$.\n\n$A=\\int_{-2}^2(4-y^2)\\,dy=\\left[4y-y^3/3\\right]_{-2}^2=16-16/3=32/3$ square units. An $x$-value identifies the end of a strip, while the $y$-values identify where the strips begin and end."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/55cd52a6576b71c9fb7505c1b90fb3f0044ab6a97195e9d546b14c40c7dc4e42.png",
+              "alt": "A sideways parabola with vertex (1,0) opens right, meeting the vertical line x equals 5 at y equals negative two and two. A horizontal segment connects the boundaries at y equals zero.",
+              "caption": "The strip at $y=0$ runs from $x=1$ to $x=5$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "YuP1GocyG0o"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.5-horizontal-slices",
+          "kind": "formula",
+          "prompt": "How do you find area with horizontal slices when $x=r(y)$ is the right boundary and $x=\\ell(y)$ is the left?",
+          "answer": "Integrate $\\int_c^d[r(y)-\\ell(y)]\\,dy$ over the relevant $y$-values. For $x=3$ and $x=y$ on $0\\le y\\le2$, the area is $\\int_0^2(3-y)\\,dy=4$."
+        },
+        {
+          "id": "calc-ab-card-8.5-choose-dy",
+          "kind": "concept",
+          "prompt": "When might $dy$ give a cleaner area setup than $dx$?",
+          "answer": "When a horizontal slice has one consistent left and right boundary across the region while vertical slices would require different formulas or interval splits."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-5-horizontal",
+          "prompt": "Find the area between $x=2y$ and $x=y^2$ for $0\\le y\\le2$.",
+          "answer": "At $y=1$, the line is at $x=2$ and the parabola is at $x=1$. In this interval, the length is $2y-y^2$. Integrating gives $[y^2-y^3/3]_0^2=4/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-5-branch-width",
+          "prompt": "Write and evaluate an integral with respect to $y$ for the area between $y=x^2$ and $y=4$.",
+          "answer": "The $y$-limits are $0$ and $4$. For a given $y$, the left and right branches are $-\\sqrt y$ and $\\sqrt y$. The area is $\\int_0^4 2\\sqrt y\\,dy=[(4/3)y^{3/2}]_0^4=32/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-5-horizontal": [
+      [
+        "4/3"
+      ]
+    ],
+    "calc-ab-8-5-branch-width": [
+      [
+        "32/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.5-c2ca408df6e9"
+}

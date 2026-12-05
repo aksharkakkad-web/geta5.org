@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "3.2",
+  "title": "Implicit Differentiation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "hidden-function",
+          "title": "Let y depend on x",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An equation such as $x^2+y^2=25$ defines a curve without isolating $y$. A small piece of that curve can still describe $y$ as a function $y(x)$, even when the whole curve fails the vertical line test. **Implicit differentiation** finds the slope on such a piece without first solving for $y$.\n\nDifferentiate every term with respect to $x$. Each time you differentiate a function of $y$, the chain rule supplies a factor of $y'=\\frac{dy}{dx}$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Term",
+                "Derivative with respect to x"
+              ],
+              "rows": [
+                [
+                  "$x^2$",
+                  "$2x$"
+                ],
+                [
+                  "$y^2$",
+                  "$2y\\,y'$"
+                ],
+                [
+                  "$\\sin y$",
+                  "$\\cos y\\cdot y'$"
+                ],
+                [
+                  "$xy$",
+                  "$y+x\\,y'$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The last row also uses the product rule. The term $y$ comes from differentiating $x$ and leaving $y$ alone. The term $x\\,y'$ comes from leaving $x$ alone and differentiating $y$."
+            }
+          ]
+        },
+        {
+          "id": "circle",
+          "title": "Differentiate first, then use the point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the tangent line to $x^2+y^2=25$ at $(3,4)$. As $x$ changes along the circle, the sum stays $25$, so its derivative is zero.\n\n$$2x+2y\\,y'=0.$$\n\nSubtract $2x$ and divide by $2y$ to get $y'=-\\frac{x}{y}$, wherever $y\\ne0$. At $(3,4)$, $y'=-\\frac{3}{4}$. The line is $y-4=-\\frac34(x-3)$. Substituting the point before differentiating would leave only a constant equality and lose all information about slope.\n\nAt $(5,0)$, the formula has a zero denominator. To see what actually happens, solve locally for $x=\\sqrt{25-y^2}$ and use $\\frac{dx}{dy}=-\\frac{y}{\\sqrt{25-y^2}}$. It is zero at $y=0$, so the original circle has a vertical tangent there. A zero denominator alone is a reason to examine the curve, especially when the numerator also vanishes."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/a9bd2a0f3333cf280ab073381143c4be0a1376e4deb6e0ad335a9cd7c1971aa9.png",
+              "alt": "A circle centered at the origin with radius five. A marked point at (3, 4) lies on a short straight line that falls from left to right and touches the upper-right part of the circle.",
+              "caption": "The circle passes through (3, 4). The tangent there has slope −3/4."
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "title": "Collect and factor every y′ term",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $xy+y^2=8$, differentiate both sides.\n\n$$y+xy'+2yy'=0.$$\n\nBoth of the last two terms contain $y'$, so $y'(x+2y)=-y$. Divide to get $y'=-\\frac{y}{x+2y}$ when $x+2y\\ne0$. At $(2,2)$, that becomes $-\\frac{2}{2+2\\cdot 2}=-\\frac13$.\n\nFor a tangent-line problem, use both coordinates when you evaluate the slope. The formula can contain $x$ and $y$. If the question supplies only $x$, use the original equation and the specified branch or condition to find the correct $y$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "qCkUfBiWeX8"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-3.2-differentiate-an-implicit-relation",
+          "kind": "formula",
+          "prompt": "Differentiate $x^2+y^2=25$ with respect to $x$ and solve for $y'$.",
+          "answer": "Treat $y$ as a differentiable function of $x$: $2x+2yy'=0$. Where $y\\ne0$, $y'=-x/y$."
+        },
+        {
+          "id": "calc-ab-card-3.2-implicit-product",
+          "kind": "concept",
+          "prompt": "Why does differentiating $xy$ in an implicit equation give $y+xy'$?",
+          "answer": "Both factors depend on $x$. The product rule gives $1\\cdot y+x\\cdot y'$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-3.2-three-terms",
+          "prompt": "Find $\\frac{dy}{dx}$ at $(1,2)$ on the curve $x^2+xy+y^2=7$.",
+          "answer": "Differentiating gives $2x+y+(x+2y)y'=0$. Substitute $(1,2)$ into $y'=-\\frac{2x+y}{x+2y}$ to get $-\\frac{2+2}{1+4}=-\\frac45$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Slope at (1, 2)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-3.2-tangent-sine",
+          "prompt": "Find the equation of the tangent line to $x^2+\\sin y=1$ at $(1,0)$. Explain why $y'$ exists there.",
+          "answer": "Differentiate to get $2x+\\cos y\\,y'=0$. At $y=0$, $\\cos 0=1\\ne0$. The branch $y=\\arcsin(1-x^2)$ is differentiable near $x=1$, and the slope is $-2$. The line is $y=-2(x-1)$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-3.2-three-terms": [
+      [
+        "-4/5"
+      ]
+    ]
+  },
+  "version": "calc-ab-3.2-ee7e636146fa"
+}

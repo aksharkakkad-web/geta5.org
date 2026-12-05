@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "3.6",
+  "title": "Calculating Higher-Order Derivatives",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "notation",
+          "title": "Repeat the same operation on the last derivative",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The second derivative tells how the first derivative changes. To find it, take the derivative of $f'$ wherever that derivative exists. Repeat from there to get the third and higher derivatives."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Order",
+                "Function notation",
+                "Leibniz notation for y = f(x)"
+              ],
+              "rows": [
+                [
+                  "First",
+                  "$f'$",
+                  "$\\frac{dy}{dx}$"
+                ],
+                [
+                  "Second",
+                  "$f''$",
+                  "$\\frac{d^2y}{dx^2}$"
+                ],
+                [
+                  "Third",
+                  "$f'''$ or $f^{(3)}$",
+                  "$\\frac{d^3y}{dx^3}$"
+                ],
+                [
+                  "nth",
+                  "$f^{(n)}$",
+                  "$\\frac{d^ny}{dx^n}$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The second derivative $f''$ means two differentiations. Squaring the first derivative gives the different expression $(f')^2$. Evaluate a requested higher derivative at a point *after* you have found the needed derivative expression."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Look for new products after the first derivative",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $f(x)=e^{2x^2}$. First differentiate using the chain rule to get $f'(x)=4xe^{2x^2}$. Now the entire expression is a product, so use the product rule to find $f''$:\n\n$$f''(x)=4e^{2x^2}+4x\\bigl(4xe^{2x^2}\\bigr)=(4+16x^2)e^{2x^2}.$$\n\nSubstitute $x=0$ only at the end. $f''(0)=(4+16\\cdot0^2)e^0=4$. The second term acts on the exponential factor. The first acts on the new factor $4x$.\n\nLook for repetition if you are asked for a high order. Each derivative of $\\sin x$ moves through the cycle $\\cos x$, $-\\sin x$, $-\\cos x$, $\\sin x$. Four differentiations return you to the start, so the seventh derivative matches the third and is $-\\cos x$."
+            }
+          ]
+        },
+        {
+          "id": "implicit",
+          "title": "Differentiate an implicit equation a second time",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On the circle $x^2+y^2=25$, the first derivative equation is $2x+2yy'=0$. Differentiate this equation again before inserting the point:\n\n$$2+2(y')^2+2y\\,y''=0.$$\n\nThe two terms from $2yy'$ come from the product rule, since both $y$ and $y'$ depend on $x$. At $(3,4)$, use $y'=-\\frac34$ from the first derivative. Substitute the known values.\n\n$$2+2\\left(-\\frac34\\right)^2+2\\cdot4\\,y''=0,$$\n\nwhich gives $y''=-\\frac{25}{64}$. The negative value says the slope is decreasing on this part of the upper arc. If you had substituted $y'=-\\frac34$ into the first derivative equation before differentiating, you would have lost its dependence on $x$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "gzC-2D_I5U4"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-3.6-differentiate-twice",
+          "kind": "formula",
+          "prompt": "How do you get $f''(x)$, and what is it for $f(x)=x^4-2x$?",
+          "answer": "Differentiate $f'(x)$ once more where that derivative exists. Here $f'(x)=4x^3-2$ and $f''(x)=12x^2$."
+        },
+        {
+          "id": "calc-ab-card-3.6-order-versus-power",
+          "kind": "concept",
+          "prompt": "How do the notations $f''(x)$ and $(f'(x))^2$ differ?",
+          "answer": "$f''$ differentiates the first derivative. $(f')^2$ multiplies the first derivative by itself. For $f(x)=x^2$, these give $2$ and $4x^2$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-3.6-polynomial-composite-second",
+          "prompt": "Let $g(x)=(x^2+1)^3$. Find $g''(0)$.",
+          "answer": "$g'(x)=6x(x^2+1)^2$. The product rule gives $g''(x)=6(x^2+1)^2+24x^2(x^2+1)$, so $g''(0)=6(1)^2+0=6$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of g″(0)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-3.6-implicit-second",
+          "prompt": "On $x^2+y^2=13$, find $y'$ and $y''$ at $(2,3)$. Explain why a $y''$ term appears in the second step.",
+          "answer": "First, $2x+2yy'=0$ gives $y'=-\\frac23$. Next, $2+2(y')^2+2yy''=0$ by the product rule, because differentiating the factor $y'$ gives $y''$. At $(2,3)$, $2+2(\\frac49)+6y''=0$, so $y''=-\\frac{13}{27}$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-3.6-polynomial-composite-second": [
+      [
+        "6"
+      ]
+    ]
+  },
+  "version": "calc-ab-3.6-c1185ee3b502"
+}

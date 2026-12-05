@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.5",
+  "title": "Using the Candidates Test to Determine Absolute (Global) Extrema",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Find the highest and lowest values on the interval",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An **absolute maximum** is the highest value a function actually reaches on the stated interval. An **absolute minimum** is the lowest. The word global means the same as absolute here. Every point in the interval matters, including the endpoints. A local hilltop from Topic 5.4 can have a smaller value than an endpoint that the graph is still climbing toward.\n\nThe **Candidates Test** reduces this comparison to a list of possible locations. Find those inputs with the derivative and the interval, then use the original function to compare their heights."
+            }
+          ]
+        },
+        {
+          "id": "existence",
+          "title": "Check that an extremum is guaranteed",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **Extreme Value Theorem** guarantees that a function continuous on a **closed interval** $[a,b]$ reaches both an absolute high and an absolute low. Continuity keeps the graph from jumping past a potential extreme value. A closed interval includes both endpoints.\n\nAn open endpoint or a discontinuity can leave a value unachieved, so examine the domain and actual outputs if the assumptions fail. For example, $k(x)=x+1$ on $[-1,2)$ takes values from $0$ up toward $3$. It reaches $0$ at the included endpoint $-1$. It has no absolute maximum because the endpoint that would give $3$ is excluded."
+            }
+          ]
+        },
+        {
+          "id": "candidates",
+          "title": "Build the full candidate list",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On a typical closed-interval problem, write each candidate once. Include both endpoints and every **critical number** in the interior of the interval. An interior point where $f'$ exists and is nonzero is on a slope, so a nearby point beats it in the increasing direction and another beats it in the decreasing direction."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Candidate",
+                "What to add to your list",
+                "Why it matters"
+              ],
+              "rows": [
+                [
+                  "Left or right endpoint",
+                  "$a$ and $b$",
+                  "The graph can keep rising or falling right up to the edge."
+                ],
+                [
+                  "Horizontal tangent",
+                  "Each interior $c$ where $f'(c)=0$",
+                  "A smooth interior extremum must have zero derivative."
+                ],
+                [
+                  "Derivative undefined",
+                  "Each interior $c$ where $f(c)$ exists and $f'(c)$ is undefined",
+                  "A corner or cusp can be the highest or lowest point."
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "### Compare outputs\n\nEvaluate $f$ at every candidate and compare the resulting values. A value may be attained at multiple inputs. Report every location that ties if the question asks where it occurs. A candidate list can include stationary points that turn out to be neither maxima nor minima. The comparison handles those cases.\n\nFor a smooth example, take $h(x)=e^{-x^2}$ on $[-1,2]$. Its derivative is $-2xe^{-x^2}$, so $0$ is the sole interior candidate. Compare $h(-1)=e^{-1}$, $h(0)=1$, and $h(2)=e^{-4}$. The maximum occurs at the interior candidate $0$, and the minimum occurs at the right endpoint $2$."
+            }
+          ]
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked example: a corner against two endpoints",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the absolute extrema of $g(x)=\\lvert x-1\\rvert+\\frac{x}{2}$ on $[-2,3]$. The function is continuous. For $x<1$, the absolute value is $1-x$, so $g(x)=1-\\frac{x}{2}$ and the slope is $-\\frac12$. For $x>1$, the absolute value is $x-1$, so $g(x)=\\frac{3x}{2}-1$ and the slope is $\\frac32$. Neither slope is zero. At $x=1$, the slopes disagree, so $g'$ is undefined there and $g(1)$ exists."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Candidate input",
+                "Why it is included",
+                "Value of $g$"
+              ],
+              "rows": [
+                [
+                  "$-2$",
+                  "Left endpoint",
+                  "$3-1=2$"
+                ],
+                [
+                  "$1$",
+                  "Interior corner",
+                  "$0+\\frac12=\\frac12$"
+                ],
+                [
+                  "$3$",
+                  "Right endpoint",
+                  "$2+\\frac32=\\frac72$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The absolute minimum value is $\\frac12$, attained at $x=1$. The absolute maximum value is $\\frac72$, attained at $x=3$. The left endpoint is also higher than the corner, but the right endpoint is the highest after comparing all three values.\n\nTry it in your notebook. Plot the three points and connect the two segments. Then imagine looking only from $x=-2$ to $x=1$. On that smaller interval, the left endpoint gives the maximum. Absolute extrema depend on the interval specified in the question."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/c57513eec186041e960fd421c6d6a46fb9f744d140e1a161e74a608f7bf83530.png",
+              "alt": "The graph descends from the left endpoint negative two, two to the corner one, one half, then rises to the right endpoint three, three and one half.",
+              "caption": "The graph compares three candidate values. The corner at (1, 0.5) is lowest, and the right endpoint at (3, 3.5) is highest."
+            }
+          ]
+        },
+        {
+          "id": "derivative-graph",
+          "title": "Work from a graph of the derivative",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "First mark the endpoints and possible critical numbers of $f$. Then see what the graph actually lets you compare. For $f$ continuous on the closed interval, if $f'$ is positive throughout the interior, $f$ keeps rising, so the right endpoint gives the absolute maximum. If $f'$ changes from positive to negative just once and keeps those signs on the two sides, $f$ rises to that turning point and falls afterward, so the point gives the absolute maximum.\n\nA graph with several turns can identify several local highs and lows from the signs. To compare two local highs, you need evidence of how $f$ changes between them. Use given values of $f$ or enough information about the increases and decreases to compare their net effect. If the problem gives signed areas under $f'$, their sum from one candidate to another gives the change in $f$. A higher point on the graph of $f'$ represents a greater slope of $f$."
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Show what you compared and answer the question asked",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Give the candidate list, give the values of $f$ there, and state the corresponding locations. If a question asks for the **maximum value**, write an output such as $\\frac72$. If it asks **where the maximum occurs**, write the input, such as $x=3$.\n\nIn context, carry the units through the comparison. If $H(t)$ is height in meters and $t$ is measured in seconds, compare heights using $H$ and report the location as a time. The derivative $H'$ describes the rate of change of height and helps locate candidates."
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "title": "Sources and further reading",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "- [College Board CED, Topic 5.5 and FUN-4.A.3](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=103)\n- [FlippedMath Version 1, Topic 5.5](https://calculus.flippedmath.com/55-using-the-candidates-test-to-determine-absolute-global-extrema.html)\n- [OpenStax Calculus Volume 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima)"
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "VquNgESgX74"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.5-candidates-comparison",
+          "kind": "formula",
+          "prompt": "What values do you compare in the candidates test for a continuous function on $[a,b]$?",
+          "answer": "Evaluate $f(a)$, $f(b)$ and $f(c)$ at each interior critical number $c$. The largest and smallest outputs are the extrema. Candidate values $2$, $-1$ and $5$ yield minimum $-1$ and maximum $5$."
+        },
+        {
+          "id": "calc-ab-card-5.5-compare-inputs-and-outputs",
+          "kind": "concept",
+          "prompt": "The largest candidate output is $9$ and occurs at $x=4$. How do you report the absolute maximum value and where it occurs?",
+          "answer": "The maximum value is $9$. It occurs at the input $x=4$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-5-cubic-endpoints",
+          "prompt": "Find the absolute maximum and minimum values of $f(x)=x^3-3x$ on $[-2,2]$. Give the locations too.",
+          "answer": "Check $-2,-1,1,2$. The interior candidates follow from $f'(x)=3(x^2-1)=0$. The corresponding outputs are $-2,2,-2,2$. The max value $2$ occurs at $-1$ and $2$, and the min value $-2$ occurs at $-2$ and $1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-5-closed-corner",
+          "prompt": "Find the absolute minimum value of $g(x)=2\\lvert x-1\\rvert+3$ on $[-1,2]$.",
+          "answer": "Compare $g(-1)=7$, $g(1)=3$, and $g(2)=5$. The absolute minimum is $3$ at the corner $x=1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum value"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-5-closed-corner": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.5-83882118c7de"
+}

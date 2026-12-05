@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown'
 import type { GuideBlock, GuideContent } from '@/lib/v2/study-types'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import { guideCitations, guideTermEmphasis } from './guide-display'
+import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 
 type Section = GuideContent['sections'][number]
 const inlineElements = ['strong', 'em', 'code', 'a']
@@ -45,6 +46,16 @@ function SectionContent({ section, citations = true }: { section: Section; citat
   return <div dangerouslySetInnerHTML={{ __html: (section.html ?? '').replace(/<aside class="guide-concept[\s\S]*?<\/aside>/g, '') }} />
 }
 
+export function CalcGuideSections({ content }: { content: GuideContent }) {
+  return <>{content.sections.map(section => <section className="guide-section" key={section.id}>
+    <h3>{section.title}</h3>
+    {section.blocks ? <CalcBlocks blocks={section.blocks} /> : <CalcMath>{section.markdown ?? ''}</CalcMath>}
+    {section.figure && <CalcFigure figure={section.figure} />}
+    {section.figures && <div className="calc-study-figure-grid">{section.figures.map((figure, index) =>
+      <CalcFigure figure={figure} key={index} />)}</div>}
+  </section>)}</>
+}
+
 export function GuideVideoFrame({ videoId, title }: { videoId: string; title: string }) {
   return <div className="guide-video-slot">
     <iframe title={title} width={640} height={360} src={'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1'}
@@ -76,7 +87,7 @@ function GuideVideo({ videoId, scope, heimler }: NonNullable<GuideResources['vid
   </section>
 }
 
-export function GuideStudy({ content, resources }: { content: GuideContent; resources?: GuideResources }) {
+export function GuideStudy({ content, resources, calc = false }: { content: GuideContent; resources?: GuideResources; calc?: boolean }) {
   const { sections, youtubeId } = content
   const summary = sections.filter(part => summaryTitle.test(part.title)).at(-1)
   const sources = sections.filter(part => sourceTitle.test(part.title))
@@ -118,7 +129,8 @@ export function GuideStudy({ content, resources }: { content: GuideContent; reso
       <div className="g5-learning-prose guide-prose" id="guide-prose">
         {showReview && <section className="guide-quick-review" id={summaryId}>
           <h2>Quiz summary</h2>
-          {resources?.recap ? <ReactMarkdown skipHtml>{resources.recap}</ReactMarkdown>
+          {calc && summary ? (summary.blocks ? <CalcBlocks blocks={summary.blocks} /> : <CalcMath>{summary.markdown ?? ''}</CalcMath>)
+            : resources?.recap ? <ReactMarkdown skipHtml>{resources.recap}</ReactMarkdown>
             : summary?.markdown !== undefined
               ? <ReactMarkdown skipHtml rehypePlugins={[[guideTermEmphasis, resources?.terms ?? []]]}>{summary.markdown}</ReactMarkdown>
               : summary && <SectionContent section={summary} />}
@@ -128,7 +140,11 @@ export function GuideStudy({ content, resources }: { content: GuideContent; reso
           <h2 id="guide-detailed-heading"><BookOpen size={21} aria-hidden />Detailed notes</h2>
           {notes.map(part => <section className="guide-section" id={part.id} key={part.id}>
             <h3>{part.title}</h3>
-            <SectionContent section={part} />
+            {calc ? <>
+              {part.blocks ? <CalcBlocks blocks={part.blocks} /> : <CalcMath>{part.markdown ?? ''}</CalcMath>}
+              {part.figure && <CalcFigure figure={part.figure} />}
+              {part.figures?.map((figure, index) => <CalcFigure figure={figure} key={index} />)}
+            </> : <SectionContent section={part} />}
           </section>)}
         </section>
         {resources?.recap && summary && <details className="guide-reference-panel">

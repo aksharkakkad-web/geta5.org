@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.12",
+  "title": "Exploring Behaviors of Implicit Relations",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "implicit",
+          "title": "Use the original relation to find the actual points",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An implicit equation may describe multiple branches. Differentiate with respect to $x$, remembering that $y$ depends on $x$. Solve for $y'$. For a quotient expression for $y'$, a zero numerator and nonzero denominator give a horizontal tangent. A zero denominator and nonzero numerator can indicate a vertical tangent at a point on the original curve. If both are zero, inspect the equation or branch directly. Check all proposed points in the original equation.\n\nFor $x^2+y^2=25$, differentiate to get $2x+2yy'=0$, hence $y'=-x/y$ when $y\\ne 0$. At $x=0$, the original circle gives $y=5$ or $y=-5$, so both points have horizontal tangents. At $y=0$, the curve passes through $(5,0)$ and $(-5,0)$, where it has vertical tangents. The circle is not one function of $x$ over its whole graph."
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Substitute the first derivative into the second",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Differentiate $y'=-x/y$ using the quotient rule, then substitute the formula for $y'$:\n\n$$y''=\\frac{-y+xy'}{y^2}=\\frac{-y-x^2/y}{y^2}=-\\frac{x^2+y^2}{y^3}=-\\frac{25}{y^3}.$$\n\nAt $(0,5)$, $y'=0$ and $y''=-25/125=-1/5<0$, so the upper branch has a local maximum. At $(0,-5)$, $y''=-25/(-125)=1/5>0$, so the lower branch has a local minimum. Where $y=0$, this second-derivative expression cannot be used."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/7af2535e3c756e2a4d05d42fafc88527719562e24bb61bc3601b5f4274c607f0.png",
+              "alt": "A circle of radius five centered at the origin has marked points at the left, right, top and bottom, with upper and lower branches.",
+              "caption": "The top and bottom of the circle have horizontal tangents. The left and right sides have vertical tangents."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "vw5AOn6FDzw"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.12-implicit-tangent-candidates",
+          "kind": "formula",
+          "prompt": "Where does the ellipse $x^2+4y^2=16$ have horizontal and vertical tangents?",
+          "answer": "Implicit differentiation gives $y'=-x/(4y)$ where $y\\ne0$. At $(0,\\pm2)$, the slope is zero. At $(\\pm4,0)$, differentiating instead with respect to $y$ gives $dx/dy=-4y/x=0$, so the tangents are vertical."
+        },
+        {
+          "id": "calc-ab-card-5.12-check-the-original-curve",
+          "kind": "concept",
+          "prompt": "The ellipse $x^2+4y^2=16$ has points $(2,\\sqrt3)$ and $(2,-\\sqrt3)$. Must their tangent slopes match because the $x$-coordinate matches?",
+          "answer": "No. The slope $y'=-x/(4y)$ depends on both coordinates. These two points have opposite $y$-values, so their slopes have opposite signs."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-12-ellipse-tangents",
+          "prompt": "Find every point where $4x^2+y^2=16$ has a horizontal tangent and every point where it has a vertical tangent.",
+          "answer": "Implicit differentiation gives $8x+2yy\\prime=0$, so $y\\prime=-4x/y$ when $y\\ne0$. Setting $x=0$ gives horizontal tangents at $(0,4)$ and $(0,-4)$. Setting $y=0$ gives vertical tangents at $(2,0)$ and $(-2,0)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-12-parabola-second",
+          "prompt": "For $y^2=4x$, find the value of $y\\prime\\prime$ at $(4,4)$.",
+          "answer": "From $2yy\\prime=4$, $y\\prime=2/y$ when $y\\ne0$. Differentiate again to get $y\\prime\\prime=-2y\\prime/y^2=-4/y^3$. At $y=4$, this is $-4/64=-1/16$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Second derivative"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-12-parabola-second": [
+      [
+        "-1/16"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.12-3ae4619aa8b4"
+}

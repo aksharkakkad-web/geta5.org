@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.10",
+  "title": "Derivatives of tan(x), cot(x), sec(x), and csc(x)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "identity",
+          "title": "Use sine and cosine to derive the other trig rules",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Start with $\\tan x=\\sin x/\\cos x$. The quotient rule gives\n$$\n\\frac{(\\cos x)(\\cos x)-(\\sin x)(-\\sin x)}{\\cos^2 x}\n=\\frac{\\cos^2 x+\\sin^2 x}{\\cos^2 x}=\\sec^2 x.\n$$\n\nWith the numerator and denominator swapped for cotangent, the numerator becomes $-\\sin^2 x-\\cos^2 x=-1$. For secant and cosecant, use $1/\\cos x$ and $1/\\sin x$. The numerator is constant, so its derivative contributes zero."
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Use the four results with their domains",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Function",
+                "Derivative",
+                "Original function requires"
+              ],
+              "rows": [
+                [
+                  "$\\tan x$",
+                  "$\\sec^2 x$",
+                  "$\\cos x\\ne0$"
+                ],
+                [
+                  "$\\cot x$",
+                  "$-\\csc^2 x$",
+                  "$\\sin x\\ne0$"
+                ],
+                [
+                  "$\\sec x$",
+                  "$\\sec x\\tan x$",
+                  "$\\cos x\\ne0$"
+                ],
+                [
+                  "$\\csc x$",
+                  "$-\\csc x\\cot x$",
+                  "$\\sin x\\ne0$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=2\\tan x-\\sec x$, the sum and constant multiple rules give $f'(x)=2\\sec^2x-\\sec x\\tan x$. At $x=0$, $\\sec0=1$ and $\\tan0=0$, so $f'(0)=2(1)^2-(1)(0)=2$. As with sine and cosine, these formulas use radians."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "fWSKy8sJ5gs"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.10-tan-cot-pair",
+          "kind": "formula",
+          "prompt": "What are the derivatives of $\\tan x$ and $\\cot x$ for angles in radians?",
+          "answer": "$(\\tan x)'=\\sec^2x$ where $\\cos x\\ne0$, and $(\\cot x)'=-\\csc^2x$ where $\\sin x\\ne0$. Their opposite signs match their slopes on each continuous branch."
+        },
+        {
+          "id": "calc-ab-card-2.10-reciprocal-trig-pair",
+          "kind": "concept",
+          "prompt": "For angles in radians, what limits the domains of the derivative formulas for $\\sec x$ and $\\csc x$?",
+          "answer": "Secant is $1/\\cos x$, so $\\sec x\\tan x$ applies where $\\cos x\\ne0$. Cosecant is $1/\\sin x$, so $-\\csc x\\cot x$ applies where $\\sin x\\ne0$. At a zero denominator the original function is undefined."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-210-evaluate",
+          "prompt": "If $f(x)=3\\tan x+4\\sec x$, find $f'(0)$.",
+          "answer": "$f'(x)=3\\sec^2x+4\\sec x\\tan x$, so $f'(0)=3(1)^2+4(1)(0)=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-210-derive",
+          "prompt": "Start with $\\csc x=1/\\sin x$ and derive its derivative. Explain the negative sign.",
+          "answer": "The quotient rule gives $[(\\sin x)(0)-(1)(\\cos x)]/\\sin^2x=-\\cos x/\\sin^2x=-\\csc x\\cot x$. The negative sign comes from subtracting the numerator times the derivative of the denominator.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-210-evaluate": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.10-ef9e2766b790"
+}

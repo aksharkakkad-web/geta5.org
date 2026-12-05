@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.10",
+  "title": "Disc Method: Revolving Around Other Axes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Measure from the shifted axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A horizontal axis $y=k$ still uses vertical strips and $dx$. A vertical axis $x=h$ still uses horizontal strips and $dy$. If a strip reaches the axis and stays on one side of it, the radius of the resulting disk is the distance to the far endpoint: $\\lvert y_{\\text{edge}}-k\\rvert$ or $\\lvert x_{\\text{edge}}-h\\rvert$. If a strip crosses the axis, the cross-section is also a disk and its radius is the greater of the two endpoint distances. Split if that choice changes.\n\nMoving the axis matters even when the original region stays put. Draw it and label the distance. If a strip leaves a gap before it reaches the axis, the slice will have a hole, so use washers instead."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Rotate around the top edge",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The region lies between $y=x+1$ and $y=3$ for $0\\le x\\le2$. Rotate it about $y=3$. Each vertical strip begins on the axis and stretches down to the line. Its radius is $3-(x+1)=2-x$. Thus $V=\\pi\\int_0^2(2-x)^2\\,dx=\\pi[-(2-x)^3/3]_0^2=8\\pi/3$.\n\nCheck the slice at $x=2$. Both boundaries meet on the axis, giving radius zero. Using $x+1$ for the radius would give $3$ there, which would describe a different rotation."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/bf184f3e373fd0b8e697b98707e2a02bf627a037e0049df80cd6cdedb30fe29b.png",
+              "alt": "The region lies between a horizontal line at y equals three and a rising line from (0,1) to (2,3). A vertical segment at x one half connects the boundaries.",
+              "caption": "At $x=1/2$, the radius runs downward from the axis at $y=3$ to $y=3/2$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "UZCvQmmifEA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.10-shifted-disk-radius",
+          "kind": "formula",
+          "prompt": "A vertical strip spans from $y=x+1$ to the axis of rotation $y=5$, with $0\\le x\\le2$. What are the disk radius and slice area?",
+          "answer": "The radius is $5-(x+1)=4-x$. The slice area is $\\pi(4-x)^2$ with thickness $dx$."
+        },
+        {
+          "id": "calc-ab-card-8.10-disk-when-strip-crosses-axis",
+          "kind": "concept",
+          "prompt": "A strip crosses the axis of rotation. Why does it sweep a disk, and how do you choose the radius?",
+          "answer": "The strip contains distance zero and every distance out to its farther endpoint. The radius is the larger of the two endpoint distances from the axis."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-10-horizontal-offset",
+          "prompt": "Rotate the region between $y=1$ and $y=1+x$ for $0\\le x\\le2$ about $y=1$. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The disk radius is $\\lvert(1+x)-1\\rvert=x$. Thus $V=\\pi[x^3/3]_0^2=8\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-10-vertical-offset",
+          "prompt": "Rotate the region between $x=y$ and $x=2$ for $0\\le y\\le1$ about $x=2$. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The strip touches the axis on its right, so its radius is $2-y$. Then $V=\\pi[-(2-y)^3/3]_0^1=7\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-10-horizontal-offset": [
+      [
+        "8/3"
+      ]
+    ],
+    "calc-ab-8-10-vertical-offset": [
+      [
+        "7/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.10-a09f9460f4c4"
+}

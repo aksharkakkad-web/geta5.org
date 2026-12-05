@@ -1,12 +1,14 @@
 import { lstat, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { getServerStudyPackages, stagingContentRoot } from './study-server'
-import { isOfficialReferenceUrl, topicKey, type StudyPackage, type WrittenActivity } from './study-types'
+import { isHttpsUrl, isOfficialReferenceUrl, topicKey, type StudyPackage, type WrittenActivity } from './study-types'
+import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
+import calcReviewedTags from '@/docs/content/ap-calculus-ab/released-frq/reviewed-unit-tags.json'
 
 type ReleasedEntry = {
   kind: 'released'
   id: string
-  activity: WrittenActivity
+  activity: WrittenActivity | 'frq'
   label: string
   formatNote?: string
   questionUrl: string
@@ -20,6 +22,7 @@ export type UnitWrittenEntry = ReleasedEntry | OriginalEntry
 export type UnitWrittenPractice = {
   units: { unit: string; entries: UnitWrittenEntry[] }[]
   staging: boolean
+  allReleased?: ReleasedEntry[]
 }
 
 const manifestName = 'unit-written-links.json'
@@ -28,12 +31,20 @@ const identifier = (value: unknown): value is string => typeof value === 'string
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const isPage = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 999
+const calcPdfHosts = new Set(['apcentral.collegeboard.org', 'apstudents.collegeboard.org', 'secure-media.collegeboard.org'])
 
-function parseReleased(entry: Record<string, unknown>, activity: WrittenActivity, id: string): ReleasedEntry | null {
+function isCalcReleasedPdf(value: unknown): value is string {
+  if (!isHttpsUrl(value)) return false
+  const url = new URL(value)
+  return calcPdfHosts.has(url.hostname) && !url.port && url.pathname.endsWith('.pdf')
+}
+
+function parseReleased(entry: Record<string, unknown>, activity: ReleasedEntry['activity'], id: string): ReleasedEntry | null {
   const { label, formatNote, questionUrl, rubricUrl, questionPage, rubricPage } = entry
+  const validUrl = activity === 'frq' ? isCalcReleasedPdf : isOfficialReferenceUrl
   if (typeof label !== 'string' || !label.trim() || label.length > 240 ||
     (formatNote !== undefined && (typeof formatNote !== 'string' || !formatNote.trim() || formatNote.length > 400)) ||
-    !isOfficialReferenceUrl(questionUrl) || !isOfficialReferenceUrl(rubricUrl) ||
+    !validUrl(questionUrl) || !validUrl(rubricUrl) ||
     (questionPage !== undefined && !isPage(questionPage)) || (rubricPage !== undefined && !isPage(rubricPage))) return null
   return { kind: 'released', id, activity, label, formatNote, questionUrl, rubricUrl, questionPage, rubricPage }
 }
@@ -87,6 +98,27 @@ async function readManifest(directory: string, staging: boolean): Promise<UnitWr
   } catch {
     return null
   }
+}
+
+export function loadCalcReleasedPractice(): UnitWrittenPractice {
+  const revised = new Map(calcReviewedTags.items.map(item => [item.id, item.units]))
+  const units = Array.from({ length: 8 }, (_, index) => ({ unit: String(index + 1), entries: [] as ReleasedEntry[] }))
+  const items: ReleasedEntry[] = []
+  const seen = new Set<string>()
+  for (const item of calcReleased.items) {
+    const form = item.form === 'form-b' ? ' Form B' : ''
+    const formatNote = item.calculator === 'required' ? 'Calculator required'
+      : item.calculator === 'not-permitted' ? 'No calculator' : undefined
+    const entry = parseReleased({ ...item, label: `${item.year}${form} · Question ${item.question}`, formatNote }, 'frq', item.id)
+    if (!entry || !identifier(item.id) || seen.has(item.id)) throw new Error('Invalid Calc AB released FRQ catalog')
+    items.push(entry)
+    seen.add(item.id)
+    for (const unit of new Set(revised.get(item.id) ?? item.units)) {
+      if (!Number.isInteger(unit) || unit < 1 || unit > units.length) throw new Error('Invalid Calc AB FRQ unit')
+      units[unit - 1].entries.push(entry)
+    }
+  }
+  return { units, allReleased: items, staging: false }
 }
 
 /** Reads released links only alongside version-pinned originals from the matching study catalog. */

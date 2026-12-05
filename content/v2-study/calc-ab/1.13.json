@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.13",
+  "title": "Removing Discontinuities",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Assign the value the nearby outputs approach",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **removable discontinuity** at $a$ has a finite limit $L$. Keep all nearby values as they are and define or redefine $f(a)=L$. This gives the function the value it needs for continuity at that point.\n\nIf the one-sided limits disagree, assigning a new point value does not work. In a parameter problem, a parameter may control an entire branch instead of just one value. Then find the parameter that first makes the two branches meet, and check the actual value at the join."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Extend a function at a hole",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Take $f(x)=\\frac{x^2-25}{x-5}$ for $x\\ne5$. Factoring gives $f(x)=x+5$ for those inputs. As $x\\to5$, these outputs approach $10$. Define $f(5)=10$ to fill the hole.\n\nNow suppose $g(x)=kx+2$ for $x<2$ and $g(x)=x^2+4$ for $x\\ge2$. The right side approaches $8$, and $g(2)=8$. Set the left limit equal to $8$: $2k+2=8$, so $k=3$. Substitute back to check both sides and the point value agree."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "WAp01hs6q2s"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.13-fill-a-hole",
+          "kind": "formula",
+          "prompt": "What value makes $f(x)=\\frac{x^2-4}{x-2}$ for $x\\ne2$ continuous at $x=2$?",
+          "answer": "Set $f(2)=\\lim_{x\\to2}f(x)=4$. The quotient equals $x+2$ for $x\\ne2$."
+        },
+        {
+          "id": "calc-ab-card-1.13-when-a-repair-is-impossible",
+          "kind": "concept",
+          "prompt": "When can you repair discontinuity by changing only the value at one point?",
+          "answer": "When the nearby values have a single finite two-sided limit. Assign that limit as the point value."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.13-guide-01",
+          "prompt": "What value should $f(7)$ have to make $f(x)=(x^2-49)/(x-7)$ continuous at $7$?",
+          "answer": "For $x\\ne7$ the quotient is $x+7$, and its limit is $14$. The needed value is $f(7)=14$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.13-guide-02",
+          "prompt": "Let $p(x)=kx-2$ for $x<3$ and $p(x)=x+7$ for $x\\ge3$. Find $k$ and explain why it works.",
+          "answer": "The right limit and point value are both $10$. Set the left limit $3k-2$ equal to $10$ and solve to get $k=4$. With that value both sides and $p(3)$ agree.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.13-guide-01": [
+      [
+        "14"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.13-163d12f180d5"
+}

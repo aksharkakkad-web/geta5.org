@@ -14,13 +14,13 @@ function readSnapshot(data: { revision?: unknown; draft?: unknown }, ids: string
   return { revision: data.revision, done: Array.isArray(draft) ? ids.filter(id => draft.includes(id)) : [] }
 }
 
-function UnitMarks({ unit, ids, children }: { unit: string; ids: string[]; children: ReactNode }) {
+function UnitMarks({ course, unit, ids, children }: { course: 'world' | 'calc-ab'; unit: string; ids: string[]; children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [pending, setPending] = useState<string | null>(null)
   const saving = useRef(false)
   const [error, setError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
-  const url = '/api/v2/progress/draft?' + new URLSearchParams({ course: 'world', activity: 'material', topics: 'written:' + unit })
+  const url = '/api/v2/progress/draft?' + new URLSearchParams({ course, activity: 'material', topics: 'written:' + unit })
 
   useEffect(() => {
     const request = new AbortController()
@@ -70,9 +70,11 @@ function UnitMarks({ unit, ids, children }: { unit: string; ids: string[]; child
   </Marks.Provider>
 }
 
-export function ReleasedMarks({ unit, ids, children }: { unit: string; ids: string[]; children: ReactNode }) {
+export function ReleasedMarks({ course = 'world', unit, ids, children }: {
+  course?: 'world' | 'calc-ab'; unit: string; ids: string[]; children: ReactNode
+}) {
   const { accountContext } = useV2()
-  return <UnitMarks key={[unit, accountContext, ...ids].join(',')} unit={unit} ids={ids}>{children}</UnitMarks>
+  return <UnitMarks key={[course, unit, accountContext, ...ids].join(',')} course={course} unit={unit} ids={ids}>{children}</UnitMarks>
 }
 
 export function ReleasedMark({ id, label }: { id: string; label: string }) {

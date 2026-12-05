@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.1",
+  "title": "Average Value of a Function on an Interval",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Find the height of an equivalent rectangle",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **average value** of $f$ on $[a,b]$, with $a<b$, is $f_{\\text{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx$. Think of a rectangle of width $b-a$. Its height is the number that gives the same signed area as the integral, so you divide the total by the width.\n\nUse this idea for a temperature, population, or other varying quantity. The average has the same units as $f$. When the data form a table, estimate the integral with the stated approximation method and then divide by the **whole interval length**, even if the time steps differ. An ordinary mean of the listed entries may weight the intervals incorrectly."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Average of a curved graph",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^2$ on $[1,3]$, the width is $3-1=2$. Therefore $f_{\\text{avg}}=\\frac12\\left[\\frac{x^3}{3}\\right]_1^3=\\frac12\\left(\\frac{27-1}{3}\\right)=\\frac{13}{3}$.\n\nIf the question asks when the curve has this height, solve $x^2=13/3$. The positive root $x=\\sqrt{13/3}$ lies in the interval. A continuous function reaches its average value somewhere in its interval, though it may reach that value more than once.\n\n**Quick check.** The quantity $[f(3)-f(1)]/(3-1)$ measures average rate of change. Here it gives $4$ with units of change per input. Average value has the original output units and equals $13/3$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/1620ada08b4937b5d50e1b8b8a92e9ba3dbd209bae0f64afba99e046fd1f534d.png",
+              "alt": "A rising parabola from (1,1) to (3,9) meets the horizontal average-height line slightly to the right of 2.",
+              "caption": "The horizontal line is at $13/3$. It meets $y=x^2$ at $x=\\sqrt{13/3}$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "jG8rlgtO-HM"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.1-average-value",
+          "kind": "formula",
+          "prompt": "Give the average value formula for a continuous function on $[a,b]$ and apply it to $f(x)=x$ on $[2,4]$.",
+          "answer": "$f_{\\mathrm{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx$ for $a<b$. Here the integral is $6$ and the width is $2$, giving average value $3$."
+        },
+        {
+          "id": "calc-ab-card-8.1-average-height-versus-rate",
+          "kind": "concept",
+          "prompt": "How does average value differ from average rate of change on $[a,b]$?",
+          "answer": "Average value spreads the signed integral across the interval and has output units. Average rate divides the endpoint output change by interval width and has output-per-input units."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-1-average",
+          "prompt": "Find the average value of $3x^2+2$ on $[0,2]$.",
+          "answer": "The width is $2$. The integral is $[x^3+2x]_0^2=8+4=12$, so the average is $12/2=6$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Average value"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-1-signed-average",
+          "prompt": "The temperature anomaly is $T(t)=t-2$ on $[0,4]$. Find its average and explain why a zero average is possible even though the anomaly changes.",
+          "answer": "The signed integral is $[t^2/2-2t]_0^4=0$, so the average is $0/4=0$. The negative triangle from $0$ to $2$ and the positive triangle from $2$ to $4$ have equal areas.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Average anomaly"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-1-average": [
+      [
+        "6"
+      ]
+    ],
+    "calc-ab-8-1-signed-average": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.1-af54ae247b4e"
+}

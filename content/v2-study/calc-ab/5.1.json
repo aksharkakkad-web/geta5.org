@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.1",
+  "title": "Using the Mean Value Theorem",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "meaning",
+          "title": "An average slope that becomes a tangent slope",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Draw the segment from $(a,f(a))$ to $(b,f(b))$. Its slope is the **average rate of change**, $[f(b)-f(a)]/(b-a)$. The Mean Value Theorem guarantees at least one interior input $c$ where the tangent has that same slope.\n\nCheck two conditions before using it: $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Continuity includes the endpoints. Differentiability is only required between them. If a condition fails, you lose the guarantee. A corner or break does not by itself rule out a matching slope elsewhere."
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Find the point where the slopes match",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Take $f(x)=x^2$ on $[1,3]$. A polynomial meets both conditions. Its average slope is $(f(3)-f(1))/(3-1)=(9-1)/2=4$. For a tangent to have slope $4$, solve $f'(c)=2c=4$. The solution $c=2$ lies inside $(1,3)$.\n\nIf the endpoint heights agree, the average slope is zero. This special case is **Rolle’s theorem**. There must be a horizontal tangent somewhere in the interior if both conditions hold. To prove a strictly increasing function is one-to-one, you can also use the theorem: if $f'>0$ on the interval, each secant slope between distinct points is positive."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/116e9d20b515a305ef9d697b6541e14d79ff80eaec39d5acf0a39984ef1e320a.png",
+              "alt": "A parabola has a secant connecting the marked endpoints and a tangent touching the middle marked point. Both lines have slope four.",
+              "caption": "The secant through (1, 1) and (3, 9) is parallel to the tangent at (2, 4)."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "1Hz2h-AAeM8"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.1-mvt-check",
+          "kind": "formula",
+          "prompt": "State the Mean Value Theorem and apply it to $f(x)=x^2$ on $[1,3]$.",
+          "answer": "If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, some $c\\in(a,b)$ has $f'(c)=\\frac{f(b)-f(a)}{b-a}$. Here the secant slope is $4$, so $2c=4$ gives $c=2$."
+        },
+        {
+          "id": "calc-ab-card-5.1-rolle-and-corners",
+          "kind": "concept",
+          "prompt": "If $f(a)=f(b)$, which slope does the Mean Value Theorem guarantee and why does an interior corner matter?",
+          "answer": "Under the theorem's conditions, some interior slope is zero. A corner can violate interior differentiability, so those conditions need checking before you claim the guaranteed slope."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-1-cubic",
+          "prompt": "For $f(x)=x^3$ on $[0,3]$, find the positive input $c$ guaranteed by the Mean Value Theorem.",
+          "answer": "The average slope is $(27-0)/(3-0)=9$. Set $3c^2=9$. The positive interior solution is $c=\\sqrt3$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-1-corner",
+          "prompt": "Explain why the Mean Value Theorem does not guarantee a point with slope zero for $f(x)=\\lvert x-2\\rvert$ on $[0,4]$. Is there such an interior point?",
+          "answer": "The function is continuous and the average slope is $(2-2)/4=0$, but $f$ is not differentiable at $2$. The derivative is $-1$ to the left and $1$ to the right, so there is no interior point with slope zero.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-5.1-2a2b8a37cc84"
+}

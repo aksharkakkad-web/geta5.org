@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.7",
+  "title": "Selecting Procedures for Determining Limits",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Choose a tool based on what you see",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Start with the information the question gives you. A graph or explicit one-sided limits may answer the question directly. If you have a formula, try substitution in continuous expressions. When that fails, use the structure of the expression to choose the next move."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "What you see",
+                "A useful next move"
+              ],
+              "rows": [
+                [
+                  "Polynomial factors and $0/0$",
+                  "Factor and look for a common factor"
+                ],
+                [
+                  "Difference of square roots and $0/0$",
+                  "Multiply by the conjugate"
+                ],
+                [
+                  "Difference of fractions and $0/0$",
+                  "Combine over a common denominator"
+                ],
+                [
+                  "Denominator tends to zero while numerator stays nonzero",
+                  "Inspect signs and one-sided behavior"
+                ],
+                [
+                  "Bounded oscillation times a shrinking factor",
+                  "Use the squeeze theorem"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "$0/0$ does not determine a number. Different expressions with that form can have different limits or no two-sided limit."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Combine fractions before canceling",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Evaluate $\\lim_{x\\to2}\\frac{1/x-1/2}{x-2}$. The expression begins with a difference of fractions, so use the common denominator $2x$: $1/x-1/2=(2-x)/(2x)$.\n\nFor $x\\ne2$ near $2$, divide by $x-2$ and use $2-x=-(x-2)$. The whole expression becomes $-1/(2x)$ and approaches $-1/(2\\cdot2)=-1/4$. The minus sign survives because the subtraction order in the numerator is reversed."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "-j2cEJYD7Zw"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.7-diagnose-before-solving",
+          "kind": "concept",
+          "prompt": "Direct substitution gives $0/0$. How do you decide what to try next?",
+          "answer": "Look for a common factor, a conjugate for a radical difference, or a common denominator for a complex fraction. The expression's structure suggests the rewrite."
+        },
+        {
+          "id": "calc-ab-card-1.7-nonzero-over-zero",
+          "kind": "concept",
+          "prompt": "Why should you examine both sides when substitution into a quotient gives $3/0$?",
+          "answer": "The denominator can approach zero with different signs. Those signs determine whether the quotient grows toward $+\\infty$ or $-\\infty$ on each side."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.7-guide-01",
+          "prompt": "Evaluate $\\lim_{x\\to5}\\frac{1/x-1/5}{x-5}$.",
+          "answer": "$1/x-1/5=(5-x)/(5x)$, so for $x\\ne5$ the whole expression is $-1/(5x)$. Its limit is $-1/25$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.7-guide-02",
+          "prompt": "What would you try after substitution gives $0/0$ for $(\\sqrt{x+5}-3)/(x-4)$ as $x\\to4$? Why?",
+          "answer": "Use the conjugate $\\sqrt{x+5}+3$. It turns the numerator into $x+5-9=x-4$, the factor that cancels with the denominator for $x\\ne4$. The limit is $1/6$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.7-guide-01": [
+      [
+        "-1/25"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.7-52f760154a63"
+}

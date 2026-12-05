@@ -1,0 +1,1879 @@
+{
+  "unit": 7,
+  "title": "Differential Equations",
+  "overview": "A differential equation tells you how a quantity changes. The answer is a **function** that follows that rule. For example, if a container gains water at $3$ liters per minute, then every model $V(t)=3t+C$ has the correct rate. Knowing that $V(0)=8$ picks out the one model that starts with $8$ liters.\n\nStart by identifying the rate and what it depends on. Then choose what you need to do: translate the rule, check a proposed solution, read a slope field, or solve with an initial value.",
+  "topics": [
+    {
+      "id": "7.1",
+      "title": "7.1 Modeling Situations with Differential Equations",
+      "sections": [
+        {
+          "id": "translate",
+          "title": "Turn a rate statement into an equation",
+          "markdown": "A **differential equation** ties a function or its derivatives to the quantities in a problem. Name the dependent variable first. If $V(t)$ measures liters at time $t$ in minutes, then $\\frac{dV}{dt}$ measures liters per minute. The units on the right side must match that rate.\n\n| Words | Equation | What changes the rate? |\n| --- | --- | --- |\n| Gains $3$ liters each minute | $\\frac{dV}{dt}=3$ | The rate is constant. |\n| Loses $4\\%$ of its current amount per minute at each instant | $\\frac{dV}{dt}=-0.04V$ | The rate depends on how much remains. |\n| The rate increases by $2$ liters per minute every minute, starting at $5$ liters per minute | $\\frac{dV}{dt}=5+2t$ | The rate depends on time. |\n\n“Proportional to” means multiply by a constant. Words such as “falls” and “drains” tell you the sign. If a problem tells you the starting amount separately, record it as an **initial condition**, such as $V(0)=12$."
+        },
+        {
+          "id": "net-rate",
+          "title": "Combine gains and losses",
+          "markdown": "A tank fills at $6$ liters per minute while it leaks at a rate of $0.2V$ liters per minute. Its net rate is $\\frac{dV}{dt}=6-0.2V$. At $V=10$, substitute to get $6-0.2(10)=4$, so the amount is increasing at $4$ liters per minute. At $V=40$, the same rule gives $6-0.2(40)=-2$, so the amount is decreasing at $2$ liters per minute.\n\nAt $V=30$, the rates balance. The equation also allows the **constant solution** $V(t)=30$ because its derivative and the right side both equal zero at that amount."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-1-net-rate",
+          "prompt": "A container gains $9$ liters per minute and loses $V/5$ liters per minute when it contains $V$ liters. Find the signed net rate when $V=20$.",
+          "answer": "$\\frac{dV}{dt}=9-\\frac{V}{5}$. Substitute $V=20$ to get $9-\\frac{20}{5}=5$ liters per minute. The positive sign means the amount is increasing.",
+          "fields": [
+            {
+              "label": "Net rate in liters per minute",
+              "accepted": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-1-translate",
+          "response": "expression",
+          "prompt": "An object starts $4$ feet in the positive direction from a marker at $s=0$. Its signed velocity after $t$ seconds equals $3t-2$ feet per second. Write a differential equation and an initial condition for position $s(t)$. Find its direction of motion at $t=0$.",
+          "answer": "$\\frac{ds}{dt}=3t-2$ and $s(0)=4$. The velocity at $t=0$ is $-2$ feet per second, so the object is moving in the negative direction even though its position is positive."
+        }
+      ]
+    },
+    {
+      "id": "7.2",
+      "title": "7.2 Verifying Solutions for Differential Equations",
+      "sections": [
+        {
+          "id": "check",
+          "title": "Differentiate and compare both sides",
+          "markdown": "A solution must make the equation true **throughout an interval**. To check $y=f(x)$ in $y\\prime=F(x,y)$, find $f\\prime(x)$ on the left and substitute $y=f(x)$ into $F(x,y)$ on the right. Simplify both expressions and compare. Check any given initial condition separately.\n\nFor example, does $y=3+x^2$ solve $y\\prime=2x(y-x^2-2)$ with $y(0)=3$? The derivative is $2x$. Substituting on the right gives $2x((3+x^2)-x^2-2)=2x(1)=2x$. Finally, $y(0)=3+0^2=3$. This function satisfies both requirements."
+        },
+        {
+          "id": "domain",
+          "title": "Check where the expressions exist",
+          "markdown": "Consider $y\\prime=-y^2$ and $y=1/(x-2)$. Differentiating gives $-\\frac{1}{(x-2)^2}$. The right side is $-\\big(\\frac{1}{x-2}\\big)^2$, which agrees. The function and its derivative are defined separately on $x<2$ and $x>2$. A solution through $x=3$ belongs to the interval $x>2$.\n\nMatching at one input is weaker than matching across an interval. A proposed function can have the right starting value and the right starting slope while failing the equation at other points.\n\nIf the equation contains a second derivative, compute that as well. For $y=4\\cos x$, the second derivative is $y\\prime\\prime=-4\\cos x$, so $y\\prime\\prime=-y$. The same check works for every function $y=A\\cos x$ with a constant $A$. The equation can have more than one solution without an initial condition."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-2-verify-initial",
+          "prompt": "For $y=Ce^{-2x}$ to solve the initial-value problem $y\\prime=-2y$ and $y(0)=5$, what must $C$ equal? Check the differential equation before applying the initial value.",
+          "answer": "Differentiating gives $y\\prime=-2Ce^{-2x}=-2y$. At $x=0$, $y=Ce^0=C$. The condition $y(0)=5$ gives $C=5$.",
+          "fields": [
+            {
+              "label": "C",
+              "accepted": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-2-point-versus-interval",
+          "prompt": "A student proposes $y=2x+1$ for $y\\prime=2y$, $y(0)=1$. At $x=0$ both sides equal $2$. Does the function solve the initial-value problem? Justify.",
+          "answer": "It satisfies the initial value, but its derivative is $2$ while $2y=4x+2$. For example, at $x=1$ these expressions equal $2$ and $6$. Equality at the initial point does not establish a solution on an interval."
+        }
+      ]
+    },
+    {
+      "id": "7.3",
+      "title": "7.3 Sketching Slope Fields",
+      "sections": [
+        {
+          "id": "segments",
+          "title": "Use each grid point to find one slope",
+          "markdown": "A **slope field** draws one short segment at each chosen point $(x,y)$. Its tilt gives the slope a solution would have if it passed through that point. Read the coordinates, substitute them into $F(x,y)$ in $y\\prime=F(x,y)$, then center a short segment of that slope on the point.\n\nFor $y\\prime=x-y$, the point $(2,1)$ has slope $2-1=1$, and $(1,2)$ has slope $1-2=-1$. At $(1,1)$ the slope is zero, so the mark is horizontal. Steeper marks can still be about the same length as flatter ones.\n\n| Position | Sign of $x-y$ | Segment |\n| --- | --- | --- |\n| $y<x$ | Positive | Tilts up to the right |\n| $y=x$ | Zero | Horizontal |\n| $y>x$ | Negative | Tilts down to the right |",
+          "figure": {
+            "caption": "Slope field for $y\\prime=x-y$. The horizontal marks trace $y=x$.",
+            "description": "A five-by-five grid of short line segments. The marks are flat at points where x and y are equal, tilt up where x exceeds y, and tilt down where y exceeds x.",
+            "x": [
+              -2.5,
+              2.5
+            ],
+            "y": [
+              -2.5,
+              2.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2.25,
+                    -2.0
+                  ],
+                  [
+                    -1.75,
+                    -2.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.17678,
+                    -0.82322
+                  ],
+                  [
+                    -1.82322,
+                    -1.17678
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.1118,
+                    0.22361
+                  ],
+                  [
+                    -1.8882,
+                    -0.22361
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.07906,
+                    1.23717
+                  ],
+                  [
+                    -1.92094,
+                    0.76283
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.06063,
+                    2.24254
+                  ],
+                  [
+                    -1.93937,
+                    1.75746
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.17678,
+                    -2.17678
+                  ],
+                  [
+                    -0.82322,
+                    -1.82322
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.25,
+                    -1.0
+                  ],
+                  [
+                    -0.75,
+                    -1.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.17678,
+                    0.17678
+                  ],
+                  [
+                    -0.82322,
+                    -0.17678
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.1118,
+                    1.22361
+                  ],
+                  [
+                    -0.8882,
+                    0.77639
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.07906,
+                    2.23717
+                  ],
+                  [
+                    -0.92094,
+                    1.76283
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.1118,
+                    -2.22361
+                  ],
+                  [
+                    0.1118,
+                    -1.77639
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.17678,
+                    -1.17678
+                  ],
+                  [
+                    0.17678,
+                    -0.82322
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.25,
+                    0.0
+                  ],
+                  [
+                    0.25,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.17678,
+                    1.17678
+                  ],
+                  [
+                    0.17678,
+                    0.82322
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.1118,
+                    2.22361
+                  ],
+                  [
+                    0.1118,
+                    1.77639
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.92094,
+                    -2.23717
+                  ],
+                  [
+                    1.07906,
+                    -1.76283
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.8882,
+                    -1.22361
+                  ],
+                  [
+                    1.1118,
+                    -0.77639
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.82322,
+                    -0.17678
+                  ],
+                  [
+                    1.17678,
+                    0.17678
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.75,
+                    1.0
+                  ],
+                  [
+                    1.25,
+                    1.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.82322,
+                    2.17678
+                  ],
+                  [
+                    1.17678,
+                    1.82322
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.93937,
+                    -2.24254
+                  ],
+                  [
+                    2.06063,
+                    -1.75746
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.92094,
+                    -1.23717
+                  ],
+                  [
+                    2.07906,
+                    -0.76283
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.8882,
+                    -0.22361
+                  ],
+                  [
+                    2.1118,
+                    0.22361
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.82322,
+                    0.82322
+                  ],
+                  [
+                    2.17678,
+                    1.17678
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.75,
+                    2.0
+                  ],
+                  [
+                    2.25,
+                    2.0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "patterns",
+          "title": "Use repeated slopes to work faster",
+          "markdown": "If the rule uses only $x$, all marks in a vertical column share one slope. In $y\\prime=2x$, the column $x=-1$ always gets slope $-2$. If the rule uses only $y$, all marks in a horizontal row share one slope. In $y\\prime=2-y$, the row $y=2$ is flat at every $x$.\n\nLeave a grid point blank if the slope rule is undefined there. For $y\\prime=1/y$, draw no segments on $y=0$. A horizontal segment is for a slope of zero."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-3-slopes",
+          "prompt": "For $y\\prime=2x-y$, find the slopes at $(2,1)$ and $(-1,1)$, respectively.",
+          "answer": "At $(2,1)$, $2(2)-1=3$. At $(-1,1)$, $2(-1)-1=-3$. The segments tilt upward and downward, respectively.",
+          "fields": [
+            {
+              "label": "Slope at (2, 1)",
+              "accepted": [
+                "3"
+              ]
+            },
+            {
+              "label": "Slope at (-1, 1)",
+              "accepted": [
+                "-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-3-row-pattern",
+          "prompt": "Describe the marks in the rows $y=-1$, $y=0$, and $y=1$ for $y\\prime=2/y$. Explain why the marks repeat across each defined row.",
+          "answer": "At $y=-1$ each segment has slope $-2$, and at $y=1$ each has slope $2$. Leave $y=0$ blank because division by zero is undefined. Within a row, $y$ stays fixed and the slope rule has no $x$ in it."
+        }
+      ]
+    },
+    {
+      "id": "7.4",
+      "title": "7.4 Reasoning Using Slope Fields",
+      "sections": [
+        {
+          "id": "trace",
+          "title": "Follow a solution from its starting point",
+          "markdown": "Put your pencil on the **initial point**. Draw a smooth curve through it that stays tangent to the nearby marks, checking the field as you go left and right. Positive marks send the curve upward as you move right, and negative marks send it downward. A horizontal mark gives zero slope at that point. To decide whether the point is a maximum or minimum, look for an actual sign change along your curve.\n\nFor $y\\prime=2-y$, every point on $y=2$ has slope zero, so $y=2$ is an equilibrium solution. A solution through $(0,1)$ starts by climbing because $2-1=1$. As it gets closer to $2$, its marks become flatter. The pictured curve $y=2-e^{-x}$ follows the field and starts at $(0,1)$.\n\nTo estimate a value, trace the curve first and then read its height above the requested $x$. Following the field through $(0,1)$ gives a height between $1.5$ and $2$ at $x=1$. The curve drawn here gives about $1.6$.",
+          "figure": {
+            "caption": "The solution through $(0,1)$ approaches the equilibrium $y=2$ from below.",
+            "description": "A rising curve through (0,1) becomes flatter as x increases. A separately drawn horizontal line at y equals 2 stays above the rising curve.",
+            "x": [
+              -0.75,
+              3.25
+            ],
+            "y": [
+              -0.5,
+              2.65
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -0.75,
+                    2
+                  ],
+                  [
+                    3.25,
+                    2
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -0.75,
+                    -0.117
+                  ],
+                  [
+                    -0.7,
+                    -0.01375
+                  ],
+                  [
+                    -0.65,
+                    0.08446
+                  ],
+                  [
+                    -0.6,
+                    0.17788
+                  ],
+                  [
+                    -0.55,
+                    0.26675
+                  ],
+                  [
+                    -0.5,
+                    0.35128
+                  ],
+                  [
+                    -0.45,
+                    0.43169
+                  ],
+                  [
+                    -0.4,
+                    0.50818
+                  ],
+                  [
+                    -0.35,
+                    0.58093
+                  ],
+                  [
+                    -0.3,
+                    0.65014
+                  ],
+                  [
+                    -0.25,
+                    0.71597
+                  ],
+                  [
+                    -0.2,
+                    0.7786
+                  ],
+                  [
+                    -0.15,
+                    0.83817
+                  ],
+                  [
+                    -0.1,
+                    0.89483
+                  ],
+                  [
+                    -0.05,
+                    0.94873
+                  ],
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    0.05,
+                    1.04877
+                  ],
+                  [
+                    0.1,
+                    1.09516
+                  ],
+                  [
+                    0.15,
+                    1.13929
+                  ],
+                  [
+                    0.2,
+                    1.18127
+                  ],
+                  [
+                    0.25,
+                    1.2212
+                  ],
+                  [
+                    0.3,
+                    1.25918
+                  ],
+                  [
+                    0.35,
+                    1.29531
+                  ],
+                  [
+                    0.4,
+                    1.32968
+                  ],
+                  [
+                    0.45,
+                    1.36237
+                  ],
+                  [
+                    0.5,
+                    1.39347
+                  ],
+                  [
+                    0.55,
+                    1.42305
+                  ],
+                  [
+                    0.6,
+                    1.45119
+                  ],
+                  [
+                    0.65,
+                    1.47795
+                  ],
+                  [
+                    0.7,
+                    1.50341
+                  ],
+                  [
+                    0.75,
+                    1.52763
+                  ],
+                  [
+                    0.8,
+                    1.55067
+                  ],
+                  [
+                    0.85,
+                    1.57259
+                  ],
+                  [
+                    0.9,
+                    1.59343
+                  ],
+                  [
+                    0.95,
+                    1.61326
+                  ],
+                  [
+                    1.0,
+                    1.63212
+                  ],
+                  [
+                    1.05,
+                    1.65006
+                  ],
+                  [
+                    1.1,
+                    1.66713
+                  ],
+                  [
+                    1.15,
+                    1.68336
+                  ],
+                  [
+                    1.2,
+                    1.69881
+                  ],
+                  [
+                    1.25,
+                    1.7135
+                  ],
+                  [
+                    1.3,
+                    1.72747
+                  ],
+                  [
+                    1.35,
+                    1.74076
+                  ],
+                  [
+                    1.4,
+                    1.7534
+                  ],
+                  [
+                    1.45,
+                    1.76543
+                  ],
+                  [
+                    1.5,
+                    1.77687
+                  ],
+                  [
+                    1.55,
+                    1.78775
+                  ],
+                  [
+                    1.6,
+                    1.7981
+                  ],
+                  [
+                    1.65,
+                    1.80795
+                  ],
+                  [
+                    1.7,
+                    1.81732
+                  ],
+                  [
+                    1.75,
+                    1.82623
+                  ],
+                  [
+                    1.8,
+                    1.8347
+                  ],
+                  [
+                    1.85,
+                    1.84276
+                  ],
+                  [
+                    1.9,
+                    1.85043
+                  ],
+                  [
+                    1.95,
+                    1.85773
+                  ],
+                  [
+                    2.0,
+                    1.86466
+                  ],
+                  [
+                    2.05,
+                    1.87127
+                  ],
+                  [
+                    2.1,
+                    1.87754
+                  ],
+                  [
+                    2.15,
+                    1.88352
+                  ],
+                  [
+                    2.2,
+                    1.8892
+                  ],
+                  [
+                    2.25,
+                    1.8946
+                  ],
+                  [
+                    2.3,
+                    1.89974
+                  ],
+                  [
+                    2.35,
+                    1.90463
+                  ],
+                  [
+                    2.4,
+                    1.90928
+                  ],
+                  [
+                    2.45,
+                    1.91371
+                  ],
+                  [
+                    2.5,
+                    1.91792
+                  ],
+                  [
+                    2.55,
+                    1.92192
+                  ],
+                  [
+                    2.6,
+                    1.92573
+                  ],
+                  [
+                    2.65,
+                    1.92935
+                  ],
+                  [
+                    2.7,
+                    1.93279
+                  ],
+                  [
+                    2.75,
+                    1.93607
+                  ],
+                  [
+                    2.8,
+                    1.93919
+                  ],
+                  [
+                    2.85,
+                    1.94216
+                  ],
+                  [
+                    2.9,
+                    1.94498
+                  ],
+                  [
+                    2.95,
+                    1.94766
+                  ],
+                  [
+                    3.0,
+                    1.95021
+                  ],
+                  [
+                    3.05,
+                    1.95264
+                  ],
+                  [
+                    3.1,
+                    1.95495
+                  ],
+                  [
+                    3.15,
+                    1.95715
+                  ],
+                  [
+                    3.2,
+                    1.95924
+                  ],
+                  [
+                    3.25,
+                    1.96123
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "read",
+          "title": "Separate direction, steepness, and concavity",
+          "markdown": "The sign of the marks along a solution tells you whether it rises or falls. Changes in those slopes tell you how it bends. For the solution through $(0,1)$, the slopes are positive and getting smaller, so the curve is increasing and concave down. You can check algebraically: $y\\prime=2-y$ gives $y\\prime\\prime=-y\\prime<0$ along the rising curve.\n\nA whole horizontal row of zero slopes can represent an equilibrium. A slanted band of horizontal marks does not automatically give a solution curve. For $y\\prime=x-y$, the marks on $y=x$ are flat, but the line $y=x$ itself has slope $1$, so it cannot follow them."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-4-equilibrium",
+          "prompt": "For $y\\prime=4-y$, what constant value of $y$ gives a horizontal solution curve?",
+          "answer": "A horizontal solution has derivative zero. Solve $4-y=0$ to get $y=4$. Substituting the constant function verifies the equation.",
+          "fields": [
+            {
+              "label": "Equilibrium y",
+              "accepted": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-4-concavity",
+          "prompt": "A solution of $y\\prime=4-y$ passes through $(0,6)$. Is it increasing or decreasing near that point, and does it bend up or down? Explain using slopes.",
+          "answer": "At $(0,6)$, $y\\prime=4-6=-2$, so the solution decreases. As $y$ falls toward $4$ from above, $4-y$ increases toward zero. The slopes are increasing, so the curve bends upward. Equivalently, $y\\prime\\prime=-y\\prime=2$ at the initial point."
+        }
+      ]
+    },
+    {
+      "id": "7.6",
+      "title": "7.6 General Solutions Using Separation of Variables",
+      "sections": [
+        {
+          "id": "separate",
+          "title": "Separate the variables and integrate",
+          "markdown": "A first-order equation is **separable** if its slope rule can be written as a product of a function of $x$ and a function of $y$. For $\\frac{dy}{dx}=g(x)h(y)$, gather the $y$ factors with $dy$ and the $x$ factors with $dx$. Divide by $h(y)$ only where it is nonzero, then integrate both sides. One constant $C$ is enough because two arbitrary integration constants can be combined.\n\nSolve $\\frac{dy}{dx}=(x+1)(y-2)$. When $y\\ne 2$, separation gives $\\frac{1}{y-2}\\,dy=(x+1)\\,dx$. Integrating yields $\\ln|y-2|=\\frac{x^2}{2}+x+C$. Exponentiate and let the new constant account for the sign: $y=2+A e^{x^2/2+x}$ for nonzero real $A$."
+        },
+        {
+          "id": "equilibria",
+          "title": "Restore any constant solution lost in division",
+          "markdown": "The step that divided by $y-2$ omitted $y=2$. In the original equation it has derivative zero and right side $(x+1)(2-2)=0$. Including $A=0$ in the final family restores that case. More generally, before dividing by a factor of $y$, test its zeros as possible constant solutions.\n\nSometimes it is easiest to leave the solution **implicit**. For $\\frac{dy}{dx}=\\frac{x}{y}$, rewrite as $y\\,dy=x\\,dx$ and integrate: $\\frac{y^2}{2}=\\frac{x^2}{2}+C$. The relation $y^2=x^2+C_1$ describes branches where $y\\ne 0$. Verify any explicit branch on an interval where it is defined."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-6-constant",
+          "prompt": "While separating $y\\prime=(x^2+1)(y+3)$, you divide by $y+3$. What constant solution must you check separately?",
+          "answer": "$y=-3$ makes $y+3=0$. Substituting the constant function gives left side $0$ and right side $(x^2+1)(-3+3)=0$, so it is indeed a solution.",
+          "fields": [
+            {
+              "label": "Excluded constant y",
+              "accepted": [
+                "-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-6-integrate-family",
+          "response": "expression",
+          "prompt": "Find the general solution of $y\\prime=x(y+3)$. Include any constant solution.",
+          "answer": "For $y\\ne-3$, write $\\frac{1}{y+3}\\,dy=x\\,dx$. Then $\\ln|y+3|=\\frac{x^2}{2}+C$, so $y=-3+A e^{x^2/2}$. The original equation also allows $y=-3$, obtained by letting $A=0$. Thus $A$ can be any real number."
+        }
+      ]
+    },
+    {
+      "id": "7.7",
+      "title": "7.7 Particular Solutions using Initial Conditions and Separation of Variables",
+      "sections": [
+        {
+          "id": "initial",
+          "title": "Use the initial value to choose one solution",
+          "markdown": "A **general solution** contains a free constant. An **initial condition**, such as $y(2)=-1$, tells you which curve to keep. After separating and integrating, plug in the given $x$ and $y$. If you must take a square root, use the sign of the initial value to choose the branch.\n\nFor $\\frac{dy}{dx}=\\frac{x}{y}$ with $y(2)=-1$, separation gives $y^2=x^2+C$. Substituting $(2,-1)$ gives $1=4+C$, so $C=-3$. Choose $y=-\\sqrt{x^2-3}$ because the starting $y$ is negative. The original rule forbids $y=0$, so the solution interval containing $x=2$ is $(\\sqrt3,\\infty)$. The formula also has values on a separate interval to the left, which does not contain the initial point.",
+          "figure": {
+            "caption": "The initial value $(2,-1)$ selects the lower right branch of $y^2=x^2-3$. The open circles mark points at which the differential equation is undefined.",
+            "description": "Two separate lower curves on the left and right, with respective excluded endpoints at negative and positive square root of three. The filled point (2,-1) is on the right-hand curve. Only the right-hand curve is part of the solution interval through x equals 2.",
+            "x": [
+              -3.3,
+              3.3
+            ],
+            "y": [
+              -3,
+              1
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -1.7320508075688772,
+                    0
+                  ],
+                  [
+                    -1.75705,
+                    -0.29534
+                  ],
+                  [
+                    -1.78205,
+                    -0.41917
+                  ],
+                  [
+                    -1.80705,
+                    -0.5152
+                  ],
+                  [
+                    -1.83205,
+                    -0.597
+                  ],
+                  [
+                    -1.85705,
+                    -0.6698
+                  ],
+                  [
+                    -1.88205,
+                    -0.73628
+                  ],
+                  [
+                    -1.90705,
+                    -0.79802
+                  ],
+                  [
+                    -1.93205,
+                    -0.85605
+                  ],
+                  [
+                    -1.95705,
+                    -0.91107
+                  ],
+                  [
+                    -1.98205,
+                    -0.9636
+                  ],
+                  [
+                    -2.00705,
+                    -1.01403
+                  ],
+                  [
+                    -2.03205,
+                    -1.06265
+                  ],
+                  [
+                    -2.05705,
+                    -1.10971
+                  ],
+                  [
+                    -2.08205,
+                    -1.15539
+                  ],
+                  [
+                    -2.10705,
+                    -1.19986
+                  ],
+                  [
+                    -2.13205,
+                    -1.24324
+                  ],
+                  [
+                    -2.15705,
+                    -1.28564
+                  ],
+                  [
+                    -2.18205,
+                    -1.32716
+                  ],
+                  [
+                    -2.20705,
+                    -1.36787
+                  ],
+                  [
+                    -2.23205,
+                    -1.40785
+                  ],
+                  [
+                    -2.25705,
+                    -1.44716
+                  ],
+                  [
+                    -2.28205,
+                    -1.48585
+                  ],
+                  [
+                    -2.30705,
+                    -1.52397
+                  ],
+                  [
+                    -2.33205,
+                    -1.56156
+                  ],
+                  [
+                    -2.35705,
+                    -1.59865
+                  ],
+                  [
+                    -2.38205,
+                    -1.63529
+                  ],
+                  [
+                    -2.40705,
+                    -1.67149
+                  ],
+                  [
+                    -2.43205,
+                    -1.7073
+                  ],
+                  [
+                    -2.45705,
+                    -1.74273
+                  ],
+                  [
+                    -2.48205,
+                    -1.7778
+                  ],
+                  [
+                    -2.50705,
+                    -1.81254
+                  ],
+                  [
+                    -2.53205,
+                    -1.84697
+                  ],
+                  [
+                    -2.55705,
+                    -1.88109
+                  ],
+                  [
+                    -2.58205,
+                    -1.91494
+                  ],
+                  [
+                    -2.60705,
+                    -1.94852
+                  ],
+                  [
+                    -2.63205,
+                    -1.98184
+                  ],
+                  [
+                    -2.65705,
+                    -2.01492
+                  ],
+                  [
+                    -2.68205,
+                    -2.04778
+                  ],
+                  [
+                    -2.70705,
+                    -2.08041
+                  ],
+                  [
+                    -2.73205,
+                    -2.11284
+                  ],
+                  [
+                    -2.75705,
+                    -2.14507
+                  ],
+                  [
+                    -2.78205,
+                    -2.17711
+                  ],
+                  [
+                    -2.80705,
+                    -2.20897
+                  ],
+                  [
+                    -2.83205,
+                    -2.24065
+                  ],
+                  [
+                    -2.85705,
+                    -2.27217
+                  ],
+                  [
+                    -2.88205,
+                    -2.30352
+                  ],
+                  [
+                    -2.90705,
+                    -2.33473
+                  ],
+                  [
+                    -2.93205,
+                    -2.36578
+                  ],
+                  [
+                    -2.95705,
+                    -2.3967
+                  ],
+                  [
+                    -2.98205,
+                    -2.42747
+                  ],
+                  [
+                    -3.00705,
+                    -2.45812
+                  ],
+                  [
+                    -3.03205,
+                    -2.48864
+                  ],
+                  [
+                    -3.05705,
+                    -2.51904
+                  ],
+                  [
+                    -3.08205,
+                    -2.54932
+                  ],
+                  [
+                    -3.10705,
+                    -2.57949
+                  ],
+                  [
+                    -3.13205,
+                    -2.60955
+                  ],
+                  [
+                    -3.15705,
+                    -2.6395
+                  ],
+                  [
+                    -3.18205,
+                    -2.66935
+                  ],
+                  [
+                    -3.20705,
+                    -2.69911
+                  ],
+                  [
+                    -3.23205,
+                    -2.72876
+                  ],
+                  [
+                    -3.25705,
+                    -2.75833
+                  ],
+                  [
+                    -3.28205,
+                    -2.78781
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.7320508075688772,
+                    0
+                  ],
+                  [
+                    1.75705,
+                    -0.29534
+                  ],
+                  [
+                    1.78205,
+                    -0.41917
+                  ],
+                  [
+                    1.80705,
+                    -0.5152
+                  ],
+                  [
+                    1.83205,
+                    -0.597
+                  ],
+                  [
+                    1.85705,
+                    -0.6698
+                  ],
+                  [
+                    1.88205,
+                    -0.73628
+                  ],
+                  [
+                    1.90705,
+                    -0.79802
+                  ],
+                  [
+                    1.93205,
+                    -0.85605
+                  ],
+                  [
+                    1.95705,
+                    -0.91107
+                  ],
+                  [
+                    1.98205,
+                    -0.9636
+                  ],
+                  [
+                    2.00705,
+                    -1.01403
+                  ],
+                  [
+                    2.03205,
+                    -1.06265
+                  ],
+                  [
+                    2.05705,
+                    -1.10971
+                  ],
+                  [
+                    2.08205,
+                    -1.15539
+                  ],
+                  [
+                    2.10705,
+                    -1.19986
+                  ],
+                  [
+                    2.13205,
+                    -1.24324
+                  ],
+                  [
+                    2.15705,
+                    -1.28564
+                  ],
+                  [
+                    2.18205,
+                    -1.32716
+                  ],
+                  [
+                    2.20705,
+                    -1.36787
+                  ],
+                  [
+                    2.23205,
+                    -1.40785
+                  ],
+                  [
+                    2.25705,
+                    -1.44716
+                  ],
+                  [
+                    2.28205,
+                    -1.48585
+                  ],
+                  [
+                    2.30705,
+                    -1.52397
+                  ],
+                  [
+                    2.33205,
+                    -1.56156
+                  ],
+                  [
+                    2.35705,
+                    -1.59865
+                  ],
+                  [
+                    2.38205,
+                    -1.63529
+                  ],
+                  [
+                    2.40705,
+                    -1.67149
+                  ],
+                  [
+                    2.43205,
+                    -1.7073
+                  ],
+                  [
+                    2.45705,
+                    -1.74273
+                  ],
+                  [
+                    2.48205,
+                    -1.7778
+                  ],
+                  [
+                    2.50705,
+                    -1.81254
+                  ],
+                  [
+                    2.53205,
+                    -1.84697
+                  ],
+                  [
+                    2.55705,
+                    -1.88109
+                  ],
+                  [
+                    2.58205,
+                    -1.91494
+                  ],
+                  [
+                    2.60705,
+                    -1.94852
+                  ],
+                  [
+                    2.63205,
+                    -1.98184
+                  ],
+                  [
+                    2.65705,
+                    -2.01492
+                  ],
+                  [
+                    2.68205,
+                    -2.04778
+                  ],
+                  [
+                    2.70705,
+                    -2.08041
+                  ],
+                  [
+                    2.73205,
+                    -2.11284
+                  ],
+                  [
+                    2.75705,
+                    -2.14507
+                  ],
+                  [
+                    2.78205,
+                    -2.17711
+                  ],
+                  [
+                    2.80705,
+                    -2.20897
+                  ],
+                  [
+                    2.83205,
+                    -2.24065
+                  ],
+                  [
+                    2.85705,
+                    -2.27217
+                  ],
+                  [
+                    2.88205,
+                    -2.30352
+                  ],
+                  [
+                    2.90705,
+                    -2.33473
+                  ],
+                  [
+                    2.93205,
+                    -2.36578
+                  ],
+                  [
+                    2.95705,
+                    -2.3967
+                  ],
+                  [
+                    2.98205,
+                    -2.42747
+                  ],
+                  [
+                    3.00705,
+                    -2.45812
+                  ],
+                  [
+                    3.03205,
+                    -2.48864
+                  ],
+                  [
+                    3.05705,
+                    -2.51904
+                  ],
+                  [
+                    3.08205,
+                    -2.54932
+                  ],
+                  [
+                    3.10705,
+                    -2.57949
+                  ],
+                  [
+                    3.13205,
+                    -2.60955
+                  ],
+                  [
+                    3.15705,
+                    -2.6395
+                  ],
+                  [
+                    3.18205,
+                    -2.66935
+                  ],
+                  [
+                    3.20705,
+                    -2.69911
+                  ],
+                  [
+                    3.23205,
+                    -2.72876
+                  ],
+                  [
+                    3.25705,
+                    -2.75833
+                  ],
+                  [
+                    3.28205,
+                    -2.78781
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": -1.7320508075688772,
+                "y": 0,
+                "open": true
+              },
+              {
+                "x": 1.7320508075688772,
+                "y": 0,
+                "open": true
+              },
+              {
+                "x": 2,
+                "y": -1
+              }
+            ]
+          }
+        },
+        {
+          "id": "accumulation",
+          "title": "Use a starting amount plus accumulated change",
+          "markdown": "If the rate depends only on $x$, a particular solution can be written directly from the Fundamental Theorem: $y(x)=y(a)+\\int_a^x f(t)\\,dt$ for $y\\prime=f(x)$, on an interval where $f$ is continuous. At $x=a$ the integral is zero, and differentiating the integral gives $f(x)$.\n\nFor $y\\prime=2x$ and $y(1)=5$, write $y(x)=5+\\int_1^x2t\\,dt$. Then $y(3)=5+(3^2-1^2)=13$. The $5$ preserves the starting value while the integral adds the change. Solve for a free constant instead if using the antiderivative $y=x^2+C$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-7-accumulation",
+          "prompt": "Given $y\\prime=3x^2$ and $y(1)=4$, find $y(2)$.",
+          "answer": "Use the initial value plus the change: $y(2)=4+\\int_1^2 3x^2\\,dx=4+(2^3-1^3)=11$.",
+          "fields": [
+            {
+              "label": "y(2)",
+              "accepted": [
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-7-branch",
+          "response": "expression",
+          "prompt": "Solve $y\\prime=x/y$ with $y(0)=-2$. Explain which square-root branch you use and give the solution interval.",
+          "answer": "Integrating $y\\,dy=x\\,dx$ gives $y^2=x^2+C$. Substitute $x=0$ and $y=-2$ to get $C=4$. The negative branch $y=-\\sqrt{x^2+4}$ gives $y(0)=-2$. Since $x^2+4>0$ for every real $x$, this branch never reaches the forbidden value $y=0$ and is defined on $(-\\infty,\\infty)$."
+        }
+      ]
+    },
+    {
+      "id": "7.8",
+      "title": "7.8 Exponential Models with Differential Equations",
+      "sections": [
+        {
+          "id": "exponential",
+          "title": "Connect a proportional rate to an exponential function",
+          "markdown": "If the instantaneous rate is proportional to the current amount $A$, write $A\\prime=kA$. Thus for a positive amount, $A\\prime/A=k$ is a constant **relative rate**. The units of $k$ are inverse time, so $kt$ is unitless. Positive $k$ gives growth, negative $k$ gives decay, and $k=0$ gives a constant amount. A zero starting amount stays zero under this model.\n\nFor nonzero $A$, integrate $\\frac{1}{A}\\,dA=k\\,dt$ to get $\\ln|A|=kt+C$. With $A(0)=A_0$, the particular solution is $A(t)=A_0e^{kt}$. If the starting value is given at $t=t_0$, use $A(t)=A(t_0)e^{k(t-t_0)}$ so that the exponent is zero at the starting time.\n\n| Rate statement | Model | Equal time intervals |\n| --- | --- | --- |\n| Constant amount added per hour | $A\\prime=c$ | Same amount added |\n| Constant fraction of the current amount added per hour | $A\\prime=kA$ | Same growth factor |\n| Constant fraction of the current amount removed per hour | $A\\prime=-kA$ for $k>0$ | Same decay factor |"
+        },
+        {
+          "id": "fit",
+          "title": "Use a second measurement or a half-life",
+          "markdown": "An amount starts at $160$ grams and takes $3$ hours to halve. Substitute $A(3)=80$ into $A(t)=160e^{kt}$: $80=160e^{3k}$, so $e^{3k}=1/2$ and $k=\\frac{\\ln(1/2)}{3}$. You can write the same model as $A(t)=160(1/2)^{t/3}$. At $t=6$, two half-life intervals have passed, giving $160(1/2)^2=40$ grams.\n\nFor a doubling time $D$ in a growth model, set $e^{kD}=2$. For a half-life $H$ in a decay model, set $e^{kH}=1/2$. A statement like “increases by $5$ grams each hour” gives a constant absolute rate and a linear model. An exponential model gives the same **multiplier** over consecutive intervals of equal length.",
+          "figure": {
+            "caption": "With a half-life of $3$ hours, the amount halves over each $3$-hour interval.",
+            "description": "A decreasing, concave-up exponential curve begins at (0,160) and goes through (3,80), (6,40), and (9,20). The equal time steps give smaller and smaller decreases in amount.",
+            "x": [
+              0,
+              10
+            ],
+            "y": [
+              0,
+              170
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    160.0
+                  ],
+                  [
+                    0.125,
+                    155.44511
+                  ],
+                  [
+                    0.25,
+                    151.01989
+                  ],
+                  [
+                    0.375,
+                    146.72065
+                  ],
+                  [
+                    0.5,
+                    142.54379
+                  ],
+                  [
+                    0.625,
+                    138.48585
+                  ],
+                  [
+                    0.75,
+                    134.54343
+                  ],
+                  [
+                    0.875,
+                    130.71324
+                  ],
+                  [
+                    1.0,
+                    126.99208
+                  ],
+                  [
+                    1.125,
+                    123.37687
+                  ],
+                  [
+                    1.25,
+                    119.86457
+                  ],
+                  [
+                    1.375,
+                    116.45225
+                  ],
+                  [
+                    1.5,
+                    113.13708
+                  ],
+                  [
+                    1.625,
+                    109.91629
+                  ],
+                  [
+                    1.75,
+                    106.78719
+                  ],
+                  [
+                    1.875,
+                    103.74716
+                  ],
+                  [
+                    2.0,
+                    100.79368
+                  ],
+                  [
+                    2.125,
+                    97.92428
+                  ],
+                  [
+                    2.25,
+                    95.13657
+                  ],
+                  [
+                    2.375,
+                    92.42822
+                  ],
+                  [
+                    2.5,
+                    89.79696
+                  ],
+                  [
+                    2.625,
+                    87.24062
+                  ],
+                  [
+                    2.75,
+                    84.75705
+                  ],
+                  [
+                    2.875,
+                    82.34418
+                  ],
+                  [
+                    3.0,
+                    80.0
+                  ],
+                  [
+                    3.125,
+                    77.72256
+                  ],
+                  [
+                    3.25,
+                    75.50995
+                  ],
+                  [
+                    3.375,
+                    73.36032
+                  ],
+                  [
+                    3.5,
+                    71.2719
+                  ],
+                  [
+                    3.625,
+                    69.24292
+                  ],
+                  [
+                    3.75,
+                    67.27171
+                  ],
+                  [
+                    3.875,
+                    65.35662
+                  ],
+                  [
+                    4.0,
+                    63.49604
+                  ],
+                  [
+                    4.125,
+                    61.68843
+                  ],
+                  [
+                    4.25,
+                    59.93228
+                  ],
+                  [
+                    4.375,
+                    58.22613
+                  ],
+                  [
+                    4.5,
+                    56.56854
+                  ],
+                  [
+                    4.625,
+                    54.95815
+                  ],
+                  [
+                    4.75,
+                    53.39359
+                  ],
+                  [
+                    4.875,
+                    51.87358
+                  ],
+                  [
+                    5.0,
+                    50.39684
+                  ],
+                  [
+                    5.125,
+                    48.96214
+                  ],
+                  [
+                    5.25,
+                    47.56828
+                  ],
+                  [
+                    5.375,
+                    46.21411
+                  ],
+                  [
+                    5.5,
+                    44.89848
+                  ],
+                  [
+                    5.625,
+                    43.62031
+                  ],
+                  [
+                    5.75,
+                    42.37852
+                  ],
+                  [
+                    5.875,
+                    41.17209
+                  ],
+                  [
+                    6.0,
+                    40.0
+                  ],
+                  [
+                    6.125,
+                    38.86128
+                  ],
+                  [
+                    6.25,
+                    37.75497
+                  ],
+                  [
+                    6.375,
+                    36.68016
+                  ],
+                  [
+                    6.5,
+                    35.63595
+                  ],
+                  [
+                    6.625,
+                    34.62146
+                  ],
+                  [
+                    6.75,
+                    33.63586
+                  ],
+                  [
+                    6.875,
+                    32.67831
+                  ],
+                  [
+                    7.0,
+                    31.74802
+                  ],
+                  [
+                    7.125,
+                    30.84422
+                  ],
+                  [
+                    7.25,
+                    29.96614
+                  ],
+                  [
+                    7.375,
+                    29.11306
+                  ],
+                  [
+                    7.5,
+                    28.28427
+                  ],
+                  [
+                    7.625,
+                    27.47907
+                  ],
+                  [
+                    7.75,
+                    26.6968
+                  ],
+                  [
+                    7.875,
+                    25.93679
+                  ],
+                  [
+                    8.0,
+                    25.19842
+                  ],
+                  [
+                    8.125,
+                    24.48107
+                  ],
+                  [
+                    8.25,
+                    23.78414
+                  ],
+                  [
+                    8.375,
+                    23.10705
+                  ],
+                  [
+                    8.5,
+                    22.44924
+                  ],
+                  [
+                    8.625,
+                    21.81015
+                  ],
+                  [
+                    8.75,
+                    21.18926
+                  ],
+                  [
+                    8.875,
+                    20.58604
+                  ],
+                  [
+                    9.0,
+                    20.0
+                  ],
+                  [
+                    9.125,
+                    19.43064
+                  ],
+                  [
+                    9.25,
+                    18.87749
+                  ],
+                  [
+                    9.375,
+                    18.34008
+                  ],
+                  [
+                    9.5,
+                    17.81797
+                  ],
+                  [
+                    9.625,
+                    17.31073
+                  ],
+                  [
+                    9.75,
+                    16.81793
+                  ],
+                  [
+                    9.875,
+                    16.33915
+                  ],
+                  [
+                    10.0,
+                    15.87401
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 160
+              },
+              {
+                "x": 3,
+                "y": 80
+              },
+              {
+                "x": 6,
+                "y": 40
+              },
+              {
+                "x": 9,
+                "y": 20
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-7-7-8-time-shift",
+          "prompt": "An exponentially growing quantity is $30$ units at $t=2$ hours and $60$ units at $t=5$ hours. Find its size at $t=11$ hours.",
+          "answer": "The amount doubles over the $3$ hours from $2$ to $5$. Six more hours gives two doublings, so $A(11)=60\\cdot2^2=240$ units. Equivalently, use $A(t)=30\\cdot 2^{(t-2)/3}$.",
+          "fields": [
+            {
+              "label": "Amount at 11 hours",
+              "accepted": [
+                "240"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-8-rate-in-context",
+          "prompt": "An amount follows $A(t)=120e^{-0.4t}$, where $t$ is in hours and $A$ is in grams. Find its initial signed rate and explain what the factor $-0.4$ means.",
+          "answer": "Differentiation gives $A\\prime(t)=-0.4A(t)$, so $A\\prime(0)=-0.4(120)=-48$ grams per hour. The relative instantaneous rate is $-0.4$ per hour. That means the signed rate always equals $-0.4$ times the current mass. The mass after one hour is $120e^{-0.4}$, so the amount lost over the entire hour is not $40\\%$ of the initial mass.",
+          "fields": [
+            {
+              "label": "Initial rate in grams per hour",
+              "accepted": [
+                "-48"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synthesis": "| If you are asked to… | Start by… | Finish by checking… |\n| --- | --- | --- |\n| Write an equation from a situation | Naming the variable, rate, and units | Whether the sign and proportionality match the words |\n| Verify a solution | Differentiating the proposed function | The equation on its interval and any initial condition |\n| Read a slope field | Marking the starting point | Direction, steepness, and how slopes change along the curve |\n| Solve by separation | Gathering the $y$ terms with $dy$ | Lost constant solutions, the branch, and the interval |\n| Use an exponential model | Writing $A\\prime=kA$ and identifying the known amount | Units for $k$, sign of $k$, and whether the numbers match the context |\n\nTo connect the methods, consider $\\frac{dy}{dt}=0.2y$ and $y(0)=10$. The field has positive slopes above $y=0$ and a flat equilibrium row at $y=0$. The solution through $(0,10)$ therefore rises. Separation gives $y=10e^{0.2t}$, and differentiating confirms that its rate is $0.2$ times its height. At the start, the signed rate is $2$ units per time unit.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 7",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=139"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2, Basics of Differential Equations",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2, Direction Fields and Numerical Methods",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2, Separable Equations",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2, Exponential Growth and Decay",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/2-8-exponential-growth-and-decay"
+    },
+    {
+      "title": "FlippedMath Calculus Version 1, Unit 7",
+      "url": "https://calculus.flippedmath.com/unit-7.html"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.8",
+  "title": "The Product Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "product",
+          "title": "Give each factor a turn changing",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When both factors can change with $x$, use the **product rule**.\n\n$$\n(uv)'=u'v+uv'.\n$$\n\nThink about a rectangle with changing side lengths $u$ and $v$. One side's change adds a thin strip of area near $v\\,\\Delta u$. The other adds a strip near $u\\,\\Delta v$. The little corner area $\\Delta u\\,\\Delta v$ does not contribute to the instantaneous rate because it shrinks faster than the time increment. This explains why two terms survive."
+            }
+          ]
+        },
+        {
+          "id": "substitute",
+          "title": "Apply the formula before evaluating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $f(x)=(x^2+1)e^x$. Set $u=x^2+1$ and $v=e^x$. Then $u'=2x$ and $v'=e^x$, so\n\n$$\nf'(x)=(2x)e^x+(x^2+1)e^x.\n$$\n\nAt $x=0$, the first term is $0(1)=0$ and the second is $(0^2+1)(1)=1$. The product is changing at rate $1$ there even though the first factor has zero slope at that instant. Multiplying the two derivatives would wrongly give zero."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Qgdm04QqyDs"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.8-product-rule",
+          "kind": "formula",
+          "prompt": "Write the product rule and apply it to $x^2e^x$.",
+          "answer": "For differentiable factors, $(fg)'=f'g+fg'$. Here the terms are $2xe^x+x^2e^x$."
+        },
+        {
+          "id": "calc-ab-card-2.8-product-versus-constant",
+          "kind": "concept",
+          "prompt": "Why does multiplying two changing functions produce two derivative terms?",
+          "answer": "Each factor can change while multiplying the other factor's current value. If one factor is constant, its derivative term drops out and only the constant multiple remains."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-28-table",
+          "prompt": "At $x=2$, $u(2)=3$, $u'(2)=-1$, $v(2)=4$, and $v'(2)=5$. Find $(uv)'(2)$.",
+          "answer": "$u'(2)v(2)+u(2)v'(2)=(-1)(4)+(3)(5)=11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-28-zero-factor",
+          "prompt": "Suppose $u$ and $v$ are differentiable at $a$, with $u(a)=0$, $u'(a)=4$, and $v(a)=3$. A student claims $(uv)'(a)=0$. Explain the mistake.",
+          "answer": "Only the term $u(a)v'(a)$ vanishes. The term $u'(a)v(a)=4(3)=12$ survives because $u$ changes near $a$ while $v(a)$ is nonzero.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-28-table": [
+      [
+        "11"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.8-fe040dcbdfaf"
+}

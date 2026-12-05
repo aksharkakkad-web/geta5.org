@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.14",
+  "title": "Infinite Limits and Vertical Asymptotes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Check the sign when the output grows",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The notation $\\lim_{x\\to a^+}f(x)=+\\infty$ means the outputs can exceed any positive bound as $x$ approaches $a$ from the right. The sign $-\\infty$ means the outputs decrease below any negative bound. Neither infinity is a finite function value.\n\nA line $x=a$ is a **vertical asymptote** if at least one one-sided limit there is $+\\infty$ or $-\\infty$. The sides can behave differently."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Inspect a tiny positive or negative denominator",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=\\frac{2}{x-1}$, take $x=0.99$ on the left. The denominator is $-0.01$ and the output is $-200$. From the right, $x=1.01$ gives $2/0.01=200$. Closer inputs give even greater magnitudes. The left limit is $-\\infty$, the right is $+\\infty$, and $x=1$ is a vertical asymptote.\n\nFor $\\frac{2}{(x-1)^2}$, both denominators stay positive, so both one-sided limits are $+\\infty$. A denominator of zero flags an input to check. A factor that cancels can leave a hole instead of an asymptote."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/616efbf794447e71c80c748e2243f9bb220342e726f3cc7f0a2893aab91ee865.png",
+              "alt": "The left branch is below the horizontal axis and falls steeply near x equals 1. The right branch is above the axis and rises steeply near x equals 1.",
+              "caption": "The sign of $x-1$ sends the two sides of $2/(x-1)$ in different directions."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "sxbRc50OfwM"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.14-read-asymptote-signs",
+          "kind": "concept",
+          "prompt": "What are the one-sided limits of $1/(x-4)$ at $x=4$?",
+          "answer": "From the left, $x-4$ is negative and approaches zero, so the quotient tends to $-\\infty$. From the right it tends to $+\\infty$. The line $x=4$ is a vertical asymptote."
+        },
+        {
+          "id": "calc-ab-card-1.14-hole-or-asymptote",
+          "kind": "concept",
+          "prompt": "Why is a zero in the denominator only a clue to a vertical asymptote?",
+          "answer": "A common factor may cancel, leaving a finite limit. A vertical asymptote requires unbounded behavior on at least one side."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.14-guide-01",
+          "prompt": "Determine both one-sided limits of $3/(x+2)^2$ at $x=-2$.",
+          "answer": "On either side, the squared denominator approaches zero through positive values. Both one-sided limits are $+\\infty$, so $x=-2$ is a vertical asymptote.",
+          "response": "expression"
+        },
+        {
+          "id": "calc-ab-1.14-guide-02",
+          "prompt": "Find the vertical asymptote, if any, of $(x-4)/(x-4)^2$. Explain why cancellation does not eliminate it.",
+          "answer": "For $x\\ne4$ the expression equals $1/(x-4)$. A denominator factor remains. The left limit is $-\\infty$, and the right limit is $+\\infty$, so $x=4$ is a vertical asymptote.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-1.14-0a1646e20feb"
+}

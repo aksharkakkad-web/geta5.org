@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.4",
+  "title": "Introduction to Related Rates",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "relate-first",
+          "title": "Build an equation that stays true as time changes",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "In a **related-rates** problem, two or more quantities depend on time. Write an equation connecting the quantities, then differentiate both sides with respect to $t$. The chain rule attaches a rate factor when you differentiate a varying quantity."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Quantity",
+                "Time derivative",
+                "Where it comes from"
+              ],
+              "rows": [
+                [
+                  "$[r(t)]^2$",
+                  "$2r\\frac{dr}{dt}$",
+                  "Power rule and chain rule"
+                ],
+                [
+                  "$x(t)y(t)$",
+                  "$y\\frac{dx}{dt}+x\\frac{dy}{dt}$",
+                  "Product rule"
+                ],
+                [
+                  "Fixed length $k$",
+                  "$0$",
+                  "The length stays constant"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A radius measured at a certain instant is a snapshot. Keep writing $r$ in the equation until after differentiating. Replacing it early by its current value would remove the change you are trying to calculate. A length fixed for the entire problem can be entered before differentiating."
+            }
+          ]
+        },
+        {
+          "id": "circle-rate",
+          "title": "Follow the chain rule from radius to area",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A circular light spot has area $A=\\pi r^2$. At one instant the radius is $6$ centimeters and is growing at $2$ centimeters per second. Differentiate **before substituting** those values.\n\n$$\\frac{dA}{dt}=2\\pi r\\frac{dr}{dt}=2\\pi(6)(2)=24\\pi\\ \\text{cm}^2/\\text{s}.$$\n\nThe multiplier $2\\pi r$ is the rate of area change per centimeter of radius at the current radius. Multiplying by the radius change per second converts the result to area change per second. A different radius would give a different area rate even if the radius still grew at the same speed."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "fnDT0a1RxP0"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.4-choose-a-relationship",
+          "kind": "concept",
+          "prompt": "What should you write before differentiating in a related-rates problem?",
+          "answer": "Write an equation connecting the changing quantities, label them as functions of time, and identify which rate you need. A picture can clarify which lengths vary."
+        },
+        {
+          "id": "calc-ab-card-4.4-differentiate-before-substituting",
+          "kind": "formula",
+          "prompt": "Why is $\\frac{d}{dt}(r^2)=2r\\frac{dr}{dt}$ when a radius varies with time?",
+          "answer": "The square is a function of the changing radius. Apply the chain rule first. At $r=3$ and $dr/dt=2$, the derivative of $r^2$ is $12$ square units per time unit."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.4-square-area",
+          "prompt": "A square has side length $s(t)$ centimeters. When $s=9$, its sides are shrinking at $\\frac13$ centimeter per second. Find $dA/dt$ at that instant.",
+          "answer": "$A=s^2$, so $dA/dt=2s\\,ds/dt=2(9)(-1/3)=-6$ square centimeters per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area rate in cm²/s"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.4-perimeter-constant",
+          "prompt": "A rectangle's perimeter stays at $40$ meters. Write an equation relating its length and width, then differentiate. If the length grows by $3$ meters per minute, describe how the width changes.",
+          "answer": "$2L+2W=40$ at every time. Differentiating gives $2L'+2W'=0$, so $W'=-L'=-3$ meters per minute. The width shrinks at $3$ meters per minute.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.4-square-area": [
+      [
+        "-6"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.4-162f56f6ec12"
+}

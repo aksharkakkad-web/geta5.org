@@ -16,4 +16,10 @@ Use V2Provider for session identity, the shared MCQ/Vocab guest trial, restored 
 
 Verification: npm test -- --runInBand components/v2/study (catalog, content import, `mcq-state.test.ts`, and the jsdom `__tests__/McqStudy.test.tsx` for neutral selection, receipt-only outcome and cue, failed-save retry, no replay on return, menu Escape focus and skip/early results). Local browser checks cover the shared third-answer gate, guide reflection recovery, flashcard ratings and search, timed LEQ restore and save, the SAQ three-part flow, and DBQ source navigation. Configured Supabase behavior requires a staging database rehearsal.
 
+## Calculus AB study
+
+Calc units use the same study shell and unit guide reader as AP World, with topic videos, reviewed math, tables and figures. **Formulas & Concepts** uses the existing flashcard self-check and keeps topics available from the Topics menu. Calc MCQs use the standard player with rendered notation and reviewed explanations.
+
+**Practice questions** includes numeric, expression, and notebook self-check prompts. The visual MathLive field loads on demand. The symbol row inserts into the current expression, and the physical or on-screen arrows move the cursor. Tab and touch move between template blanks. Only grading a numeric answer asks for an attempt receipt. Numeric checks use exact values on the server. A retry reuses the saved session ID, answer and attempt ID. Expression work remains in the current page and students can compare it with the worked answer.
+
 Skip link and reduced motion (November 22, 2026): `docs/design/system/components.css` forces `transform:none!important` on `.g5-button` under `prefers-reduced-motion`. The translate-hidden `.course-skip` link was therefore permanently visible over study screens for reduced-motion users. `study.css` now hides the unfocused link with `clip-path`. Proposed shared-system follow-up: exclude `.course-skip`, or any skip link, from that reset. The prototype pages show the same overlap.

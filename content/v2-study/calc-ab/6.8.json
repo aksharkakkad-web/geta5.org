@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.8",
+  "title": "Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "rules",
+          "title": "Reverse familiar derivatives",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An antiderivative $F$ of $f$ satisfies $F'=f$. On an interval, the indefinite integral represents the whole family $F(x)+C$. Derivatives remove constants, so you need an additional condition to choose a specific member of the family."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Integrand",
+                "One antiderivative"
+              ],
+              "rows": [
+                [
+                  "$x^n$ for $n\\ne-1$",
+                  "$x^{n+1}/(n+1)$ where defined"
+                ],
+                [
+                  "$1/x$",
+                  "$\\ln\\lvert x\\rvert$ on an interval avoiding zero"
+                ],
+                [
+                  "$e^x$",
+                  "$e^x$"
+                ],
+                [
+                  "$\\sin x$ or $\\cos x$",
+                  "$-\\cos x$ or $\\sin x$, respectively"
+                ],
+                [
+                  "$\\sec^2 x$ or $\\csc^2 x$",
+                  "$\\tan x$ or $-\\cot x$, respectively"
+                ],
+                [
+                  "$\\sec x\\tan x$ or $\\csc x\\cot x$",
+                  "$\\sec x$ or $-\\csc x$, respectively"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Integrate sums and constant multiples term by term. Rewrite roots as powers when that makes the rule clear. The power rule for antiderivatives skips $n=-1$, since that formula would divide by zero. When you’re unsure of a sign or exponent, differentiate what you wrote.\n\nA continuous function can have an antiderivative even when familiar formulas do not express it. For example, $\\int_0^x e^{-t^2}\\,dt$ defines an antiderivative of $e^{-x^2}$ by the FTC."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Use an initial value to find the constant",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $F'(x)=6x^2-2\\sin x$ and $F(0)=5$, integrate the two terms to get $F(x)=2x^3+2\\cos x+C$. Substitute $x=0$. Then $5=0+2(1)+C$, so $C=3$ and the particular antiderivative is $2x^3+2\\cos x+3$.\n\nA constant determined on one interval applies throughout that interval. For example, a condition for an antiderivative of $1/x$ at $x=1$ leaves the constant on the negative side of zero undetermined."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Bl5H1DKCM90"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.8-power-antiderivative",
+          "kind": "formula",
+          "prompt": "Give the antiderivative of $x^n$ and the exceptional case $n=-1$.",
+          "answer": "On an interval where the rule applies, $\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ for $n\\ne-1$. For $n=-1$, use $\\ln\\lvert x\\rvert+C$ on intervals avoiding zero."
+        },
+        {
+          "id": "calc-ab-card-6.8-one-constant-per-interval",
+          "kind": "concept",
+          "prompt": "Why include $+C$ in an indefinite integral, and how can you check a candidate antiderivative?",
+          "answer": "Differentiation removes an additive constant, so a family of functions shares the same derivative on an interval. Differentiate your candidate to see whether you recover the integrand."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-8-constant-from-point",
+          "prompt": "$F'(x)=8x^3-2x$ and $F(1)=10$. Find $C$ in $F(x)=2x^4-x^2+C$.",
+          "answer": "Substituting $x=1$ gives $10=2(1)^4-(1)^2+C=1+C$, so $C=9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Constant"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-8-mixed-rules",
+          "prompt": "Find $\\displaystyle\\int(3\\sqrt{x}-2/x+4\\cos x)\\,dx$ for $x>0$. Check your result by differentiating.",
+          "answer": "The antiderivative is $2x^{3/2}-2\\ln x+4\\sin x+C$. Its derivative is $3x^{1/2}-2/x+4\\cos x$, as required.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-6-8-constant-from-point": [
+      [
+        "9"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.8-8667c6fbb64e"
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.2",
+  "title": "Approximating Areas with Riemann Sums",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "samples",
+          "title": "Choose the widths and heights",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A Riemann sum replaces the signed area on each small interval with a rectangle. Multiply its width by a sampled function value. A trapezoidal sum uses the mean of the two endpoint heights. If the inputs come from a table, check their gaps before deciding the widths."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Height on $[a,b]$"
+              ],
+              "rows": [
+                [
+                  "Left rectangle",
+                  "$f(a)$"
+                ],
+                [
+                  "Right rectangle",
+                  "$f(b)$"
+                ],
+                [
+                  "Midpoint rectangle",
+                  "$f((a+b)/2)$"
+                ],
+                [
+                  "Trapezoid",
+                  "$(f(a)+f(b))/2$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "For an increasing function, left rectangles lie below the graph and right rectangles lie above it. For a decreasing function the comparison reverses. If a graph is concave up, the straight segments connecting its endpoints lie above the curve, so trapezoids overestimate. Concave down gives the opposite comparison. These comparisons work for signed area even when some heights are negative."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Compare four estimates on the same interval",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^2$ on $[0,2]$, use intervals $[0,1]$ and $[1,2]$, both of width $1$. The left sum is $0^2+1^2=1$, the right sum is $1^2+2^2=5$, and the midpoint sum is $(0.5)^2+(1.5)^2=2.5$. The trapezoidal sum is $(0+1)/2+(1+4)/2=3$.\n\nThe exact signed area is $8/3$. The increasing shape explains the left and right comparisons. The curve bends up, so the trapezoid estimate is too large. From a table alone, you need an entry at every required sample point. An average of two endpoint values is the trapezoid height."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/83b5583a2e4fd333a3b811ff08c2f2547697da6d2e7eff712ffccda70f344db7.png",
+              "alt": "The parabola rises from zero to four. Its first left rectangle has height zero and its second has height one.",
+              "caption": "The step shape shows the tops of the two left rectangles."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Tc4Ix6NmKZE"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.2-trapezoid-from-table",
+          "kind": "formula",
+          "prompt": "How do you approximate accumulation from two sampled rates using a trapezoid?",
+          "answer": "On an interval of width $\\Delta x$, use $\\frac12(f_{\\mathrm{left}}+f_{\\mathrm{right}})\\Delta x$. Rates $3$ and $7$ over width $2$ contribute about $10$."
+        },
+        {
+          "id": "calc-ab-card-6.2-which-sum-overestimates",
+          "kind": "concept",
+          "prompt": "For a positive increasing function, how do left and right rectangle sums compare with the integral?",
+          "answer": "Left rectangles use each subinterval's lowest height, so they underestimate. Right rectangles use the highest height, so they overestimate."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-2-unequal-widths",
+          "prompt": "A table gives $f(1)=5$, $f(3)=3$, and $f(6)=1$. Use the trapezoidal rule on the two indicated intervals to estimate $\\int_1^6 f(x)\\,dx$.",
+          "answer": "The widths are $3-1=2$ and $6-3=3$. The estimate is $2(5+3)/2+3(3+1)/2=8+6=14$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Integral estimate"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-2-compare-estimates",
+          "prompt": "A function is positive, increasing, and concave down throughout $[a,b]$. Which estimates are too high or too low: the right-endpoint sum and trapezoidal sum? Explain both.",
+          "answer": "The right-endpoint sum is too high because each right endpoint gives the largest height on its interval. The trapezoidal sum is too low because each segment connecting the endpoints lies below the concave-down curve.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-6-2-unequal-widths": [
+      [
+        "14"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.2-b2e4b5452a37"
+}

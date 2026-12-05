@@ -1,0 +1,1990 @@
+{
+  "unit": 8,
+  "title": "Applications of Integration",
+  "overview": "In this unit, an integral adds up a quantity that changes. The decisive step is naming **what one thin piece contributes**. A velocity over a tiny time adds signed displacement. A distance between two curves times a thin width adds area. A cross-sectional area times a thin thickness adds volume.\n\n| Goal | What you add | Final result |\n|---|---|---|\n| Average height or rate | Function value times a small width | Divide the integral by the interval length |\n| Change in a quantity | Signed rate times a small time | Add the initial amount if the question asks for the amount |\n| Area between boundaries | Nonnegative gap times a small width | Square units |\n| Volume from slices | Slice area times a small thickness | Cubic units |",
+  "topics": [
+    {
+      "id": "8.1",
+      "title": "8.1 Average Value of a Function on an Interval",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Find the height of an equivalent rectangle",
+          "markdown": "The **average value** of $f$ on $[a,b]$, with $a<b$, is $f_{\\text{avg}}=\\frac1{b-a}\\int_a^b f(x)\\,dx$. Think of a rectangle of width $b-a$. Its height is the number that gives the same signed area as the integral, so you divide the total by the width.\n\nUse this idea for a temperature, population, or other varying quantity. The average has the same units as $f$. When the data form a table, estimate the integral with the stated approximation method and then divide by the **whole interval length**, even if the time steps differ. An ordinary mean of the listed entries may weight the intervals incorrectly."
+        },
+        {
+          "id": "worked",
+          "title": "Average of a curved graph",
+          "markdown": "For $f(x)=x^2$ on $[1,3]$, the width is $3-1=2$. Therefore $f_{\\text{avg}}=\\frac12\\left[\\frac{x^3}{3}\\right]_1^3=\\frac12\\left(\\frac{27-1}{3}\\right)=\\frac{13}{3}$.\n\nIf the question asks when the curve has this height, solve $x^2=13/3$. The positive root $x=\\sqrt{13/3}$ lies in the interval. A continuous function reaches its average value somewhere in its interval, though it may reach that value more than once.\n\n**Quick check.** The quantity $[f(3)-f(1)]/(3-1)$ measures average rate of change. Here it gives $4$ with units of change per input. Average value has the original output units and equals $13/3$.",
+          "figure": {
+            "caption": "The horizontal line is at $13/3$. It meets $y=x^2$ at $x=\\sqrt{13/3}$.",
+            "description": "A rising parabola from (1,1) to (3,9) meets the horizontal average-height line slightly to the right of 2.",
+            "x": [
+              0,
+              3.3
+            ],
+            "y": [
+              0,
+              10
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.083333,
+                    1.173611
+                  ],
+                  [
+                    1.166667,
+                    1.361111
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.333333,
+                    1.777778
+                  ],
+                  [
+                    1.416667,
+                    2.006944
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.583333,
+                    2.506944
+                  ],
+                  [
+                    1.666667,
+                    2.777778
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    1.833333,
+                    3.361111
+                  ],
+                  [
+                    1.916667,
+                    3.673611
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.083333,
+                    4.340278
+                  ],
+                  [
+                    2.166667,
+                    4.694444
+                  ],
+                  [
+                    2.25,
+                    5.0625
+                  ],
+                  [
+                    2.333333,
+                    5.444444
+                  ],
+                  [
+                    2.416667,
+                    5.840278
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    2.583333,
+                    6.673611
+                  ],
+                  [
+                    2.666667,
+                    7.111111
+                  ],
+                  [
+                    2.75,
+                    7.5625
+                  ],
+                  [
+                    2.833333,
+                    8.027778
+                  ],
+                  [
+                    2.916667,
+                    8.506944
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    4.333333333333333
+                  ],
+                  [
+                    3,
+                    4.333333333333333
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2.081666,
+                "y": 4.333333
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-1-average",
+          "prompt": "Find the average value of $3x^2+2$ on $[0,2]$.",
+          "answer": "The width is $2$. The integral is $[x^3+2x]_0^2=8+4=12$, so the average is $12/2=6$.",
+          "fields": [
+            {
+              "label": "Average value",
+              "accepted": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-1-signed-average",
+          "prompt": "The temperature anomaly is $T(t)=t-2$ on $[0,4]$. Find its average and explain why a zero average is possible even though the anomaly changes.",
+          "answer": "The signed integral is $[t^2/2-2t]_0^4=0$, so the average is $0/4=0$. The negative triangle from $0$ to $2$ and the positive triangle from $2$ to $4$ have equal areas.",
+          "fields": [
+            {
+              "label": "Average anomaly",
+              "accepted": [
+                "0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.2",
+      "title": "8.2 Position, Velocity, and Acceleration Using Integrals",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Choose position, displacement, or distance",
+          "markdown": "For a particle, position is $s(t)$, velocity is $v(t)=s'(t)$, and acceleration is $a(t)=v'(t)$. Integration goes in the opposite direction. Add an initial value when you need the actual position or velocity.\n\n| Asked for | Set up |\n|---|---|\n| Velocity at $t=b$ | $v(b)=v(a)+\\int_a^b a(t)\\,dt$ |\n| Displacement from $a$ to $b$ | $s(b)-s(a)=\\int_a^b v(t)\\,dt$ |\n| Position at $t=b$ | $s(b)=s(a)+\\int_a^b v(t)\\,dt$ |\n| Total distance traveled | $\\int_a^b \\lvert v(t)\\rvert\\,dt$ |\n\n**Velocity gives direction.** A negative velocity produces negative displacement, but distance still grows. Split the distance integral at times where $v$ changes sign, then add the magnitudes of the signed pieces. A zero where $v$ touches the axis and keeps its sign does not reverse motion."
+        },
+        {
+          "id": "worked",
+          "title": "Follow a particle that turns around",
+          "markdown": "A particle starts at $s(0)=7$ meters, with $v(t)=2t-4$ meters per second for $0\\le t\\le5$. Find the turning time from $2t-4=0$, so $t=2$. Use the antiderivative $t^2-4t$. The first interval contributes $[t^2-4t]_0^2=-4$ meters. The second contributes $[t^2-4t]_2^5=5-(-4)=9$ meters.\n\n- **Displacement** is $-4+9=5$ meters.\n- **Final position** is $7+5=12$ meters.\n- **Distance** is $4+9=13$ meters.\n\nYou get the same velocity from $v(0)=-4$ and acceleration $a(t)=2$: $v(t)=-4+\\int_0^t 2\\,du=-4+2t$. Use a dummy variable such as $u$ inside an integral whose upper limit is $t$.",
+          "figure": {
+            "caption": "The portion below the axis contributes $-4$ to displacement. The portion above it contributes $9$.",
+            "description": "Velocity rises linearly from negative four at time zero to six at time five, crossing zero at time two.",
+            "x": [
+              0,
+              5.5
+            ],
+            "y": [
+              -5,
+              7
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    -4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-2-turnaround",
+          "prompt": "A particle moves with $v(t)=3t-6$ on $[0,4]$. Find its displacement and total distance.",
+          "answer": "The velocity changes sign at $t=2$. The integrals are $-6$ on $[0,2]$ and $6$ on $[2,4]$. Their sum is $0$ for displacement. The sum of magnitudes is $12$ for distance.",
+          "fields": [
+            {
+              "label": "Displacement",
+              "accepted": [
+                "0"
+              ]
+            },
+            {
+              "label": "Total distance",
+              "accepted": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-2-from-accel",
+          "prompt": "A particle has acceleration $a(t)=2t$ and $v(1)=-3$. Find $v(3)$.",
+          "answer": "$v(3)=-3+\\int_1^3 2t\\,dt=-3+(9-1)=5$. The integral gives an $8$-unit increase in velocity.",
+          "fields": [
+            {
+              "label": "Velocity at t = 3",
+              "accepted": [
+                "5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "title": "8.3 Using Accumulation Functions and Definite Integrals in Applied Contexts",
+      "sections": [
+        {
+          "id": "model",
+          "title": "Build the net rate before integrating",
+          "markdown": "If $Q$ is an amount and $r(t)$ is its signed rate, then $Q(b)-Q(a)=\\int_a^b r(t)\\,dt$. When a problem gives separate positive inflow and outflow rates, make the signed net rate as **inflow minus outflow**. An integral of liters per minute with respect to minutes gives liters. Integral bounds tell you the period over which the change occurs.\n\nUse $Q(t)=Q(a)+\\int_a^t r(u)\\,du$ if you need the amount at each time. The Fundamental Theorem of Calculus gives $Q'(t)=r(t)$. Thus, where the net rate is positive the amount increases, and where it is negative the amount decreases."
+        },
+        {
+          "id": "worked",
+          "title": "A tank that fills and then drains",
+          "markdown": "A tank starts with $12$ liters. Over $0\\le t\\le4$, the inflow is $6+t$ and the outflow is $4+2t$, both in liters per minute. The net rate is $(6+t)-(4+2t)=2-t$. Thus $Q(t)=12+[2u-u^2/2]_0^t=12+2t-t^2/2$.\n\nAt $t=4$, $Q(4)=12+8-8=12$. The tank ends where it started even though its amount changes along the way. The net rate is positive before $t=2$ and negative after it, so the greatest amount is $Q(2)=12+4-2=14$ liters. For an absolute maximum or minimum on a closed interval, consider endpoints as well as interior candidate times.\n\n**Read the wording.** Total fluid entering would be $\\int_0^4(6+t)\\,dt$, while total fluid leaving would be $\\int_0^4(4+2t)\\,dt$. Neither is the signed net change."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-3-tank-amount",
+          "prompt": "A tank begins with $9$ liters. Inflow is $4+t$ and outflow is $2+2t$, in liters per minute. How much water is in the tank at $t=3$?",
+          "answer": "The signed rate is $(4+t)-(2+2t)=2-t$. Then $Q(3)=9+[2t-t^2/2]_0^3=9+6-9/2=21/2$ liters.",
+          "fields": [
+            {
+              "label": "Liters at t = 3",
+              "accepted": [
+                "21/2",
+                "10.5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-3-maximum",
+          "prompt": "A reservoir starts with $20$ liters. Its signed net rate is $2-t$ liters per minute on $[0,6]$. When is its amount greatest, and why?",
+          "answer": "At $t=2$ minutes. The net rate is positive on $[0,2)$, zero at $2$, and negative on $(2,6]$. The amount rises and then falls on the whole interval. The greatest amount is $20+\\int_0^2(2-t)\\,dt=22$ liters.",
+          "fields": [
+            {
+              "label": "Time in minutes",
+              "accepted": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.4",
+      "title": "8.4 Area Between Curves (with respect to x)",
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Make a vertical strip",
+          "markdown": "For curves written as functions of $x$, draw a thin **vertical** rectangle. Its height is upper $y$ minus lower $y$, and its width is $dx$. Then $A=\\int_a^b[y_{\\text{top}}(x)-y_{\\text{bottom}}(x)]\\,dx$ as long as these roles stay the same across the interval.\n\nFind $a,b$ from the given vertical boundaries or from the $x$-coordinates of intersections. Take a sample $x$ between the intersection values to identify the top curve. The height of a strip is positive even if both curves are below the $x$-axis. If the order changes, use separate integrals as in Topic 8.6."
+        },
+        {
+          "id": "worked",
+          "title": "Area between a line and a parabola",
+          "markdown": "Find the area bounded by $y=x+2$ and $y=x^2$. Setting them equal gives $x^2-x-2=(x-2)(x+1)=0$. The bounds are $-1$ and $2$. Test $x=0$: the line has height $2$ and the parabola has height $0$, so the line is above throughout the inside of this interval.\n\n$A=\\int_{-1}^{2}(x+2-x^2)\\,dx=\\left[x^2/2+2x-x^3/3\\right]_{-1}^{2}=10/3-(-7/6)=9/2$ square units. Keep both heights evaluated at the same $x$.",
+          "figure": {
+            "caption": "At $x=0$, the vertical strip goes from the parabola at $0$ to the line at $2$.",
+            "description": "A rising line and an upward parabola meet at (-1,1) and (2,4). A vertical segment at x equals zero connects the two boundaries.",
+            "x": [
+              -1.4,
+              2.4
+            ],
+            "y": [
+              -0.4,
+              5.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -1.3,
+                    0.7
+                  ],
+                  [
+                    -1.15,
+                    0.85
+                  ],
+                  [
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    -0.85,
+                    1.15
+                  ],
+                  [
+                    -0.7,
+                    1.3
+                  ],
+                  [
+                    -0.55,
+                    1.45
+                  ],
+                  [
+                    -0.4,
+                    1.6
+                  ],
+                  [
+                    -0.25,
+                    1.75
+                  ],
+                  [
+                    -0.1,
+                    1.9
+                  ],
+                  [
+                    0.05,
+                    2.05
+                  ],
+                  [
+                    0.2,
+                    2.2
+                  ],
+                  [
+                    0.35,
+                    2.35
+                  ],
+                  [
+                    0.5,
+                    2.5
+                  ],
+                  [
+                    0.65,
+                    2.65
+                  ],
+                  [
+                    0.8,
+                    2.8
+                  ],
+                  [
+                    0.95,
+                    2.95
+                  ],
+                  [
+                    1.1,
+                    3.1
+                  ],
+                  [
+                    1.25,
+                    3.25
+                  ],
+                  [
+                    1.4,
+                    3.4
+                  ],
+                  [
+                    1.55,
+                    3.55
+                  ],
+                  [
+                    1.7,
+                    3.7
+                  ],
+                  [
+                    1.85,
+                    3.85
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.15,
+                    4.15
+                  ],
+                  [
+                    2.3,
+                    4.3
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.3,
+                    1.69
+                  ],
+                  [
+                    -1.15,
+                    1.3225
+                  ],
+                  [
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    -0.85,
+                    0.7225
+                  ],
+                  [
+                    -0.7,
+                    0.49
+                  ],
+                  [
+                    -0.55,
+                    0.3025
+                  ],
+                  [
+                    -0.4,
+                    0.16
+                  ],
+                  [
+                    -0.25,
+                    0.0625
+                  ],
+                  [
+                    -0.1,
+                    0.01
+                  ],
+                  [
+                    0.05,
+                    0.0025
+                  ],
+                  [
+                    0.2,
+                    0.04
+                  ],
+                  [
+                    0.35,
+                    0.1225
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.65,
+                    0.4225
+                  ],
+                  [
+                    0.8,
+                    0.64
+                  ],
+                  [
+                    0.95,
+                    0.9025
+                  ],
+                  [
+                    1.1,
+                    1.21
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.4,
+                    1.96
+                  ],
+                  [
+                    1.55,
+                    2.4025
+                  ],
+                  [
+                    1.7,
+                    2.89
+                  ],
+                  [
+                    1.85,
+                    3.4225
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.15,
+                    4.6225
+                  ],
+                  [
+                    2.3,
+                    5.29
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": -1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-4-arch-area",
+          "prompt": "Find the area between $y=4-x^2$ and $y=0$ from $x=-2$ to $x=2$.",
+          "answer": "The parabola is above the axis there. The area is $[4x-x^3/3]_{-2}^2=32/3$ square units.",
+          "fields": [
+            {
+              "label": "Area",
+              "accepted": [
+                "32/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-4-line-v-parabola",
+          "prompt": "Between $x=0$ and $x=1$, which curve is on top, $y=x$ or $y=x^2$? Use this to find the area between them.",
+          "answer": "$x\\ge x^2$ on $[0,1]$, so the line is on top. Integrate $\\int_0^1(x-x^2)\\,dx=1/2-1/3=1/6$ square unit.",
+          "fields": [
+            {
+              "label": "Area",
+              "accepted": [
+                "1/6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.5",
+      "title": "8.5 Area Between Curves (with respect to y)",
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Make a horizontal strip",
+          "markdown": "A **horizontal** strip has length $x_{\\text{right}}(y)-x_{\\text{left}}(y)$ and thickness $dy$. The bounds are $y$-values, ordered from the lowest point to the highest point of the part you are integrating. Then $A=\\int_c^d[x_{\\text{right}}(y)-x_{\\text{left}}(y)]\\,dy$.\n\nIf a curve is given as $y=f(x)$, solve for $x$ and choose the branch shown by the region. For example, $y=x^2$ gives $x=-\\sqrt y$ on the left and $x=\\sqrt y$ on the right. Horizontal strips are useful when they describe the whole region with fewer pieces. If the boundary changes along the way, split at the relevant $y$-value."
+        },
+        {
+          "id": "worked",
+          "title": "A region best measured left to right",
+          "markdown": "The region lies between $x=y^2+1$ and $x=5$. Solve $y^2+1=5$ to get $y=-2,2$. At $y=0$, the left boundary is $x=1$ and the right boundary is $x=5$. The slice length is $5-(y^2+1)=4-y^2$.\n\n$A=\\int_{-2}^2(4-y^2)\\,dy=\\left[4y-y^3/3\\right]_{-2}^2=16-16/3=32/3$ square units. An $x$-value identifies the end of a strip, while the $y$-values identify where the strips begin and end.",
+          "figure": {
+            "caption": "The strip at $y=0$ runs from $x=1$ to $x=5$.",
+            "description": "A sideways parabola with vertex (1,0) opens right, meeting the vertical line x equals 5 at y equals negative two and two. A horizontal segment connects the boundaries at y equals zero.",
+            "x": [
+              0,
+              5.5
+            ],
+            "y": [
+              -2.5,
+              2.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    5.0,
+                    -2.0
+                  ],
+                  [
+                    4.36111,
+                    -1.833333
+                  ],
+                  [
+                    3.777779,
+                    -1.666667
+                  ],
+                  [
+                    3.25,
+                    -1.5
+                  ],
+                  [
+                    2.777777,
+                    -1.333333
+                  ],
+                  [
+                    2.361112,
+                    -1.166667
+                  ],
+                  [
+                    2.0,
+                    -1.0
+                  ],
+                  [
+                    1.694444,
+                    -0.833333
+                  ],
+                  [
+                    1.444445,
+                    -0.666667
+                  ],
+                  [
+                    1.25,
+                    -0.5
+                  ],
+                  [
+                    1.111111,
+                    -0.333333
+                  ],
+                  [
+                    1.027778,
+                    -0.166667
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    1.027778,
+                    0.166667
+                  ],
+                  [
+                    1.111111,
+                    0.333333
+                  ],
+                  [
+                    1.25,
+                    0.5
+                  ],
+                  [
+                    1.444445,
+                    0.666667
+                  ],
+                  [
+                    1.694444,
+                    0.833333
+                  ],
+                  [
+                    2.0,
+                    1.0
+                  ],
+                  [
+                    2.361112,
+                    1.166667
+                  ],
+                  [
+                    2.777777,
+                    1.333333
+                  ],
+                  [
+                    3.25,
+                    1.5
+                  ],
+                  [
+                    3.777779,
+                    1.666667
+                  ],
+                  [
+                    4.36111,
+                    1.833333
+                  ],
+                  [
+                    5.0,
+                    2.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    5,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 5,
+                "y": -2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-5-horizontal",
+          "prompt": "Find the area between $x=2y$ and $x=y^2$ for $0\\le y\\le2$.",
+          "answer": "At $y=1$, the line is at $x=2$ and the parabola is at $x=1$. In this interval, the length is $2y-y^2$. Integrating gives $[y^2-y^3/3]_0^2=4/3$ square units.",
+          "fields": [
+            {
+              "label": "Area",
+              "accepted": [
+                "4/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-5-branch-width",
+          "prompt": "Write and evaluate an integral with respect to $y$ for the area between $y=x^2$ and $y=4$.",
+          "answer": "The $y$-limits are $0$ and $4$. For a given $y$, the left and right branches are $-\\sqrt y$ and $\\sqrt y$. The area is $\\int_0^4 2\\sqrt y\\,dy=[(4/3)y^{3/2}]_0^4=32/3$ square units.",
+          "fields": [
+            {
+              "label": "Area",
+              "accepted": [
+                "32/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.6",
+      "title": "8.6 Area Between Curves - More than Two Intersections",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Split when the order changes",
+          "markdown": "The integral $\\int_a^b(f(x)-g(x))\\,dx$ adds positive and negative contributions. Geometric area adds all pieces positively. Start with all intersections inside the interval. Test the sign of $f-g$ between them and put the higher curve first on each piece. You can use $A=\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx$ if a calculator is allowed, but split it into known signs for a hand calculation.\n\nA touch intersection where the order stays the same does not force a change in the integrand. With horizontal strips, use the same logic with right minus left and split at the relevant $y$-values. In problems involving several boundary curves, a split may also occur when the active top, bottom, left, or right boundary changes."
+        },
+        {
+          "id": "worked",
+          "title": "Two lobes whose signed areas cancel",
+          "markdown": "For $f(x)=x^3-x$ and $g(x)=0$ on $[-1,1]$, the intersections are $-1$, $0$, and $1$. At $x=-1/2$, $f(x)=3/8>0$. At $x=1/2$, $f(x)=-3/8<0$. Therefore $A=\\int_{-1}^0(x^3-x)\\,dx+\\int_0^1(x-x^3)\\,dx=1/4+1/4=1/2$ square unit.\n\nThe unsplit signed integral is zero, because the two lobes cancel. Always ask whether the question wants signed change or geometric area.",
+          "figure": {
+            "caption": "The cubic is above the axis on the left lobe and below it on the right lobe.",
+            "description": "The graph of x cubed minus x crosses the horizontal axis at negative one, zero, and one. It forms one positive lobe and one negative lobe.",
+            "x": [
+              -1.2,
+              1.2
+            ],
+            "y": [
+              -0.55,
+              0.55
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -1.15,
+                    -0.370875
+                  ],
+                  [
+                    -1.095238,
+                    -0.218551
+                  ],
+                  [
+                    -1.040476,
+                    -0.085934
+                  ],
+                  [
+                    -0.985714,
+                    0.027962
+                  ],
+                  [
+                    -0.930952,
+                    0.124122
+                  ],
+                  [
+                    -0.87619,
+                    0.203531
+                  ],
+                  [
+                    -0.821429,
+                    0.267174
+                  ],
+                  [
+                    -0.766667,
+                    0.316037
+                  ],
+                  [
+                    -0.711905,
+                    0.351105
+                  ],
+                  [
+                    -0.657143,
+                    0.373364
+                  ],
+                  [
+                    -0.602381,
+                    0.383799
+                  ],
+                  [
+                    -0.547619,
+                    0.383395
+                  ],
+                  [
+                    -0.492857,
+                    0.373138
+                  ],
+                  [
+                    -0.438095,
+                    0.354013
+                  ],
+                  [
+                    -0.383333,
+                    0.327005
+                  ],
+                  [
+                    -0.328571,
+                    0.293099
+                  ],
+                  [
+                    -0.27381,
+                    0.253282
+                  ],
+                  [
+                    -0.219048,
+                    0.208537
+                  ],
+                  [
+                    -0.164286,
+                    0.159852
+                  ],
+                  [
+                    -0.109524,
+                    0.10821
+                  ],
+                  [
+                    -0.054762,
+                    0.054598
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.054762,
+                    -0.054598
+                  ],
+                  [
+                    0.109524,
+                    -0.10821
+                  ],
+                  [
+                    0.164286,
+                    -0.159852
+                  ],
+                  [
+                    0.219048,
+                    -0.208537
+                  ],
+                  [
+                    0.27381,
+                    -0.253282
+                  ],
+                  [
+                    0.328571,
+                    -0.293099
+                  ],
+                  [
+                    0.383333,
+                    -0.327005
+                  ],
+                  [
+                    0.438095,
+                    -0.354013
+                  ],
+                  [
+                    0.492857,
+                    -0.373138
+                  ],
+                  [
+                    0.547619,
+                    -0.383395
+                  ],
+                  [
+                    0.602381,
+                    -0.383799
+                  ],
+                  [
+                    0.657143,
+                    -0.373364
+                  ],
+                  [
+                    0.711905,
+                    -0.351105
+                  ],
+                  [
+                    0.766667,
+                    -0.316037
+                  ],
+                  [
+                    0.821429,
+                    -0.267174
+                  ],
+                  [
+                    0.87619,
+                    -0.203531
+                  ],
+                  [
+                    0.930952,
+                    -0.124122
+                  ],
+                  [
+                    0.985714,
+                    -0.027962
+                  ],
+                  [
+                    1.040476,
+                    0.085934
+                  ],
+                  [
+                    1.095238,
+                    0.218551
+                  ],
+                  [
+                    1.15,
+                    0.370875
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": -1,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-6-three-pieces",
+          "prompt": "Find the total area between $y=x^2-1$ and $y=0$ on $[-2,2]$.",
+          "answer": "Split at $x=-1$ and $1$. The two outside pieces each have area $[x^3/3-x]_1^2=4/3$ by symmetry. The middle piece has area $\\int_{-1}^{1}(1-x^2)\\,dx=4/3$. The total is $4$ square units.",
+          "fields": [
+            {
+              "label": "Total area",
+              "accepted": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-6-order-switch",
+          "prompt": "Find the area between $y=x^3$ and $y=x$ on $[0,2]$.",
+          "answer": "They cross at the interior point $x=1$. The line is above on $[0,1]$ and the cubic is above on $[1,2]$. The areas are $\\int_0^1(x-x^3)\\,dx=1/4$ and $\\int_1^2(x^3-x)\\,dx=9/4$. Total area is $5/2$ square units.",
+          "fields": [
+            {
+              "label": "Total area",
+              "accepted": [
+                "5/2",
+                "2.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.7",
+      "title": "8.7 Cross Sections: Squares and Rectangles",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Turn the base segment into a slice area",
+          "markdown": "The base is a planar region. The problem tells you what shape stands on its segment at each slice. A cross-section perpendicular to the $x$-axis holds $x$ fixed, so find the base segment as top minus bottom and use thickness $dx$. A cross-section perpendicular to the $y$-axis holds $y$ fixed, so use right minus left and $dy$.\n\nOnce you know the length $L$, use the geometry of that slice. Then integrate its area, $V=\\int_a^b A(x)\\,dx$ or $V=\\int_c^d A(y)\\,dy$.\n\n| Shape | Area when base segment has length $L$ |\n|---|---|\n| Square with side on the base | $L^2$ |\n| Rectangle with stated height $h$ | $Lh$ |\n| Rectangle with height $kL$ | $kL^2$ |"
+        },
+        {
+          "id": "worked",
+          "title": "The same base can produce different volumes",
+          "markdown": "The base lies between $y=0$ and $y=2x$ for $0\\le x\\le1$. A fixed-$x$ segment has length $L=2x-0=2x$. For square slices, the area is $(2x)^2=4x^2$, so $V=\\int_0^1 4x^2\\,dx=4/3$ cubic units.\n\nIf the slices are rectangles whose height is twice the base segment, the area is $(2x)(4x)=8x^2$, so $V=8/3$ cubic units. At $x=1/2$, the segment has length $1$. The square has area $1$ and the rectangle has area $2$. This single slice is a quick check before integrating.",
+          "figure": {
+            "caption": "The segment at $x=1/2$ has length 1. It becomes one side of the square or rectangle.",
+            "description": "The triangular base is between the horizontal axis and a line rising from (0,0) to (1,2). A vertical segment at x one half ends at height one.",
+            "x": [
+              0,
+              1.15
+            ],
+            "y": [
+              0,
+              2.3
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    0.5,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0.5,
+                "y": 1
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-7-square-slice",
+          "prompt": "A solid has base between $y=0$ and $y=x+1$ for $0\\le x\\le1$. Slices perpendicular to the $x$-axis are squares with one side in the base. Find its volume.",
+          "answer": "The side is $x+1$. Then $V=\\int_0^1(x+1)^2\\,dx=[(x+1)^3/3]_0^1=7/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Volume",
+              "accepted": [
+                "7/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-7-rectangle-dy",
+          "prompt": "A solid has base between $x=y$ and $x=3$ for $0\\le y\\le2$. Slices perpendicular to the $y$-axis are rectangles of height $2$. Find the volume.",
+          "answer": "The horizontal slice has side $3-y$ in the base, so $A(y)=2(3-y)$. Thus $V=[6y-y^2]_0^2=12-4=8$ cubic units.",
+          "fields": [
+            {
+              "label": "Volume",
+              "accepted": [
+                "8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.8",
+      "title": "8.8 Cross Sections: Triangles and Semicircles",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Decide what the given segment measures",
+          "markdown": "The slice method still says $V=\\int A\\,dx$ or $\\int A\\,dy$. Here the base segment may be a triangle’s base, leg, hypotenuse, or a semicircle’s diameter. Name its role before substituting its length $L$.\n\n| Slice and role of $L$ | Area |\n|---|---|\n| Triangle with base $L$ and height $h$ | $Lh/2$ |\n| Equilateral triangle with side $L$ | $\\sqrt3\\,L^2/4$ |\n| Isosceles right triangle with leg $L$ | $L^2/2$ |\n| Isosceles right triangle with hypotenuse $L$ | $L^2/4$ |\n| Semicircle with diameter $L$ | $\\pi L^2/8$ |\n\nFor the semicircle, the radius is $L/2$, so the area is $\\frac12\\pi(L/2)^2$. For the right triangle with hypotenuse $L$, the two equal legs are each $L/\\sqrt2$. These relationships explain why the coefficients differ."
+        },
+        {
+          "id": "worked",
+          "title": "Compare two shapes built on the same diameter or side",
+          "markdown": "The base lies between $y=0$ and $y=2-x$ for $0\\le x\\le2$. The fixed-$x$ segment has length $L=2-x$. At $x=1$ this is $1$, so a semicircle built with that diameter has radius $1/2$ and area $\\pi/8$.\n\nAcross the whole interval, $\\int_0^2(2-x)^2\\,dx=[-(2-x)^3/3]_0^2=8/3$. For semicircles, multiply by $\\pi/8$ to get $V=\\pi/3$. For equilateral triangles with side $L$, multiply by $\\sqrt3/4$ to get $V=2\\sqrt3/3$. The same base segment produces different areas because the shapes differ.",
+          "figure": {
+            "caption": "At the sample slice, the same length $L$ can serve as the diameter of a semicircle or the side of an equilateral triangle.",
+            "description": "A semicircle and an equilateral triangle are drawn separately above two equal horizontal base segments, each of length one in the diagram.",
+            "x": [
+              -0.25,
+              2.85
+            ],
+            "y": [
+              -0.35,
+              1
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.041667,
+                    0.199826
+                  ],
+                  [
+                    0.083333,
+                    0.276385
+                  ],
+                  [
+                    0.125,
+                    0.330719
+                  ],
+                  [
+                    0.166667,
+                    0.372678
+                  ],
+                  [
+                    0.208333,
+                    0.406116
+                  ],
+                  [
+                    0.25,
+                    0.433013
+                  ],
+                  [
+                    0.291667,
+                    0.45453
+                  ],
+                  [
+                    0.333333,
+                    0.471405
+                  ],
+                  [
+                    0.375,
+                    0.484123
+                  ],
+                  [
+                    0.416667,
+                    0.493007
+                  ],
+                  [
+                    0.458333,
+                    0.498261
+                  ],
+                  [
+                    0.5,
+                    0.5
+                  ],
+                  [
+                    0.541667,
+                    0.498261
+                  ],
+                  [
+                    0.583333,
+                    0.493007
+                  ],
+                  [
+                    0.625,
+                    0.484123
+                  ],
+                  [
+                    0.666667,
+                    0.471405
+                  ],
+                  [
+                    0.708333,
+                    0.45453
+                  ],
+                  [
+                    0.75,
+                    0.433013
+                  ],
+                  [
+                    0.791667,
+                    0.406116
+                  ],
+                  [
+                    0.833333,
+                    0.372678
+                  ],
+                  [
+                    0.875,
+                    0.330719
+                  ],
+                  [
+                    0.916667,
+                    0.276385
+                  ],
+                  [
+                    0.958333,
+                    0.199826
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.55,
+                    0
+                  ],
+                  [
+                    2.05,
+                    0.8660254037844386
+                  ],
+                  [
+                    2.55,
+                    0
+                  ],
+                  [
+                    1.55,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-8-semicircle",
+          "prompt": "A solid has base between $y=0$ and $y=x+1$ for $0\\le x\\le1$. Slices perpendicular to the $x$-axis are semicircles with diameters in the base. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The diameter is $x+1$, so the area is $\\pi(x+1)^2/8$. The volume equals $(\\pi/8)[(x+1)^3/3]_0^1=7\\pi/24$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "7/24"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-8-right-leg",
+          "prompt": "The base of a solid is between $x=0$ and $x=2y$ for $0\\le y\\le1$. Slices perpendicular to the $y$-axis are isosceles right triangles with one leg in the base region. What is the volume?",
+          "answer": "A horizontal segment has length $2y$. One leg is $2y$, so both legs have this length. Integrating $A(y)=\\tfrac12(2y)^2=2y^2$ gives $V=2/3$ cubic unit.",
+          "fields": [
+            {
+              "label": "Volume",
+              "accepted": [
+                "2/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.9",
+      "title": "8.9 Disc Method: Revolving Around the x- or y- Axis",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use a solid circular slice when the region reaches the axis",
+          "markdown": "When a region rotates about a coordinate axis, a strip perpendicular to that axis sweeps a circular cross-section. If the strip starts on the axis of rotation, the circle has no hole and the slice is a **disk**. Find the distance from the axis to its outside edge. That distance is the radius $R$ and the slice area is $\\pi R^2$.\n\n| Axis of rotation | Slice | Radius from axis |\n|---|---|---|\n| $x$-axis, $y=0$ | Vertical, thickness $dx$ | Vertical distance $\\lvert y\\rvert$ |\n| $y$-axis, $x=0$ | Horizontal, thickness $dy$ | Horizontal distance $\\lvert x\\rvert$ |\n\nThe integration bounds match the thickness variable. Squaring the radius makes the slice area positive, including when a graph lies below or to the left of its axis."
+        },
+        {
+          "id": "worked",
+          "title": "Match each radius with its variable",
+          "markdown": "Rotate the region between $y=x^2$ and $y=0$ for $0\\le x\\le2$ about the $x$-axis. A vertical strip touches the axis. Its length is $R=x^2$, so at $x=2$ the slice radius is $4$ and the slice area is $16\\pi$. Integrate $V=\\pi\\int_0^2(x^2)^2\\,dx=\\pi[x^5/5]_0^2=32\\pi/5$.\n\nFor a separate example about the $y$-axis, take the region from $x=0$ to $x=\\sqrt y$ for $0\\le y\\le4$. Now a horizontal strip touches the axis, and $R=\\sqrt y$. This gives $V=\\pi\\int_0^4 y\\,dy=8\\pi$ cubic units.",
+          "figure": {
+            "caption": "When the highlighted segment rotates about the horizontal axis, its length becomes the disk radius.",
+            "description": "The region lies under the parabola from x zero to two. A vertical sample segment from (1.5,0) to (1.5,2.25) touches the horizontal rotation axis.",
+            "x": [
+              0,
+              2.2
+            ],
+            "y": [
+              0,
+              4.6
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.083333,
+                    0.006944
+                  ],
+                  [
+                    0.166667,
+                    0.027778
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.333333,
+                    0.111111
+                  ],
+                  [
+                    0.416667,
+                    0.173611
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.583333,
+                    0.340278
+                  ],
+                  [
+                    0.666667,
+                    0.444444
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    0.833333,
+                    0.694444
+                  ],
+                  [
+                    0.916667,
+                    0.840278
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.083333,
+                    1.173611
+                  ],
+                  [
+                    1.166667,
+                    1.361111
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.333333,
+                    1.777778
+                  ],
+                  [
+                    1.416667,
+                    2.006944
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.583333,
+                    2.506944
+                  ],
+                  [
+                    1.666667,
+                    2.777778
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    1.833333,
+                    3.361111
+                  ],
+                  [
+                    1.916667,
+                    3.673611
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    0
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-9-x-axis",
+          "prompt": "Rotate the region between $y=2x$ and $y=0$ for $0\\le x\\le1$ about the $x$-axis. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The radius is $2x$ and the slice thickness is $dx$. The volume is $\\pi\\int_0^1 4x^2\\,dx=4\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "4/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-9-y-axis",
+          "prompt": "Rotate the region between $x=0$ and $x=y+1$ for $0\\le y\\le2$ about the $y$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "Horizontal disks have radii $y+1$. Integrating gives $\\pi[(y+1)^3/3]_0^2=26\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "26/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.10",
+      "title": "8.10 Disc Method: Revolving Around Other Axes",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Measure from the shifted axis",
+          "markdown": "A horizontal axis $y=k$ still uses vertical strips and $dx$. A vertical axis $x=h$ still uses horizontal strips and $dy$. If a strip reaches the axis and stays on one side of it, the radius of the resulting disk is the distance to the far endpoint: $\\lvert y_{\\text{edge}}-k\\rvert$ or $\\lvert x_{\\text{edge}}-h\\rvert$. If a strip crosses the axis, the cross-section is also a disk and its radius is the greater of the two endpoint distances. Split if that choice changes.\n\nMoving the axis matters even when the original region stays put. Draw it and label the distance. If a strip leaves a gap before it reaches the axis, the slice will have a hole, so use washers instead."
+        },
+        {
+          "id": "worked",
+          "title": "Rotate around the top edge",
+          "markdown": "The region lies between $y=x+1$ and $y=3$ for $0\\le x\\le2$. Rotate it about $y=3$. Each vertical strip begins on the axis and stretches down to the line. Its radius is $3-(x+1)=2-x$. Thus $V=\\pi\\int_0^2(2-x)^2\\,dx=\\pi[-(2-x)^3/3]_0^2=8\\pi/3$.\n\nCheck the slice at $x=2$. Both boundaries meet on the axis, giving radius zero. Using $x+1$ for the radius would give $3$ there, which would describe a different rotation.",
+          "figure": {
+            "caption": "At $x=1/2$, the radius runs downward from the axis at $y=3$ to $y=3/2$.",
+            "description": "The region lies between a horizontal line at y equals three and a rising line from (0,1) to (2,3). A vertical segment at x one half connects the boundaries.",
+            "x": [
+              0,
+              2.2
+            ],
+            "y": [
+              0,
+              3.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    1.5
+                  ],
+                  [
+                    0.5,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 3
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-10-horizontal-offset",
+          "prompt": "Rotate the region between $y=1$ and $y=1+x$ for $0\\le x\\le2$ about $y=1$. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The disk radius is $\\lvert(1+x)-1\\rvert=x$. Thus $V=\\pi[x^3/3]_0^2=8\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "8/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-10-vertical-offset",
+          "prompt": "Rotate the region between $x=y$ and $x=2$ for $0\\le y\\le1$ about $x=2$. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The strip touches the axis on its right, so its radius is $2-y$. Then $V=\\pi[-(2-y)^3/3]_0^1=7\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "7/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.11",
+      "title": "8.11 Washer Method: Revolving Around the x- or y-Axis",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Subtract the small circle’s area",
+          "markdown": "A strip that stays away from the rotation axis sweeps a ring, or **washer**. Measure both radii from the axis. The farther edge gives the outer radius $R$. The nearer edge gives the inner radius $r$. Then the area of one washer is $\\pi(R^2-r^2)$. Square each radius first. The difference $R-r$ is ring thickness, so squaring it does not give the ring’s area.\n\nUse vertical strips for rotation about the $x$-axis and horizontal strips for rotation about the $y$-axis. If the strip touches the axis, $r=0$ and the formula reduces to the disk formula. If the whole strip is below the horizontal axis or left of the vertical axis, identify the farther edge from distances to the axis rather than from which coordinate is larger."
+        },
+        {
+          "id": "worked",
+          "title": "A washer between two curved boundaries",
+          "markdown": "The region lies between $y=x$ and $y=x^2$ on $[0,1]$. Rotate about the $x$-axis. For $0<x<1$, the line is farther from the axis, so $R=x$ and $r=x^2$. At $x=1/2$, these distances are $1/2$ and $1/4$. The area is $\\pi[(1/2)^2-(1/4)^2]=3\\pi/16$.\n\nFor the whole solid, $V=\\pi\\int_0^1(x^2-x^4)\\,dx=\\pi(1/3-1/5)=2\\pi/15$ cubic units. The slice area is zero at $x=1$ because both radii are then equal, even though the radii themselves are nonzero.",
+          "figure": {
+            "caption": "The highlighted segment sits above the axis at $x=1/2$, leaving an inner hole when rotated.",
+            "description": "The line y equals x and the parabola y equals x squared enclose a region from (0,0) to (1,1). At x one half, the vertical segment runs from one quarter to one half above the rotation axis.",
+            "x": [
+              0,
+              1.15
+            ],
+            "y": [
+              0,
+              1.25
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.041667,
+                    0.001736
+                  ],
+                  [
+                    0.083333,
+                    0.006944
+                  ],
+                  [
+                    0.125,
+                    0.015625
+                  ],
+                  [
+                    0.166667,
+                    0.027778
+                  ],
+                  [
+                    0.208333,
+                    0.043403
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.291667,
+                    0.085069
+                  ],
+                  [
+                    0.333333,
+                    0.111111
+                  ],
+                  [
+                    0.375,
+                    0.140625
+                  ],
+                  [
+                    0.416667,
+                    0.173611
+                  ],
+                  [
+                    0.458333,
+                    0.210069
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.541667,
+                    0.293403
+                  ],
+                  [
+                    0.583333,
+                    0.340278
+                  ],
+                  [
+                    0.625,
+                    0.390625
+                  ],
+                  [
+                    0.666667,
+                    0.444444
+                  ],
+                  [
+                    0.708333,
+                    0.501736
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    0.791667,
+                    0.626736
+                  ],
+                  [
+                    0.833333,
+                    0.694444
+                  ],
+                  [
+                    0.875,
+                    0.765625
+                  ],
+                  [
+                    0.916667,
+                    0.840278
+                  ],
+                  [
+                    0.958333,
+                    0.918403
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0.5,
+                "y": 0.25
+              },
+              {
+                "x": 0.5,
+                "y": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-11-x-axis-washer",
+          "prompt": "Rotate the region between $y=3$ and $y=1+x$ for $0\\le x\\le2$ about the $x$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The radii are $3$ and $1+x$. Thus $V=\\pi[8x-x^2-x^3/3]_0^2=28\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "28/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-11-y-axis-washer",
+          "prompt": "Rotate the region between $x=1$ and $x=y+2$ for $0\\le y\\le1$ about the $y$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The radii are $y+2$ and $1$, with horizontal strips. The volume is $\\pi[y^3/3+2y^2+3y]_0^1=16\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "16/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8.12",
+      "title": "8.12 Washer Method: Revolving Around Other Axes",
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Identify near and far edges from the actual axis",
+          "markdown": "For an offset axis, draw the line of rotation and one perpendicular strip. Use the distance to the farther endpoint for $R$, the distance to the nearer endpoint for $r$, and $\\pi(R^2-r^2)$ for the cross-sectional area. For a horizontal axis $y=k$, distances have the form $\\lvert y_{\\text{edge}}-k\\rvert$ and the slice thickness is $dx$. For a vertical axis $x=h$, distances have the form $\\lvert x_{\\text{edge}}-h\\rvert$ and the slice thickness is $dy$.\n\nWhen an axis lies **above a region**, its bottom is farther away. When the axis lies **to the right**, its left edge is farther away. Recheck the ordering and whether the strip reaches the axis if the region changes shape."
+        },
+        {
+          "id": "worked",
+          "title": "A shifted axis above the region",
+          "markdown": "Rotate the region between $y=x$ and $y=x+1$ for $0\\le x\\le2$ about $y=5$. At $x=1$, the endpoints are $y=1$ and $y=2$. Their distances to the axis are $4$ and $3$, respectively, so the lower curve gives the outer radius.\n\nFor general $x$, $R=5-x$ and $r=5-(x+1)=4-x$. Thus $V=\\pi\\int_0^2[(5-x)^2-(4-x)^2]\\,dx=\\pi\\int_0^2(9-2x)\\,dx=\\pi(18-4)=14\\pi$.\n\nIf the same region rotates about $y=-1$, the upper edge is now farther. The radii become $R=x+2$ and $r=x+1$, and $V=\\pi\\int_0^2(2x+3)\\,dx=10\\pi$. The region stayed the same, but the distances to the axis changed.",
+          "figure": {
+            "caption": "At $x=1$, the top edge is 3 units from $y=5$ and the bottom edge is 4 units from it.",
+            "description": "Two parallel rising lines enclose a slanted band between x zero and two. The horizontal rotation axis is at height five. A vertical measurement at x one spans from the lower line at one to the axis at five, with the upper edge at height two.",
+            "x": [
+              0,
+              2.25
+            ],
+            "y": [
+              0,
+              5.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-8-12-axis-above",
+          "prompt": "Rotate the region between $y=1$ and $y=x+2$ for $0\\le x\\le1$ about $y=5$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The axis lies above both boundaries. The outer radius is $5-1=4$ and the inner radius is $5-(x+2)=3-x$. Thus $V=\\pi\\int_0^1(7+6x-x^2)\\,dx=29\\pi/3$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "29/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-12-axis-left",
+          "prompt": "Rotate the region between $x=y$ and $x=y+2$ for $0\\le y\\le2$ about $x=-2$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "Use horizontal strips. The farther edge is $x=y+2$, giving $R=y+4$. The nearer edge is $x=y$, giving $r=y+2$. Then $V=\\pi\\int_0^2(4y+12)\\,dy=32\\pi$ cubic units.",
+          "fields": [
+            {
+              "label": "Coefficient of π",
+              "accepted": [
+                "32"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synthesis": "Before evaluating an integral, check three things. **What does one slice contribute?** Identify the signed rate, geometric gap, or cross-sectional area. **What are the bounds and units?** The bounds must match the differential, and multiplying the integrand units by the differential units should give the quantity asked for. **What would happen at one easy input?** Sketch the strip or substitute a simple midpoint. A negative proposed area, an inner radius larger than the outer one, or a nonzero radius where the boundary meets the axis exposes a setup error early.\n\nIn an exam response, write the bounds and integrand before the calculator result. If the prompt asks for justification, show how you chose the sign intervals, the boundaries, or the radii. In a motion or rate problem, label the result as net change, amount, or total distance so the interpretation is clear.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 8",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=153"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, The Fundamental Theorem of Calculus",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Integration Formulas and the Net Change Theorem",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Areas between Curves",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Determining Volumes by Slicing",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing"
+    },
+    {
+      "title": "FlippedMath AP Calculus Version 1, Unit 8 lesson sequence",
+      "url": "https://calculus.flippedmath.com/version-1.html"
+    }
+  ]
+}

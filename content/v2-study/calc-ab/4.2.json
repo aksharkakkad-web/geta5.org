@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.2",
+  "title": "Straight-Line Motion: Connecting Position, Velocity, and Acceleration",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "motion-chain",
+          "title": "Use position, velocity, and acceleration together",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Choose a positive direction on the line. If position $s(t)$ is measured in meters and $t$ in seconds, then velocity $v(t)=s'(t)$ is in meters per second and acceleration $a(t)=v'(t)=s''(t)$ is in meters per second squared. **Speed** is $|v(t)|$. The sign of position tells you which side of the origin the object is on. The sign of velocity tells you which way it is moving."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Signs at a given instant",
+                "Direction",
+                "What speed is doing"
+              ],
+              "rows": [
+                [
+                  "$v>0$, $a>0$",
+                  "Positive",
+                  "Increasing"
+                ],
+                [
+                  "$v>0$, $a<0$",
+                  "Positive",
+                  "Decreasing"
+                ],
+                [
+                  "$v<0$, $a>0$",
+                  "Negative",
+                  "Decreasing"
+                ],
+                [
+                  "$v<0$, $a<0$",
+                  "Negative",
+                  "Increasing"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "When $v\\ne0$, speed increases if velocity and acceleration have the same sign. It decreases if they have opposite signs. At a nonzero velocity with zero acceleration, speed has zero instantaneous rate of change. On a **velocity graph**, height gives velocity and slope gives acceleration. A particle is at rest when $v=0$. To tell whether it reverses direction there, check whether $v$ changes sign."
+            }
+          ]
+        },
+        {
+          "id": "motion-example",
+          "title": "Read the motion before and after a stop",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $s(t)=2+6t-t^2$ meters for $0\\le t\\le5$. Then $v(t)=6-2t$ and $a(t)=-2$. At $t=1$, $v(1)=6-2(1)=4$, so the object moves in the positive direction and slows down. At $t=4$, $v(4)=6-2(4)=-2$, so it moves in the negative direction and speeds up. Its speed at $t=4$ is $2$ meters per second.\n\nSolving $6-2t=0$ gives $t=3$. Velocity goes from positive to negative there, so the object reverses direction. It is still on the positive side of the origin at $t=4$, since $s(4)=2+24-16=10$ meters. That position is consistent with moving in the negative direction."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/2329129f6fbaad340fcd1e4e78b21aa94f1e16d09f0711ad358724fbbe25f3a4.png",
+              "alt": "Velocity starts at 6 meters per second, crosses zero at 3 seconds, and reaches negative 4 meters per second at 5 seconds.",
+              "caption": "Velocity $v(t)=6-2t$ crosses the time axis at $t=3$. The same downward slope produces slowing to the left of that crossing and speeding up to the right."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "3NTNoy1bdHI"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.2-position-velocity-acceleration",
+          "kind": "formula",
+          "prompt": "How are straight-line position, velocity, acceleration and speed related?",
+          "answer": "Where the derivatives exist, $v(t)=s'(t)$, $a(t)=v'(t)=s''(t)$ and speed is $\\lvert v(t)\\rvert$. A velocity of $-6$ has speed $6$ in the same units."
+        },
+        {
+          "id": "calc-ab-card-4.2-speeding-up-with-negative-velocity",
+          "kind": "concept",
+          "prompt": "A moving particle has $v<0$ and $a<0$. Is its speed increasing or decreasing?",
+          "answer": "Increasing. The velocity becomes more negative, so its magnitude grows. With nonzero $v$ and $a$, matching signs mean speeding up and opposite signs mean slowing down."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.2-speed-from-position",
+          "prompt": "A particle has position $s(t)=t^2-8t+3$ meters for $t\\ge0$. Find its speed at $t=3$ seconds.",
+          "answer": "$v(t)=2t-8$, so $v(3)=6-8=-2$ meters per second. Speed is $|-2|=2$ meters per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Speed in m/s"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.2-turning-or-stopping",
+          "prompt": "A particle has velocity $v(t)=(t-2)^2$ meters per second. Does it reverse at $t=2$? Is it speeding up or slowing down immediately before that time? Explain.",
+          "answer": "It is at rest at $t=2$, but moves in the positive direction on both sides because $(t-2)^2>0$ when $t\\ne2$. Just before $2$, $v>0$ and $a(t)=2(t-2)<0$, so it is slowing down.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.2-speed-from-position": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.2-4c70737ee3f7"
+}

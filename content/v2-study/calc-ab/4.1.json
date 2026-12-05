@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.1",
+  "title": "Interpreting the Meaning of the Derivative in Context",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "instantaneous-rate",
+          "title": "What a derivative says about a quantity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $Q(t)$ is a quantity at time $t$, then $Q'(a)$ is how fast $Q$ is changing **at the instant** $t=a$. Name the quantity, the instant, the direction of change, and the units. The units of $Q'$ are the units of $Q$ divided by the units of $t$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Expression",
+                "Meaning",
+                "Example units"
+              ],
+              "rows": [
+                [
+                  "$Q(5)$",
+                  "Amount at time $5$",
+                  "Liters"
+                ],
+                [
+                  "$Q'(5)$",
+                  "Rate of change at time $5$",
+                  "Liters per minute"
+                ],
+                [
+                  "$\\frac{Q(7)-Q(5)}{7-5}$",
+                  "Average rate from time $5$ to time $7$",
+                  "Liters per minute"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A positive derivative means the quantity is increasing at that instant. A negative derivative means it is decreasing. A zero derivative gives a zero instantaneous rate. The quantity can still change just before or after that time."
+            }
+          ]
+        },
+        {
+          "id": "tank-reading",
+          "title": "Calculate the rate and write the sentence",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A tank contains $Q(t)=160-4t-2t^2$ liters after $t$ minutes, for $0\\le t\\le7$. Differentiate to get $Q'(t)=-4-4t$. At $t=3$,\n\n$$Q'(3)=-4-4(3)=-16\\ \\text{liters per minute}.$$\n\nA useful interpretation is, “Three minutes after the start, the amount of water in the tank is decreasing at $16$ liters per minute.” The $16$ is a rate. The amount in the tank at that moment is $Q(3)=130$ liters. When you use the word “decreasing,” give the positive magnitude of the rate."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "KRRVYYogYaA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.1-units-and-direction",
+          "kind": "concept",
+          "prompt": "The amount of water is $W(t)$ liters after $t$ minutes, and $W'(5)=-3$. Describe the situation at $t=5$.",
+          "answer": "The amount is decreasing at $3$ liters per minute at that moment. This rate gives neither the amount currently in the tank nor the total change over five minutes."
+        },
+        {
+          "id": "calc-ab-card-4.1-tangent-as-rate-times-change",
+          "kind": "formula",
+          "prompt": "Use $f'(a)$ to estimate a small output change. What if $f'(a)=-4$ and the input increases by $0.2$?",
+          "answer": "For differentiable $f$ and small $\\Delta x$, $\\Delta f\\approx f'(a)\\Delta x$. Here the estimated change is $-4(0.2)=-0.8$ output units."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.1-interpret-mass",
+          "prompt": "At time $t=8$ minutes, a sample's mass satisfies $M'(8)=-0.75$ grams per minute. Write a sentence interpreting this value.",
+          "answer": "Eight minutes after the start, the sample's mass is decreasing at $0.75$ grams per minute. The derivative gives an instantaneous rate.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-instant-rate",
+          "prompt": "A greenhouse temperature is $T(t)=18+2t-\\tfrac12t^2$ degrees Celsius after $t$ hours. Find the instantaneous rate of change at $t=3$ hours.",
+          "answer": "$T'(t)=2-t$, so $T'(3)=2-3=-1$. After three hours, the temperature is decreasing at $1$ degree Celsius per hour.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Rate in °C per hour"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.1-instant-rate": [
+      [
+        "-1"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.1-c51cb903db4b"
+}

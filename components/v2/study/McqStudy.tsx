@@ -12,6 +12,7 @@ import StimulusTable from './StimulusTable'
 import StimulusImage from './StimulusImage'
 import { SourcePassage } from './PassageParts'
 import { choiceResult, mcqPrimaryAction, moveFocusIndex, questionStatus, type McqQuestionStatus } from './mcq-state'
+import { CalcBlocks, CalcMath } from './CalcMath'
 
 type Draft = {
   sessionId: string | null
@@ -41,6 +42,7 @@ function shuffledChoices(question: McqContent['questions'][number], version: str
 
 export function McqStudy({ course, topics, href, activities, version, content }: StudyWorkspaceProps & { content: McqContent }) {
   const { questions } = content
+  const calc = course === 'calc-ab'
   const sourceId = useId()
   const { authenticated, remaining, submitAttempt } = useV2()
   const { draft, setDraft, ready, saveError } = useStudyDraft({ activity: 'mcq', course, topics, version }, emptyDraft)
@@ -67,6 +69,9 @@ export function McqStudy({ course, topics, href, activities, version, content }:
   }))
   const stimulus = question.stimulus
   const hasSource = Boolean(stimulus?.content || stimulus?.image || stimulus?.table)
+  const afterPrompt = calc && question.stimulusAfterPrompt
+  const stimulusBody = stimulus?.table ? (calc ? <CalcBlocks blocks={stimulus.table.blocks} /> : <StimulusTable table={stimulus.table} />)
+    : stimulus?.content && (calc ? <CalcMath>{stimulus.content}</CalcMath> : <SourcePassage text={stimulus.content} />)
 
   useEffect(() => {
     const node = focusTarget.current === 'feedback' ? feedbackRef.current :
@@ -163,16 +168,19 @@ export function McqStudy({ course, topics, href, activities, version, content }:
       <QuestionMenu index={index} statuses={statuses} submitted={submitted} reviewing={reviewing} pending={pending}
         canSkip={!checked && !last} onOpen={openQuestion} onSkip={next} onResults={finishPractice} />
     </header>
-    <div className="mcq-question-content" data-source={hasSource}>
-      {stimulus && hasSource && <aside className="mcq-stimulus g5-learning-stimulus" aria-labelledby={sourceId} key={'source-' + question.id}>
+    <div className="mcq-question-content" data-source={hasSource && !afterPrompt}>
+      {stimulus && hasSource && !afterPrompt && <aside className="mcq-stimulus g5-learning-stimulus" aria-labelledby={sourceId} key={'source-' + question.id}>
         {stimulus.image ? <StimulusImage image={stimulus.image} sourceHeadingId={sourceId} />
           : <h2 className="study-source-heading" id={sourceId}>Source</h2>}
-        {stimulus.table ? <StimulusTable table={stimulus.table} />
-          : stimulus.content && <SourcePassage text={stimulus.content} />}
+        {stimulusBody}
       </aside>}
       {/* Keyed per question: rows mount in their final state, so only a confirmed Check animates the outcome. */}
       <fieldset className="g5-learning-fieldset mcq-fieldset" key={question.id}>
-        <legend tabIndex={-1} ref={questionRef}>{question.question}</legend>
+        <legend tabIndex={-1} ref={questionRef}>{calc ? <CalcMath inline>{question.question}</CalcMath> : question.question}</legend>
+        {afterPrompt && <div className="g5-learning-stimulus">
+          {stimulus?.image && <StimulusImage image={stimulus.image} />}
+          {stimulusBody}
+        </div>}
         {displayChoices.map((option) => {
           const selected = chosen === option.id
           const state = choiceResult(checked, selected, option.is_correct)
@@ -181,17 +189,20 @@ export function McqStudy({ course, topics, href, activities, version, content }:
               disabled={pending || checked || reviewing || !!draft.attemptIds[question.id]}
               onChange={() => setDraft((previous) => ({ ...previous, choices: { ...previous.choices, [question.id]: option.id } }))} />
             <span className="mcq-choice-letter" aria-hidden>{option.label}</span>
-            <span className="mcq-choice-copy">{option.text}
+            <span className="mcq-choice-copy">{calc ? <CalcMath inline>{option.text}</CalcMath> : option.text}
+              {calc && option.image && <span className="calc-study-choice-image"><img src={option.image.src} alt={option.image.alt} loading="lazy" /></span>}
               {state && <span className="mcq-choice-result">{state === 'correct' ? 'Correct answer' : 'Your incorrect answer'}</span>}
             </span>
           </label>
         })}
         <V2Reveal open={checked}>{checked && <section className="mcq-feedback" aria-label="Answer feedback" key={question.id}>
           <h2 className="mcq-feedback-heading" tabIndex={-1} ref={feedbackRef}>Explanation</h2>
-          <p>{currentChoice?.explanation ?? question.choices.find((option) => option.is_correct)?.explanation}</p>
-          <details className="v2-motion-details"><summary>All answer explanations</summary><div className="v2-details-clip"><div className="study-explanation-list">
-            {displayChoices.map((option) => <div className="mcq-explanation" key={option.id}><strong>{option.label}</strong><p>{option.explanation}</p></div>)}
-          </div></div></details>
+          {calc ? <CalcMath>{question.reviewedExplanation ?? currentChoice?.explanation ?? question.choices.find((option) => option.is_correct)?.explanation ?? ''}</CalcMath>
+            : <p>{currentChoice?.explanation ?? question.choices.find((option) => option.is_correct)?.explanation}</p>}
+          {!question.reviewedExplanation && <details className="v2-motion-details"><summary>All answer explanations</summary><div className="v2-details-clip"><div className="study-explanation-list">
+            {displayChoices.map((option) => <div className="mcq-explanation" key={option.id}><strong>{option.label}</strong>
+              {calc ? <CalcMath>{option.explanation}</CalcMath> : <p>{option.explanation}</p>}</div>)}
+          </div></div></details>}
           <div className="mcq-feedback-links"><Link className="g5-button" href={href.replace('/mcq?', '/guide?')}>Review in Study Guide</Link></div>
         </section>}</V2Reveal>
       </fieldset>

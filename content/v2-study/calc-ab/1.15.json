@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.15",
+  "title": "Limits at Infinity and Horizontal Asymptotes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Read the ends of the graph separately",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "$\\lim_{x\\to\\infty}f(x)$ describes the far right end of the graph. $\\lim_{x\\to-\\infty}f(x)$ describes the far left. If one of those limits equals a finite number $L$, then $y=L$ is a **horizontal asymptote**. The ends may approach different heights. A graph can cross a horizontal asymptote at ordinary inputs.\n\nFor a ratio of polynomials, divide every term by the highest power of $x$ in the denominator. Terms containing a positive power of $x$ downstairs approach zero as $|x|$ grows."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Let the small terms disappear",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=\\frac{3x^2-5}{2x^2+x}$, division by $x^2$ gives $\\frac{3-5/x^2}{2+1/x}$. At either end the terms $5/x^2$ and $1/x$ approach zero. The limit is $3/2$ in both directions."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Degree of numerator",
+                "End behavior for a rational function"
+              ],
+              "rows": [
+                [
+                  "Smaller than denominator degree",
+                  "Both ends approach zero"
+                ],
+                [
+                  "Equal to denominator degree",
+                  "Both ends approach the ratio of leading coefficients"
+                ],
+                [
+                  "Larger than denominator degree",
+                  "No finite horizontal asymptote"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A radical needs special attention. $\\sqrt{x^2}=|x|$, so $x/\\sqrt{x^2+1}$ tends to $1$ on the right and $-1$ on the left. Divide by $|x|$ to keep the sign of $x$ visible."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/2eeedd37ec48ffda1fe61b3ddae8b0b28b7435d3ae13ebaacc28b97753ab1eab.png",
+              "alt": "A rising curve stays between y equals negative 1 and y equals 1. Its left end approaches negative 1 and its right end approaches positive 1.",
+              "caption": "The ends of $x/\\sqrt{x^2+1}$ approach different heights."
+            }
+          ]
+        },
+        {
+          "id": "compare-growth",
+          "title": "Use a ratio to compare growth",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Limits also let you compare two quantities that both grow. For example, as $x\\to\\infty$, $\\frac{5x+2}{x^2}=\\frac{5}{x}+\\frac{2}{x^2}\\to0$. This says $5x+2$ becomes a smaller and smaller fraction of $x^2$. The quadratic grows faster in this comparison. If a ratio tends to a positive number, that number gives the long-run scale factor. For example, $(3x^2+1)/x^2\\to3$, so the first quantity is about three times the second for large $x$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "KWVlHJaDxkg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.15-leading-terms",
+          "kind": "formula",
+          "prompt": "How do leading terms give the horizontal asymptote of $\\frac{4x^2-3}{2x^2+x+5}$?",
+          "answer": "Divide by $x^2$. The lower-order terms vanish at either end, leaving $4/2=2$, so $y=2$ is a horizontal asymptote."
+        },
+        {
+          "id": "calc-ab-card-1.15-ends-can-differ",
+          "kind": "concept",
+          "prompt": "Can a function approach different horizontal asymptotes on the two ends? Give a reason or example.",
+          "answer": "Yes. For $f(x)=x/\\sqrt{x^2+1}$, the denominator behaves like $\\lvert x\\rvert$, so the limits are $1$ at $+\\infty$ and $-1$ at $-\\infty$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.15-guide-01",
+          "prompt": "Evaluate $\\lim_{x\\to-\\infty}\\frac{7x^2+2}{3x^2-5x}$.",
+          "answer": "Divide by $x^2$ to get $(7+2/x^2)/(3-5/x)$. Both smaller terms approach zero, giving $7/3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.15-guide-02",
+          "prompt": "For $f(x)=x/\\sqrt{4x^2+1}$, compare the two limits at infinity and give the horizontal asymptotes.",
+          "answer": "Divide the numerator and denominator by $|x|$. The denominator approaches $2$, while $x/|x|$ is $1$ on the right and $-1$ on the left. The horizontal asymptotes are $y=1/2$ and $y=-1/2$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.15-guide-01": [
+      [
+        "7/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.15-a66ccf39be26"
+}

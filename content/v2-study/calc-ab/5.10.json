@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.10",
+  "title": "Introduction to Optimization Problems",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "model",
+          "title": "Name what you are optimizing and what limits it",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **objective** is the quantity you want to make largest or smallest. The **constraint** is a relationship the problem fixes. Name variables with units, write both equations, then use the constraint to express the objective with just one variable. Finish the setup by writing the feasible interval. The interval comes from the situation, such as available material or a requirement that lengths are positive."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Part of the setup",
+                "Question to ask"
+              ],
+              "rows": [
+                [
+                  "Variables",
+                  "Which quantities can I choose?"
+                ],
+                [
+                  "Objective",
+                  "Which output must be a maximum or minimum?"
+                ],
+                [
+                  "Constraint",
+                  "Which equation connects my choices?"
+                ],
+                [
+                  "Domain",
+                  "Which choices are possible in the actual situation?"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Set up the model before differentiating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A school garden uses a wall as one side. You have $28$ meters of fencing for the other three sides. Let $x$ be each side perpendicular to the wall and $y$ the side parallel to it. The objective is area, $A=xy$. The constraint is $2x+y=28$. Substitute $y=28-2x$ into the objective to get $A(x)=x(28-2x)$ square meters.\n\nPositive side lengths require $0<x<14$. You can include $x=0$ and $x=14$ as degenerate cases while comparing values on the closed extension $[0,14]$. Both have zero area, so a maximum with positive area must come from an interior input."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ZzW-kBLtHgA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.10-objective-constraint-domain",
+          "kind": "concept",
+          "prompt": "In an optimization problem, what are the objective, the constraint and the feasible domain?",
+          "answer": "The objective is the quantity to maximize or minimize. The constraint links the variables. The feasible domain contains the inputs that satisfy the problem's physical or mathematical limits."
+        },
+        {
+          "id": "calc-ab-card-5.10-reduce-to-one-variable",
+          "kind": "formula",
+          "prompt": "A rectangle has perimeter $24$. Write the area as a function of its width $w$ and give the feasible widths for a nondegenerate rectangle.",
+          "answer": "The length is $12-w$ from $2w+2l=24$. The objective is $A(w)=w(12-w)$ for $0<w<12$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-10-all-sides",
+          "prompt": "A rectangle uses $50$ m of fencing on all four sides. Let $x$ be the width. Write the area as a function of $x$ and give its feasible domain.",
+          "answer": "The constraint is $2x+2y=50$, so $y=25-x$. The objective becomes $A(x)=x(25-x)$. Both side lengths are positive when $0<x<25$.",
+          "response": "expression"
+        },
+        {
+          "id": "calc-ab-u5-5-10-cost-model",
+          "prompt": "Two positive measurements add to $12$. You want to minimize the sum of their squares. Write a one-variable objective and give its domain.",
+          "answer": "Let the first measurement be $x$. The second is $12-x$, so minimize $S(x)=x^2+(12-x)^2$ on $(0,12)$. The sum $12$ is the constraint, while the sum of squares is the objective.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-5.10-4193e9f34873"
+}

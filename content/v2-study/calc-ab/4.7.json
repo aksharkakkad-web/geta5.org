@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.7",
+  "title": "Using L'Hopital's Rule for Determining Limits of Indeterminate Forms",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "decision",
+          "title": "Check the form before differentiating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Start by checking what the numerator and denominator approach separately. The forms $0/0$ and $\\infty/\\infty$ are **indeterminate** because the information alone does not settle the limit. Any signs on the infinite limits are allowed. If the denominator approaches a nonzero number, use the ordinary quotient limit law when its hypotheses apply.\n\nFor an eligible quotient, L’Hôpital’s rule replaces the ratio with the **ratio of the derivatives**:\n\n$$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}.$$\n\nFor the rule, the functions are differentiable near the target on the side or sides considered, outside the target itself, and $g'(x)\\ne0$ there near the target. The derivative-ratio limit must exist as a number or diverge to $+\\infty$ or $-\\infty$. The same kind of check applies as $x\\to\\pm\\infty$. If the derivative-ratio limit fails to exist, the rule is inconclusive."
+            }
+          ]
+        },
+        {
+          "id": "worked-limits",
+          "title": "Recheck after each use",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$, the top and bottom both approach $0$. The derivative ratio is $(e^x-1)/(2x)$, which again approaches the form $0/0$. A second application gives\n\n$$\\lim_{x\\to0}\\frac{e^x}{2}=\\frac12.$$\n\nFor $\\lim_{x\\to\\infty}\\frac{5x^2+3x}{2x^2-8}$, both parts grow without bound. Differentiate the top and bottom to get $(10x+3)/(4x)$. This is still $\\infty/\\infty$, so a second application gives $10/4=5/2$.\n\nUse the regular quotient limit law or simplify when you can. For example, $\\lim_{x\\to2}(x^2+1)/(x+1)=5/3$ by substitution. When a nonzero numerator is divided by a denominator approaching $0$, examine one-sided signs of the denominator instead of applying L’Hôpital’s rule."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "kQOQH0ki6hY"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.7-lhopital-eligibility",
+          "kind": "formula",
+          "prompt": "When can you replace $\\lim f(x)/g(x)$ with $\\lim f'(x)/g'(x)$ using L’Hôpital’s rule?",
+          "answer": "Check for $0/0$ or $\\infty/\\infty$, differentiability near the approach with $g'\\ne0$ there, and a derivative-ratio limit. For instance, $\\lim_{x\\to0}(e^x-1)/x=\\lim_{x\\to0}e^x/1=1$."
+        },
+        {
+          "id": "calc-ab-card-4.7-recheck-after-differentiating",
+          "kind": "concept",
+          "prompt": "Why do you check the form again after one application of L’Hôpital’s rule?",
+          "answer": "If the new quotient has a determinate limit, evaluate it. Apply the rule again only if the new quotient still meets the conditions."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.7-finite-limit",
+          "prompt": "Evaluate $\\displaystyle\\lim_{x\\to2}\\frac{\\sin(x-2)}{x^2-4}$. If using L’Hôpital’s rule, give the indeterminate form.",
+          "answer": "Both numerator and denominator approach $0$. The derivative ratio is $\\cos(x-2)/(2x)$, which tends to $\\cos(0)/4=1/4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.7-infinite-sides",
+          "prompt": "Find the left- and right-hand limits of $(2x+1)/(x-3)$ at $x=3$. Explain whether L’Hôpital’s rule applies.",
+          "answer": "The numerator tends to $7$, so this is not $0/0$ or $\\infty/\\infty$. The denominator approaches $0$ through negative values from the left and positive values from the right. The left-hand limit is $-\\infty$, the right-hand limit is $+\\infty$, and the two-sided limit does not exist.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.7-finite-limit": [
+      [
+        "1/4"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.7-cb4208f493b3"
+}

@@ -10,11 +10,20 @@ export function usesCleanV2Routes() {
   return process.env.GETA5_V2_WORLD_ROUTES === '1'
 }
 
+export function isCalcAbLaunch(env: RouteEnv = process.env) {
+  return env.GETA5_V2_ENABLED === '1' && env.GETA5_V2_CALC_AB_LAUNCH === '1'
+}
+
+export function usesCalcAbCourse() {
+  return process.env.GETA5_V2_CALC_AB_ROUTES === '1'
+}
+
 export const legacyRootAuthKeys = ['code', 'token_hash', 'error', 'error_code']
 export const legacyV2AccountPath = '/v2/account'
 export const v2AccountCallback = legacyV2AccountPath + '/callback'
 
 const worldPath = '/ap-world-history'
+const calcPath = '/ap-calculus-ab'
 const coursePath = '/v2/course'
 const routes = {
   '/': '/v2',
@@ -26,6 +35,7 @@ const routes = {
   '/study/guide': '/v2/study/guide',
   '/study/vocab': '/v2/study/vocab',
   '/study/mcq': '/v2/study/mcq',
+  '/study/numeric': '/v2/study/numeric',
   '/study/saq': '/v2/study/saq',
   '/study/dbq': '/v2/study/dbq',
   '/study/leq': '/v2/study/leq',
@@ -50,6 +60,7 @@ export function worldLaunchRewrites(env: RouteEnv = process.env) {
       ...(source === '/' ? { missing: legacyRootAuthKeys.map(key => ({ type: 'query' as const, key })) } : {}),
     })),
     { source: worldPath, destination: coursePath + '?course=world' },
+    ...(isCalcAbLaunch(env) ? [{ source: calcPath, destination: coursePath + '?course=calc-ab' }] : []),
   ]
 }
 
@@ -64,6 +75,7 @@ export function worldLaunchRedirects(env: RouteEnv = process.env) {
 }
 
 export function v2InternalPathname(pathname: string) {
+  if (pathname === calcPath && usesCleanV2Routes() && usesCalcAbCourse()) return coursePath
   return usesCleanV2Routes() ? internalByPublicPath.get(pathname) ?? pathname : pathname
 }
 
@@ -83,6 +95,10 @@ export function v2Route(href: string) {
 
   const route = new URL(href, 'https://geta5.invalid')
   const course = route.searchParams.get('course')
+  if (course === 'calc-ab' && usesCalcAbCourse()) {
+    route.searchParams.delete('course')
+    return calcPath + route.search + route.hash
+  }
   if (course && course !== 'world') return clean + suffix
   route.searchParams.delete('course')
   return worldPath + route.search + route.hash

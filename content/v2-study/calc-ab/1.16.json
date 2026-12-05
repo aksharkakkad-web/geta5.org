@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.16",
+  "title": "Intermediate Value Theorem (IVT)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use continuity to guarantee an intermediate output",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **Intermediate Value Theorem** applies when $f$ is continuous on $[a,b]$. If a number $N$ lies strictly between $f(a)$ and $f(b)$, then some $c$ in $(a,b)$ satisfies $f(c)=N$. The graph has to pass through every height between the two endpoint heights.\n\nThe theorem gives existence. It does not find $c$ or guarantee that only one $c$ works. If $N$ equals an endpoint value, that endpoint already gives $N$. An interior solution would need more evidence."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Guarantee a root without solving the equation",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $p(x)=x^3+x-3$ on $[1,2]$. A polynomial is continuous there. Calculate $p(1)=1+1-3=-1$ and $p(2)=8+2-3=7$. Since $0$ is strictly between $-1$ and $7$, the IVT guarantees some $c$ in $(1,2)$ with $p(c)=0$.\n\nA sign change across a gap does not establish a root. For example, $1/x$ is negative at $-1$ and positive at $1$, but it is undefined at $0$ and is never zero. Check continuity before using endpoint values."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d749ada2cca50a2ddff2fd05e1c17c96c2fe52eaf2ffb23094913d96863437b4.png",
+              "alt": "The polynomial rises from the point (1, negative 1) to (2, 7) and crosses the horizontal axis at an input between them.",
+              "caption": "The continuous curve passes through height zero between $x=1$ and $x=2$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "cHp3foku50g"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.16-bracket-an-output",
+          "kind": "formula",
+          "prompt": "How does the Intermediate Value Theorem guarantee a root when $f(2)=-3$ and $f(5)=6$?",
+          "answer": "If $f$ is continuous on $[2,5]$, it attains every value between $-3$ and $6$. Since zero lies strictly between them, some $c\\in(2,5)$ has $f(c)=0$."
+        },
+        {
+          "id": "calc-ab-card-1.16-existence-versus-uniqueness",
+          "kind": "concept",
+          "prompt": "What can the Intermediate Value Theorem establish about a root, and what question remains?",
+          "answer": "It establishes that at least one root exists under its conditions. The exact location and whether there are other roots require more information."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.16-guide-01",
+          "prompt": "Use the IVT to show that $x^3-2x-2=0$ has a solution in $(1,2)$.",
+          "answer": "The polynomial is continuous on $[1,2]$. Its values are $1-2-2=-3$ and $8-4-2=2$. Since $0$ lies between them, the IVT gives a root in $(1,2)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-1.16-guide-02",
+          "prompt": "A continuous function has $f(2)=4$ and $f(6)=9$. What does the IVT tell you about $f(x)=7$ and $f(x)=10$ on $(2,6)$?",
+          "answer": "$7$ is between the endpoint values, so at least one interior input gives $7$. The IVT gives no guarantee for $10$. The function could rise above both endpoint values before coming back down.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-1.16-9e3e24a3e98a"
+}

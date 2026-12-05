@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.6",
+  "title": "General Solutions Using Separation of Variables",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "separate",
+          "title": "Separate the variables and integrate",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A first-order equation is **separable** if its slope rule can be written as a product of a function of $x$ and a function of $y$. For $\\frac{dy}{dx}=g(x)h(y)$, gather the $y$ factors with $dy$ and the $x$ factors with $dx$. Divide by $h(y)$ only where it is nonzero, then integrate both sides. One constant $C$ is enough because two arbitrary integration constants can be combined.\n\nSolve $\\frac{dy}{dx}=(x+1)(y-2)$. When $y\\ne 2$, separation gives $\\frac{1}{y-2}\\,dy=(x+1)\\,dx$. Integrating yields $\\ln|y-2|=\\frac{x^2}{2}+x+C$. Exponentiate and let the new constant account for the sign: $y=2+A e^{x^2/2+x}$ for nonzero real $A$."
+            }
+          ]
+        },
+        {
+          "id": "equilibria",
+          "title": "Restore any constant solution lost in division",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The step that divided by $y-2$ omitted $y=2$. In the original equation it has derivative zero and right side $(x+1)(2-2)=0$. Including $A=0$ in the final family restores that case. More generally, before dividing by a factor of $y$, test its zeros as possible constant solutions.\n\nSometimes it is easiest to leave the solution **implicit**. For $\\frac{dy}{dx}=\\frac{x}{y}$, rewrite as $y\\,dy=x\\,dx$ and integrate: $\\frac{y^2}{2}=\\frac{x^2}{2}+C$. The relation $y^2=x^2+C_1$ describes branches where $y\\ne 0$. Verify any explicit branch on an interval where it is defined."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "UYxf-G2dgPQ"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.6-separation",
+          "kind": "formula",
+          "prompt": "How do you separate $y'=g(x)h(y)$ before integrating?",
+          "answer": "Where $h(y)\\ne0$, write $dy/h(y)=g(x)\\,dx$ and integrate. For $y'=xy$ with $y\\ne0$, this yields $\\ln\\lvert y\\rvert=x^2/2+C$."
+        },
+        {
+          "id": "calc-ab-card-7.6-restore-zero-factor-solutions",
+          "kind": "concept",
+          "prompt": "Why do you check the zeros of $h(y)$ before dividing by it in a separable equation?",
+          "answer": "Division excludes those $y$-values. If $h(c)=0$, the constant $y=c$ satisfies $y'=g(x)h(y)$ wherever $g$ is defined, so check it against the original equation."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-6-constant",
+          "prompt": "While separating $y\\prime=(x^2+1)(y+3)$, you divide by $y+3$. What constant solution must you check separately?",
+          "answer": "$y=-3$ makes $y+3=0$. Substituting the constant function gives left side $0$ and right side $(x^2+1)(-3+3)=0$, so it is indeed a solution.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Excluded constant y"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-6-integrate-family",
+          "prompt": "Find the general solution of $y\\prime=x(y+3)$. Include any constant solution.",
+          "answer": "For $y\\ne-3$, write $\\frac{1}{y+3}\\,dy=x\\,dx$. Then $\\ln|y+3|=\\frac{x^2}{2}+C$, so $y=-3+A e^{x^2/2}$. The original equation also allows $y=-3$, obtained by letting $A=0$. Thus $A$ can be any real number.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-6-constant": [
+      [
+        "-3"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.6-f4bfbb64524e"
+}

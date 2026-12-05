@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.8",
+  "title": "Cross Sections: Triangles and Semicircles",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Decide what the given segment measures",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The slice method still says $V=\\int A\\,dx$ or $\\int A\\,dy$. Here the base segment may be a triangle’s base, leg, hypotenuse, or a semicircle’s diameter. Name its role before substituting its length $L$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Slice and role of $L$",
+                "Area"
+              ],
+              "rows": [
+                [
+                  "Triangle with base $L$ and height $h$",
+                  "$Lh/2$"
+                ],
+                [
+                  "Equilateral triangle with side $L$",
+                  "$\\sqrt3\\,L^2/4$"
+                ],
+                [
+                  "Isosceles right triangle with leg $L$",
+                  "$L^2/2$"
+                ],
+                [
+                  "Isosceles right triangle with hypotenuse $L$",
+                  "$L^2/4$"
+                ],
+                [
+                  "Semicircle with diameter $L$",
+                  "$\\pi L^2/8$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "For the semicircle, the radius is $L/2$, so the area is $\\frac12\\pi(L/2)^2$. For the right triangle with hypotenuse $L$, the two equal legs are each $L/\\sqrt2$. These relationships explain why the coefficients differ."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Compare two shapes built on the same diameter or side",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The base lies between $y=0$ and $y=2-x$ for $0\\le x\\le2$. The fixed-$x$ segment has length $L=2-x$. At $x=1$ this is $1$, so a semicircle built with that diameter has radius $1/2$ and area $\\pi/8$.\n\nAcross the whole interval, $\\int_0^2(2-x)^2\\,dx=[-(2-x)^3/3]_0^2=8/3$. For semicircles, multiply by $\\pi/8$ to get $V=\\pi/3$. For equilateral triangles with side $L$, multiply by $\\sqrt3/4$ to get $V=2\\sqrt3/3$. The same base segment produces different areas because the shapes differ."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/e0261e99819c917f4432b74bbe060adae193cd164efa597a2ff470ef33164a2c.png",
+              "alt": "A semicircle and an equilateral triangle are drawn separately above two equal horizontal base segments, each of length one in the diagram.",
+              "caption": "At the sample slice, the same length $L$ can serve as the diameter of a semicircle or the side of an equilateral triangle."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "eivHCSggrNg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.8-basic-cross-section-areas",
+          "kind": "formula",
+          "prompt": "What are the triangle and semicircle areas you might need for volume by slicing?",
+          "answer": "A triangle has $A=\\frac12 bh$. A semicircle with diameter $d$ has $A=\\pi d^2/8$. When $d=4$, the radius is $2$ and the slice area is $2\\pi$."
+        },
+        {
+          "id": "calc-ab-card-8.8-identify-which-length",
+          "kind": "concept",
+          "prompt": "Why must you identify whether the length given by a base region is the leg, hypotenuse or diameter before computing a slice's area?",
+          "answer": "Each role gives a different conversion to the dimensions used by the area formula. For a semicircle, a diameter must be halved to find the radius."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-8-semicircle",
+          "prompt": "A solid has base between $y=0$ and $y=x+1$ for $0\\le x\\le1$. Slices perpendicular to the $x$-axis are semicircles with diameters in the base. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The diameter is $x+1$, so the area is $\\pi(x+1)^2/8$. The volume equals $(\\pi/8)[(x+1)^3/3]_0^1=7\\pi/24$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-8-right-leg",
+          "prompt": "The base of a solid is between $x=0$ and $x=2y$ for $0\\le y\\le1$. Slices perpendicular to the $y$-axis are isosceles right triangles with one leg in the base region. What is the volume?",
+          "answer": "A horizontal segment has length $2y$. One leg is $2y$, so both legs have this length. Integrating $A(y)=\\tfrac12(2y)^2=2y^2$ gives $V=2/3$ cubic unit.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-8-semicircle": [
+      [
+        "7/24"
+      ]
+    ],
+    "calc-ab-8-8-right-leg": [
+      [
+        "2/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.8-28b3b712d28d"
+}

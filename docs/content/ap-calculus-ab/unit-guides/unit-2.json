@@ -1,0 +1,714 @@
+{
+  "unit": 2,
+  "title": "Differentiation: Definition and Fundamental Properties",
+  "overview": "A derivative measures how fast an output is changing right now. Begin with familiar slope between two points, move the second point closer, and see what slope the quotient approaches. The same idea works for position, temperature, population, and any quantity modeled by a differentiable function.\n\nBy the end of this unit, you can read a derivative in a graph, estimate it from samples, compute it with a limit or a rule, and use its value to write a tangent line. Keep three things separate as you work. The original function gives the height, its derivative gives the slope, and the tangent line combines both at a particular point.",
+  "synthesis": "### Pick a method from the information given\n\n| What you have | What to do |\n|---|---|\n| Two points on the original curve | Divide the change in output by the change in input for an average rate. |\n| A limit of secant slopes | Identify the function and base input, then simplify the quotient or use a known derivative. |\n| A table or graph near one input | Estimate the tangent slope, and indicate that the result is approximate. |\n| A formula for the curve | Identify its outer structure: sum, constant multiple, product, or quotient. |\n| A request for a tangent line at $x=a$ | Find $f(a)$ and $f'(a)$, then write $y-f(a)=f'(a)(x-a)$. |\n\nBefore you finish, check the original domain. Ask whether the point is continuous before comparing left and right slopes. Once you have a derivative value, check whether its sign makes sense in the graph or context, and include units when the question describes quantities. This routine connects a computed answer to what the derivative means.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 2",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=56"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Chapter 3: Derivatives",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction"
+    },
+    {
+      "title": "FlippedMath Calculus Version 1, Unit 2 lessons",
+      "url": "https://calculus.flippedmath.com/version-1.html"
+    }
+  ],
+  "topics": [
+    {
+      "id": "2.1",
+      "title": "Defining Average and Instantaneous Rate of Change at a Point",
+      "sections": [
+        {
+          "id": "two-rates",
+          "title": "Two points or one instant?",
+          "markdown": "An **average rate of change** tells you how much the output changes per unit of input across an interval. Use the original outputs at the endpoints, subtract in the same order on top and bottom, and divide. On the graph, this is the slope of the **secant line** through those two points.\n\nFor distinct inputs $a$ and $b$, the average rate is $(f(b)-f(a))/(b-a)$. When $b=a+h$, the same expression is $(f(a+h)-f(a))/h$. Here $h$ is the change in input, so it must be nonzero.\n\nAn **instantaneous rate of change** gives the slope at a single input. Move the second point toward the first one and find the limit of the secant slopes. The limit gives the tangent slope when it is finite and both sides agree."
+        },
+        {
+          "id": "motion-example",
+          "title": "Follow a skateboard over time",
+          "markdown": "A skateboard's position is $s(t)=t^2$ meters after $t$ seconds. On $[1,3]$, it moves from $1$ meter to $9$ meters. Its average velocity is $(9-1)/(3-1)=4$ m/s.\n\nTo find the velocity at $t=1$, use $t=1+h$ as the second input. The secant slope is $((1+h)^2-1)/h=(2h+h^2)/h=2+h$ for $h\\ne0$.\n\n| Second time | Change in time $h$ | Secant slope in m/s |\n|---|---|---|\n| $0.9$ | $-0.1$ | $1.9$ |\n| $1.1$ | $0.1$ | $2.1$ |\n| $1.01$ | $0.01$ | $2.01$ |\n\nAs $h\\to0$, the slope $2+h$ tends to $2$. The instantaneous velocity at $t=1$ is $2$ m/s. The secant used for the interval $[1,3]$ tells you about the entire two-second span.",
+          "figure": {
+            "caption": "The secant through $(1,1)$ and $(3,9)$ has slope $4$. The tangent at $(1,1)$ has slope $2$.",
+            "description": "An upward parabola. A steep line meets it at the points one comma one and three comma nine. A less steep line follows its direction at one comma one.",
+            "x": [
+              0,
+              3.5
+            ],
+            "y": [
+              -3.5,
+              12.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.125,
+                    0.015625
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.375,
+                    0.140625
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.625,
+                    0.390625
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    0.875,
+                    0.765625
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.125,
+                    1.265625
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.375,
+                    1.890625
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.625,
+                    2.640625
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    1.875,
+                    3.515625
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.125,
+                    4.515625
+                  ],
+                  [
+                    2.25,
+                    5.0625
+                  ],
+                  [
+                    2.375,
+                    5.640625
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    2.625,
+                    6.890625
+                  ],
+                  [
+                    2.75,
+                    7.5625
+                  ],
+                  [
+                    2.875,
+                    8.265625
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ],
+                  [
+                    3.125,
+                    9.765625
+                  ],
+                  [
+                    3.25,
+                    10.5625
+                  ],
+                  [
+                    3.375,
+                    11.390625
+                  ],
+                  [
+                    3.5,
+                    12.25
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    3.5,
+                    11
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    3.5,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 9
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-21-average",
+          "prompt": "A water tank contains $18$ liters at minute $2$ and $9$ liters at minute $5$. Find the average rate of change of its water volume in liters per minute.",
+          "answer": "$\\frac{9-18}{5-2}=\\frac{-9}{3}=-3$ liters per minute. The negative rate records a loss of water.",
+          "fields": [
+            {
+              "label": "Rate in liters per minute",
+              "accepted": [
+                "-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-21-same-average",
+          "prompt": "Two runners each move $12$ meters forward on a straight track in $4$ seconds. Must their velocities at the two-second mark agree? Explain.",
+          "answer": "No. Each has average velocity $12/4=3$ m/s over the four seconds. One could run steadily while the other speeds up or slows down. The endpoints alone give no tangent slope at the two-second mark."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Defining the Derivative of a Function and Using Derivative Notation",
+      "sections": [
+        {
+          "id": "notation",
+          "title": "Turn a limiting slope into a function",
+          "markdown": "The **derivative at an input** $a$ is $f'(a)=\\lim_{h\\to0}(f(a+h)-f(a))/h$, when that limit exists. The equivalent form $\\lim_{x\\to a}(f(x)-f(a))/(x-a)$ is handy when the expression already uses a moving input $x$.\n\nKeep $x$ free to get a slope formula. For $y=f(x)$, the same derivative function can be written $f'(x)$, $y'$, or $\\frac{dy}{dx}$. A value such as $f'(2)$ is one slope. The point on the original curve used to draw that tangent is $(2,f(2))$.\n\nFor $f(x)=x^2+1$, expand $f(x+h)=(x+h)^2+1$ to get\n$$\nf'(x)=\\lim_{h\\to0}\\frac{(x+h)^2+1-(x^2+1)}{h}\n     =\\lim_{h\\to0}(2x+h)=2x.\n$$\n\nThe cancellation is legal for $h\\ne0$. Substitute $h=0$ into the simplified expression only after canceling."
+        },
+        {
+          "id": "tangent",
+          "title": "Build the tangent line from the point and slope",
+          "markdown": "At $x=2$, the curve $f(x)=x^2+1$ has height $f(2)=2^2+1=5$ and slope $f'(2)=2(2)=4$. Put those into point-slope form to get $y-5=4(x-2)$.\n\nThe derivative can also appear as a sentence or a table entry. Saying “the depth is increasing at $4$ cm per minute at time $2$” supplies the derivative at that time. It still takes a separate depth value to locate the point on the depth graph."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-22-limit",
+          "prompt": "Identify the function and input encoded by $\\lim_{x\\to4}\\frac{\\sqrt{x}-2}{x-4}$. Find the limit by rationalizing.",
+          "answer": "It is $f'(4)$ for $f(x)=\\sqrt{x}$. Multiply by $(\\sqrt{x}+2)/(\\sqrt{x}+2)$ and cancel $x-4$ for $x\\ne4$. The remaining expression tends to $1/(2+2)=1/4$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1/4",
+                "0.25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-22-tangent",
+          "response": "expression",
+          "prompt": "Suppose $f(3)=-2$ and $f'(3)=5$. Write the tangent line at $x=3$ and explain the role of each number.",
+          "answer": "$y+2=5(x-3)$. The point is $(3,-2)$ and the slope is $5$. The derivative describes how quickly the output changes at that point."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Estimating Derivatives of a Function at a Point",
+      "sections": [
+        {
+          "id": "table",
+          "title": "Estimate a nearby slope from a table",
+          "markdown": "If a smooth function is given only at sampled inputs, use a nearby **secant slope** to estimate its derivative. When both sides are available, a useful estimate uses the nearest convenient points that straddle the target. Equal spacing keeps the estimate centered on the target. With data on only one side, use the best nearby one-sided interval.\n\n| $t$ in minutes | $1$ | $1.5$ | $2$ | $2.5$ | $3$ |\n|---|---|---|---|---|---|\n| $W(t)$ in liters | $10$ | $11.25$ | $13$ | $15.25$ | $18$ |\n\nTo estimate the rate at $t=2$, take the nearby points $1.5$ and $2.5$. Then $W'(2)\\approx(15.25-11.25)/(2.5-1.5)=4$ liters per minute. The left and right secants from the middle give $3.5$ and $4.5$ liters per minute, which is consistent with using $4$ as a centered estimate."
+        },
+        {
+          "id": "graph",
+          "title": "Estimate the slope of the tangent from a graph",
+          "markdown": "If the tangent is drawn, use two clearly readable points **on the tangent line**. For example, a tangent passing through $(1,5)$ and $(3,1)$ has slope $(1-5)/(3-1)=-2$. If the tangent is only implied, sketch its direction at the target first and then estimate its rise over run.\n\nWhen technology is allowed, a graphing calculator's numerical derivative feature can estimate $f'(a)$ from a formula at a chosen input. Check the input, the sign, and the magnitude against the graph. Near a corner or break, compare slopes from each side before treating a calculator output as evidence. A finite numerical estimate by itself does not establish that the derivative exists."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-23-tangent",
+          "prompt": "An estimated tangent line to $g$ at $x=4$ passes through $(2,-1)$ and $(6,9)$. Estimate $g'(4)$.",
+          "answer": "Use the tangent's rise over run, $(9-(-1))/(6-2)=10/4=5/2$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "5/2",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-23-exact",
+          "prompt": "A centered secant from a table gives an estimate of $-3$ for $h'(5)$. Do the table entries guarantee that $h'(5)=-3$? Explain.",
+          "answer": "The table gives a slope between sampled inputs. The derivative depends on the limiting slope for points arbitrarily close to $5$. Another smooth curve could pass through the same sampled points and still have a different tangent slope at $5$."
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Connecting Differentiability and Continuity",
+      "sections": [
+        {
+          "id": "connection",
+          "title": "Continuity is the first check",
+          "markdown": "If $f$ is **differentiable** at an interior input $a$, it is continuous there. To see why, write\n$$\nf(a+h)-f(a)=h\\frac{f(a+h)-f(a)}h.\n$$\nAs $h\\to0$, the quotient tends to the finite number $f'(a)$, so the product tends to $0$. The output therefore tends to $f(a)$.\n\nA discontinuity rules out differentiability. For a continuous function, compare the left-hand and right-hand limits of the difference quotient. A finite match gives the slope. Unequal slopes or infinite slope behavior leave no finite derivative."
+        },
+        {
+          "id": "diagnose",
+          "title": "Inspect the behavior on both sides",
+          "markdown": "| Feature | What to check | Result at the feature |\n|---|---|---|\n| Jump or hole | Whether nearby outputs tend to the function value | A discontinuity makes the derivative undefined. |\n| Corner | Whether the one-sided slopes match | Finite, unequal slopes make the derivative undefined. |\n| Cusp or vertical tangent | Whether the secant slopes approach a finite number | Infinite slope behavior makes the derivative undefined. |\n\nLet $g(x)=\\lvert x-1\\rvert+2$. It is continuous at $x=1$ with $g(1)=2$. Its slope to the left is $-1$ and to the right is $1$. The slopes disagree, so $g'(1)$ is undefined. For a vertical tangent example, the difference quotient for $x^{1/3}$ at $0$ is $1/h^{2/3}$, which grows without bound from both sides.",
+          "figure": {
+            "caption": "The graph of $g(x)=\\lvert x-1\\rvert+2$ has a corner at $(1,2)$.",
+            "description": "A V-shaped graph is unbroken at its lowest point, one comma two. The segment to the left falls with slope negative one. The segment to the right rises with slope one.",
+            "x": [
+              -2,
+              4
+            ],
+            "y": [
+              -0.5,
+              5.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2,
+                    5
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-24-join",
+          "prompt": "Let $g(x)=kx+1$ for $x<1$ and $g(x)=x^2+2$ for $x\\ge1$. Find the value of $k$ that makes $g$ differentiable at $x=1$.",
+          "answer": "Continuity requires $k+1=g(1)=3$, so $k=2$. With that value, both one-sided slopes equal $2$: the line's slope is $2$ and the quadratic's slope at $1$ is $2(1)=2$.",
+          "fields": [
+            {
+              "label": "Value of k",
+              "accepted": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-24-mismatch",
+          "prompt": "At $x=0$, can a continuous piecewise-linear graph have a left-hand slope of $4$ and a right-hand slope of $7$? Is it differentiable there?",
+          "answer": "Yes, the two line pieces can meet at the same point and make the graph continuous. The slopes approach different numbers, so the derivative does not exist."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "Applying the Power Rule",
+      "sections": [
+        {
+          "id": "power",
+          "title": "Multiply by the exponent, then reduce it by one",
+          "markdown": "The **power rule** is $\\frac{d}{dx}x^r=rx^{r-1}$ where the derivative is defined. For instance, $\\frac{d}{dx}x^5=5x^{5-1}=5x^4$. The coefficient comes from the old exponent. The new exponent is one less.\n\nRewrite roots and reciprocals as powers first.\n\n| Original function | Rewritten | Derivative on the stated inputs |\n|---|---|---|\n| $x^6$ | $x^6$ | $6x^5$ for all real $x$ |\n| $1/x^3$ | $x^{-3}$ | $-3x^{-4}=-3/x^4$ for $x\\ne0$ |\n| $\\sqrt{x}$ | $x^{1/2}$ | $\\tfrac12x^{-1/2}=1/(2\\sqrt{x})$ for $x>0$ |\n\nA constant such as $x^0=1$ on $x\\ne0$ has derivative zero wherever it is locally constant. Apply the constant rule directly to $f(x)=1$ on all real numbers, including $0$."
+        },
+        {
+          "id": "domain",
+          "title": "Keep track of the original domain",
+          "markdown": "A derivative can have a smaller domain than its original function. For $f(x)=\\sqrt{x}$, the original function is defined at $0$, but the right-hand difference quotient there is $\\sqrt h/h=1/\\sqrt h$, which grows without bound as $h\\to0^+$. There is no finite derivative at $0$.\n\nFor a quick check with the limit definition, use $f(x)=x^3$. Its difference quotient simplifies to $3x^2+3xh+h^2$. The terms containing $h$ tend to zero, leaving $3x^2$, which is exactly what the power rule predicts."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-25-evaluate",
+          "prompt": "If $f(x)=x^{-2}$, find $f'(2)$.",
+          "answer": "$f'(x)=-2x^{-3}$, so $f'(2)=-2/2^3=-1/4$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "-1/4",
+                "-0.25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-25-domain",
+          "response": "expression",
+          "prompt": "What is the derivative of $g(x)=x^{1/3}$ and what happens at $x=0$?",
+          "answer": "For $x\\ne0$, $g'(x)=\\tfrac13 x^{-2/3}$. The difference quotient at $0$ is $h^{1/3}/h=1/h^{2/3}$ for $h\\ne0$. It tends to positive infinity, so $g$ has no finite derivative at $0$."
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "title": "Derivative Rules: Constant, Sum, Difference, and Constant Multiple",
+      "sections": [
+        {
+          "id": "rules",
+          "title": "Differentiate a polynomial one term at a time",
+          "markdown": "The derivative is **linear**. Add or subtract term derivatives in order and keep each constant multiplier on its term. A constant by itself has derivative zero because a horizontal line has slope zero.\n\n| Original expression | Its derivative |\n|---|---|\n| $c$ for constant $c$ | $0$ |\n| $cf(x)$ for constant $c$ | $cf'(x)$ |\n| $f(x)+g(x)$ | $f'(x)+g'(x)$ |\n| $f(x)-g(x)$ | $f'(x)-g'(x)$ |\n\nIf $p(x)=4x^3-5x^2+7x-9$, differentiate each term to get $4(3x^2)-5(2x)+7(1)-0=12x^2-10x+7$. At $x=1$, the tangent slope is $12-10+7=9$. The curve's height there is $p(1)=4-5+7-9=-3$, so the tangent is $y+3=9(x-1)$."
+        },
+        {
+          "id": "shift",
+          "title": "Use the effect on the graph to check your result",
+          "markdown": "Adding $9$ shifts every point up by $9$. The rise between any two points stays the same, so every secant and tangent keeps its slope. Multiplying the function by $4$ multiplies every rise by $4$ and leaves the horizontal distances fixed. Every tangent slope is therefore multiplied by $4$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-26-polynomial",
+          "prompt": "For $q(x)=2x^4-3x^2+x+8$, find $q'(-1)$.",
+          "answer": "$q'(x)=8x^3-6x+1$. At $x=-1$, this is $8(-1)^3-6(-1)+1=-8+6+1=-1$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-26-transform",
+          "prompt": "Suppose $f'(a)=-2$. If $g(x)=5-3f(x)$, what is $g'(a)$? Explain why the $5$ disappears.",
+          "answer": "$g'(a)=0-3f'(a)=-3(-2)=6$. The fixed $5$ shifts all outputs by the same amount, so it adds no rise between two points.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "title": "Derivatives of cos(x), sin(x), e^x, and ln(x)",
+      "sections": [
+        {
+          "id": "familiar",
+          "title": "Know four core derivatives",
+          "markdown": "Trigonometric derivatives use angles in **radians**. Sine differentiates to cosine, and cosine adds a negative sign when it differentiates to sine. The natural exponential reproduces itself. The natural logarithm's slope is reciprocal on its domain.\n\n| Function | Derivative | Original domain |\n|---|---|---|\n| $\\sin x$ | $\\cos x$ | All real $x$ |\n| $\\cos x$ | $-\\sin x$ | All real $x$ |\n| $e^x$ | $e^x$ | All real $x$ |\n| $\\ln x$ | $1/x$ | $x>0$ |\n\nTake $g(x)=2\\cos x+e^x-3\\ln x$. Term by term, $g'(x)=-2\\sin x+e^x-3/x$. At $x=1$ the slope is $-2\\sin1+e-3$. Every term agrees with the original domain restriction $x>0$."
+        },
+        {
+          "id": "recognize-limit",
+          "title": "Read a difference quotient backward",
+          "markdown": "If direct substitution gives $0/0$, look for a difference quotient. In $\\lim_{h\\to0}(\\cos(\\pi/2+h)-\\cos(\\pi/2))/h$, the function is $\\cos x$ and the base input is $\\pi/2$. The limit equals $-\\sin(\\pi/2)=-1$.\n\nOn the cosine graph this sign makes sense. The curve goes downward as it crosses the horizontal axis at $\\pi/2$.",
+          "figure": {
+            "caption": "The cosine curve falls through $(\\pi/2,0)$ with tangent slope $-1$.",
+            "description": "The cosine curve starts at height one, passes through zero at pi over two, and reaches height minus one at pi.",
+            "x": [
+              -0.3,
+              3.5
+            ],
+            "y": [
+              -1.5,
+              1.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    0.1963495,
+                    0.9807853
+                  ],
+                  [
+                    0.3926991,
+                    0.9238795
+                  ],
+                  [
+                    0.5890486,
+                    0.8314696
+                  ],
+                  [
+                    0.7853982,
+                    0.7071068
+                  ],
+                  [
+                    0.9817477,
+                    0.5555702
+                  ],
+                  [
+                    1.1780972,
+                    0.3826834
+                  ],
+                  [
+                    1.3744468,
+                    0.1950903
+                  ],
+                  [
+                    1.5707963,
+                    0.0
+                  ],
+                  [
+                    1.7671459,
+                    -0.1950903
+                  ],
+                  [
+                    1.9634954,
+                    -0.3826834
+                  ],
+                  [
+                    2.1598449,
+                    -0.5555702
+                  ],
+                  [
+                    2.3561945,
+                    -0.7071068
+                  ],
+                  [
+                    2.552544,
+                    -0.8314696
+                  ],
+                  [
+                    2.7488936,
+                    -0.9238795
+                  ],
+                  [
+                    2.9452431,
+                    -0.9807853
+                  ],
+                  [
+                    3.1415927,
+                    -1.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.55,
+                    1.0207963
+                  ],
+                  [
+                    2.6,
+                    -1.0292037
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1.5707963,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-27-slope",
+          "prompt": "Let $f(x)=4\\cos x+3e^x-2\\sin x$. Find $f'(0)$.",
+          "answer": "$f'(x)=-4\\sin x+3e^x-2\\cos x$. Substitute $0$ to get $-4(0)+3(1)-2(1)=1$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-27-log-limit",
+          "prompt": "Evaluate $\\lim_{x\\to5}\\frac{\\ln x-\\ln5}{x-5}$ and explain the shortcut.",
+          "answer": "This is the derivative of $\\ln x$ at $x=5$. That derivative is $1/x$, so the limit is $1/5$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1/5",
+                "0.2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.8",
+      "title": "The Product Rule",
+      "sections": [
+        {
+          "id": "product",
+          "title": "Give each factor a turn changing",
+          "markdown": "When both factors can change with $x$, use the **product rule**.\n\n$$\n(uv)'=u'v+uv'.\n$$\n\nThink about a rectangle with changing side lengths $u$ and $v$. One side's change adds a thin strip of area near $v\\,\\Delta u$. The other adds a strip near $u\\,\\Delta v$. The little corner area $\\Delta u\\,\\Delta v$ does not contribute to the instantaneous rate because it shrinks faster than the time increment. This explains why two terms survive."
+        },
+        {
+          "id": "substitute",
+          "title": "Apply the formula before evaluating",
+          "markdown": "Let $f(x)=(x^2+1)e^x$. Set $u=x^2+1$ and $v=e^x$. Then $u'=2x$ and $v'=e^x$, so\n\n$$\nf'(x)=(2x)e^x+(x^2+1)e^x.\n$$\n\nAt $x=0$, the first term is $0(1)=0$ and the second is $(0^2+1)(1)=1$. The product is changing at rate $1$ there even though the first factor has zero slope at that instant. Multiplying the two derivatives would wrongly give zero."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-28-table",
+          "prompt": "At $x=2$, $u(2)=3$, $u'(2)=-1$, $v(2)=4$, and $v'(2)=5$. Find $(uv)'(2)$.",
+          "answer": "$u'(2)v(2)+u(2)v'(2)=(-1)(4)+(3)(5)=11$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-28-zero-factor",
+          "prompt": "Suppose $u$ and $v$ are differentiable at $a$, with $u(a)=0$, $u'(a)=4$, and $v(a)=3$. A student claims $(uv)'(a)=0$. Explain the mistake.",
+          "answer": "Only the term $u(a)v'(a)$ vanishes. The term $u'(a)v(a)=4(3)=12$ survives because $u$ changes near $a$ while $v(a)$ is nonzero."
+        }
+      ]
+    },
+    {
+      "id": "2.9",
+      "title": "The Quotient Rule",
+      "sections": [
+        {
+          "id": "quotient",
+          "title": "Keep the numerator order and square the denominator",
+          "markdown": "For $q=u/v$ with $v\\ne0$, the **quotient rule** gives\n\n$$\nq'=\\frac{vu'-uv'}{v^2}.\n$$\n\nRead the numerator as bottom times derivative of top, then subtract top times derivative of bottom. This order follows from differentiating $vq=u$ by the product rule. You get $v'q+vq'=u'$ and then solve for $q'$. The equation $q=u/v$ supplies the second factor of $v$ in the denominator."
+        },
+        {
+          "id": "rational",
+          "title": "Watch the sign when you subtract",
+          "markdown": "Let $q(x)=(x^2+1)/(x+2)$, with $x\\ne-2$. Its derivative is\n\n$$\nq'(x)=\\frac{(x+2)(2x)-(x^2+1)(1)}{(x+2)^2}\n     =\\frac{x^2+4x-1}{(x+2)^2}.\n$$\n\nAt $x=0$, the numerator is $2(0)-1(1)=-1$ and the denominator is $2^2=4$, giving $q'(0)=-1/4$. Keep the subtraction in view before substituting."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-29-table",
+          "prompt": "At $x=1$, $u(1)=4$, $u'(1)=3$, $v(1)=2$, and $v'(1)=-1$. Find $(u/v)'(1)$.",
+          "answer": "$\\frac{2(3)-4(-1)}{2^2}=\\frac{6+4}{4}=5/2$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "5/2",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-29-hole",
+          "prompt": "Suppose $g(x)=(x^2-1)/(x-1)$. Simplifying gives $x+1$. Can you say that $g'(1)=1$?",
+          "answer": "The simplification applies for $x\\ne1$. The original quotient is undefined at $1$, so its derivative is undefined there too. Its derivative equals $1$ at every other real input."
+        }
+      ]
+    },
+    {
+      "id": "2.10",
+      "title": "Derivatives of tan(x), cot(x), sec(x), and csc(x)",
+      "sections": [
+        {
+          "id": "identity",
+          "title": "Use sine and cosine to derive the other trig rules",
+          "markdown": "Start with $\\tan x=\\sin x/\\cos x$. The quotient rule gives\n$$\n\\frac{(\\cos x)(\\cos x)-(\\sin x)(-\\sin x)}{\\cos^2 x}\n=\\frac{\\cos^2 x+\\sin^2 x}{\\cos^2 x}=\\sec^2 x.\n$$\n\nWith the numerator and denominator swapped for cotangent, the numerator becomes $-\\sin^2 x-\\cos^2 x=-1$. For secant and cosecant, use $1/\\cos x$ and $1/\\sin x$. The numerator is constant, so its derivative contributes zero."
+        },
+        {
+          "id": "rules",
+          "title": "Use the four results with their domains",
+          "markdown": "| Function | Derivative | Original function requires |\n|---|---|---|\n| $\\tan x$ | $\\sec^2 x$ | $\\cos x\\ne0$ |\n| $\\cot x$ | $-\\csc^2 x$ | $\\sin x\\ne0$ |\n| $\\sec x$ | $\\sec x\\tan x$ | $\\cos x\\ne0$ |\n| $\\csc x$ | $-\\csc x\\cot x$ | $\\sin x\\ne0$ |\n\nFor $f(x)=2\\tan x-\\sec x$, the sum and constant multiple rules give $f'(x)=2\\sec^2x-\\sec x\\tan x$. At $x=0$, $\\sec0=1$ and $\\tan0=0$, so $f'(0)=2(1)^2-(1)(0)=2$. As with sine and cosine, these formulas use radians."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-210-evaluate",
+          "prompt": "If $f(x)=3\\tan x+4\\sec x$, find $f'(0)$.",
+          "answer": "$f'(x)=3\\sec^2x+4\\sec x\\tan x$, so $f'(0)=3(1)^2+4(1)(0)=3$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-210-derive",
+          "response": "expression",
+          "prompt": "Start with $\\csc x=1/\\sin x$ and derive its derivative. Explain the negative sign.",
+          "answer": "The quotient rule gives $[(\\sin x)(0)-(1)(\\cos x)]/\\sin^2x=-\\cos x/\\sin^2x=-\\csc x\\cot x$. The negative sign comes from subtracting the numerator times the derivative of the denominator."
+        }
+      ]
+    }
+  ]
+}

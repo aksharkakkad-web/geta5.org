@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.4",
+  "title": "Reasoning Using Slope Fields",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "trace",
+          "title": "Follow a solution from its starting point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Put your pencil on the **initial point**. Draw a smooth curve through it that stays tangent to the nearby marks, checking the field as you go left and right. Positive marks send the curve upward as you move right, and negative marks send it downward. A horizontal mark gives zero slope at that point. To decide whether the point is a maximum or minimum, look for an actual sign change along your curve.\n\nFor $y\\prime=2-y$, every point on $y=2$ has slope zero, so $y=2$ is an equilibrium solution. A solution through $(0,1)$ starts by climbing because $2-1=1$. As it gets closer to $2$, its marks become flatter. The pictured curve $y=2-e^{-x}$ follows the field and starts at $(0,1)$.\n\nTo estimate a value, trace the curve first and then read its height above the requested $x$. Following the field through $(0,1)$ gives a height between $1.5$ and $2$ at $x=1$. The curve drawn here gives about $1.6$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/f8eeecbe7e27891b1f1c60025d6d128353db3d175fe74ff9624504571403172a.png",
+              "alt": "A rising curve through (0,1) becomes flatter as x increases. A separately drawn horizontal line at y equals 2 stays above the rising curve.",
+              "caption": "The solution through $(0,1)$ approaches the equilibrium $y=2$ from below."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "title": "Separate direction, steepness, and concavity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The sign of the marks along a solution tells you whether it rises or falls. Changes in those slopes tell you how it bends. For the solution through $(0,1)$, the slopes are positive and getting smaller, so the curve is increasing and concave down. You can check algebraically: $y\\prime=2-y$ gives $y\\prime\\prime=-y\\prime<0$ along the rising curve.\n\nA whole horizontal row of zero slopes can represent an equilibrium. A slanted band of horizontal marks does not automatically give a solution curve. For $y\\prime=x-y$, the marks on $y=x$ are flat, but the line $y=x$ itself has slope $1$, so it cannot follow them."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Ax03UQV9HLM"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.4-follow-the-local-direction",
+          "kind": "concept",
+          "prompt": "How should a solution curve behave as it passes through a point on a slope field?",
+          "answer": "Its tangent should agree with the local segment direction. If an initial point is given, begin there and follow the nearby directions along the curve."
+        },
+        {
+          "id": "calc-ab-card-7.4-recognize-equilibrium",
+          "kind": "concept",
+          "prompt": "For $y'=y-4$, how does the slope field show that $y=4$ is an equilibrium solution?",
+          "answer": "Every segment on the row $y=4$ has slope zero. The horizontal curve $y=4$ follows them and satisfies the equation everywhere."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-4-equilibrium",
+          "prompt": "For $y\\prime=4-y$, what constant value of $y$ gives a horizontal solution curve?",
+          "answer": "A horizontal solution has derivative zero. Solve $4-y=0$ to get $y=4$. Substituting the constant function verifies the equation.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Equilibrium y"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-4-concavity",
+          "prompt": "A solution of $y\\prime=4-y$ passes through $(0,6)$. Is it increasing or decreasing near that point, and does it bend up or down? Explain using slopes.",
+          "answer": "At $(0,6)$, $y\\prime=4-6=-2$, so the solution decreases. As $y$ falls toward $4$ from above, $4-y$ increases toward zero. The slopes are increasing, so the curve bends upward. Equivalently, $y\\prime\\prime=-y\\prime=2$ at the initial point.",
+          "response": "self-check"
+        }
+      ]
+    },
+    "mcq": {
+      "questions": [
+        {
+          "id": "fm-ab-7.4-packet-001",
+          "question": "The slope field from a certain differential equation is shown for each problem. The multiple choice answers are either differential equations OR a specific solution to that differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$y=\\ln x$",
+              "is_correct": true,
+              "explanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain."
+            },
+            {
+              "id": "B",
+              "text": "$y=e^x$",
+              "is_correct": false,
+              "explanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain."
+            },
+            {
+              "id": "C",
+              "text": "$y=e^{-x}$",
+              "is_correct": false,
+              "explanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain."
+            },
+            {
+              "id": "D",
+              "text": "$y=\\cos x$",
+              "is_correct": false,
+              "explanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain."
+            },
+            {
+              "id": "E",
+              "text": "$y=x^2$",
+              "is_correct": false,
+              "explanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain."
+            }
+          ],
+          "reviewedExplanation": "The slopes are positive, decreasing with x, and independent of y, as for derivative 1/x on its positive domain.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/ff36e76898ef1dbe50b4ce44e08d1d3ea29031a0654c89f07b91476372ec5cca.png",
+              "alt": "Slope field on unlabeled coordinate axes. The segments rise everywhere. They are steepest at the left and flatten toward the right, with the same pattern in each row.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_packet.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.4-packet-002",
+          "question": "The slope field from a certain differential equation is shown for each problem. The multiple choice answers are either differential equations OR a specific solution to that differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=x+y$",
+              "is_correct": false,
+              "explanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=\\frac{x}{y}$",
+              "is_correct": true,
+              "explanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=\\frac{y}{x}$",
+              "is_correct": false,
+              "explanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=(x-1)y$",
+              "is_correct": false,
+              "explanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=x(y-1)$",
+              "is_correct": false,
+              "explanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products."
+            }
+          ],
+          "reviewedExplanation": "The zero slopes along the vertical axis and steeper slopes near the horizontal axis distinguish x/y from y/x and the other products.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/7cc097fe5dbfe3d79509c83a6b43ce862f3eeb16779ed93abe502e1dc89ba45d.png",
+              "alt": "Slope field centered at the axes. Segments rise in the upper-right and lower-left quadrants and fall in the other two. They flatten near the vertical axis and steepen near the horizontal axis.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_packet.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.4-packet-003",
+          "question": "The slope field from a certain differential equation is shown for each problem. The multiple choice answers are either differential equations OR a specific solution to that differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=y-x$",
+              "is_correct": true,
+              "explanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=-\\frac{x}{y}$",
+              "is_correct": false,
+              "explanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=-\\frac{y}{x}$",
+              "is_correct": false,
+              "explanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=y(x-1)$",
+              "is_correct": false,
+              "explanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=x(y-1)$",
+              "is_correct": false,
+              "explanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it."
+            }
+          ],
+          "reviewedExplanation": "Slopes are zero along y=x, positive above the diagonal, and negative below it.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/bd20f7e3a9b56402b8bee02b4ee2a10185731f4dc5628d8949ebb6501957212a.png",
+              "alt": "Slope field centered at the axes. The horizontal segments follow an upward diagonal through the center. The segments rise on the upper-left side of that diagonal and fall on the lower-right side.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_packet.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.4-packet-004",
+          "question": "The slope field from a certain differential equation is shown for each problem. The multiple choice answers are either differential equations OR a specific solution to that differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$y=\\sin x$",
+              "is_correct": false,
+              "explanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0."
+            },
+            {
+              "id": "B",
+              "text": "$y=\\cos x$",
+              "is_correct": false,
+              "explanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0."
+            },
+            {
+              "id": "C",
+              "text": "$y=x^2$",
+              "is_correct": false,
+              "explanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0."
+            },
+            {
+              "id": "D",
+              "text": "$y=\\frac{1}{6}x^3$",
+              "is_correct": true,
+              "explanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0."
+            },
+            {
+              "id": "E",
+              "text": "$y=\\frac{1}{4}x^4$",
+              "is_correct": false,
+              "explanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0."
+            }
+          ],
+          "reviewedExplanation": "The derivative x²/2 is nonnegative and symmetric about x=0, with zero slope only at x=0.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/ddcdfc734a83ac19d985adeb24f270af2d5876ec1398a91711166aa6863be128.png",
+              "alt": "Slope field on unlabeled axes. Slopes are the same from top to bottom within each column. They are horizontal at the vertical axis and rise more steeply with distance on either side.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_packet.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.4-ca1-001",
+          "question": "Match the slope field with the differential equation.\n\n$\\frac{dy}{dx}=x-y$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "",
+              "is_correct": false,
+              "explanation": "Slopes are zero on y=x, negative above, and positive below, which matches graph C.",
+              "image": {
+                "src": "/study-media/a91b7a82c75ca5433c31ae76da110b8eb1bbe940cf26c6dbce415a6efc79fc2d.png",
+                "alt": "Slope field with both axes marked from -3 to 3. Segments are horizontal along the axes, rising in the upper-right and lower-left quadrants and falling in the other two.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca1.pdf"
+              }
+            },
+            {
+              "id": "B",
+              "text": "",
+              "is_correct": false,
+              "explanation": "Slopes are zero on y=x, negative above, and positive below, which matches graph C.",
+              "image": {
+                "src": "/study-media/487eaf7c0b95485321d9219c1b59d55f8c3b456e88b87776025ad681d8c3c047.png",
+                "alt": "Slope field with both axes marked from -3 to 3. The horizontal segments follow the diagonal from (-3, -3) to (3, 3). Segments above the diagonal rise and segments below it fall.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca1.pdf"
+              }
+            },
+            {
+              "id": "C",
+              "text": "",
+              "is_correct": true,
+              "explanation": "Slopes are zero on y=x, negative above, and positive below, which matches graph C.",
+              "image": {
+                "src": "/study-media/5a8ae288a36a459e8077014b184bf3b66f8393c76f9396d6564241e670583099.png",
+                "alt": "Slope field with both axes marked from -3 to 3. The horizontal segments follow the diagonal from (-3, -3) to (3, 3). Segments above the diagonal fall and segments below it rise.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca1.pdf"
+              }
+            },
+            {
+              "id": "D",
+              "text": "",
+              "is_correct": false,
+              "explanation": "Slopes are zero on y=x, negative above, and positive below, which matches graph C.",
+              "image": {
+                "src": "/study-media/e538234d53ac809c5bd32c1e57ac81e46809f916962549d312587fe9e0003213.png",
+                "alt": "Slope field with both axes marked from -3 to 3. Segments are horizontal along the axes, rising in the upper-left and lower-right quadrants and falling in the other two.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca1.pdf"
+              }
+            }
+          ],
+          "reviewedExplanation": "Slopes are zero on y=x, negative above, and positive below, which matches graph C."
+        },
+        {
+          "id": "fm-ab-7.4-ca1-002",
+          "question": "Match the slope field with the differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=(x-2)^2$",
+              "is_correct": false,
+              "explanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=0.5x-1$",
+              "is_correct": true,
+              "explanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=x-y$",
+              "is_correct": false,
+              "explanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=x+y$",
+              "is_correct": false,
+              "explanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=0.5y$",
+              "is_correct": false,
+              "explanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits."
+            }
+          ],
+          "reviewedExplanation": "The field is constant down each column and crosses through zero from negative to positive near x=2. Only 0.5x−1 fits.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/3f43f740e22bf25eaddbc2287ac8c38050d5bf27c00732f1b63b461ecc236ac2.png",
+              "alt": "Slope field on unlabeled axes. Every segment in a given column has the same tilt. Slopes are negative on the left, horizontal about two tick marks right of the vertical axis, and positive to the right of that column.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca1.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.4-ca2-001",
+          "question": "Match the slope field with the differential equation.\n\n$\\frac{dy}{dx}=xy$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The axes are zero-slope lines. Slopes are positive where x and y have the same sign and negative where they have opposite signs. This matches graph D.",
+              "image": {
+                "src": "/study-media/36081662e4f09f75734000d581ca8376a26d99fb843cf00da1384ee5aa70c820.png",
+                "alt": "Slope field with both axes marked from -2 to 2. Horizontal segments follow the diagonal from (-2, -2) to (2, 2). Segments above the diagonal fall and segments below it rise.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca2.pdf"
+              }
+            },
+            {
+              "id": "B",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The axes are zero-slope lines. Slopes are positive where x and y have the same sign and negative where they have opposite signs. This matches graph D.",
+              "image": {
+                "src": "/study-media/3c50d6ec037051983d75a1e8003893627558aef77b9243d20beac1c72cdd508a.png",
+                "alt": "Slope field with both axes marked from -2 to 2. Segments are horizontal along both axes. They rise in the upper-left and lower-right quadrants and fall in the other two. The outer columns are noticeably steep above and below the horizontal axis.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca2.pdf"
+              }
+            },
+            {
+              "id": "C",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The axes are zero-slope lines. Slopes are positive where x and y have the same sign and negative where they have opposite signs. This matches graph D.",
+              "image": {
+                "src": "/study-media/dc38014e8af12bcdfda2b5ddb3171d63cf45b124dcff33c20a2b5b35603124af.png",
+                "alt": "Slope field with both axes marked from -2 to 2. Segments lie along both axes and are horizontal there. They rise in the upper-left and lower-right quadrants and fall in the other two. The slopes nearest the horizontal axis are comparatively shallow.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca2.pdf"
+              }
+            },
+            {
+              "id": "D",
+              "text": "",
+              "is_correct": true,
+              "explanation": "The axes are zero-slope lines. Slopes are positive where x and y have the same sign and negative where they have opposite signs. This matches graph D.",
+              "image": {
+                "src": "/study-media/c0b2fee483c9637776cc4aeeaac0ac3375dfd3e9f0262e2efd53e124203df542.png",
+                "alt": "Slope field with both axes marked from -2 to 2. Segments are horizontal along both axes. They rise in the upper-right and lower-left quadrants and fall in the other two.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca2.pdf"
+              }
+            }
+          ],
+          "reviewedExplanation": "The axes are zero-slope lines. Slopes are positive where x and y have the same sign and negative where they have opposite signs. This matches graph D."
+        },
+        {
+          "id": "fm-ab-7.4-ca2-002",
+          "question": "Match the slope field with the differential equation.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=x-y$",
+              "is_correct": false,
+              "explanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=x+y$",
+              "is_correct": false,
+              "explanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=(x-1)(y-1)$",
+              "is_correct": false,
+              "explanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=y-x$",
+              "is_correct": true,
+              "explanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=xy^2$",
+              "is_correct": false,
+              "explanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x."
+            }
+          ],
+          "reviewedExplanation": "The zero-slope diagonal is y=x, with positive slopes above and negative slopes below. This matches y−x.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/74584c28557d4c2888f793f37bf2034133ca60698c7105b604c2045f4405a78b.png",
+              "alt": "Slope field on axes marked from -3 to 3. Horizontal segments trace the upward diagonal through the origin. Segments above the diagonal rise, and segments below it fall.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.4_ca2.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-4-equilibrium": [
+      [
+        "4"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.4-433d6607a785"
+}

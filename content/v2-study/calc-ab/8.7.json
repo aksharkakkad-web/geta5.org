@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.7",
+  "title": "Cross Sections: Squares and Rectangles",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Turn the base segment into a slice area",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The base is a planar region. The problem tells you what shape stands on its segment at each slice. A cross-section perpendicular to the $x$-axis holds $x$ fixed, so find the base segment as top minus bottom and use thickness $dx$. A cross-section perpendicular to the $y$-axis holds $y$ fixed, so use right minus left and $dy$.\n\nOnce you know the length $L$, use the geometry of that slice. Then integrate its area, $V=\\int_a^b A(x)\\,dx$ or $V=\\int_c^d A(y)\\,dy$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Shape",
+                "Area when base segment has length $L$"
+              ],
+              "rows": [
+                [
+                  "Square with side on the base",
+                  "$L^2$"
+                ],
+                [
+                  "Rectangle with stated height $h$",
+                  "$Lh$"
+                ],
+                [
+                  "Rectangle with height $kL$",
+                  "$kL^2$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "The same base can produce different volumes",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The base lies between $y=0$ and $y=2x$ for $0\\le x\\le1$. A fixed-$x$ segment has length $L=2x-0=2x$. For square slices, the area is $(2x)^2=4x^2$, so $V=\\int_0^1 4x^2\\,dx=4/3$ cubic units.\n\nIf the slices are rectangles whose height is twice the base segment, the area is $(2x)(4x)=8x^2$, so $V=8/3$ cubic units. At $x=1/2$, the segment has length $1$. The square has area $1$ and the rectangle has area $2$. This single slice is a quick check before integrating."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/c8bd515a90c1e14bcd3275e16f4d2f031aa5d5ee8f6b35a17274a5bfa82e12ca.png",
+              "alt": "The triangular base is between the horizontal axis and a line rising from (0,0) to (1,2). A vertical segment at x one half ends at height one.",
+              "caption": "The segment at $x=1/2$ has length 1. It becomes one side of the square or rectangle."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ehb2Ykjr0hU"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.7-square-section-volumes",
+          "kind": "formula",
+          "prompt": "If each cross section perpendicular to the $x$-axis is a square with side $s(x)$, how do you find the volume?",
+          "answer": "Use $V=\\int_a^b s(x)^2\\,dx$. A side of $3$ at one input gives slice area $9$ square units before multiplying by thickness."
+        },
+        {
+          "id": "calc-ab-card-8.7-rectangles-need-two-dimensions",
+          "kind": "concept",
+          "prompt": "A base region supplies a slice length $w(x)$, and the rectangular cross section is twice as tall as it is wide. Why is the slice area $2w(x)^2$?",
+          "answer": "The rectangle has width $w(x)$ and height $2w(x)$. Multiplying gives the cross-sectional area to integrate."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-7-square-slice",
+          "prompt": "A solid has base between $y=0$ and $y=x+1$ for $0\\le x\\le1$. Slices perpendicular to the $x$-axis are squares with one side in the base. Find its volume.",
+          "answer": "The side is $x+1$. Then $V=\\int_0^1(x+1)^2\\,dx=[(x+1)^3/3]_0^1=7/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-7-rectangle-dy",
+          "prompt": "A solid has base between $x=y$ and $x=3$ for $0\\le y\\le2$. Slices perpendicular to the $y$-axis are rectangles of height $2$. Find the volume.",
+          "answer": "The horizontal slice has side $3-y$ in the base, so $A(y)=2(3-y)$. Thus $V=[6y-y^2]_0^2=12-4=8$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-7-square-slice": [
+      [
+        "7/3"
+      ]
+    ],
+    "calc-ab-8-7-rectangle-dy": [
+      [
+        "8"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.7-c41e454b9932"
+}

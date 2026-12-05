@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.5",
+  "title": "Determining Limits Using Algebraic Properties",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use limit laws when their conditions fit",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $f(x)\\to L$ and $g(x)\\to M$ as $x\\to a$, you can combine the limits."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Result"
+              ],
+              "rows": [
+                [
+                  "Sum or difference",
+                  "$L\\pm M$"
+                ],
+                [
+                  "Constant multiple or product",
+                  "$cL$ or $LM$"
+                ],
+                [
+                  "Quotient",
+                  "$L/M$, provided $M\\ne0$"
+                ],
+                [
+                  "Integer power",
+                  "$L^n$ for positive integers $n$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Roots work when the resulting expression stays in the real domain. An even root needs nonnegative inputs. A polynomial is continuous everywhere and a rational expression is continuous wherever its denominator is nonzero, so direct substitution works there."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Substitute after checking the denominator",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find $\\lim_{x\\to2}\\frac{x^2+3x-1}{x+4}$. The numerator tends to $2^2+3(2)-1=9$. The denominator tends to $2+4=6$, which is nonzero. The quotient tends to $9/6=3/2$.\n\n**Decide before dividing.** The quotient law does not settle a limit with a denominator tending to zero. That result tells you to inspect the expression or the one-sided behavior."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "cqOHGzG01lo"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.5-combine-finite-limits",
+          "kind": "formula",
+          "prompt": "When can you divide two limits, and how does that work if $f(x)\\to6$ and $g(x)\\to2$?",
+          "answer": "For finite limits with a nonzero denominator limit, $\\lim(f/g)=\\lim f/\\lim g$. Here the quotient tends to $6/2=3$."
+        },
+        {
+          "id": "calc-ab-card-1.5-polynomial-substitution",
+          "kind": "concept",
+          "prompt": "Why does direct substitution work for a polynomial at any real input?",
+          "answer": "A polynomial is continuous at every real input. Its limit at $x=a$ equals its value at $a$, so you can substitute directly."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.5-guide-01",
+          "prompt": "Evaluate $\\lim_{x\\to-1}\\frac{x^2-2x+3}{x+5}$.",
+          "answer": "The numerator approaches $1+2+3=6$ and the denominator approaches $4\\ne0$. The limit is $6/4=3/2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.5-guide-02",
+          "prompt": "If $\\lim_{x\\to4}f(x)=2$ and $\\lim_{x\\to4}g(x)=0$, can the quotient law tell you the limit of $f(x)/g(x)$? Explain.",
+          "answer": "The denominator’s limit is zero, so the quotient law does not apply. Inspect what happens on the two sides, especially the sign of $g(x)$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.5-guide-01": [
+      [
+        "3/2"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.5-c7f478a83439"
+}

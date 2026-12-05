@@ -2,7 +2,7 @@ import { v2RequestOrigin } from '@/lib/v2/http'
 import { v2Courses } from './shell'
 
 const COURSES = new Set<string>(v2Courses.map(course => course.id))
-const ACTIVITIES = new Set(['mcq', 'vocab', 'saq', 'dbq', 'leq', 'guide'])
+const ACTIVITIES = new Set(['mcq', 'vocab', 'saq', 'dbq', 'leq', 'guide', 'numeric'])
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ITEM_ID = /^[a-z0-9][a-z0-9._:-]{0,119}$/i
 const VERSION = /^[a-z0-9][a-z0-9._-]{0,119}$/i
@@ -90,7 +90,8 @@ export function parseDraftScope(params: URLSearchParams) {
   if (course && COURSES.has(course) && activity === 'material' && rawTopics === 'selection' && version === null) {
     return { course, activity, topics: rawTopics }
   }
-  if (course === 'world' && activity === 'material' && rawTopics && /^written:[1-9]$/.test(rawTopics) && version === null) {
+  if (activity === 'material' && version === null && rawTopics &&
+      ((course === 'world' && /^written:[1-9]$/.test(rawTopics)) || (course === 'calc-ab' && rawTopics === 'written:all'))) {
     return { course, activity, topics: rawTopics }
   }
   const topics = rawTopics?.split(',').map((topic) => topic.trim()) ?? []

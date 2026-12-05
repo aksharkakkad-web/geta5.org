@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.1",
+  "title": "Modeling Situations with Differential Equations",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "translate",
+          "title": "Turn a rate statement into an equation",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **differential equation** ties a function or its derivatives to the quantities in a problem. Name the dependent variable first. If $V(t)$ measures liters at time $t$ in minutes, then $\\frac{dV}{dt}$ measures liters per minute. The units on the right side must match that rate."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Words",
+                "Equation",
+                "What changes the rate?"
+              ],
+              "rows": [
+                [
+                  "Gains $3$ liters each minute",
+                  "$\\frac{dV}{dt}=3$",
+                  "The rate is constant."
+                ],
+                [
+                  "Loses $4\\%$ of its current amount per minute at each instant",
+                  "$\\frac{dV}{dt}=-0.04V$",
+                  "The rate depends on how much remains."
+                ],
+                [
+                  "The rate increases by $2$ liters per minute every minute, starting at $5$ liters per minute",
+                  "$\\frac{dV}{dt}=5+2t$",
+                  "The rate depends on time."
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "“Proportional to” means multiply by a constant. Words such as “falls” and “drains” tell you the sign. If a problem tells you the starting amount separately, record it as an **initial condition**, such as $V(0)=12$."
+            }
+          ]
+        },
+        {
+          "id": "net-rate",
+          "title": "Combine gains and losses",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A tank fills at $6$ liters per minute while it leaks at a rate of $0.2V$ liters per minute. Its net rate is $\\frac{dV}{dt}=6-0.2V$. At $V=10$, substitute to get $6-0.2(10)=4$, so the amount is increasing at $4$ liters per minute. At $V=40$, the same rule gives $6-0.2(40)=-2$, so the amount is decreasing at $2$ liters per minute.\n\nAt $V=30$, the rates balance. The equation also allows the **constant solution** $V(t)=30$ because its derivative and the right side both equal zero at that amount."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Elrcj9Ix40c"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.1-spot-a-differential-equation",
+          "kind": "concept",
+          "prompt": "In $dy/dt=2(5-y)$, which part gives the unknown function, and which part gives the rule it must satisfy?",
+          "answer": "The unknown is the function $y(t)$. Its rate of change is twice the difference between $5$ and its current value."
+        },
+        {
+          "id": "calc-ab-card-7.1-translate-proportional-rates",
+          "kind": "formula",
+          "prompt": "Write a differential equation for an amount $Q$ that decreases at a rate proportional to its current value.",
+          "answer": "Use $dQ/dt=-kQ$ with $k>0$. At $Q=20$ and $k=0.1$ per minute, the instantaneous rate is $-2$ units per minute."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-1-net-rate",
+          "prompt": "A container gains $9$ liters per minute and loses $V/5$ liters per minute when it contains $V$ liters. Find the signed net rate when $V=20$.",
+          "answer": "$\\frac{dV}{dt}=9-\\frac{V}{5}$. Substitute $V=20$ to get $9-\\frac{20}{5}=5$ liters per minute. The positive sign means the amount is increasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Net rate in liters per minute"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-1-translate",
+          "prompt": "An object starts $4$ feet in the positive direction from a marker at $s=0$. Its signed velocity after $t$ seconds equals $3t-2$ feet per second. Write a differential equation and an initial condition for position $s(t)$. Find its direction of motion at $t=0$.",
+          "answer": "$\\frac{ds}{dt}=3t-2$ and $s(0)=4$. The velocity at $t=0$ is $-2$ feet per second, so the object is moving in the negative direction even though its position is positive.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-1-net-rate": [
+      [
+        "5"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.1-dd907155e034"
+}

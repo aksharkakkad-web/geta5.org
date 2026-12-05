@@ -1,0 +1,132 @@
+'use client'
+
+import { useId, useRef, useState, type FormEvent } from 'react'
+import { useStudyDraft, useV2 } from '@/components/v2/V2Provider'
+import type { NumericContent } from '@/lib/v2/study-types'
+import { isNumericAnswer } from '@/lib/v2/numeric-answers'
+import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
+import { CalcMathField } from './CalcMathField'
+import { playStudySound, StudyCompletion, StudyLoading, StudyProgress, StudyStatus, type StudyWorkspaceProps } from './StudyShared'
+
+type Attempt = { id: string; answer: string[]; correct?: boolean }
+type Draft = { sessionId: string | null; index: number; attempts: Record<string, Attempt> }
+const emptyDraft: Draft = { sessionId: null, index: 0, attempts: {} }
+
+export function CalcPractice({ course, topics, activities, version, content }: StudyWorkspaceProps & { content: NumericContent }) {
+  const { submitAttempt } = useV2()
+  const { draft, setDraft, ready, saveError } = useStudyDraft({ activity: 'numeric', course, topics, version }, emptyDraft)
+  const [values, setValues] = useState<Record<string, Record<number, string>>>({})
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({})
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
+  const pendingRequest = useRef(false)
+  const questionTitle = useRef<HTMLHeadingElement>(null)
+  const answerId = useId()
+  if (!ready) return <StudyLoading message="Loading your practice…" error={saveError} />
+
+  const questions = content.questions
+  const index = Math.min(Math.max(0, draft.index), questions.length)
+  const question = questions[index]
+  const numericCount = questions.filter(item => item.response === 'numeric').length
+  const attempts = Object.values(draft.attempts).filter(entry => entry.correct !== undefined)
+  if (!question) return <StudyCompletion
+    summary={attempts.length ? attempts.filter(entry => entry.correct).length + ' out of ' + attempts.length + ' correct' : 'Self-check practice complete'}
+    activities={activities} onReview={questions.length ? () => goTo(0) : undefined}
+    onRestart={() => { setDraft(emptyDraft); setValues({}); setRevealed({}); setError(null) }} />
+
+  const attempt = draft.attempts[question.id]
+  const numeric = question.response === 'numeric'
+  const fields = question.fields ?? []
+  const response = attempt?.answer ?? fields.map((_, i) => values[question.id]?.[i] ?? '')
+  const checked = typeof attempt?.correct === 'boolean'
+  const showAnswer = checked || Boolean(revealed[question.id])
+  const explanation = showAnswer && <section className="calc-study-feedback" id={answerId} aria-label="Worked answer">
+    {checked && <p role="status" className="calc-study-result" data-correct={attempt.correct}>
+      {attempt.correct ? 'Correct' : 'Incorrect'}
+    </p>}
+    <h3 className="g5-heading">Worked answer</h3>
+    <CalcMath>{question.answer}</CalcMath>
+  </section>
+
+  function goTo(nextIndex: number) {
+    if (pendingRequest.current) return
+    setError(null)
+    setDraft(previous => ({ ...previous, index: nextIndex }))
+    if (nextIndex < questions.length) requestAnimationFrame(() => questionTitle.current?.focus())
+  }
+
+  function enterValue(value: string, i = 0) {
+    setError(null)
+    setValues(previous => ({ ...previous, [question.id]: { ...previous[question.id], [i]: value } }))
+  }
+
+  async function check(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (pendingRequest.current || checked) return
+    if (!response.length || response.some(value => !isNumericAnswer(value))) {
+      setError('Enter a number, decimal, or fraction in each blank.')
+      return
+    }
+    const sessionId = draft.sessionId ?? crypto.randomUUID()
+    const submission = attempt ?? { id: crypto.randomUUID(), answer: response }
+    pendingRequest.current = true
+    setPending(true)
+    setError(null)
+    setDraft(previous => ({ ...previous, sessionId, attempts: { ...previous.attempts, [question.id]: submission } }))
+    try {
+      const receipt = await submitAttempt({
+        id: submission.id, itemId: question.id, sessionId, itemVersion: version, answer: submission.answer,
+      })
+      if (typeof receipt.correct !== 'boolean') throw new Error('Missing result')
+      const correct = receipt.correct
+      setDraft(previous => ({ ...previous, attempts: { ...previous.attempts, [question.id]: { ...submission, correct } } }))
+      playStudySound(correct ? 'correct' : 'incorrect')
+    } catch {
+      setError('Your answer wasn’t recorded. Try checking it again.')
+    } finally {
+      pendingRequest.current = false
+      setPending(false)
+    }
+  }
+
+  const nextLabel = index === questions.length - 1 ? 'View results' : 'Next'
+  return <section className="g5-card calc-study-practice g5-stack" aria-label="Calc practice">
+    <div className="g5-cluster calc-study-progress">
+      <p className="g5-caption">Question {index + 1} of {questions.length}</p>
+      {numericCount > 0 && <p className="g5-caption g5-muted">{attempts.length} of {numericCount} submitted</p>}
+    </div>
+    {numericCount > 0 && <StudyProgress value={attempts.length} total={numericCount} label="Numeric questions submitted" />}
+    <h2 className="g5-heading calc-study-prompt" ref={questionTitle} tabIndex={-1}><CalcMath inline>{question.prompt}</CalcMath></h2>
+    {question.promptBlocks && <CalcBlocks blocks={question.promptBlocks} />}
+    {question.figure && <CalcFigure figure={question.figure} />}
+    {numeric ? <form className="g5-stack" key={question.id} onSubmit={check}>
+      <div className="calc-study-fields">
+        {fields.map(({ label }, i) => <CalcMathField key={i} label={label} value={response[i]} numeric
+          readOnly={Boolean(attempt)} onChange={value => enterValue(value, i)} />)}
+      </div>
+      <StudyStatus error={error ?? saveError} />
+      {explanation}
+      <footer className="calc-study-actions">
+        {index > 0 && <button type="button" className="g5-button g5-button--quiet" disabled={pending}
+          onClick={() => goTo(index - 1)}>Previous</button>}
+        {checked ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
+          : <button type="submit" className="g5-button g5-button--primary" disabled={pending || response.some(value => !value.trim())}
+            aria-busy={pending || undefined}>{pending ? 'Checking…' : error && attempt ? 'Check again' : 'Check answer'}</button>}
+      </footer>
+    </form> : <div className="g5-stack" key={question.id}>
+      {question.response === 'expression'
+        ? <CalcMathField label="Your expression" value={values[question.id]?.[0] ?? ''} onChange={enterValue} />
+        : <p className="g5-caption g5-muted">Work it out on paper, then check the solution.</p>}
+      <StudyStatus error={saveError} />
+      {explanation}
+      <footer className="calc-study-actions">
+        {index > 0 && <button type="button" className="g5-button g5-button--quiet" onClick={() => goTo(index - 1)}>Previous</button>}
+        {!showAnswer && <button type="button" className="g5-button" onClick={() => goTo(index + 1)}>Skip</button>}
+        {showAnswer ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
+          : <button type="button" className="g5-button g5-button--primary" onClick={() => {
+            setRevealed(previous => ({ ...previous, [question.id]: true }))
+          }}>Show answer</button>}
+      </footer>
+    </div>}
+  </section>
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.6",
+  "title": "Determining Concavity of Functions over Their Domains",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "meaning",
+          "title": "Concavity tells you how the slopes change",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $f'$ increases, $f$ is concave up. If $f'$ decreases, $f$ is concave down. When $f''$ exists, a positive $f''$ signals concave up and a negative $f''$ signals concave down. A rising function can still bend downward if its positive slopes are getting smaller.\n\nAn **inflection point** is a point on the graph where concavity changes. Find possible inputs by solving $f''=0$ and checking where $f''$ is undefined and the function is defined. Then test concavity on both sides. A zero of $f''$ is only a candidate. A gap splits the domain, and it cannot itself be an inflection point on the graph."
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Test both sides explicitly",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^3-3x$, $f''(x)=6x$. Testing $x=-1$ gives $-6$, so the graph is concave down on $(-\\infty,0)$. Testing $x=1$ gives $6$, so the graph is concave up on $(0,\\infty)$. Since $f(0)=0$, the inflection point is $(0,0)$. The tangent there has slope $f'(0)=-3$. Inflection points can have nonzero slope.\n\nCompare $g(x)=x^4$. Its second derivative is $12x^2$, which is positive for $x<0$ and $x>0$. The graph stays concave up through zero. There is no inflection point there."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d9c65ae26b156e77ac9386f5b4139ad3d7acfcd46c6bda918a3190459cf8364d.png",
+              "alt": "A cubic rises to a crest, bends down until zero, and bends up after zero on its way through a valley.",
+              "caption": "The cubic changes from concave down to concave up at the marked origin."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "CutK-XSnJew"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.6-second-derivative-concavity",
+          "kind": "formula",
+          "prompt": "How does the sign of $f''$ identify concavity on an interval?",
+          "answer": "For a twice-differentiable function, $f''>0$ throughout gives concave up and $f''<0$ throughout gives concave down. If $f''(x)=-6$ throughout an interval, the slopes decrease and the graph is concave down there."
+        },
+        {
+          "id": "calc-ab-card-5.6-falling-and-concave-up",
+          "kind": "concept",
+          "prompt": "Can a function decrease while being concave up, and what would its slopes look like?",
+          "answer": "Yes. Its slopes are negative and increasing, so the graph falls more gently. For $f(x)=e^{-x}$, $f'<0$ and $f''>0$ everywhere."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-6-quartic",
+          "prompt": "Find the concavity intervals and inflection coordinates for $f(x)=x^4-6x^2$.",
+          "answer": "$f''(x)=12(x^2-1)$. It is positive on $(-\\infty,-1)$ and $(1,\\infty)$ and negative on $(-1,1)$. Concavity changes at both roots, and $f(-1)=f(1)=-5$. The inflection points are $(-1,-5)$ and $(1,-5)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-6-shift",
+          "prompt": "For $g(x)=(x-3)^3+2$, find the input where the graph changes concavity.",
+          "answer": "$g''(x)=6(x-3)$ changes from negative to positive as $x$ passes $3$, and the graph contains $(3,2)$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inflection input"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-6-shift": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.6-b17204e9555a"
+}

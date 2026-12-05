@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.5",
+  "title": "Interpreting the Behavior of Accumulation Functions Involving Area",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "interpret",
+          "title": "Read value, slope, and bending from one graph",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $A(x)=\\int_a^x f(t)\\,dt$, the relationship $A'=f$ connects the accumulation function to the graph of the rate."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "What you see on the graph of $f$",
+                "What it tells you about $A$"
+              ],
+              "rows": [
+                [
+                  "The signed area from $a$ to $x$",
+                  "Its value at $x$"
+                ],
+                [
+                  "$f$ above or below the axis",
+                  "$A$ increases or decreases, respectively"
+                ],
+                [
+                  "$f$ changes from positive to negative",
+                  "$A$ has a local maximum"
+                ],
+                [
+                  "$f$ changes from negative to positive",
+                  "$A$ has a local minimum"
+                ],
+                [
+                  "$f$ increases or decreases",
+                  "$A$ is concave up or down, respectively"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A zero of $f$ becomes an extremum of $A$ when the sign changes. To find an absolute extremum on a closed interval, compare accumulated values at the appropriate interior candidates and at both endpoints."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Find a maximum and a change of concavity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose the rate graph connects $(0,2)$, $(2,0)$, $(4,-2)$, and $(6,0)$ by straight segments. Let $A(x)=\\int_0^x f(t)\\,dt$. The first triangle gives $A(2)=\\frac12(2)(2)=2$. Through $x=6$, the triangle below the axis has base $4$ and height $2$, so $A(6)=2-\\frac12(4)(2)=-2$.\n\nThe rate changes from positive to negative at $2$, so $A$ reaches a maximum there. The rate decreases until $4$ and increases afterward. Thus $A$ bends down before $4$ and up afterward. At $4$ the rate is negative, so $A$ continues to fall while its concavity changes."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/de68d9d2ceef081aa3fd9d891e9f21ef6658393bbc09271a26a62fce4f241755.png",
+              "alt": "The rate decreases from two to negative two and then rises to zero. The first zero is at x equals two and the bottom is at x equals four.",
+              "caption": "Read the maximum from the rate’s zero at $2$ and the change in concavity from its turn at $4$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "00G3lDAv6e4"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.5-accumulation-turns-on-sign",
+          "kind": "concept",
+          "prompt": "If $A(x)=\\int_a^x f(t)\\,dt$ and continuous $f$ changes from positive to negative at $x=c$, what happens to $A$?",
+          "answer": "$A$ has a local maximum at $c$. Since $A'=f$, the accumulation increases before $c$ and decreases after it."
+        },
+        {
+          "id": "calc-ab-card-6.5-accumulation-value-versus-slope",
+          "kind": "concept",
+          "prompt": "Can an accumulation function have a negative value while it is increasing?",
+          "answer": "Yes. Earlier negative contributions can leave its total below zero, while a positive integrand at the current endpoint makes the total increase."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-5-two-triangles",
+          "prompt": "$f$ is piecewise linear through $(0,0)$, $(2,3)$, $(4,0)$, $(6,-1)$, and $(8,0)$. For $A(x)=\\int_0^x f(t)\\,dt$, find $A(8)$.",
+          "answer": "The triangle above the axis contributes $(1/2)(4)(3)=6$, and the one below contributes $-(1/2)(4)(1)=-2$. Thus $A(8)=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Accumulated value"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-5-decreasing-concave",
+          "prompt": "On $(1,3)$, $f$ is negative and increasing. How does $A(x)=\\int_0^x f(t)\\,dt$ move and bend on that interval?",
+          "answer": "$A'=f$ is negative, so $A$ decreases. Its slope becomes less negative as $f$ increases, so $A$ is concave up.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-6-5-two-triangles": [
+      [
+        "4"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.5-c98db9603a3c"
+}

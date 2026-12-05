@@ -11,9 +11,9 @@ export type OwnerWindowDays = (typeof ownerWindowDays)[number]
 export const defaultOwnerWindow: OwnerWindowDays = 28
 
 export const ownerActivities = ['mcq', 'vocab', 'saq', 'dbq', 'leq'] as const
-export type OwnerActivity = (typeof ownerActivities)[number]
+export type OwnerActivity = (typeof ownerActivities)[number] | 'numeric'
 export const ownerActivityNames: Record<OwnerActivity, string> = {
-  mcq: 'MCQ', vocab: 'Vocab', saq: 'SAQ', dbq: 'DBQ', leq: 'LEQ',
+  mcq: 'MCQ', vocab: 'Vocab', saq: 'SAQ', dbq: 'DBQ', leq: 'LEQ', numeric: 'Numeric practice',
 }
 
 export type Count = number | null

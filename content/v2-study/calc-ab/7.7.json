@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.7",
+  "title": "Particular Solutions using Initial Conditions and Separation of Variables",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "initial",
+          "title": "Use the initial value to choose one solution",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **general solution** contains a free constant. An **initial condition**, such as $y(2)=-1$, tells you which curve to keep. After separating and integrating, plug in the given $x$ and $y$. If you must take a square root, use the sign of the initial value to choose the branch.\n\nFor $\\frac{dy}{dx}=\\frac{x}{y}$ with $y(2)=-1$, separation gives $y^2=x^2+C$. Substituting $(2,-1)$ gives $1=4+C$, so $C=-3$. Choose $y=-\\sqrt{x^2-3}$ because the starting $y$ is negative. The original rule forbids $y=0$, so the solution interval containing $x=2$ is $(\\sqrt3,\\infty)$. The formula also has values on a separate interval to the left, which does not contain the initial point."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4889d565de90bc07ada82888b76e014e7514faabea4e81615aec4d46a8d4f8ae.png",
+              "alt": "Two separate lower curves on the left and right, with respective excluded endpoints at negative and positive square root of three. The filled point (2,-1) is on the right-hand curve. Only the right-hand curve is part of the solution interval through x equals 2.",
+              "caption": "The initial value $(2,-1)$ selects the lower right branch of $y^2=x^2-3$. The open circles mark points at which the differential equation is undefined."
+            }
+          ]
+        },
+        {
+          "id": "accumulation",
+          "title": "Use a starting amount plus accumulated change",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If the rate depends only on $x$, a particular solution can be written directly from the Fundamental Theorem: $y(x)=y(a)+\\int_a^x f(t)\\,dt$ for $y\\prime=f(x)$, on an interval where $f$ is continuous. At $x=a$ the integral is zero, and differentiating the integral gives $f(x)$.\n\nFor $y\\prime=2x$ and $y(1)=5$, write $y(x)=5+\\int_1^x2t\\,dt$. Then $y(3)=5+(3^2-1^2)=13$. The $5$ preserves the starting value while the integral adds the change. Solve for a free constant instead if using the antiderivative $y=x^2+C$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "RBy5HpCSRfY"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.7-solve-for-the-constant",
+          "kind": "formula",
+          "prompt": "Use $y(0)=4$ to choose a particular solution from $y=Ce^{3x}$.",
+          "answer": "Substitute $x=0$, giving $4=C$ because $e^0=1$. The particular solution is $y=4e^{3x}$."
+        },
+        {
+          "id": "calc-ab-card-7.7-choose-the-right-branch",
+          "kind": "concept",
+          "prompt": "An implicit solution is $y^2=x^2+9$ and the initial value is $y(0)=-3$. Which branch is compatible near $0$?",
+          "answer": "Choose $y=-\\sqrt{x^2+9}$. At $x=0$ it gives $-3$ and stays on the same continuous branch near the initial point."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-7-accumulation",
+          "prompt": "Given $y\\prime=3x^2$ and $y(1)=4$, find $y(2)$.",
+          "answer": "Use the initial value plus the change: $y(2)=4+\\int_1^2 3x^2\\,dx=4+(2^3-1^3)=11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "y(2)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-7-branch",
+          "prompt": "Solve $y\\prime=x/y$ with $y(0)=-2$. Explain which square-root branch you use and give the solution interval.",
+          "answer": "Integrating $y\\,dy=x\\,dx$ gives $y^2=x^2+C$. Substitute $x=0$ and $y=-2$ to get $C=4$. The negative branch $y=-\\sqrt{x^2+4}$ gives $y(0)=-2$. Since $x^2+4>0$ for every real $x$, this branch never reaches the forbidden value $y=0$ and is defined on $(-\\infty,\\infty)$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-7-accumulation": [
+      [
+        "11"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.7-8de4b8e3f660"
+}

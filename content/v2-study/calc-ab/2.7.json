@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.7",
+  "title": "Derivatives of cos(x), sin(x), e^x, and ln(x)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "familiar",
+          "title": "Know four core derivatives",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Trigonometric derivatives use angles in **radians**. Sine differentiates to cosine, and cosine adds a negative sign when it differentiates to sine. The natural exponential reproduces itself. The natural logarithm's slope is reciprocal on its domain."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Function",
+                "Derivative",
+                "Original domain"
+              ],
+              "rows": [
+                [
+                  "$\\sin x$",
+                  "$\\cos x$",
+                  "All real $x$"
+                ],
+                [
+                  "$\\cos x$",
+                  "$-\\sin x$",
+                  "All real $x$"
+                ],
+                [
+                  "$e^x$",
+                  "$e^x$",
+                  "All real $x$"
+                ],
+                [
+                  "$\\ln x$",
+                  "$1/x$",
+                  "$x>0$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Take $g(x)=2\\cos x+e^x-3\\ln x$. Term by term, $g'(x)=-2\\sin x+e^x-3/x$. At $x=1$ the slope is $-2\\sin1+e-3$. Every term agrees with the original domain restriction $x>0$."
+            }
+          ]
+        },
+        {
+          "id": "recognize-limit",
+          "title": "Read a difference quotient backward",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If direct substitution gives $0/0$, look for a difference quotient. In $\\lim_{h\\to0}(\\cos(\\pi/2+h)-\\cos(\\pi/2))/h$, the function is $\\cos x$ and the base input is $\\pi/2$. The limit equals $-\\sin(\\pi/2)=-1$.\n\nOn the cosine graph this sign makes sense. The curve goes downward as it crosses the horizontal axis at $\\pi/2$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/68642cb67cf67b2295db3a668372fdd772de7a8fdad1ad4f7870296b58b186d2.png",
+              "alt": "The cosine curve starts at height one, passes through zero at pi over two, and reaches height minus one at pi.",
+              "caption": "The cosine curve falls through $(\\pi/2,0)$ with tangent slope $-1$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "8bTwuyLmzQ8"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.7-basic-trig-pair",
+          "kind": "formula",
+          "prompt": "What are the derivatives of $\\sin x$ and $\\cos x$ when $x$ is measured in radians?",
+          "answer": "$(\\sin x)'=\\cos x$ and $(\\cos x)'=-\\sin x$. At $x=0$ their slopes are $1$ and $0$ respectively."
+        },
+        {
+          "id": "calc-ab-card-2.7-exp-log-pair",
+          "kind": "concept",
+          "prompt": "What does the derivative tell you about the direction of $\\ln x$ and $e^x$ on their real domains?",
+          "answer": "$\\ln x$ increases because its derivative $1/x$ is positive on its domain $x>0$. The exponential also increases because its derivative is $e^x>0$ for every real $x$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-27-slope",
+          "prompt": "Let $f(x)=4\\cos x+3e^x-2\\sin x$. Find $f'(0)$.",
+          "answer": "$f'(x)=-4\\sin x+3e^x-2\\cos x$. Substitute $0$ to get $-4(0)+3(1)-2(1)=1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-27-log-limit",
+          "prompt": "Evaluate $\\lim_{x\\to5}\\frac{\\ln x-\\ln5}{x-5}$ and explain the shortcut.",
+          "answer": "This is the derivative of $\\ln x$ at $x=5$. That derivative is $1/x$, so the limit is $1/5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-27-slope": [
+      [
+        "1"
+      ]
+    ],
+    "calc-ab-2-27-log-limit": [
+      [
+        "1/5",
+        "0.2"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.7-d0489cda9373"
+}
