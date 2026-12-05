@@ -9,10 +9,12 @@ import { useV2 } from './V2Provider'
 import { V2Header } from './V2Chrome'
 import { useV2RejectionShake, V2ConfirmedMark, V2SceneBackdrop } from './V2Interaction'
 import { startV2GoogleSignIn, v2AccountCallbackUrl } from './v2-account-client'
+import { GoogleSignInButton } from './GoogleSignInButton'
 
 const errors: Record<string, string> = {
   expired: 'That reset link is unavailable. Request a fresh link below.',
   callback: 'Sign-in didn’t finish. Try again.',
+  confirmation: 'This email link couldn’t sign you in. If you’ve already confirmed your email, sign in with your email and password.',
   unavailable: 'Account access is unavailable in this environment.',
 }
 
@@ -69,10 +71,10 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
         }
         setMessage('If an account uses that email, a reset link is on its way.')
       } else if (signup) {
-        const result = await client.auth.signUp({ email, password, options: { emailRedirectTo: v2AccountCallbackUrl(returnTo) } })
+        const result = await client.auth.signUp({ email, password, options: { emailRedirectTo: v2AccountCallbackUrl(returnTo, 'confirm') } })
         if (result.error) throw new Error('Could not create the account. Try again or sign in.')
         if (result.data.session) location.assign(returnTo)
-        else setMessage('Check your email to finish creating your account.')
+        else setMessage('If this email is new to GetA5, a confirmation link will be sent to your inbox.')
       } else {
         const result = await client.auth.signInWithPassword({ email, password })
         if (result.error?.code === 'invalid_credentials') {
@@ -143,7 +145,10 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
           <Link className="g5-button" href={v2Route('/v2')}>Continue as guest</Link>
         </div>
       </> : reset && !hasRecovery ? <p>This reset link expired. <Link href={href('forgot')}>Request a new one</Link>.</p> : <>
-        {!forgot && !reset && <button type="button" className="g5-button" disabled={pending} onClick={google}>Continue with Google</button>}
+        {!forgot && !reset && <>
+          <GoogleSignInButton pending={pending} onClick={google} />
+          <p className="g5-caption g5-muted">If your school blocks Google sign-in, use email and a GetA5 password below.</p>
+        </>}
         <form className="v2-form" onSubmit={submit}>
           {!reset && <label>Email<input type="email" autoComplete="email" required readOnly={pending} maxLength={254} value={email} onChange={event => {
             setEmail(event.target.value)
@@ -171,14 +176,14 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
           </div>}
           <button className="g5-button g5-button--primary" disabled={pending || emailStepConfirmed}>
             {emailStepConfirmed && <V2ConfirmedMark />}
-            {pending ? 'Please wait…' : emailStepConfirmed ? (forgot ? 'Request received' : 'Check your email') : forgot ? 'Send reset link' : reset ? 'Update password' : title}
+            {pending ? 'Please wait…' : emailStepConfirmed ? 'Request received' : forgot ? 'Send reset link' : reset ? 'Update password' : title}
           </button>
           {emailStepConfirmed && <p role="status">{message}</p>}
           {emailStepConfirmed && forgot && <button className="g5-button g5-button--quiet" type="submit">Send again</button>}
         </form>
         <div className="v2-actions">
           {!forgot && !reset && <Link href={href(signup ? 'login' : 'signup')}>{signup ? 'Already have an account? Sign in' : 'Create an account'}</Link>}
-          {!signup && !forgot && !reset && <Link href={href('forgot')}>Forgot password?</Link>}
+          {!forgot && !reset && (!signup || emailStepConfirmed) && <Link href={href('forgot')}>Forgot password?</Link>}
           {(forgot || reset) && <Link href={href('login')}>Back to sign in</Link>}
         </div>
       </>}

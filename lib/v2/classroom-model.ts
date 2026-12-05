@@ -37,6 +37,13 @@ export type VocabQuestion = {
   correctTerm: string
 }
 export type ClassroomQuestion = AssignmentQuestion | WrittenQuestion | VocabQuestion
+export type AssignmentDraftQuestion =
+  | { kind: 'bank'; id: string; version: string; edit?: {
+    prompt: string; choices?: string[]; correctIndex?: number; correctTerm?: string; parts?: string[]
+  } }
+  | { kind: 'custom'; id: string; topic: string; prompt: string; stimulus?: string;
+    choices?: string[]; correctIndex?: number
+  }
 type WorkQuestion = (PublicQuestion & { correctChoiceId?: string })
   | WrittenQuestion | (Omit<VocabQuestion, 'correctTerm'> & { correctTerm?: string })
 export const classroomFormats = ['mcq', 'vocab', 'saq', 'dbq', 'leq'] as const
@@ -164,7 +171,95 @@ export function readTopics(value: unknown): string[] {
   return [...new Set(value)] as string[]
 }
 
-export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQuestion[]) {
+function readDraftChoices(value: unknown, originals?: Choice[]): Choice[] {
+  const choiceIds = ['A', 'B', 'C', 'D', 'E', 'F']
+  if (!Array.isArray(value) || value.length < 2 || value.length > choiceIds.length) {
+    throw new ClassroomInputError('Enter between 2 and 6 answer choices.')
+  }
+  const texts = value.map(text => readText(text, 'Answer choice', 1200))
+  if (new Set(texts).size !== texts.length) throw new ClassroomInputError('Enter different answer choices.')
+  return texts.map((text, index) => ({
+    id: originals?.length === texts.length ? originals[index].id : choiceIds[index],
+    text,
+  }))
+}
+
+function readCorrectChoice(value: unknown, choices: Choice[]): string {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value >= choices.length) {
+    throw new ClassroomInputError('Select the correct answer choice.')
+  }
+  return choices[value].id
+}
+
+function editBankQuestion(question: ClassroomQuestion, input: unknown): ClassroomQuestion {
+  const edit = record(input)
+  const prompt = readText(edit.prompt, 'Question prompt', 4000)
+  if (edit.choices !== undefined || edit.correctIndex !== undefined) {
+    if (!('choices' in question)) throw new ClassroomInputError('Only multiple-choice questions have answer choices.')
+  }
+  if (edit.correctTerm !== undefined && question.activity !== 'vocab') {
+    throw new ClassroomInputError('Only vocabulary questions have an expected term.')
+  }
+  if (edit.parts !== undefined && !isWrittenQuestion(question)) {
+    throw new ClassroomInputError('Only written questions have response prompts.')
+  }
+  if (isWrittenQuestion(question) && edit.parts !== undefined) {
+    if (!Array.isArray(edit.parts) || edit.parts.length !== question.parts.length) {
+      throw new ClassroomInputError('Keep all original parts of the written question.')
+    }
+    const parts = edit.parts.map((part, index) => ({
+      ...question.parts[index], prompt: readText(part, 'Response prompt', 8000),
+    }))
+    return { ...question, prompt, parts }
+  }
+  if (question.activity === 'vocab' && edit.correctTerm !== undefined) {
+    return { ...question, prompt, correctTerm: readText(edit.correctTerm, 'Expected term', 240) }
+  }
+  if ('choices' in question && (edit.choices !== undefined || edit.correctIndex !== undefined)) {
+    const choices = edit.choices === undefined ? question.choices : readDraftChoices(edit.choices, question.choices)
+    return { ...question, prompt, choices, correctChoiceId: readCorrectChoice(edit.correctIndex, choices) }
+  }
+  return { ...question, prompt }
+}
+
+function readDraftQuestion(input: unknown, topics: string[], eligible: ClassroomQuestion[]): ClassroomQuestion {
+  const draft = record(input)
+  if (draft.kind === 'bank') {
+    const question = eligible.find(item => item.id === draft.id && item.version === draft.version)
+    if (!question) throw new ClassroomInputError('A bank question is unavailable. Rebuild the preview to update it.')
+    return draft.edit === undefined ? question : editBankQuestion(question, draft.edit)
+  }
+  if (draft.kind !== 'custom') throw new ClassroomInputError('Choose a valid question type.')
+  if (typeof draft.topic !== 'string' || !topics.includes(draft.topic)) {
+    throw new ClassroomInputError('Choose a selected subunit for the question.')
+  }
+  const question = {
+    id: `teacher-${readId(draft.id).toLowerCase()}`,
+    version: 'teacher-v1',
+    topic: draft.topic,
+    prompt: readText(draft.prompt, 'Question prompt', 4000),
+    stimulus: readText(draft.stimulus, 'Passage', 12000, true) || null,
+  }
+  if (draft.choices !== undefined) {
+    const choices = readDraftChoices(draft.choices)
+    return { ...question, choices, correctChoiceId: readCorrectChoice(draft.correctIndex, choices) }
+  }
+  if (draft.correctIndex !== undefined) throw new ClassroomInputError('Enter answer choices for the selected answer.')
+  return { ...question, activity: 'leq', parts: [{ id: 'response', prompt: question.prompt, reviewIfShort: true }] }
+}
+
+function readQuestionDraft(input: unknown, topics: string[], eligible: ClassroomQuestion[], allowEmpty: boolean) {
+  if (!Array.isArray(input)) throw new ClassroomInputError('Enter a valid question list.')
+  if (input.length > 100) throw new ClassroomInputError('Choose up to 100 questions in total.')
+  if (!input.length && !allowEmpty) throw new ClassroomInputError('Choose at least one question.')
+  const questions = input.map(question => readDraftQuestion(question, topics, eligible))
+  if (new Set(questions.map(question => question.id)).size !== questions.length) {
+    throw new ClassroomInputError('Include each question only once.')
+  }
+  return questions
+}
+
+export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQuestion[], { allowEmptyDraft = false } = {}) {
   const data = record(input)
   const title = readText(data.title, 'Title', 90)
   const instructions = readText(data.instructions, 'Instructions', 2000, true)
@@ -181,6 +276,10 @@ export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQues
   if (topics.some(topic => !eligible.some(item => item.topic === topic))) {
     throw new ClassroomInputError('Choose subunits with available practice.')
   }
+  const assignment = { title, instructions, course, topics, schedules }
+  if (data.questionDraft !== undefined) {
+    return { ...assignment, questions: readQuestionDraft(data.questionDraft, topics, eligible, allowEmptyDraft) }
+  }
   const requests = {
     mcq: data.count ?? 0, vocab: data.vocabCount ?? 0,
     saq: data.saqCount ?? data.writtenCount ?? 0, dbq: data.dbqCount ?? 0, leq: data.leqCount ?? 0,
@@ -196,7 +295,7 @@ export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQues
   })
   if (!questions.length) throw new ClassroomInputError('Choose at least one question.')
   if (questions.length > 100) throw new ClassroomInputError('Choose up to 100 questions in total.')
-  return { title, instructions, course, topics, schedules, questions }
+  return { ...assignment, questions }
 }
 
 export function readAnswers(value: unknown): Answers {

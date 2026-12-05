@@ -132,6 +132,24 @@ describe('World launch routes', () => {
     expect(updateUser).toHaveBeenCalledWith({ password: 'test-password-135' })
     expect(complete.cookies.get('geta5-v2-recovery')).toMatchObject({ path: '/account', maxAge: 0 })
   })
+
+  test('signup confirmation verifies the email token in a browser without signup cookies', async () => {
+    Object.assign(process.env, {
+      NEXT_PUBLIC_SUPABASE_URL: 'https://supabase.example',
+      SUPABASE_ANON_KEY: 'local-test-key',
+    })
+    const verifyOtp = jest.fn().mockResolvedValue({ data: { user: { id: 'test-user' }, session: {} }, error: null })
+    jest.mocked(createClient).mockResolvedValue({ auth: { verifyOtp } } as unknown as Awaited<ReturnType<typeof createClient>>)
+
+    const reply = await callback(new NextRequest(liveOrigin + v2AccountCallback + '?returnTo=%2Fclassroom%3Fteacher%3D1&mode=confirm&type=email&token_hash=test'))
+    expect(verifyOtp).toHaveBeenCalledWith({ type: 'email', token_hash: 'test' })
+    expect(reply.headers.get('location')).toBe(liveOrigin + '/classroom?teacher=1')
+    expect(reply.cookies.get('geta5-v2-recovery')).toBeUndefined()
+
+    const noToken = await callback(new NextRequest(liveOrigin + v2AccountCallback + '?returnTo=%2Fdashboard&mode=confirm'))
+    expect(noToken.headers.get('location')).toBe(liveOrigin + '/account?returnTo=%2Fdashboard&error=confirmation')
+    expect(verifyOtp).toHaveBeenCalledTimes(1)
+  })
 })
 
 test('an enabled preview retains the legacy homepage, catalog and course landing', async () => {

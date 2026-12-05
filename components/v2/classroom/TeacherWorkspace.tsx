@@ -169,9 +169,15 @@ type RosterChange = { studentId: string; action: 'remove-student' | 'restore-stu
  * listed with Restore. Both requests are idempotent on the server, so Try again after a
  * lost response cannot remove or restore twice.
  */
-function RosterDialog({ dialog, period, onClosed, onChanged }: {
+type JoinRequest = { id: string; name: string; requestedAt: string }
+
+function RosterDialog({ dialog, period, requests, requestError, onReloadRequests, onDecided, onClosed, onChanged }: {
   dialog: RefObject<HTMLDialogElement | null>
   period: ClassPeriod
+  requests: JoinRequest[] | null
+  requestError: string
+  onReloadRequests: () => void
+  onDecided: (id: string) => void
   onClosed: () => void
   onChanged?: () => void
 }) {
@@ -182,6 +188,9 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
   const [pending, setPending] = useState<RosterChange | null>(null)
   const [failed, setFailed] = useState<(RosterChange & { message: string }) | null>(null)
   const [status, setStatus] = useState('')
+  const [deciding, setDeciding] = useState<{ id: string; approve: boolean } | null>(null)
+  const [decisionError, setDecisionError] = useState('')
+  const requestHeading = useRef<HTMLHeadingElement>(null)
   const focusAfter = useRef('')
   const list = useRef<HTMLDivElement>(null)
   const titleId = useId()
@@ -201,7 +210,7 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
   }, [roster, confirming])
 
   async function change(next: RosterChange) {
-    if (pending || !roster) return
+    if (pending || deciding || !roster) return
     setPending(next)
     setFailed(null)
     setStatus('')
@@ -240,9 +249,32 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
     }
   }
 
+  async function decide(request: JoinRequest, approve: boolean) {
+    if (pending || deciding) return
+    setDeciding({ id: request.id, approve })
+    setDecisionError('')
+    setStatus('')
+    try {
+      await classroomRequest('', { action: 'decide-join', classId: period.id, requestId: request.id, approve })
+      requestHeading.current?.focus({ preventScroll: true })
+      setStatus(approve ? `${request.name} can now see this class’s assignments.` : `Declined the join request from ${request.name}.`)
+      onDecided(request.id)
+      if (approve) {
+        setError('')
+        setRetry(value => value + 1)
+        onChanged?.()
+      }
+    } catch (cause) {
+      setDecisionError(classroomError(cause))
+      onReloadRequests()
+    } finally {
+      setDeciding(null)
+    }
+  }
+
   const failure = (studentId: string, action: RosterChange['action']) => failed?.studentId === studentId && failed.action === action
     ? <div className="v2-teacher-roster-error"><p className="v2-classroom-alert g5-caption" role="alert">{failed.message}</p>
-      <button className="g5-button" type="button" disabled={!!pending} onClick={() => void change({ studentId, action })}>Try again</button></div>
+      <button className="g5-button" type="button" disabled={!!pending || !!deciding} onClick={() => void change({ studentId, action })}>Try again</button></div>
     : null
 
   return <dialog ref={dialog} className="g5-dialog v2-teacher-dialog" aria-labelledby={titleId} onClose={onClosed}>
@@ -252,10 +284,33 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
         <button className="g5-icon-button" type="button" aria-label="Close roster" onClick={() => closeDialog(dialog.current)}>×</button>
       </header>
       <div className="g5-dialog-body" ref={list}>
+        <p className="g5-caption g5-muted" role="status">{status}</p>
+        <section className="v2-teacher-join-requests" aria-labelledby={`${titleId}-requests`}>
+          <h3 ref={requestHeading} tabIndex={-1} id={`${titleId}-requests`}>Join requests</h3>
+          {requestError && <div className="v2-teacher-roster-error">
+            <p className="v2-classroom-alert g5-caption" role="alert">{requestError}</p>
+            <button className="g5-button" type="button" onClick={onReloadRequests}>Reload requests</button>
+          </div>}
+          {decisionError && <p className="v2-classroom-alert g5-caption" role="alert">{decisionError}</p>}
+          {!requestError && !requests && <p className="g5-caption g5-muted" role="status">Loading join requests…</p>}
+          {!requestError && requests?.length === 0 && <p className="g5-caption g5-muted">No pending join requests.</p>}
+          {!!requests?.length && <ul className="v2-teacher-roster">
+            {requests.map(request => <li key={request.id}>
+              <div className="v2-teacher-roster-person">
+                <strong>{request.name}</strong><span className="g5-caption g5-muted">Requested {localDate(request.requestedAt)}</span>
+              </div>
+              <div className="v2-teacher-code-actions">
+                <button className="g5-button g5-button--quiet" type="button" aria-label={`Decline ${request.name}`} disabled={!!pending || !!deciding}
+                  onClick={() => void decide(request, false)}>{deciding?.id === request.id && !deciding.approve ? 'Declining…' : 'Decline'}</button>
+                <button className="g5-button" type="button" aria-label={`Approve ${request.name}`} disabled={!!pending || !!deciding}
+                  onClick={() => void decide(request, true)}>{deciding?.id === request.id && deciding.approve ? 'Approving…' : 'Approve'}</button>
+              </div>
+            </li>)}
+          </ul>}
+        </section>
         {error && <><p role="alert">{error}</p><button className="g5-button" type="button" onClick={() => { setError(''); setRetry(value => value + 1) }}>Try again</button></>}
         {!roster && !error && <p role="status">Loading roster…</p>}
-        <p className="g5-caption g5-muted" role="status">{status}</p>
-        {roster && !roster.students.length && <p className="g5-muted">Students will appear here after joining with your class code.</p>}
+        {roster && !roster.students.length && <p className="g5-muted">Students appear here after you approve their request.</p>}
         {!!roster?.students.length && <ul className="v2-teacher-roster">
           {roster.students.map(student => <li key={student.id}>
             <div className="v2-teacher-roster-person">
@@ -265,16 +320,16 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
               ? <div className="v2-teacher-roster-confirm">
                 <p className="g5-caption">Remove {student.name} from {period.name}? They lose access to this class’s open work and can’t rejoin with the code. Submitted work and grades stay in your reports, and you can restore them.</p>
                 <div className="v2-teacher-code-actions">
-                  <button className="g5-button" type="button" disabled={!!pending} data-roster-focus={`cancel-${student.id}`}
+                  <button className="g5-button" type="button" disabled={!!pending || !!deciding} data-roster-focus={`cancel-${student.id}`}
                     onClick={() => { focusAfter.current = `remove-${student.id}`; setConfirming(''); setFailed(null) }}>Cancel</button>
-                  <button className="g5-button g5-button--danger" type="button" disabled={!!pending}
+                  <button className="g5-button g5-button--danger" type="button" disabled={!!pending || !!deciding}
                     onClick={() => void change({ studentId: student.id, action: 'remove-student' })}>
                     {pending?.studentId === student.id ? 'Removing…' : 'Remove student'}</button>
                 </div>
                 {failure(student.id, 'remove-student')}
               </div>
               : <button className="g5-button g5-button--quiet" type="button" data-roster-focus={`remove-${student.id}`}
-                aria-label={`Remove ${student.name}`} disabled={!!pending}
+                aria-label={`Remove ${student.name}`} disabled={!!pending || !!deciding}
                 onClick={() => { focusAfter.current = `cancel-${student.id}`; setConfirming(student.id); setFailed(null) }}>Remove</button>}
           </li>)}
         </ul>}
@@ -286,7 +341,7 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
                 <strong>{student.name}</strong><span className="g5-caption g5-muted">Removed {localDate(student.removedAt)}</span>
               </div>
               <button className="g5-button g5-button--quiet" type="button" data-roster-focus={`restore-${student.id}`}
-                aria-label={`Restore ${student.name}`} disabled={!!pending}
+                aria-label={`Restore ${student.name}`} disabled={!!pending || !!deciding}
                 onClick={() => void change({ studentId: student.id, action: 'restore-student' })}>
                 {pending?.studentId === student.id ? 'Restoring…' : 'Restore'}</button>
               {failure(student.id, 'restore-student')}
@@ -296,6 +351,42 @@ function RosterDialog({ dialog, period, onClosed, onChanged }: {
       </div>
     </div>
   </dialog>
+}
+
+function RosterControl({ period, onChanged }: { period: ClassPeriod; onChanged?: () => void }) {
+  const [showRoster, setShowRoster] = useState(false)
+  const [requests, setRequests] = useState<JoinRequest[] | null>(null)
+  const [requestError, setRequestError] = useState('')
+  const [retry, setRetry] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    let ignore = false
+    classroomRequest<{ requests: JoinRequest[] }>(`?view=join-requests&classId=${encodeURIComponent(period.id)}`)
+      .then(data => { if (!ignore) setRequests(data.requests) })
+      .catch(cause => { if (!ignore) setRequestError(classroomError(cause)) })
+    return () => { ignore = true }
+  }, [period.id, retry])
+
+  useEffect(() => { if (showRoster) openDialog(dialog.current) }, [showRoster])
+
+  function reloadRequests() {
+    setRequestError('')
+    setRetry(value => value + 1)
+  }
+
+  return <>
+    <button ref={button} className="g5-button g5-button--quiet" type="button" aria-haspopup="dialog" onClick={() => {
+      reloadRequests()
+      setShowRoster(true)
+    }}>Roster &amp; requests{requests?.length ? ` (${requests.length})` : ''}</button>
+    {showRoster && <RosterDialog dialog={dialog} period={period} requests={requests} requestError={requestError}
+      onReloadRequests={reloadRequests} onDecided={id => {
+        setRequests(current => current?.filter(request => request.id !== id) ?? null)
+        reloadRequests()
+      }} onChanged={onChanged} onClosed={() => { setShowRoster(false); button.current?.focus() }} />}
+  </>
 }
 
 type AccuracyState = { status: 'loading' | 'error' } | { status: 'ready'; byRelease: Map<string, OverviewRelease> }
@@ -448,11 +539,8 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
 }) {
   const [codes, setCodes] = useState<Record<string, string>>({})
   const [adding, setAdding] = useState(false)
-  const [showRoster, setShowRoster] = useState(false)
   const addDialog = useRef<HTMLDialogElement>(null)
-  const rosterDialog = useRef<HTMLDialogElement>(null)
   const addButton = useRef<HTMLButtonElement>(null)
-  const rosterButton = useRef<HTMLButtonElement>(null)
   const groups = useMemo(() => groupByCourse(snapshot.classes), [snapshot.classes])
   const release = reportId ? snapshot.teacherReleases.find(item => item.id === reportId) : undefined
   const allClasses = overviewId === 'all'
@@ -463,7 +551,6 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
   const selected = snapshot.classes.find(item => item.id === selectedId)
 
   useEffect(() => { if (adding) openDialog(addDialog.current) }, [adding])
-  useEffect(() => { if (showRoster) openDialog(rosterDialog.current) }, [showRoster])
 
   const main = reportId
     ? <ClassroomReport key={reportId} id={reportId} release={release} onArchiveChange={onRefresh}
@@ -484,7 +571,7 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
           <h1 className="g5-title">{selected.name}</h1>
           <div className="v2-teacher-roster-line">
             <span className="g5-caption g5-muted">{plural(selected.studentCount || 0, 'student')}</span>
-            <button ref={rosterButton} className="g5-button g5-button--quiet" type="button" aria-haspopup="dialog" onClick={() => setShowRoster(true)}>View roster</button>
+            <RosterControl key={selected.id} period={selected} onChanged={onRefresh} />
             <Link className="g5-button g5-button--quiet" href={overviewHref(selected.id)}>Class overview</Link>
           </div>
         </div>
@@ -516,7 +603,5 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
     <section className="v2-teacher-main" aria-label="Class workspace">{main}</section>
     {adding && <AddClassDialog dialog={addDialog} classes={snapshot.classes} defaultCourse={selected?.course ?? v2Courses[0].id}
       onClosed={() => { setAdding(false); addButton.current?.focus() }} />}
-    {showRoster && selected && <RosterDialog dialog={rosterDialog} period={selected} onChanged={onRefresh}
-      onClosed={() => { setShowRoster(false); rosterButton.current?.focus() }} />}
   </div>
 }

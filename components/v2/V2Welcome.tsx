@@ -12,12 +12,11 @@ import { useV2 } from './V2Provider'
 
 declare global {
   interface Window {
-    GetA5WelcomeOllie?: { mount: (root: ParentNode, onReveal?: () => void) => void }
+    GetA5WelcomeOllie?: { mount: (root: ParentNode) => void }
   }
 }
 
 const faceAsset = '/v2-assets/teacher-flow-wireframe/assets/ollie-welcome-sign-smooth-v4.png'
-const splashPoses = ['crawl-a', 'crawl-b', 'sit-transition', 'idle'] as const
 
 function WelcomeOllie() {
   const id = useId()
@@ -44,85 +43,27 @@ function WelcomeOllie() {
   </button>
 }
 
-const splashKey = 'geta5-v2-splash-seen'
-function splashSeen() {
-  try { return window.sessionStorage.getItem(splashKey) === '1' } catch { return false }
-}
-function markSplashSeen() {
-  try { window.sessionStorage.setItem(splashKey, '1') } catch { /* storage blocked: the intro may replay */ }
-}
-
-export function V2Welcome({ replay }: { replay: boolean }) {
+export function V2Welcome() {
   const { courses, ready, authenticated, saveCourses } = useV2()
   const router = useRouter()
-  const [intro, setIntro] = useState<'splash' | 'zipline' | 'ready'>('splash')
-  const [play, setPlay] = useState(false)
   const [eyesReady, setEyesReady] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState(false)
-  const [selectedOnWelcome, setSelectedOnWelcome] = useState(false)
   const [picks, setPicks] = useState<string[]>([])
   const root = useRef<HTMLElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const splash = intro === 'splash'
-  const returning = ready && courses !== null && (!replay || selectedOnWelcome)
-  const showWelcome = intro === 'ready' && !returning
+  const returning = ready && courses !== null
   const worldLaunch = usesCleanV2Routes()
 
   useEffect(() => {
     if (returning) router.replace(v2Route('/v2/dashboard'))
   }, [returning, router])
 
-  useEffect(() => {
-    if (!ready || returning || !splash) return
-    // The intro plays once per browser session; in-app returns to /v2 skip it unless ?replay=1.
-    if (!replay && splashSeen()) { setIntro('ready'); return }
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    if (motion.matches || document.hidden) { markSplashSeen(); setIntro('ready'); return }
-    let alive = true
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const skip = () => { markSplashSeen(); setIntro('ready') }
-    const deadline = setTimeout(skip, 2300)
-    const images = [...(stage.current?.querySelectorAll('img') ?? [])]
-    void Promise.all(images.map(image => image.decode())).then(() => {
-      if (!alive) return
-      markSplashSeen()
-      setPlay(true)
-      timer = setTimeout(() => {
-        setIntro(window.GetA5WelcomeOllie ? 'zipline' : 'ready')
-      }, 1700)
-    }).catch(skip)
-    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') skip() }
-    const visibility = () => { if (document.hidden) skip() }
-    window.addEventListener('keydown', key)
-    document.addEventListener('visibilitychange', visibility)
-    motion.addEventListener('change', skip)
-    return () => {
-      alive = false
-      clearTimeout(deadline)
-      clearTimeout(timer)
-      window.removeEventListener('keydown', key)
-      document.removeEventListener('visibilitychange', visibility)
-      motion.removeEventListener('change', skip)
-    }
-  }, [ready, returning, splash, replay])
-
-  useEffect(() => {
-    if (showWelcome) root.current?.focus({ preventScroll: true })
-  }, [showWelcome])
-
   useLayoutEffect(() => {
     const ollie = window.GetA5WelcomeOllie
-    if (splash || returning || !root.current || !ollie) return
-    let active = true
-    ollie.mount(root.current, () => {
-      if (active) setIntro(current => current === 'zipline' ? 'ready' : current)
-    })
-    return () => {
-      active = false
-      ollie.mount(document.createDocumentFragment())
-    }
-  }, [splash, returning, eyesReady])
+    if (!eyesReady || returning || !root.current || !ollie) return
+    ollie.mount(root.current)
+    return () => ollie.mount(document.createDocumentFragment())
+  }, [returning, eyesReady])
 
   async function continueToDashboard(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -131,19 +72,20 @@ export function V2Welcome({ replay }: { replay: boolean }) {
     setSaveError(false)
     try {
       await saveCourses(picks)
-      setSelectedOnWelcome(true)
     } catch {
       setSaveError(true)
       setSaving(false)
     }
   }
 
+  if (returning) return <V2Backdrop />
+
   return <>
     <link rel="stylesheet" href="/v2-assets/teacher-flow-wireframe/onboarding-theme.css" />
     <V2Backdrop />
-    <div inert={!showWelcome} style={showWelcome ? undefined : { opacity: 0 }} className="v2-entry-body">
+    <div className="v2-entry-body">
       <V2Header href={v2Route('/v2')}><Link className="g5-button" href={v2Route('/v2/account')}>{authenticated ? 'Account' : 'Sign in'}</Link></V2Header>
-      <main ref={root} tabIndex={-1} className={`entry-view entry-view--welcome${worldLaunch ? ' v2-welcome-picker' : ''}${intro === 'zipline' ? ' is-entering' : ''}`}>
+      <main ref={root} className={`entry-view entry-view--welcome${worldLaunch ? ' v2-welcome-picker' : ''}`}>
         <section className="entry-panel">
           <WelcomeOllie />
           <h1>What are you studying?</h1>
@@ -169,16 +111,6 @@ export function V2Welcome({ replay }: { replay: boolean }) {
         </section>
       </main>
     </div>
-    {splash && <section className="v2-splash" aria-label="GetA5 welcome" data-playing={play}>
-      <button className="g5-button g5-button--quiet v2-splash-skip" onClick={() => { markSplashSeen(); setIntro('ready') }}>Skip intro</button>
-      <div className="v2-splash-stage" ref={stage} aria-hidden="true">
-        <div className="v2-splash-word"><span>geta</span><span>5</span><span>.app</span></div>
-        <div className="v2-splash-panda">
-          {splashPoses.map(pose => <img key={pose} data-pose={pose} src={`/v2-assets/class-picker/assets/panda-${pose}.webp`} alt="" />)}
-        </div>
-      </div>
-    </section>}
-    <Script src="/v2-assets/teacher-flow-wireframe/zipline-entry.js" />
     <Script src="/v2-assets/teacher-flow-wireframe/welcome-ollie.js" onReady={() => setEyesReady(true)} />
   </>
 }

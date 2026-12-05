@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase-browser'
 import { v2AccountCallback } from '@/lib/v2/routes'
 import { safeV2Return } from '@/lib/v2/shell'
 
-export function v2AccountCallbackUrl(returnTo: string, mode?: 'reset') {
+export function v2AccountCallbackUrl(returnTo: string, mode?: 'confirm' | 'reset') {
   const callback = new URL(v2AccountCallback, window.location.origin)
   callback.searchParams.set('returnTo', safeV2Return(returnTo))
   if (mode) callback.searchParams.set('mode', mode)

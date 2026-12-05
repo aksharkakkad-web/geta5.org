@@ -20,25 +20,22 @@ beforeEach(() => {
   window.matchMedia = jest.fn(() => ({
     matches: reducedMotion, addEventListener: jest.fn(), removeEventListener: jest.fn(),
   })) as unknown as typeof window.matchMedia
-  HTMLImageElement.prototype.decode = jest.fn().mockResolvedValue(undefined)
   mockReplace.mockReset()
   mockSaveCourses.mockReset().mockResolvedValue(undefined)
   mockCourses = null
   reducedMotion = false
   sessionStorage.clear()
-  jest.useFakeTimers()
 })
 
 afterEach(() => {
   delete window.GetA5WelcomeOllie
-  jest.useRealTimers()
   jest.restoreAllMocks()
 })
 
 async function withWelcome(check: (host: HTMLElement, rerender: () => Promise<void>) => Promise<void>) {
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)
-  const rerender = async () => { await act(async () => root.render(<V2Welcome replay={false} />)) }
+  const rerender = async () => { await act(async () => root.render(<V2Welcome />)) }
   try {
     await rerender()
     await check(host, rerender)
@@ -48,21 +45,13 @@ async function withWelcome(check: (host: HTMLElement, rerender: () => Promise<vo
   }
 }
 
-test('the settled welcome stays hidden through the splash and zipline until Ollie lands', async () => {
-  let reveal: (() => void) | undefined
-  window.GetA5WelcomeOllie = { mount: (_root, callback) => { reveal = callback } }
+test('the homepage shows the course picker immediately without waiting for an intro', async () => {
   await withWelcome(async host => {
     const entry = host.querySelector<HTMLElement>('.v2-entry-body')!
-    expect(entry.style.opacity).toBe('0')
-    expect(entry.hasAttribute('inert')).toBe(true)
-    await act(async () => { jest.advanceTimersByTime(1700) })
     expect(host.querySelector('.v2-splash')).toBeNull()
-    expect(entry.style.opacity).toBe('0')
-    expect(entry.hasAttribute('inert')).toBe(true)
-    expect(reveal).toBeDefined()
-    await act(async () => { reveal?.() })
     expect(entry.style.opacity).toBe('')
     expect(entry.hasAttribute('inert')).toBe(false)
+    expect(host.querySelector('h1')?.textContent).toBe('What are you studying?')
   })
 })
 

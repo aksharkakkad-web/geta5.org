@@ -1,0 +1,137 @@
+/** @jest-environment jsdom */
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import AssignmentBuilder from '@/components/v2/classroom/AssignmentBuilder'
+import type { AssignmentDraftQuestion, AssignmentQuestion } from '@/lib/v2/classroom-model'
+
+const mockRequest = jest.fn()
+
+jest.mock('@/lib/v2/classroom-client', () => ({
+  ...jest.requireActual('@/lib/v2/classroom-client'),
+  classroomRequest: (...args: unknown[]) => mockRequest(...args),
+}))
+
+const classes = [{ id: 'period-1', name: 'Target period', course: 'world' }]
+const bank: AssignmentQuestion[] = ['first', 'second'].map(id => ({
+  id, version: 'v1', topic: '1.1', prompt: `Bank ${id} question`, stimulus: 'Shared source material',
+  choices: [{ id: 'a', text: 'First choice' }, { id: 'b', text: 'Second choice' }], correctChoiceId: 'a',
+}))
+
+type Input = { action: 'preview' | 'publish'; count: number; questionDraft?: AssignmentDraftQuestion[]; version?: string }
+
+function control(host: HTMLElement, label: string) {
+  const match = Array.from(host.querySelectorAll('label')).find(item => item.textContent?.trim().startsWith(label))
+  if (!match?.control) throw new Error('Control unavailable: ' + label)
+  return match.control as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+}
+
+function button(host: HTMLElement, label: string) {
+  const match = Array.from(host.querySelectorAll('button')).find(item => (item.getAttribute('aria-label') || item.textContent) === label)
+  if (!match) throw new Error('Button unavailable: ' + label)
+  return match
+}
+
+async function set(control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, value: string) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(control), 'value')?.set?.call(control, value)
+    control.dispatchEvent(new Event(control instanceof HTMLSelectElement ? 'change' : 'input', { bubbles: true }))
+  })
+}
+
+async function submit(form: HTMLFormElement) {
+  await act(async () => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
+}
+
+beforeEach(() => {
+  mockRequest.mockReset()
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  Object.defineProperties(HTMLDialogElement.prototype, {
+    showModal: { configurable: true, value: function(this: HTMLDialogElement) { this.open = true } },
+    close: { configurable: true, value: function(this: HTMLDialogElement) { this.open = false } },
+  })
+  let preview = 0
+  mockRequest.mockImplementation((_url: string, input?: Input) => {
+    if (!input) return Promise.resolve({ units: [{ id: 1, title: 'First unit', topics: [{
+      id: '1.1', title: 'First topic', counts: { mcq: 2, vocab: 0, saq: 0, leq: 0, dbq: 0 },
+    }] }] })
+    if (input.action === 'publish') return new Promise(() => {})
+    const questions = input.questionDraft?.map(draft => {
+      if (draft.kind === 'bank') {
+        const item = bank.find(question => question.id === draft.id)!
+        return { ...item, ...(draft.edit ? { prompt: draft.edit.prompt } : {}) }
+      }
+      return { id: `teacher-${draft.id}`, version: 'teacher-v1', topic: draft.topic, prompt: draft.prompt,
+        activity: 'leq', stimulus: draft.stimulus ?? null, parts: [{ id: 'response', prompt: draft.prompt }] }
+    }) ?? bank.slice(0, input.count)
+    return Promise.resolve({ title: 'Topic homework', instructions: '', course: 'world', schedules: [], questions, version: `preview-${++preview}` })
+  })
+})
+
+async function runBuilder(count: string, run: (host: HTMLElement) => Promise<void>) {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  try {
+    await act(async () => root.render(<AssignmentBuilder classes={classes} />))
+    await set(control(host, 'Title'), 'Topic homework')
+    await act(async () => control(host, '1.1 First topic').click())
+    await set(control(host, 'MCQs'), count)
+    await act(async () => control(host, 'Target period').click())
+    await submit(host.querySelector('form')!)
+    await run(host)
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+}
+
+function lastInput(): Input {
+  return mockRequest.mock.calls.at(-1)?.[1]
+}
+
+test('assignment review publishes the exact restaged list after editing and removing bank questions', async () => {
+  await runBuilder('2', async host => {
+    await act(async () => button(host, 'Edit question 1').click())
+    const dialog = host.querySelector<HTMLDialogElement>('dialog[open]')!
+    await set(control(dialog, 'Question prompt'), 'Teacher revised question')
+    await submit(dialog.querySelector('form')!)
+    expect(lastInput().questionDraft).toEqual([
+      { kind: 'bank', id: 'first', version: 'v1', edit: { prompt: 'Teacher revised question', choices: ['First choice', 'Second choice'], correctIndex: 0 } },
+      { kind: 'bank', id: 'second', version: 'v1' },
+    ])
+    const editedQuestion = host.querySelector('summary')
+    expect(editedQuestion?.textContent).toContain('Teacher revised question')
+    expect(editedQuestion?.parentElement?.textContent).toContain('Shared source material')
+
+    await act(async () => button(host, 'Remove question 2').click())
+    expect(host.querySelectorAll('summary')).toHaveLength(1)
+    const finalDraft = lastInput().questionDraft
+    await act(async () => button(host, 'Edit assignment details').click())
+    await set(control(host, 'Instructions'), 'Please answer before class.')
+    await submit(host.querySelector('form')!)
+    expect(lastInput().questionDraft).toEqual(finalDraft)
+    await act(async () => button(host, 'Publish assignment').click())
+    expect(lastInput()).toMatchObject({ action: 'publish', questionDraft: finalDraft, version: 'preview-4' })
+  })
+})
+
+test('custom-only drafts can add a written question and disable publish when the last item is removed', async () => {
+  await runBuilder('0', async host => {
+    expect(lastInput()).toMatchObject({ action: 'preview', questionDraft: [] })
+    expect(button(host, 'Publish assignment').disabled).toBe(true)
+    await act(async () => button(host, 'Add question').click())
+    const dialog = host.querySelector<HTMLDialogElement>('dialog[open]')!
+    await set(control(dialog, 'Question type'), 'written')
+    await set(control(dialog, 'Question prompt'), 'Explain a change using the passage.')
+    await set(control(dialog, 'Passage'), 'Teacher source')
+    await submit(dialog.querySelector('form')!)
+    expect(lastInput().questionDraft).toEqual([{ kind: 'custom', id: expect.any(String), topic: '1.1', prompt: 'Explain a change using the passage.', stimulus: 'Teacher source' }])
+    const previewQuestion = host.querySelector('details')
+    expect(previewQuestion?.textContent).toContain('Teacher source')
+    expect(previewQuestion?.querySelector('ol')).toBeNull()
+    expect(button(host, 'Publish assignment').disabled).toBe(false)
+    await act(async () => button(host, 'Remove question 1').click())
+    expect(lastInput().questionDraft).toEqual([])
+    expect(button(host, 'Publish assignment').disabled).toBe(true)
+  })
+})
