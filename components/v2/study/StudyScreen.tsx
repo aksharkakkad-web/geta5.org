@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { v2Route } from '@/lib/v2/routes'
 import Script from 'next/script'
 import { useRef, useState } from 'react'
-import { Check, Volume2, VolumeX } from 'lucide-react'
+import { Check, ChevronDown, Shuffle, Volume2, VolumeX } from 'lucide-react'
 import { useV2, V2AuthGate } from '@/components/v2/V2Provider'
 import { useWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
-import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type StudyActivities, type StudyActivity, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
+import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVocab, type StudyActivities, type StudyActivity, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
 import { McqStudy } from './McqStudy'
 import { VocabStudy } from './VocabStudy'
 import { GuideStudy } from './GuideStudy'
@@ -44,6 +44,7 @@ export type StudyScreenProps = {
   unitGuideStart?: string
   guideReturnHref?: string
   initialVocabMode?: 'recall' | 'flashcards' | 'bank'
+  mixedVocab?: MixedVocab
 }
 
 function studyTopicTitle({ topic, title }: StudyTopic) {
@@ -51,35 +52,66 @@ function studyTopicTitle({ topic, title }: StudyTopic) {
   return titleNumber === topic ? title : topic + ' · ' + title
 }
 
-export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode }: StudyScreenProps) {
+export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
   const { ready, authenticated } = useV2()
   const backdrop = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(true)
+  const [vocabMode, setVocabMode] = useState(initialVocabMode)
+  const vocab = activity === 'vocab'
   const course = scope?.course ?? 'world'
   const topics = scope?.topics.join(',') ?? ''
   const query = new URLSearchParams({ course, topics }).toString()
   const activityQuery = new URLSearchParams(query)
-  const activityTopic = currentTopic?.topic ?? preferredTopic
+  const activityTopic = mixedVocab ? undefined : currentTopic?.topic ?? preferredTopic
   if (activityTopic) activityQuery.set('preferredTopic', activityTopic)
   const activities = v2Route('/v2/activities?' + activityQuery)
   const changeQuery = new URLSearchParams(query)
   changeQuery.set('from', 'activities')
-  if (currentTopic) changeQuery.set('preferredTopic', currentTopic.topic)
+  if (currentTopic && !mixedVocab) changeQuery.set('preferredTopic', currentTopic.topic)
   const change = v2Route('/v2/course?' + changeQuery)
-  function studyLink(topic?: string, revision?: string) {
+  function studyLink(topic?: string, revision?: string, mixed = false, keepMode = true) {
     const params = new URLSearchParams(query)
     if (topic) params.set('topic', topic)
     if (revision) params.set('revision', revision)
+    if (mixed) params.set('order', 'mixed')
+    if (vocab && keepMode && vocabMode !== 'recall') params.set('mode', vocabMode)
     return v2Route('/v2/study/' + activity + '?' + params)
   }
   const guideUnits = unitGuide ? availableTopics.filter((entry, index) =>
     index === 0 || availableTopics[index - 1].topic.split('.')[0] !== entry.topic.split('.')[0]) : []
-  const href = studyLink(currentTopic?.topic, currentTopic?.version)
+  const href = mixedVocab ? studyLink(undefined, undefined, true, false)
+    : studyLink(currentTopic?.topic, currentTopic?.version, false, false)
   const activityTitle = activity === 'mcq' ? 'Multiple-choice questions' : STUDY_LABELS[activity]
   const written = activity === 'saq' || activity === 'dbq' || activity === 'leq'
   const progress = useWorldTopicProgress(course === 'world' && (activity === 'mcq' || written) ? currentTopic?.topic.split('.')[0] : null)
   const authOnly = activity !== 'mcq' && activity !== 'vocab'
   const props = { course, topics: currentTopic?.topic ?? topics, href, activities, version: currentTopic?.version ?? '' }
+  const vocabTopicMenu = vocab && currentTopic && <details className="study-vocab-topic-menu"
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+    }}
+    onKeyDown={event => {
+      if (event.key !== 'Escape' || !event.currentTarget.open) return
+      event.preventDefault()
+      event.currentTarget.open = false
+      event.currentTarget.querySelector('summary')?.focus()
+    }}>
+    <summary className="g5-button">Topics <ChevronDown size={15} aria-hidden /></summary>
+    <nav className="study-vocab-topic-panel g5-card" aria-label="Vocabulary topics">
+      {availableTopics.length > 1 && <ul className="study-vocab-topic-options">
+        <li>{mixedVocab
+          ? <span className="study-vocab-topic-option" aria-current="page"><Shuffle size={16} aria-hidden /> All topics shuffled</span>
+          : <Link className="study-vocab-topic-option" href={studyLink(undefined, undefined, true)}><Shuffle size={16} aria-hidden /> Shuffle all topics</Link>}</li>
+        {availableTopics.map(entry => {
+          const title = studyTopicTitle(entry)
+          return <li key={entry.topic}>{!(mixedVocab || archived) && entry.topic === currentTopic.topic
+            ? <span className="study-vocab-topic-option" aria-current="page">{title}</span>
+            : <Link className="study-vocab-topic-option" href={studyLink(entry.topic)}>{title}</Link>}</li>
+        })}
+      </ul>}
+      <Link className="g5-button g5-button--quiet study-vocab-edit" href={change}>Edit topics</Link>
+    </nav>
+  </details>
 
   return <div className={'course-screen g5-learning study-screen ' + (activity === 'guide' ? 'guide-screen' : activity + '-screen') + (unitGuide ? ' unit-guide-screen' : '')}>
     {[...sharedStyles, ...workspaceStyles[activity]].map((path) =>
@@ -105,16 +137,16 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       </div>
     </div></header>
     <main id="study-main" tabIndex={-1} className={'g5-page g5-page--wide study-main ' + (activity === 'guide' ? 'guide-main' : activity === 'vocab' ? 'vocab-main' : activity === 'mcq' ? 'mcq-main' : activity === 'leq' ? 'frq-main leq-main' : 'frq-main')}>
-      {currentTopic && <header className={activity === 'guide' ? 'guide-hero' : 'study-scope'}>
+      {currentTopic && <header className={activity === 'guide' ? 'guide-hero' : vocab ? 'study-vocab-heading' : 'study-scope'}>
         {unitGuide ? <div className="unit-guide-hero">
           <p className="g5-caption g5-muted">AP World History <span aria-hidden>·</span> Unit {unitGuide.unit}</p>
           <h1 className="g5-title">{unitGuide.title}</h1>
           <p className="g5-muted">{unitGuide.period}</p>
         </div> : activity === 'guide' ? <h1 className="g5-title">{studyTopicTitle(currentTopic)}</h1> : <div className="study-scope-copy">
           <p className="g5-caption g5-muted">{activityTitle}</p>
-          <h1 className="g5-title">{activity === 'dbq' || activity === 'leq' ? content[activity]?.label ?? studyTopicTitle(currentTopic) : studyTopicTitle(currentTopic)}</h1>
+          <h1 className="g5-title">{mixedVocab ? 'Mixed topics' : activity === 'dbq' || activity === 'leq' ? content[activity]?.label ?? studyTopicTitle(currentTopic) : studyTopicTitle(currentTopic)}</h1>
         </div>}
-        <Link className="g5-button g5-button--quiet" href={change}>Edit topics</Link>
+        {!vocab && <Link className="g5-button g5-button--quiet" href={change}>Edit topics</Link>}
       </header>}
       {archived && <p className="study-preview-note">You’re resuming an earlier version of this material. {availableTopics.some(({ topic }) => topic === currentTopic?.topic) && <Link href={studyLink(currentTopic?.topic)}>Open current material</Link>}</p>}
       {guideUnits.length > 1 && <nav className="study-topic-list g5-cluster" aria-label="Selected units">
@@ -124,7 +156,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
             aria-current={unit === String(unitGuide?.unit) ? 'page' : undefined}>Unit {unit}</Link>
         })}
       </nav>}
-      {!unitGuide && (availableTopics.length > 1 || (!currentTopic && availableTopics.length > 0)) && <nav className="study-topic-list g5-cluster" aria-label="Topics available for this activity">
+      {!unitGuide && ((!vocab && availableTopics.length > 1) || (!currentTopic && availableTopics.length > 0)) && <nav className="study-topic-list g5-cluster" aria-label="Topics available for this activity">
         {availableTopics.map((entry) => {
           const state = progress[entry.topic]
           const mcqsDone = state?.mcq && state.mcq.total > 0 && state.mcq.answered === state.mcq.total
@@ -144,7 +176,8 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       </section> : !ready ? <div className="g5-card study-message" role="status">Loading your study session…</div>
       : authOnly && !authenticated ? <V2AuthGate href={guideReturnHref ?? href} />
       : activity === 'mcq' && content.mcq ? <McqStudy {...props} content={content.mcq} />
-      : activity === 'vocab' && content.vocab ? <VocabStudy {...props} content={content.vocab} initialMode={initialVocabMode} />
+      : vocab && content.vocab ? <VocabStudy {...props} content={content.vocab} initialMode={initialVocabMode}
+        mixed={mixedVocab} availableTopics={availableTopics} onModeChange={setVocabMode} topicMenu={vocabTopicMenu} />
       : activity === 'guide' && unitGuide ? <UnitGuideStudy guide={unitGuide} startTopic={unitGuideStart} />
       : activity === 'guide' && content.guide ? <GuideStudy content={content.guide} resources={guideResources} />
       : written && content[activity]

@@ -68,17 +68,62 @@
 @keyframes study-result-reveal { from { opacity:.45; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @keyframes study-result-art { from { opacity:.6; transform:translateY(8px) scale(.975); } to { opacity:1; transform:none; } }
 .study-screen .study-sound-toggle[aria-pressed="true"] { background:transparent; border-color:transparent }
-.study-screen .study-vocab-tabs { position:relative; isolation:isolate; padding-inline:var(--g5-space-3); margin-bottom:var(--g5-space-3) }
-.study-screen .vocab-tab[aria-pressed='true'] { color:var(--g5-color-link); border-bottom-color:transparent; font-weight:650 }
-/* One selected-mode marker that glides between the native mode buttons. */
-.study-mode-marker { position:absolute; left:0; bottom:0; width:0; height:2px; border-radius:2px; background:var(--g5-color-link); pointer-events:none; z-index:1 }
-.study-mode-marker[data-ready='true'] { transition:transform 240ms var(--g5-motion-ease-out), width 240ms var(--g5-motion-ease-out) }
+.study-screen .vocab-main { --vocab-inset:clamp(16px,3vw,28px); max-width:924px }
+.study-vocab-heading { margin-block-end:var(--g5-space-3) }
+.study-vocab-heading h1 { font-size:clamp(24px,3vw,33px); line-height:1.16; text-wrap:pretty }
+.study-vocab-toolbar { position:relative; display:flex; align-items:center; justify-content:space-between; gap:var(--g5-space-2); margin-block-end:var(--g5-space-4) }
+.study-screen .study-vocab-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; width:min(100%, 420px); min-width:0; padding:3px; border:1px solid var(--g5-color-line); border-radius:var(--g5-radius-sm); background:var(--g5-color-canvas) }
+.study-screen details.study-vocab-topic-menu { flex:none; border:0; padding:0; margin:0 }
+.study-screen .study-vocab-topic-menu > summary { display:flex; list-style:none; min-height:44px; font-size:var(--g5-type-caption-size); white-space:nowrap }
+.study-vocab-topic-menu > summary::-webkit-details-marker { display:none }
+.study-vocab-topic-menu[open] > summary svg { transform:rotate(180deg) }
+.study-screen .study-vocab-topic-panel { position:absolute; z-index:10; inset-inline-end:0; inset-block-start:calc(100% + 6px); display:grid; gap:var(--g5-space-1); width:min(100%, 30rem); padding:var(--g5-space-2); box-shadow:var(--g5-shadow-card-hover) }
+.study-vocab-topic-options { list-style:none; margin:0; padding:0; max-height:min(52dvh, 26rem); overflow:auto }
+.study-screen .study-vocab-topic-option { display:flex; align-items:center; gap:var(--g5-space-2); min-height:44px; padding:var(--g5-space-2) var(--g5-space-3); border-radius:var(--g5-radius-sm); color:var(--g5-color-ink); font-size:var(--g5-type-caption-size); text-decoration:none }
+.study-vocab-topic-option svg { flex:none }
+.study-screen .study-vocab-topic-option:where(:hover,:focus-visible) { background:var(--g5-color-hover) }
+.study-screen .study-vocab-topic-option[aria-current='page'] { background:var(--g5-color-selected); color:var(--g5-color-link); font-weight:650 }
+.study-screen .study-vocab-edit { padding-inline:var(--g5-space-3); min-height:44px; font-size:var(--g5-type-caption-size) }
+.study-screen .study-vocab-tabs .g5-button { width:100%; min-height:44px; padding:4px 6px; border:1px solid transparent; border-radius:calc(var(--g5-radius-sm) - 3px); box-shadow:none; background:transparent; color:var(--g5-color-muted); font-size:var(--g5-type-caption-size); font-weight:550; white-space:normal }
+.study-screen .study-vocab-tabs .g5-button:hover { background:var(--g5-color-hover); color:var(--g5-color-ink) }
+.study-screen .study-vocab-tabs .g5-button[aria-pressed='true'] { background:var(--g5-color-surface); border-color:var(--g5-color-line); color:var(--g5-color-link); font-weight:700 }
+.study-screen .study-vocab-tabs .g5-button:focus-visible { z-index:1 }
 /* Only the native answer field carries the confirmed outcome colour; the prompt stays opaque. */
 .study-screen .vocab-recall-content input.g5-input { transition:background-color 380ms ease-out, border-color 380ms ease-out, color 380ms ease-out }
-.study-vocab-actions { margin:0; padding-block:var(--g5-space-4); border-top:1px solid var(--g5-color-line) }
+.study-screen .vocab-workspace { overflow:visible }
+.study-screen .vocab-progress-row { padding:var(--g5-space-3) var(--vocab-inset) }
+.study-screen .vocab-progress-row p { margin:0 }
+.study-screen .vocab-workspace .study-progress { margin-inline:var(--vocab-inset); border-radius:var(--g5-radius-pill, 999px) }
+.study-vocab-topic-cue { margin:var(--g5-space-3) var(--vocab-inset) 0 }
+.study-vocab-topic-label { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px var(--g5-space-2); padding:var(--g5-space-2) var(--g5-space-3); border-radius:var(--g5-radius-sm); background:var(--g5-color-canvas); color:var(--g5-color-ink); font-size:var(--g5-type-caption-size); overflow-wrap:anywhere; animation:study-vocab-topic-change 250ms var(--g5-motion-ease-out) }
+.study-vocab-topic-label strong { color:var(--g5-color-link); white-space:nowrap }
+@keyframes study-vocab-topic-change {
+  from { background-color:var(--g5-color-selected) }
+  to { background-color:var(--g5-color-canvas) }
+}
+@media (prefers-reduced-motion:reduce) { .study-vocab-topic-label { animation:none } }
+.study-screen .vocab-recall-content { max-width:none; padding:var(--g5-space-5) var(--vocab-inset); gap:var(--g5-space-4) }
+.study-screen .vocab-recall-definition { font-size:clamp(18px,2.5vw,22px); line-height:1.48 }
+.study-screen .study-vocab-correction { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--g5-space-1) var(--g5-space-2); margin:0; padding-block-start:var(--g5-space-3) }
+.study-screen .study-vocab-actions { flex-wrap:wrap; margin:0; padding:0 var(--vocab-inset) var(--g5-space-5) }
+.study-screen .study-vocab-actions .g5-button { min-width:min(100%, 7rem) }
 .study-back-to-answer { justify-self:center }
+.study-screen .vocab-bank { padding-inline:var(--vocab-inset) }
 .study-screen .vocab-bank input { display:block; margin-top:var(--g5-space-2); width:100% }
-.study-screen .vocab-term { font-size:clamp(24px,5vw,46px); white-space:normal; text-align:center }
+.study-screen .vocab-flip-stage { max-width:none; width:auto; margin:var(--g5-space-4) var(--vocab-inset) var(--g5-space-5); padding:0 }
+.study-screen .vocab-flip-face { min-height:clamp(248px,40vh,350px); padding:clamp(16px,3vw,28px); overflow-wrap:anywhere }
+.study-screen .vocab-flip-front { justify-content:center; align-items:center; text-align:center }
+.study-screen .vocab-definition { width:min(100%, 39rem); font-size:clamp(18px,2.7vw,25px); line-height:1.4 }
+.study-screen .vocab-answer-area .vocab-term { align-self:center; justify-self:center; padding-inline:var(--g5-space-2); color:var(--g5-color-ink); font-size:clamp(22px,4vw,38px); text-decoration:none; white-space:normal; text-align:center }
+.study-screen .vocab-rating-actions { margin-block-start:var(--g5-space-3) }
+.study-screen .vocab-flip-face[aria-hidden="true"] { pointer-events:none }
+/* Keep each face in normal grid sizing so long prompts and the rating row can grow on phones. */
+@media (max-width:430px) {
+  .study-screen.vocab-screen .course-header > .g5-cluster { flex-wrap:nowrap; gap:var(--g5-space-1) }
+  .study-screen.vocab-screen .study-back { padding-inline:var(--g5-space-2); gap:var(--g5-space-1); font-size:var(--g5-type-caption-size) }
+  .study-screen .study-vocab-topic-menu > summary { padding-inline:var(--g5-space-2); gap:var(--g5-space-1) }
+  .study-screen .study-vocab-actions > .g5-button { flex:1 1 7rem }
+}
 .study-screen .guide-reading-surface { min-width:0; padding:clamp(16px,3.5vw,40px) }
 .study-screen .guide-prose { max-width:var(--g5-layout-reading); font-size:var(--g5-type-reading-size); font-weight:400; line-height:1.72 }
 .study-screen .guide-prose strong { font-weight:600 }
@@ -225,7 +270,7 @@
   .mcq-results[data-reveal=true] :is(.completion-summary, .completion-actions, .completion-art) { animation:none; }
   .study-screen .mcq-choice.g5-choice, .study-screen .mcq-choice .mcq-choice-letter, .study-disclosure-arrow, .study-question-trigger { transition:none; }
   .study-question-menu[open] .study-question-popover { animation:none }
-  .study-mode-marker[data-ready='true'], .study-screen .vocab-recall-content input.g5-input { transition:none }
+  .study-screen .vocab-recall-content input.g5-input { transition:none }
   .study-progress-fill { transition:none }
 }
 .study-screen .study-leq-response { padding-block-start:var(--g5-space-5) }
