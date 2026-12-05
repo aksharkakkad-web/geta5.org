@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { BookOpen, ChevronDown, ExternalLink, Play } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { GuideBlock, GuideContent } from '@/lib/v2/study-types'
@@ -45,16 +45,24 @@ function SectionContent({ section, citations = true }: { section: Section; citat
   return <div dangerouslySetInnerHTML={{ __html: (section.html ?? '').replace(/<aside class="guide-concept[\s\S]*?<\/aside>/g, '') }} />
 }
 
+export function GuideVideoFrame({ videoId, title }: { videoId: string; title: string }) {
+  return <div className="guide-video-slot">
+    <iframe title={title} width={640} height={360} src={'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1'}
+      allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" />
+  </div>
+}
+
 function GuideVideo({ videoId, scope, heimler }: NonNullable<GuideResources['video']> & { heimler: boolean }) {
   const [playing, setPlaying] = useState(false)
+  const playerId = useId()
   const title = heimler ? 'Heimler’s History' : 'Topic video'
   const label = scope === 'unit-short' ? 'Quick unit review' : scope === 'unit' ? 'Unit review' : 'Topic review'
   return <section className="guide-video-card" aria-label="Video review">
     <div className="guide-video-row">
-      <div><h2>{title}</h2>{heimler && <p className="g5-caption g5-muted">{label}</p>}</div>
+      <div><h2 className="guide-video-title">{title}</h2>{heimler && <p className="g5-caption g5-muted">{label}</p>}</div>
       <div className="g5-cluster">
         <button type="button" className="g5-button" aria-expanded={playing}
-          aria-controls="guide-video-player" onClick={() => setPlaying(open => !open)}>
+          aria-controls={playerId} onClick={() => setPlaying(open => !open)}>
           <Play size={16} aria-hidden />{playing ? 'Close video' : 'Watch'}
         </button>
         <a className="g5-button g5-button--quiet" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noopener noreferrer">
@@ -62,11 +70,8 @@ function GuideVideo({ videoId, scope, heimler }: NonNullable<GuideResources['vid
         </a>
       </div>
     </div>
-    <figure className="guide-video" id="guide-video-player" hidden={!playing}>
-      {playing && <div className="guide-video-slot">
-        <iframe title={title + ' · ' + label} src={'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1'}
-          allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" />
-      </div>}
+    <figure className="guide-video" id={playerId} hidden={!playing}>
+      {playing && <GuideVideoFrame videoId={videoId} title={title + ' · ' + label} />}
     </figure>
   </section>
 }

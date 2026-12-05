@@ -10,4 +10,14 @@ Build from the release commit plus the separately managed, reviewed `content/v2-
 
 ## Teacher import demo
 
-In development, open `/v2/classroom/question-demo`. It exercises question-bank selection, draft edits and removals, worksheet and reading-passage import, and student preview using local fixture data. The demo simulates publishing and resets when reloaded. The production classroom uses the approved teacher flow and its existing server-owned assignment builder.
+Open `/v2/classroom/question-demo` in development or on a protected Vercel Preview created with `GETA5_V2_TEACHER_DEMO=1` and `GETA5_V2_ENABLED=1`. It exercises question-bank selection, draft edits and removals, worksheet and reading-passage import, and student preview using fixture data. The demo simulates publishing and resets when reloaded. The production classroom uses its existing server-owned assignment builder.
+
+## Unit guide reader
+
+Store one original Markdown guide per AP World unit in `content/v2-unit-guides/world/<unit>.md`. Use a short introduction and a numbered `## 1.1 · Topic title` style heading for every course-outline topic in order. Under each heading, include the reading, a `**Quiz recap**` marker, and a `### Sources` heading. List the textbook section, printed pages, and supplemental references there. The reader assigns each topic's Heimler lesson from the existing verified video map. A section with a synthesis review labels the video as a unit review.
+
+The existing Study Guide activity opens at the overview when a whole unit is selected, or at the relevant section for a narrower selection. The topic links jump within the unit, and Back to activities preserves the original selection. The server reads guides after the existing study sign-in check. Earlier revision links continue to load the exact topic package. If a unit Markdown file is missing or incomplete, the app falls back to the topic package.
+
+Each topic starts with a reading, recap, and video jump row. Key terms use the reading font at semibold weight. The video section contains a lazy-loaded YouTube player with native controls, plus a link to the original video. The player starts only when the student presses play.
+
+For local testing with the reviewed topic catalog present, use `GETA5_V2_DEMO=1 GETA5_V2_ENABLED=1 GETA5_V2_WORLD_LAUNCH=1 npm run dev`. Unit-guide drafts render in development. For production, copy approved unit guides into the private release input with the topic catalog and set `GETA5_V2_UNIT_GUIDES=1` at runtime after editorial approval.
