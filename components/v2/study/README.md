@@ -10,8 +10,6 @@ Vocab puts a Topics menu on the same row as Typed recall, Flashcards and Word ba
 
 The progress fill is a `scaleX` transform. It eases over 460ms only when the true count changes and renders statically when it mounts. Reduced motion is immediate. DBQ documents keep separate scroll positions, and only the source pane crossfades. Pop/Chime palettes, the folio and slip finish remain local auditions in `docs/design/system/` and are not loaded here.
 
-Shuffled recall and flashcards show the current term's topic number and title above the prompt. The label highlights on a topic change and stays still between terms from the same topic. Reduced motion leaves the updated label visible without animation.
-
 The Topic 1.1 snapshot comes from the design baseline files in docs/design/screens. It is staging material. The DBQ and LEQ samples exercise the approved layout and have no asserted alignment with the incoming topic. Additional topics use the server-side package loader described in the [content import guide](../../../docs/GETA5-V2-CONTENT-IMPORT.md). Publication still requires source and coverage review. No new teaching content was authored for this port.
 
 Use V2Provider for session identity, the shared MCQ/Vocab guest trial, restored draft state, and answer submission. Use getServerStudyItem in server grading and getServerAssignableMcqs in classroom authoring. The legacy fixture helpers are retained for tests. Client scoring is used for browser-only local cases. Signed-in attempt correctness comes from the submission receipt. FRQ scores are rubric self-check or student-reported external scores and are saved with the practice draft. Flashcard ratings and guide reflections never increment the question total.

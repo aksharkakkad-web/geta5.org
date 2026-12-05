@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStudyDraft, useV2, V2AuthGate } from '@/components/v2/V2Provider'
 import { V2ChangingCount, V2Reveal } from '@/components/v2/V2Interaction'
-import { checkRecall, type MixedVocab, type StudyTopic, type VocabContent } from '@/lib/v2/study-types'
+import { checkRecall, type MixedVocab, type VocabContent } from '@/lib/v2/study-types'
 import { scramble } from '@/utils/scramble'
 import { playStudySound, StudyCompletion, StudyProgress, StudyStatus, StudyLoading, type StudyWorkspaceProps } from './StudyShared'
 
@@ -24,20 +24,8 @@ type Draft = {
 }
 const emptyDraft: Draft = { sessionId: null, index: 0, inputs: {}, checked: {}, attemptIds: {}, selfKnown: {}, finished: false, flashIndex: 0, flashRatings: {} }
 
-function VocabTopicCue({ code, availableTopics }: { code: string; availableTopics: StudyTopic[] }) {
-  const topic = availableTopics.find(entry => entry.topic === code)
-  const title = topic?.title.replace(/^(?:Topic\s+)?\d+\.\d+\b[\s:·–—-]*/i, '')
-  return <div className="study-vocab-topic-cue" role="status" aria-atomic="true">
-    <div className="study-vocab-topic-label" key={code}>
-      <strong>Topic {code}</strong>
-      {title && <span>{title}</span>}
-    </div>
-  </div>
-}
-
-export function VocabStudy({ course, topics, href, activities, version, content, initialMode = 'recall', mixed, availableTopics, onModeChange, topicMenu }: StudyWorkspaceProps & {
+export function VocabStudy({ course, topics, href, activities, version, content, initialMode = 'recall', mixed, onModeChange, topicMenu }: StudyWorkspaceProps & {
   content: VocabContent; initialMode?: Mode; mixed?: MixedVocab; onModeChange?: (mode: Mode) => void; topicMenu?: ReactNode
-  availableTopics: StudyTopic[]
 }) {
   const { cards, practiceIds } = content
   const { authenticated, remaining, submitAttempt } = useV2()
@@ -176,7 +164,6 @@ export function VocabStudy({ course, topics, href, activities, version, content,
     : mode === 'flashcards' ? flashCard ? <section className="g5-card vocab-workspace study-flash-workspace">
       <header className="vocab-progress-row"><p>Card {flashIndex + 1} of {practice.length}</p><p className="g5-caption">{Object.values(flashRatings).filter(Boolean).length} known</p></header>
       <StudyProgress value={flashIndex} total={practice.length} label="Cards reviewed" />
-      {mixed && <VocabTopicCue code={mixed.sources[flashCard.id].topic} availableTopics={availableTopics} />}
       <div className="vocab-flip-stage"><div className="vocab-flip-inner" data-flipped={flipped}>
         <button type="button" ref={flashFront} className="g5-card vocab-flip-face vocab-flip-front" inert={flipped} aria-hidden={flipped} onClick={flipCard}>
           <span className="vocab-definition">{flashCard.prompt}</span><span className="g5-caption g5-muted">Flip card</span>
@@ -212,7 +199,6 @@ export function VocabStudy({ course, topics, href, activities, version, content,
       : <section className="g5-card vocab-workspace" aria-label="Typed recall">
         <header className="vocab-progress-row"><p>Term {draft.index + 1} of {practice.length}</p><p className="g5-caption"><V2ChangingCount value={total} /> checked</p></header>
         <StudyProgress value={total} total={practice.length} label="Terms checked" />
-        {mixed && <VocabTopicCue code={mixed.sources[card.id].topic} availableTopics={availableTopics} />}
         <form onSubmit={(event) => { event.preventDefault(); if (checked) next(); else void check() }}>
           {/* Keyed per term: the field mounts in its final state, so only a confirmed check animates its colour. */}
           <div className="study-recall-question" key={card.id}>
