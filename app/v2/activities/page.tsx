@@ -11,10 +11,10 @@ import { unitWrittenHref } from '../study/written/paths'
 
 const courseAssets = '/v2-assets/screens/course/assets/'
 const activities = [
-  { title: 'MCQs', description: 'Answer AP-style questions.', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
-  { title: 'FRQs', description: 'Write short answers and essays.', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
-  { title: 'Study Guide', description: 'Review key ideas by topic.', slug: 'guide', art: v2Art + 'world-history-belly-down-v3-tucked-legs.png' },
-  { title: 'Vocab', description: 'Use flashcards or recall terms.', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
+  { title: 'MCQs', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
+  { title: 'FRQs', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
+  { title: 'Study Guide', slug: 'guide', art: v2Art + 'world-history-belly-down-v3-tucked-legs.png' },
+  { title: 'Vocab', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
 ]
 const visibleTopics = 4
 
@@ -37,7 +37,7 @@ export default async function ActivitiesPage({ searchParams }: {
     ? unitWrittenHref(String(firstWrittenUnit.id), { topics: selection.join(','), from: 'activities', preferredTopic: activityScope.get('preferredTopic') ?? undefined })
     : v2Route('/v2/activities?' + activityScope + '&view=written')
   const options = view === 'written' ? ['saq', 'dbq', 'leq'].map(slug => ({
-    title: slug.toUpperCase(), description: undefined, slug, art: courseAssets + 'panda-frq-v1.png',
+    title: slug.toUpperCase(), slug, art: courseAssets + 'panda-frq-v1.png',
   })) : activities
   const change = v2Route('/v2/course?' + activityScope + '&from=activities')
   const courseName = v2Courses.find(item => item.id === course)?.name
@@ -65,10 +65,7 @@ export default async function ActivitiesPage({ searchParams }: {
         </section>
         <nav className="v2-activity-grid" aria-label={view === 'written' ? 'Free-response formats' : 'Study activities'}>
           {options.map(option => <Link key={option.slug} className="v2-panel v2-activity" href={option.slug === 'written' ? written : v2Route('/v2/study/' + option.slug + '?' + activityScope)}>
-            <div className="v2-activity-copy">
-              <strong>{option.title}</strong>
-              {option.description && <p>{option.description}</p>}
-            </div>
+            <strong>{option.title}</strong>
             <img src={option.art} alt="" />
           </Link>)}
         </nav>
