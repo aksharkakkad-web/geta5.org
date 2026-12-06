@@ -66,7 +66,6 @@ export default async function ActivitiesPage({ searchParams }: {
         <nav className="v2-activity-grid" aria-label={view === 'written' ? 'Free-response formats' : 'Study activities'}>
           {options.map(option => <Link key={option.slug} className="v2-panel v2-activity" href={option.slug === 'written' ? written : v2Route('/v2/study/' + option.slug + '?' + activityScope)}>
             <strong>{option.title}</strong>
-            {option.slug === 'vocab' && <span className="v2-activity-start">Start here</span>}
             <img src={option.art} alt="" />
           </Link>)}
         </nav>
