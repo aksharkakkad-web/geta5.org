@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, ExternalLink, List } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, List } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
 import type { GuideContent } from '@/lib/v2/study-types'
-import { CalcGuideSections, GuideVideoFrame } from './GuideStudy'
+import { CalcGuideSections } from './GuideStudy'
+import { GuideTakeaways, GuideVideo, guideTakeawaysLabel, guideVideoLabel } from './GuideExtras'
 import { CalcMath } from './CalcMath'
 
 const overview = 'unit-overview'
@@ -85,7 +86,6 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
             Next topic <span>{next.id}</span> <ArrowDown size={16} aria-hidden />
           </a>
           const video = 'video' in topic ? topic.video : undefined
-          const videoScope = video?.scope === 'unit-short' ? 'Quick unit review' : video?.scope === 'unit' ? 'Unit review' : 'Topic review'
           return <section className="unit-guide-topic" id={anchor} data-unit-section tabIndex={-1} key={topic.id}>
             <header className="unit-guide-topic-header">
               <span className="unit-guide-topic-number">{topic.id}</span>
@@ -96,15 +96,8 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
               </a>
             </header>
             {'content' in topic ? <>
-              {topic.content.youtubeId && <section className="unit-guide-video" aria-label={'Video for topic ' + topic.id}>
-                <div className="unit-guide-video-heading">
-                  <h3>FlippedMath lesson</h3>
-                  <a href={'https://www.youtube.com/watch?v=' + topic.content.youtubeId} target="_blank" rel="noopener noreferrer">
-                    YouTube <ExternalLink size={13} aria-hidden />
-                  </a>
-                </div>
-                <GuideVideoFrame videoId={topic.content.youtubeId} title={'FlippedMath · ' + topic.id + ' ' + topic.title} />
-              </section>}
+              {topic.content.youtubeId && <GuideVideo id={anchor + '-video'} heading="h3" provider="FlippedMath"
+                videoId={topic.content.youtubeId} scope="topic" heimler={false} topicTitle={topic.id + ' ' + topic.title} />}
               <CalcGuideSections content={topic.content} />
               <div className="g5-cluster unit-guide-topic-actions">
                 <a className="g5-button g5-button--primary" href={topic.practiceHref}>Practice {topic.id}</a>
@@ -112,26 +105,17 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
               </div>
             </> : <>
             <nav className="unit-guide-topic-nav" aria-label={'On this topic, ' + topic.id}>
-              <a href={'#' + anchor + '-reading'}>Read</a>
-              <a href={'#' + anchor + '-recap'}>Quiz recap</a>
-              {video && <a href={'#' + anchor + '-video'}>Heimler video</a>}
+              <a href={'#' + anchor + '-recap'}>{guideTakeawaysLabel}</a>
+              {video && <a href={'#' + anchor + '-video'}>{guideVideoLabel}</a>}
+              <a href={'#' + anchor + '-reading'}>Detailed notes</a>
             </nav>
+            <GuideTakeaways id={anchor + '-recap'} heading="h3">
+              <ReactMarkdown skipHtml>{topic.recap}</ReactMarkdown>
+            </GuideTakeaways>
+            {video && <GuideVideo {...video} id={anchor + '-video'} heading="h3" heimler topicTitle={topic.id + ' ' + topic.title} />}
             <div className="unit-guide-reading" id={anchor + '-reading'} tabIndex={-1}>
               <ReactMarkdown skipHtml>{topic.reading}</ReactMarkdown>
             </div>
-            <section className="guide-quick-review unit-guide-recap" id={anchor + '-recap'} tabIndex={-1} aria-label={'Quiz recap for ' + topic.id}>
-              <h3>Quiz recap</h3>
-              <ReactMarkdown skipHtml>{topic.recap}</ReactMarkdown>
-            </section>
-            {video && <section className="unit-guide-video" id={anchor + '-video'} tabIndex={-1} aria-label={'Video review for ' + topic.id}>
-              <div className="unit-guide-video-heading">
-                <div><h3>Heimler’s History</h3><p className="g5-caption g5-muted">{videoScope}</p></div>
-                <a href={'https://www.youtube.com/watch?v=' + video.videoId} target="_blank" rel="noopener noreferrer">
-                  YouTube <ExternalLink size={13} aria-hidden />
-                </a>
-              </div>
-              <GuideVideoFrame videoId={video.videoId} title={'Heimler’s History · ' + videoScope + ' · ' + topic.id + ' ' + topic.title} />
-            </section>}
             <details className="guide-reference-panel">
               <summary>Sources <ChevronDown size={18} aria-hidden /></summary>
               <ReactMarkdown skipHtml>{topic.sources}</ReactMarkdown>

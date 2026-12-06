@@ -12,17 +12,17 @@ import { unitWrittenHref } from '../study/written/paths'
 
 const courseAssets = '/v2-assets/screens/course/assets/'
 const activities = [
-  { title: 'Study Guide', description: 'Review key ideas and evidence.', slug: 'guide', art: v2Art + 'world-history-belly-down-v3-tucked-legs.png' },
-  { title: 'Vocab', description: 'Recall key terms.', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
-  { title: 'MCQs', description: 'Practice multiple-choice questions.', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
-  { title: 'FRQs', description: 'Practice free-response questions.', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
+  { title: 'Vocab', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
+  { title: 'MCQs', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
+  { title: 'FRQs', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
+  { title: 'Study Guide', slug: 'guide', art: v2Art + 'world-history-belly-down-v3-tucked-legs.png' },
 ]
 const calcActivities = [
-  { title: 'Study Guide', description: 'Watch the lesson and work through examples.', slug: 'guide', art: v2Art + 'calculus-ab-straightedge-v1.png' },
-  { title: 'Formulas & Concepts', description: 'Review formulas and key ideas with flashcards.', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
-  { title: 'Practice Questions', description: 'Work through problems and check your answers.', slug: 'numeric', art: courseAssets + 'panda-mcq-v1.png' },
-  { title: 'MCQs', description: 'Practice multiple-choice questions.', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
-  { title: 'Released FRQs', description: 'Practice with official prompts and scoring guidelines.', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
+  { title: 'Study Guide', slug: 'guide', art: v2Art + 'calculus-ab-straightedge-v1.png' },
+  { title: 'Formulas & Concepts', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
+  { title: 'Practice Questions', slug: 'numeric', art: courseAssets + 'panda-mcq-v1.png' },
+  { title: 'MCQs', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
+  { title: 'Released FRQs', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
 ]
 const visibleTopics = 4
 
@@ -51,13 +51,13 @@ export default async function ActivitiesPage({ searchParams }: {
   const hasCalcMcqs = calc && packets.some(packet => packet.course === course && selection.includes(packet.topic) && packet.activities.mcq)
   const options = calc ? calcActivities.filter(option => option.slug !== 'mcq' || hasCalcMcqs)
     : writtenFormats ? ['saq', 'dbq', 'leq'].map(slug => ({
-    title: slug.toUpperCase(), description: undefined, slug, art: courseAssets + 'panda-frq-v1.png',
+    title: slug.toUpperCase(), slug, art: courseAssets + 'panda-frq-v1.png',
   })) : activities
   const change = v2Route('/v2/course?' + activityScope + '&from=activities')
   const courseName = v2Courses.find(item => item.id === course)?.name
   return <>
     <V2SceneBackdrop variant="material" />
-    <V2Header><Link className="g5-button g5-button--quiet" href={v2Route(writtenFormats ? '/v2/activities?' + activityScope : '/v2/dashboard')}>
+    <V2Header><Link className="g5-button" href={v2Route(writtenFormats ? '/v2/activities?' + activityScope : '/v2/dashboard')}>
       {writtenFormats ? 'Activities' : 'My courses'}</Link></V2Header>
     <main className="v2-main v2-activities">
       <div className="v2-activities-title">
@@ -77,12 +77,13 @@ export default async function ActivitiesPage({ searchParams }: {
           </div>
           <Link className="g5-button g5-button--quiet" href={change}>Edit topics</Link>
         </section>
-        <div className="v2-activity-grid" aria-label="Study activities">
+        <nav className="v2-activity-grid" aria-label={writtenFormats ? 'Free-response formats' : 'Study activities'}>
           {options.map(option => <Link key={option.slug} className="v2-panel v2-activity" href={option.slug === 'written' ? written : v2Route('/v2/study/' + option.slug + '?' + activityScope)}>
-            <div><strong>{option.title}</strong>{option.description && <p className="g5-caption g5-muted">{option.description}</p>}</div>
+            <strong>{option.title}</strong>
+            {option.slug === 'vocab' && <span className="v2-activity-start">Start here</span>}
             <img src={option.art} alt="" />
           </Link>)}
-        </div>
+        </nav>
       </>}
     </main>
   </>

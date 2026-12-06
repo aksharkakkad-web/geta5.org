@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
-import { BookOpen, ChevronDown, ExternalLink, Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { BookOpen, ChevronDown } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { GuideBlock, GuideContent } from '@/lib/v2/study-types'
 import type { GuideResources } from '@/lib/v2/guide-resources'
+import { GuideTakeaways, GuideVideo, guideTakeawaysLabel, guideVideoLabel } from './GuideExtras'
 import { guideCitations, guideTermEmphasis } from './guide-display'
 import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 
@@ -56,37 +57,6 @@ export function CalcGuideSections({ content }: { content: GuideContent }) {
   </section>)}</>
 }
 
-export function GuideVideoFrame({ videoId, title }: { videoId: string; title: string }) {
-  return <div className="guide-video-slot">
-    <iframe title={title} width={640} height={360} src={'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1'}
-      allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" />
-  </div>
-}
-
-function GuideVideo({ videoId, scope, heimler }: NonNullable<GuideResources['video']> & { heimler: boolean }) {
-  const [playing, setPlaying] = useState(false)
-  const playerId = useId()
-  const title = heimler ? 'Heimler’s History' : 'Topic video'
-  const label = scope === 'unit-short' ? 'Quick unit review' : scope === 'unit' ? 'Unit review' : 'Topic review'
-  return <section className="guide-video-card" aria-label="Video review">
-    <div className="guide-video-row">
-      <div><h2 className="guide-video-title">{title}</h2>{heimler && <p className="g5-caption g5-muted">{label}</p>}</div>
-      <div className="g5-cluster">
-        <button type="button" className="g5-button" aria-expanded={playing}
-          aria-controls={playerId} onClick={() => setPlaying(open => !open)}>
-          <Play size={16} aria-hidden />{playing ? 'Close video' : 'Watch'}
-        </button>
-        <a className="g5-button g5-button--quiet" href={'https://www.youtube.com/watch?v=' + videoId} target="_blank" rel="noopener noreferrer">
-          YouTube <ExternalLink size={14} aria-hidden />
-        </a>
-      </div>
-    </div>
-    <figure className="guide-video" id={playerId} hidden={!playing}>
-      {playing && <GuideVideoFrame videoId={videoId} title={title + ' · ' + label} />}
-    </figure>
-  </section>
-}
-
 export function GuideStudy({ content, resources, calc = false }: { content: GuideContent; resources?: GuideResources; calc?: boolean }) {
   const { sections, youtubeId } = content
   const summary = sections.filter(part => summaryTitle.test(part.title)).at(-1)
@@ -105,15 +75,16 @@ export function GuideStudy({ content, resources, calc = false }: { content: Guid
       const inView = entries.find(entry => entry.isIntersecting)
       if (inView) setActive(inView.target.id)
     }, { rootMargin: '-8% 0px -72% 0px' })
-    for (const part of new Set([...sections.map(section => section.id), summaryId, 'guide-references'])) {
+    for (const part of new Set([...sections.map(section => section.id), summaryId, 'guide-video', 'guide-references'])) {
       const target = document.getElementById(part)
       if (target) observer.observe(target)
     }
     return () => observer.disconnect()
-  }, [sections, summaryId])
+  }, [sections, summaryId, video?.videoId])
 
   const navigation = [
-    ...(showReview ? [{ id: summaryId, title: 'Quiz summary' }] : []),
+    ...(showReview ? [{ id: summaryId, title: guideTakeawaysLabel }] : []),
+    ...(video ? [{ id: 'guide-video', title: guideVideoLabel }] : []),
     ...notes,
     ...(sources.length ? [{ id: 'guide-references', title: 'Sources' }] : []),
   ]
@@ -127,15 +98,14 @@ export function GuideStudy({ content, resources, calc = false }: { content: Guid
     </details></aside>
     <article className="g5-card guide-reading-surface" aria-label="Study guide">
       <div className="g5-learning-prose guide-prose" id="guide-prose">
-        {showReview && <section className="guide-quick-review" id={summaryId}>
-          <h2>Quiz summary</h2>
+        {showReview && <GuideTakeaways id={summaryId} heading="h2">
           {calc && summary ? (summary.blocks ? <CalcBlocks blocks={summary.blocks} /> : <CalcMath>{summary.markdown ?? ''}</CalcMath>)
             : resources?.recap ? <ReactMarkdown skipHtml>{resources.recap}</ReactMarkdown>
             : summary?.markdown !== undefined
               ? <ReactMarkdown skipHtml rehypePlugins={[[guideTermEmphasis, resources?.terms ?? []]]}>{summary.markdown}</ReactMarkdown>
               : summary && <SectionContent section={summary} />}
-        </section>}
-        {video && <GuideVideo {...video} heimler={Boolean(resources?.video)} />}
+        </GuideTakeaways>}
+        {video && <GuideVideo {...video} id="guide-video" heading="h2" heimler={Boolean(resources?.video)} provider={calc ? 'FlippedMath' : undefined} />}
         <section className="guide-notes" aria-labelledby="guide-detailed-heading">
           <h2 id="guide-detailed-heading"><BookOpen size={21} aria-hidden />Detailed notes</h2>
           {notes.map(part => <section className="guide-section" id={part.id} key={part.id}>
