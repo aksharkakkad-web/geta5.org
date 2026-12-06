@@ -1,6 +1,8 @@
 # Native Calc AB catalog
 
-The native course has 81 topic packages across eight units, with a video in each topic guide, 324 Formula & Concept cards, and 162 original practice prompts. The reviewed FlippedMath worksheets add 30 multiple-choice questions, 340 numeric blanks and 630 expression or paper self-checks. The 1,162 playable questions include 425 numeric questions, 360 visual expression self-checks, 347 paper self-checks, and the 30 MCQs.
+The native course has 81 topic packages across eight units, with a video in each topic guide and 324 Formula & Concept cards. The 1,162 practice questions include original prompts, reviewed FlippedMath numeric and self-check practice, and 30 multiple-choice questions across five topics.
+
+The teacher-readiness review added graph, table, and formula interpretation to 4.1, both indeterminate forms to 4.7, and Extreme Value Theorem and local versus absolute extrema practice to 5.2. The worksheet source manifests retain their original source locations when the student-facing wording or solution is corrected.
 
 The worksheet imports include all 44 reviewed prompts from the 5.4 and 5.5 pilot, along with pinned graph, limit, Intermediate Value Theorem, Power Rule, inverse-derivative, local-linearity, Riemann-sum and definite-integral question families. The package generator checks source hashes against the AB inventory and preserves shared directions, graphs and tables. Numeric prompts need an exact reviewed key per field. Expression and notebook prompts use the worked solution. Three review-sheet questions map to the skill in their verified solution, two to 1.9 and one to 6.3. The remaining candidate inventory stays in editorial review. All images are content-addressed.
 

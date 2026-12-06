@@ -126,6 +126,93 @@
           ]
         },
         {
+          "id": "calc-ab-4.1-table-tank",
+          "prompt": "The table shows how much water $W(t)$ remains in a tank. Use the readings immediately before and after 4 minutes to estimate $W'(4)$. In a sentence, say what the answer means and give its units.\n\n| Time $t$ (minutes) | 2 | 3 | 4 | 5 | 6 |\n| --- | --- | --- | --- | --- | --- |\n| Water $W(t)$ (liters) | 64 | 59 | 52 | 43 | 32 |",
+          "answer": "Use the readings at 3 and 5 minutes. The secant slope is $\\dfrac{43-59}{5-3}=-8$. At 4 minutes, the amount of water in the tank is decreasing at about 8 liters per minute.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The table shows how much water $W(t)$ remains in a tank. Use the readings immediately before and after 4 minutes to estimate $W'(4)$. In a sentence, say what the answer means and give its units."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time $t$ (minutes)",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "rows": [
+                [
+                  "Water $W(t)$ (liters)",
+                  "64",
+                  "59",
+                  "52",
+                  "43",
+                  "32"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.1-read-tangent",
+          "prompt": "The curve shows $V(t)$, the volume of water in a tank in liters, $t$ minutes after the start. The straight line is tangent to the curve at $t=2$. Use the marked points on the tangent line to find $V'(2)$, then explain its meaning with units.",
+          "answer": "The tangent passes through $(1,48)$ and $(3,36)$, so its slope is $\\dfrac{36-48}{3-1}=-6$. Two minutes after the start, the amount of water in the tank is decreasing at 6 liters per minute.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/878421a83030d4f135315496b88b061aab53cc78f0b91296df205775d66f3f81.png",
+            "alt": "A falling water-volume curve and its straight tangent at (2, 42). The tangent passes through two marked points at (1, 48) and (3, 36).",
+            "caption": "The horizontal axis shows minutes and the vertical axis shows liters. The marked points $(1,48)$ and $(3,36)$ are on the straight tangent line."
+          }
+        },
+        {
+          "id": "calc-ab-4.1-formula-rain",
+          "prompt": "After $t$ hours, a gauge has collected $R(t)=2t+0.5t^2$ millimeters of rain. Find $R'(3)$ and explain its meaning. How does that answer differ from $R(3)$?",
+          "answer": "$R'(t)=2+t$, so $R'(3)=5$. Three hours after the start, rain is being collected at 5 millimeters per hour. $R(3)=10.5$ millimeters is the amount already collected by that time.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-interpret-negative-flow",
+          "prompt": "Water enters a pool at a rate $r(t)=12+4\\cos(\\pi t/6)$ gallons per minute, where $t$ is minutes after the pump starts. Find $r'(3)$ and explain what its sign says about the inflow. Is the amount of water added by the pump increasing at that moment?",
+          "answer": "$r'(t)=-\\dfrac{2\\pi}{3}\\sin(\\pi t/6)$, so $r'(3)=-2\\pi/3$. At 3 minutes the inflow rate is falling by $2\\pi/3$ gallons per minute each minute. But $r(3)=12$ gallons per minute is positive, so the total amount added by the pump is still increasing.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-table-rate-of-rate",
+          "prompt": "A toll plaza records its crossing rate $C(t)$ in vehicles per hour, where $t$ is hours after 7 a.m. Use the times that surround $t=3$ most closely to estimate $C'(3)$. Show your setup and explain what the sign and units say about traffic at 10 a.m.\n\n| Time $t$ (hours) | 1 | 2 | 4 | 6 |\n| --- | --- | --- | --- | --- |\n| Crossing rate $C(t)$ (vehicles per hour) | 420 | 480 | 360 | 290 |",
+          "answer": "Use $t=2$ and $t=4$. The estimate is $\\dfrac{C(4)-C(2)}{4-2}=\\dfrac{360-480}{2}=-60$. At 10 a.m., the crossing rate was decreasing by about 60 vehicles per hour each hour. The negative sign describes the change in that rate.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "A toll plaza records its crossing rate $C(t)$ in vehicles per hour, where $t$ is hours after 7 a.m. Use the times that surround $t=3$ most closely to estimate $C'(3)$. Show your setup and explain what the sign and units say about traffic at 10 a.m."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time $t$ (hours)",
+                "1",
+                "2",
+                "4",
+                "6"
+              ],
+              "rows": [
+                [
+                  "Crossing rate $C(t)$ (vehicles per hour)",
+                  "420",
+                  "480",
+                  "360",
+                  "290"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "id": "fm-ab-4.1-7cce6e671ece-p1-01",
           "prompt": "Interpret the given derivative in the context of the problem.\n\nThe function $P(t)$ models the population of the world, in billions of people, where $t$ is the number of years since January 1, 1990. Interpret $P'(15)=0.08$.",
           "answer": "In 2005, the model says the world population was increasing at an instantaneous rate of 0.08 billion people per year, or 80 million people per year.",
@@ -135,36 +222,6 @@
           "id": "fm-ab-4.1-7cce6e671ece-p1-02",
           "prompt": "Interpret the given derivative in the context of the problem.\n\nThe rate of water flowing from a dam is modeled by $w(t)$, where $w$ is measured in gallons per second and $t$ is seconds. Interpret $w'(5)=200$.",
           "answer": "At 5 seconds, the flow rate is increasing by 200 gallons per second each second. The derivative has units of gallons per second squared.",
-          "response": "self-check"
-        },
-        {
-          "id": "fm-ab-4.1-7cce6e671ece-p1-04",
-          "prompt": "Interpret the given derivative in the context of the problem.\n\nThe rate at which the temperature is changing on a given day is modeled by $T(h)$, where $T$ is measured in degrees per hour and $h$ is hours. Interpret $T'(8)=4$.",
-          "answer": "At 8 hours, the rate of temperature change is itself increasing at 4 degrees per hour each hour. The derivative has units of degrees per hour squared.",
-          "response": "self-check"
-        },
-        {
-          "id": "fm-ab-4.1-7cce6e671ece-p1-05",
-          "prompt": "Interpret the given derivative in the context of the problem.\n\nFor $t\\ge 0$ hours, $H$ is a differentiable function of $t$ that gives the temperature, in degrees Celsius, at a weather station on Mt. Rainier. Interpret $H'(10)=1$.",
-          "answer": "At 10 hours, the temperature is increasing at an instantaneous rate of 1 degree Celsius per hour.",
-          "response": "self-check"
-        },
-        {
-          "id": "fm-ab-4.1-7cce6e671ece-p1-08",
-          "prompt": "Interpret the given derivative in the context of the problem.\n\nThe percentage grade a student receives on a test is modeled by $G(t)$, where $t$ is the number of hours spent studying for the test. Interpret $G'(4)=0.5$.",
-          "answer": "At 4 hours of study, the model predicts the grade is increasing at a rate of 0.5 percentage points per additional hour of study.",
-          "response": "self-check"
-        },
-        {
-          "id": "fm-ab-4.1-7cce6e671ece-p1-11",
-          "prompt": "Interpret the given derivative in the context of the problem.\n\nThe height of a rocket is modeled by $h(t)$ meters, where $t$ is measured in seconds. Interpret $h'(20)=500$.",
-          "answer": "At 20 seconds, the rocket’s height is increasing at an instantaneous rate of 500 meters per second.",
-          "response": "self-check"
-        },
-        {
-          "id": "fm-ab-4.1-7cce6e671ece-p1-12",
-          "prompt": "Interpret the given derivative in the context of the problem.\n\nA harbor’s water depth changes with the ocean tides. The rate of change of the depth of the water is modeled by $d(t)$, where $d$ is measured in feet per hour and $t$ is hours. Interpret $d'(4)=2$.",
-          "answer": "At 4 hours, the rate of change of the depth is increasing by 2 feet per hour each hour. The units are feet per hour squared.",
           "response": "self-check"
         }
       ]
@@ -177,5 +234,5 @@
       ]
     ]
   },
-  "version": "calc-ab-4.1-9621ba7d8c21"
+  "version": "calc-ab-4.1-afdb85ffdd74"
 }

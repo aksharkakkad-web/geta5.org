@@ -97,6 +97,18 @@
           "response": "expression"
         },
         {
+          "id": "calc-ab-4.7-log-root-limit",
+          "prompt": "Evaluate $\\displaystyle\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}}$. Show why L’Hôpital’s Rule applies and explain how you evaluate the new limit.",
+          "answer": "Both $\\ln x$ and $\\sqrt{x}$ grow without bound, so the original quotient has form $\\infty/\\infty$. Differentiating the numerator and denominator gives $\\dfrac{1/x}{1/(2\\sqrt{x})}=\\dfrac{2}{\\sqrt{x}}$. This tends to $0$ as $x\\to\\infty$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.7-recheck-infinity",
+          "prompt": "Use L’Hôpital’s Rule to evaluate $\\displaystyle\\lim_{x\\to\\infty}\\frac{5x^2-3}{2x^2+4x}$. State the form before each time you apply the rule.",
+          "answer": "Both polynomials tend to $+\\infty$. The derivative ratio is $\\dfrac{10x}{4x+4}$, which is still $\\infty/\\infty$. Apply the rule again to get $10/4=5/2$.",
+          "response": "self-check"
+        },
+        {
           "id": "fm-ab-4.7-dcf644421d2e-p1-02",
           "prompt": "Find the limit. Use L’Hospital’s rule when it applies.\n\n$\\displaystyle\\lim_{x\\to0}\\frac{3x^2}{e^x-1-x}$",
           "answer": "The quotient has form $0/0$. One differentiation gives $6x/(e^x-1)$, again $0/0$. A second gives $6/e^x$, with limit $6$.",
@@ -167,18 +179,6 @@
           "prompt": "Find the limit. Use L’Hospital’s rule when it applies.\n\n$\\displaystyle\\lim_{x\\to3}\\frac{x^2-2x+1}{x-3}$",
           "answer": "The numerator approaches $4$ while the denominator approaches $0$. From the left the quotient goes to $-\\infty$ and from the right it goes to $+\\infty$. The two-sided limit does not exist. This is not an indeterminate form, so L’Hospital’s rule does not apply.",
           "response": "expression"
-        },
-        {
-          "id": "fm-ab-4.7-dcf644421d2e-p1-03",
-          "prompt": "Find the derivative.\n\n$\\frac{d}{dx}\\left(\\frac{3x-2}{5x+1}\\right)$",
-          "answer": "This asks for a derivative, so use the quotient rule. The numerator of the derivative is $3(5x+1)-5(3x-2)=13$. The derivative is $\\frac{13}{(5x+1)^2}$.",
-          "response": "expression"
-        },
-        {
-          "id": "fm-ab-4.7-dcf644421d2e-p1-07",
-          "prompt": "Find the derivative.\n\n$\\frac{d}{dx}\\left(\\frac{e^x}{\\tan(3x)}\\right)$",
-          "answer": "Rewrite as $e^x\\cot(3x)$ where the original expression is defined. Apply the product and chain rules to get $e^x\\cot(3x)-3e^x\\csc^2(3x)$.",
-          "response": "expression"
         }
       ]
     }
@@ -220,5 +220,5 @@
       ]
     ]
   },
-  "version": "calc-ab-4.7-3e7951bfbde2"
+  "version": "calc-ab-4.7-8da486d15c30"
 }

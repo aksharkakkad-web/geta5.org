@@ -30,11 +30,10 @@ export function CalcPractice({ course, topics, activities, version, content, loc
   const questions = content.questions
   const index = Math.min(Math.max(0, draft.index), questions.length)
   const question = questions[index]
-  const numericCount = questions.filter(item => item.response === 'numeric').length
   const attempts = Object.values(draft.attempts).filter(entry => entry.correct !== undefined)
   if (!question) return <StudyCompletion
-    summary={attempts.length ? attempts.filter(entry => entry.correct).length + ' out of ' + attempts.length + ' correct' : 'Self-check practice complete'}
-    activities={activities} onReview={questions.length ? () => goTo(0) : undefined}
+    summary={attempts.length ? attempts.filter(entry => entry.correct).length + ' out of ' + attempts.length + ' checked answers correct' : 'You can review the questions or start again.'}
+    activities={activities} onReview={questions.length ? () => goTo(0) : undefined} reviewLabel="Review questions"
     onRestart={() => { setDraft(emptyDraft); setValues({}); setRevealed({}); setError(null) }} />
 
   const attempt = draft.attempts[question.id]
@@ -97,11 +96,8 @@ export function CalcPractice({ course, topics, activities, version, content, loc
 
   const nextLabel = index === questions.length - 1 ? 'View results' : 'Next'
   return <section className="g5-card calc-study-practice g5-stack" aria-label="Calc practice">
-    <div className="g5-cluster calc-study-progress">
-      <h2 className="g5-caption" ref={questionTitle} tabIndex={-1}>Question {index + 1} of {questions.length}</h2>
-      {numericCount > 0 && <p className="g5-caption g5-muted">{attempts.length} of {numericCount} submitted</p>}
-    </div>
-    {numericCount > 0 && <StudyProgress value={attempts.length} total={numericCount} label="Numeric questions submitted" />}
+    <h2 className="g5-caption" ref={questionTitle} tabIndex={-1}>Question {index + 1} of {questions.length}</h2>
+    <StudyProgress value={index + 1} total={questions.length} label="Question position" />
     <div className="calc-study-prompt">
       {question.promptBlocks ? <CalcBlocks blocks={question.promptBlocks} /> : <CalcMath>{question.prompt}</CalcMath>}
     </div>
@@ -116,6 +112,8 @@ export function CalcPractice({ course, topics, activities, version, content, loc
       <footer className="calc-study-actions">
         {index > 0 && <button type="button" className="g5-button g5-button--quiet" disabled={pending}
           onClick={() => goTo(index - 1)}>Previous</button>}
+        {!checked && <button type="button" className="g5-button" disabled={pending}
+          onClick={() => goTo(index + 1)}>Skip</button>}
         {checked ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
           : <button type="submit" className="g5-button g5-button--primary" disabled={pending || response.some(value => !value.trim())}
             aria-busy={pending || undefined}>{pending ? 'Checking…' : error && attempt ? 'Check again' : 'Check answer'}</button>}
