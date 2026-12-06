@@ -58,6 +58,16 @@
               "caption": "The area peaks at the feasible interior candidate x = 7."
             }
           ]
+        },
+        {
+          "id": "global-minimum-with-signs",
+          "title": "Prove a minimum on an open interval",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A model for the cost of a trip is $C(t)=2t+8/t$, where $t>0$ is the travel time. Its derivative is $C'(t)=2-8/t^2$. Setting $C'(t)=0$ gives the feasible time $t=2$.\n\nFor $0<t<2$, the derivative is negative, so the cost decreases toward $t=2$. For $t>2$, the derivative is positive, so the cost increases away from it. This compares the candidate with every other positive time. The **global minimum cost** is $C(2)=4+4=8$ cost units."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -77,6 +87,18 @@
           "kind": "concept",
           "prompt": "Why might a critical number from your optimization equation be irrelevant to the answer?",
           "answer": "The model has a feasible domain. A critical number outside it describes an impossible input for the original problem. Check allowed endpoints or limiting behavior too."
+        },
+        {
+          "id": "calc-ab-card-5.11-open-interval-sign-proof",
+          "kind": "concept",
+          "prompt": "An objective on $(0,\\infty)$ decreases until $x=2$ and increases after $x=2$. What can you conclude about $x=2$?",
+          "answer": "It is the global minimum location. Every smaller input gives a higher value because the objective decreases toward $2$. Every larger input gives a higher value because the objective increases after $2$."
+        },
+        {
+          "id": "calc-ab-card-5.11-dimensions-after-maximum",
+          "kind": "concept",
+          "prompt": "A rectangle’s largest area of $50$ square meters occurs at width $5$ meters. How should you answer a question asking for the best dimensions?",
+          "answer": "The width is $5$ m. Since area is width times length, the length is $50/5=10$ m. The best dimensions are $5$ m by $10$ m."
         }
       ]
     },
@@ -98,6 +120,122 @@
           "prompt": "A model gives total effort $E(x)=x+9/x$ for a positive speed setting $x$. Find the setting that minimizes effort and justify that it is a global minimum.",
           "answer": "For $x>0$, $E'(x)=1-9/x^2$. The only feasible zero is $x=3$. For $0<x<3$, the derivative is negative. For $x>3$, it is positive. Thus $x=3$ has the lowest effort over the full domain, with $E(3)=6$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p1-01",
+          "prompt": "A particle’s position on the $y$-axis is $y(t)=t^3+\\frac92t^2-12t+4$, where $y$ is in meters and $t$ in seconds. On $0\\leq t\\leq5$, when is the particle farthest below the origin, and what is its maximum speed?",
+          "answer": "$v(t)=3t^2+9t-12=3(t-1)(t+4)$ changes from negative to positive at $1$, so the particle is farthest below the origin at $t=1$. Because $v$ increases on $[0,5]$, compare endpoint speeds $12$ and $108$. The maximum speed is $108$ meters per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Time farthest below the origin, in seconds"
+            },
+            {
+              "label": "Maximum speed, in meters per second"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p2-01",
+          "prompt": "A particle’s position on the $x$-axis is $x(t)=-t^3+6t^2-9t+7$ for $t>0$, with $x$ in feet and $t$ in days. When is the particle farthest right? What is its maximum speed on $0\\leq t\\leq4$?",
+          "answer": "$x^\\prime=-3(t-1)(t-3)$, so position decreases, increases, then decreases, with a local maximum at $t=3$. Its position is $7$ there, equal to the limit as $t$ approaches $0$ from above and greater than elsewhere for $t>0$. Velocity on the closed interval ranges from $-9$ at both endpoints to $3$ at $t=2$, so maximum speed is $9$ feet per day.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Time farthest right, in days"
+            },
+            {
+              "label": "Maximum speed, in feet per day"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p2-02",
+          "prompt": "An open-top box is made from a $16$ by $30$ inch piece of cardboard. What side length should be cut out of each corner to create the largest volume?",
+          "answer": "For cutout side $x$, $V(x)=x(16-2x)(30-2x)$ for $0<x<8$. Since $V^\\prime(x)=4(3x-10)(x-12)$, the only interior candidate is $x=\\frac{10}{3}$. Volume is zero at the limiting endpoints and positive inside, so this cut gives the maximum.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Cutout side, in inches"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p2-03",
+          "prompt": "A rectangle in Quadrant I has one corner at the origin and the opposite corner on $y=8-2x$. What dimensions maximize its area?",
+          "answer": "Its area is $A(x)=x(8-2x)$, a downward-opening quadratic. Set $A^\\prime(x)=8-4x=0$ to find the maximizing width $x=2$. The height is $8-2(2)=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Width"
+            },
+            {
+              "label": "Height"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-f5d0d27f9fb7-p1-02",
+          "prompt": "A particle’s position on the $x$-axis is $x(t)=t^3+3t^2-45t+5$, with $x$ in centimeters and $t$ in minutes. On $0\\leq t\\leq6$, when is the particle farthest left, and what is its maximum speed?",
+          "answer": "$v(t)=3(t+5)(t-3)$ changes from negative to positive at $3$, giving the leftmost position. Since $v^\\prime(t)=6t+6>0$ on the interval, compare endpoint speeds $45$ and $99$. Maximum speed is $99$ centimeters per minute.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Time farthest left, in minutes"
+            },
+            {
+              "label": "Maximum speed, in centimeters per minute"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-f5d0d27f9fb7-p2-01",
+          "prompt": "A rectangular pig pen uses $300$ feet of fencing along three sides, with an existing wall on the fourth side. What dimensions give the largest possible area?",
+          "answer": "If $x$ is the side perpendicular to the wall, the parallel side is $300-2x$. The area $A(x)=300x-2x^2$ is maximized at $x=75$, leaving $150$ feet parallel to the wall.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Side perpendicular to the wall, in feet"
+            },
+            {
+              "label": "Side parallel to the wall, in feet"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-f5d0d27f9fb7-p2-02",
+          "prompt": "Two towers are $45$ feet apart, with heights $15$ and $20$ feet. Each tower has a wire from its top to a stake between them. How far from the $15$-foot tower should the stake be placed to minimize the total wire length?",
+          "answer": "Reflect the $20$-foot tower top across the ground. The shortest total wire path then follows a straight segment between the $15$-foot tower top and the reflected top. It meets the ground $\\frac{15}{15+20}$ of the way across. The distance from the shorter tower is $\\frac{135}{7}$ feet, about $19.2857$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Distance from the 15-foot tower, in feet"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p1-02",
+          "prompt": "Which points on the graph of $y=3-x^2$ are closest to $(0,1)$?",
+          "answer": "Minimize the squared distance $D(x)=x^2+(2-x^2)^2$. Its derivative is $2x(2x^2-3)$, so the candidates are $0$ and $\\pm\\sqrt{\\frac32}$. The squared distance is smaller at the two nonzero candidates and grows as $|x|$ goes to infinity. The closest points are $\\left(-\\sqrt{\\frac32},\\frac32\\right)$ and $\\left(\\sqrt{\\frac32},\\frac32\\right)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.11-c366ace03b51-p1-03",
+          "prompt": "A power station and a factory are on opposite sides of a river that is $\\frac12$ mile wide. The factory is $6$ miles downstream. Wire costs $60{,}000$ dollars per mile over land and $85{,}000$ per mile underwater. How far from the factory should the power line come to shore to minimize cost?",
+          "answer": "If the line comes to shore $x$ miles downstream from the point opposite the station, cost is $C(x)=85000\\sqrt{x^2+\\frac14}+60000(6-x)$. The increasing derivative is zero at $x=\\frac{6}{\\sqrt{145}}$, giving a landing point $6-\\frac{6}{\\sqrt{145}}\\approx5.5017$ miles from the factory.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.11-f5d0d27f9fb7-p1-03",
+          "prompt": "A rectangle has its base on the $x$-axis and its top corners on $y=6-x^2$. What dimensions give the largest area?",
+          "answer": "With $x$ the right-hand corner’s horizontal coordinate, $A(x)=2x(6-x^2)$. Setting $A^\\prime(x)=12-6x^2=0$ gives $x=\\sqrt2$ in $(0,\\sqrt6)$. This is the only interior maximum, with width $2\\sqrt2$ and height $4$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.11-f5d0d27f9fb7-p1-04",
+          "prompt": "Which points on $y=4-x^2$ are closest to $(0,2)$?",
+          "answer": "Minimize $D(x)=x^2+(2-x^2)^2$. Its derivative is $2x(2x^2-3)$, and testing $0$ and $\\pm\\sqrt{\\frac32}$ gives the smaller squared distance at both nonzero inputs. The two points are $\\left(-\\sqrt{\\frac32},\\frac52\\right)$ and $\\left(\\sqrt{\\frac32},\\frac52\\right)$.",
+          "response": "self-check"
         }
       ]
     }
@@ -107,7 +245,58 @@
       [
         "100"
       ]
+    ],
+    "fm-ab-5.11-c366ace03b51-p1-01": [
+      [
+        "1"
+      ],
+      [
+        "108"
+      ]
+    ],
+    "fm-ab-5.11-c366ace03b51-p2-01": [
+      [
+        "3"
+      ],
+      [
+        "9"
+      ]
+    ],
+    "fm-ab-5.11-c366ace03b51-p2-02": [
+      [
+        "10/3"
+      ]
+    ],
+    "fm-ab-5.11-c366ace03b51-p2-03": [
+      [
+        "2"
+      ],
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-5.11-f5d0d27f9fb7-p1-02": [
+      [
+        "3"
+      ],
+      [
+        "99"
+      ]
+    ],
+    "fm-ab-5.11-f5d0d27f9fb7-p2-01": [
+      [
+        "75"
+      ],
+      [
+        "150"
+      ]
+    ],
+    "fm-ab-5.11-f5d0d27f9fb7-p2-02": [
+      [
+        "135/7",
+        "19.2857"
+      ]
     ]
   },
-  "version": "calc-ab-5.11-5a8edd15a4e1"
+  "version": "calc-ab-5.11-821f399dc28e"
 }

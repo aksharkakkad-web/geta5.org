@@ -26,6 +26,16 @@
               "markdown": "Take $f(x)=\\frac{x^2-25}{x-5}$ for $x\\ne5$. Factoring gives $f(x)=x+5$ for those inputs. As $x\\to5$, these outputs approach $10$. Define $f(5)=10$ to fill the hole.\n\nNow suppose $g(x)=kx+2$ for $x<2$ and $g(x)=x^2+4$ for $x\\ge2$. The right side approaches $8$, and $g(2)=8$. Set the left limit equal to $8$: $2k+2=8$, so $k=3$. Substitute back to check both sides and the point value agree."
             }
           ]
+        },
+        {
+          "id": "fill-a-parameter-dependent-hole",
+          "title": "Track a parameter that changes the nearby rule",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Sometimes the number in the hole also appears in the formula next to it. For $x\\ne1$, let $f(x)=\\frac{x^2-1}{k(x-1)}$. Define $f(1)=k$. To find which $k$ makes $f$ continuous, first require $k\\ne0$ so the nearby formula is defined.\n\nFor $x\\ne1$, cancel $x-1$ to get $(x+1)/k$. Its limit at $1$ is $2/k$. Set this equal to the assigned value $k$. Then $k^2=2$, so both $k=\\sqrt2$ and $k=-\\sqrt2$ work. Substitute each into the original condition to confirm it gives a defined formula and matching point value."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +55,18 @@
           "kind": "concept",
           "prompt": "When can you repair discontinuity by changing only the value at one point?",
           "answer": "When the nearby values have a single finite two-sided limit. Assign that limit as the point value."
+        },
+        {
+          "id": "calc-ab-card-1.13-parameter-in-both-rules",
+          "kind": "formula",
+          "prompt": "For $x\\ne1$, let $f(x)=\\frac{x^2-1}{k(x-1)}$. If $f(1)=k$, which $k$ make $f$ continuous there?",
+          "answer": "For $k\\ne0$, cancel $x-1$ and get the limit $2/k$. Solve $k=2/k$. Both $k=\\sqrt2$ and $k=-\\sqrt2$ work."
+        },
+        {
+          "id": "calc-ab-card-1.13-point-definition-cannot-fix-two-heights",
+          "kind": "concept",
+          "prompt": "At $a$, the left limit is $2$ and the right limit is $4$. Could choosing $f(a)=3$ remove the discontinuity?",
+          "answer": "No. The two sides still approach $2$ and $4$, so the two-sided limit does not exist. Choosing any single point value cannot join the branches."
         }
       ]
     },
@@ -66,6 +88,128 @@
           "prompt": "Let $p(x)=kx-2$ for $x<3$ and $p(x)=x+7$ for $x\\ge3$. Find $k$ and explain why it works.",
           "answer": "The right limit and point value are both $10$. Set the left limit $3k-2$ equal to $10$ and solve to get $k=4$. With that value both sides and $p(3)$ agree.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-01",
+          "prompt": "If $f$ is continuous for all real numbers and $f(x)=\\frac{x^2-6x+9}{x-3}$ for $x\\ne3$, find $f(3)$.",
+          "answer": "Factor $(x-3)^2$ and cancel one factor. The limit of $x-3$ as $x$ approaches $3$ is $0$, so continuity requires $f(3)=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-02",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2-14x+40}{x-10},&x\\ne 10\\\\a,&x=10\\end{cases}$. Find the value of $a$ that makes $f$ continuous at $x=10$.",
+          "answer": "Factor the numerator as $(x-10)(x-4)$. The nearby expression is $x-4$, whose limit at $10$ is $6$. So $a=6$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of a"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-04",
+          "prompt": "If $f$ is continuous for all real numbers and $f(x)=\\frac{x^2+3x-4}{x-1}$ for $x\\ne1$, find $f(1)$.",
+          "answer": "Factor $(x-1)(x+4)$ and cancel $x-1$. The nearby expression tends to $5$ at $x=1$, so $f(1)=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-05",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{\\sin(4x)}{6x},&x\\ne 0\\\\c,&x=0\\end{cases}$. Find the value of $c$ that makes $f$ continuous at $x=0$.",
+          "answer": "The quotient is $\\frac23\\frac{\\sin(4x)}{4x}$. The sine ratio tends to $1$, so set $c=\\frac23$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of c"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-06",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2-8x+12}{x-2},&x\\ne 2\\\\c,&x=2\\end{cases}$. Find the value of $c$ that makes $f$ continuous at $x=2$.",
+          "answer": "Factor the numerator as $(x-2)(x-6)$. The simplified limit at $2$ is $-4$, so $c=-4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of c"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-01",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2-10x+21}{x-3},&x\\ne 3\\\\a,&x=3\\end{cases}$. Find the value of $a$ that makes $f$ continuous at $x=3$.",
+          "answer": "Cancel $x-3$ from $(x-3)(x-7)$ near $3$. The limiting value is $3-7=-4$, so $a=-4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of a"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-02",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2-5x}{x},&x\\ne 0\\\\b,&x=0\\end{cases}$. Find the value of $b$ that makes $f$ continuous at $x=0$.",
+          "answer": "For $x\\ne 0$ this is $x-5$, which tends to $-5$. So $b=-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of b"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-03",
+          "prompt": "If $f$ is continuous for all real numbers and $f(x)=\\frac{x^2-81}{x-9}$ for $x\\ne9$, find $f(9)$.",
+          "answer": "Factor the numerator as $(x-9)(x+9)$. The simplified formula approaches $18$, so continuity requires $f(9)=18$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-05",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{\\sin(4x)}{5x},&x\\ne 0\\\\a,&x=0\\end{cases}$. Find the value of $a$ that makes $f$ continuous at $x=0$.",
+          "answer": "Write $\\frac45\\frac{\\sin(4x)}{4x}$. The sine ratio approaches $1$, so set $a=\\frac45$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of a"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-06",
+          "prompt": "If $f$ is continuous for all real numbers and $f(x)=\\frac{x^2-15x+56}{x-7}$ for $x\\ne7$, find $f(7)$.",
+          "answer": "Cancel $x-7$ from $(x-7)(x-8)$ near $7$. The limiting value is $7-8=-1$, so $f(7)=-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.13-067e14bdd4d1-p1-03",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2+13x+36}{b(x+4)},&x\\ne -4\\\\b,&x=-4\\end{cases}$. Find the value of $b$ that makes $f$ continuous at $x=-4$.",
+          "answer": "For $b\\ne0$, cancel $x+4$ from $(x+4)(x+9)$ to get $(x+9)/b$. Continuity requires $b=5/b$, so both $b=\\sqrt5$ and $b=-\\sqrt5$ work.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.13-660a93a94581-p1-04",
+          "prompt": "Let $f(x)=\\begin{cases}\\frac{x^2+12x+20}{c(x+2)},&x\\ne -2\\\\c,&x=-2\\end{cases}$. Find the value of $c$ that makes $f$ continuous at $x=-2$.",
+          "answer": "For $c\\ne0$, cancel $x+2$ from $(x+2)(x+10)$. At $-2$, the limit is $8/c$. Continuity requires $c=8/c$, so $c=\\sqrt8$ or $c=-\\sqrt8$.",
+          "response": "expression"
         }
       ]
     }
@@ -75,7 +219,57 @@
       [
         "14"
       ]
+    ],
+    "fm-ab-1.13-067e14bdd4d1-p1-01": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.13-067e14bdd4d1-p1-02": [
+      [
+        "6"
+      ]
+    ],
+    "fm-ab-1.13-067e14bdd4d1-p1-04": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-1.13-067e14bdd4d1-p1-05": [
+      [
+        "2/3"
+      ]
+    ],
+    "fm-ab-1.13-067e14bdd4d1-p1-06": [
+      [
+        "-4"
+      ]
+    ],
+    "fm-ab-1.13-660a93a94581-p1-01": [
+      [
+        "-4"
+      ]
+    ],
+    "fm-ab-1.13-660a93a94581-p1-02": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-1.13-660a93a94581-p1-03": [
+      [
+        "18"
+      ]
+    ],
+    "fm-ab-1.13-660a93a94581-p1-05": [
+      [
+        "4/5"
+      ]
+    ],
+    "fm-ab-1.13-660a93a94581-p1-06": [
+      [
+        "-1"
+      ]
     ]
   },
-  "version": "calc-ab-1.13-163d12f180d5"
+  "version": "calc-ab-1.13-db0a9c2c52a0"
 }

@@ -59,6 +59,40 @@
               "markdown": "Evaluate $\\lim_{x\\to2}\\frac{1/x-1/2}{x-2}$. The expression begins with a difference of fractions, so use the common denominator $2x$: $1/x-1/2=(2-x)/(2x)$.\n\nFor $x\\ne2$ near $2$, divide by $x-2$ and use $2-x=-(x-2)$. The whole expression becomes $-1/(2x)$ and approaches $-1/(2\\cdot2)=-1/4$. The minus sign survives because the subtraction order in the numerator is reversed."
             }
           ]
+        },
+        {
+          "id": "test-sign-before-canceling",
+          "title": "Check what is making the denominator zero",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Compare $\\frac{(x-1)(x+2)}{x-1}$ and $\\frac{(x-1)(x+2)}{(x-1)^2}$ near $x=1$. In both cases, the first move is to cancel one factor of $x-1$ for nearby $x\\ne1$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "After canceling",
+                "Next move",
+                "Limit at $1$"
+              ],
+              "rows": [
+                [
+                  "$x+2$",
+                  "Substitute directly",
+                  "$3$"
+                ],
+                [
+                  "$\\frac{x+2}{x-1}$",
+                  "Check the sign from both sides",
+                  "Left $-\\infty$, right $+\\infty$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Try substitution again after simplifying. If a factor still makes the denominator zero and the numerator stays nonzero, the sign of that factor decides what each side does."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -78,6 +112,18 @@
           "kind": "concept",
           "prompt": "Why should you examine both sides when substitution into a quotient gives $3/0$?",
           "answer": "The denominator can approach zero with different signs. Those signs determine whether the quotient grows toward $+\\infty$ or $-\\infty$ on each side."
+        },
+        {
+          "id": "calc-ab-card-1.7-radians-sine-ratio",
+          "kind": "formula",
+          "prompt": "Which standard limit helps with $\\lim_{x\\to0}\\frac{\\sin(7x)}{2x}$?",
+          "answer": "Use $\\lim_{u\\to0}\\frac{\\sin u}{u}=1$ for radians. Write the quotient as $\\frac72\\frac{\\sin(7x)}{7x}$ to get $\\frac72$."
+        },
+        {
+          "id": "calc-ab-card-1.7-reassess-after-simplifying",
+          "kind": "concept",
+          "prompt": "After canceling, a quotient becomes $(x+2)/(x-1)$ near $x=1$. Which check comes next?",
+          "answer": "The numerator tends to $3$ while the denominator tends to $0$. Check the denominator sign on each side. The limit is $-\\infty$ from the left and $+\\infty$ from the right."
         }
       ]
     },
@@ -99,6 +145,111 @@
           "prompt": "What would you try after substitution gives $0/0$ for $(\\sqrt{x+5}-3)/(x-4)$ as $x\\to4$? Why?",
           "answer": "Use the conjugate $\\sqrt{x+5}+3$. It turns the numerator into $x+5-9=x-4$, the factor that cancels with the denominator for $x\\ne4$. The limit is $1/6$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-01",
+          "prompt": "Evaluate $\\lim_{x\\to 1}\\frac{x-1}{\\sqrt{x}-1}$.",
+          "answer": "Factor $x-1=(\\sqrt{x}-1)(\\sqrt{x}+1)$ near $1$. After canceling, $\\sqrt{x}+1$ approaches $2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-03",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{x}{\\frac{1}{x+3}-\\frac13}$.",
+          "answer": "The denominator is $-\\frac{x}{3(x+3)}$. For nearby nonzero $x$, simplify the quotient to $-3(x+3)$, which approaches $-9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-04",
+          "prompt": "Evaluate $\\lim_{x\\to 1}\\frac{\\sqrt{x+8}-3}{x-1}$.",
+          "answer": "Multiply numerator and denominator by $\\sqrt{x+8}+3$. Cancel $x-1$ and substitute $x=1$ in $\\frac{1}{\\sqrt{x+8}+3}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-05",
+          "prompt": "Evaluate $\\lim_{x\\to -1}\\frac{x+1}{x^2+2x+2}$.",
+          "answer": "The denominator is $1$ at $x=-1$. Direct substitution gives $0/1=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-06",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{\\frac{1}{x+2}-\\frac12}{x}$.",
+          "answer": "Combine the numerator into $-\\frac{x}{2(x+2)}$. Cancel $x$ and evaluate $-\\frac{1}{2(2)}=-\\frac14$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-07",
+          "prompt": "Evaluate $\\lim_{x\\to -1}\\frac{x+1}{x^2-2x-3}$.",
+          "answer": "Factor the denominator as $(x+1)(x-3)$. Cancel the common factor for nearby $x\\ne-1$, so the limit is $\\frac{1}{-1-3}=-\\frac14$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-08",
+          "prompt": "Evaluate $\\lim_{x\\to 13}\\frac{\\sqrt{x+12}-5}{x-13}$.",
+          "answer": "Multiply by the conjugate. The numerator becomes $x-13$, leaving $\\frac{1}{\\sqrt{x+12}+5}$ after cancellation. Its limit is $\\frac1{10}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-09",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{\\frac{1}{x-6}+\\frac16}{x}$.",
+          "answer": "The combined numerator is $\\frac{x}{6(x-6)}$. Cancel $x$ and substitute $0$ to get $-\\frac1{36}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-10",
+          "prompt": "Evaluate $\\lim_{x\\to 3}\\frac{x^2-5x+6}{x-3}$.",
+          "answer": "Factor the numerator as $(x-3)(x-2)$. After cancellation, $x-2$ approaches $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.7-dfaa57fe17eb-p1-02",
+          "prompt": "Evaluate $\\lim_{x\\to 3}\\sqrt{2x+4}$.",
+          "answer": "The radicand is positive near $3$, so direct substitution gives $\\sqrt{10}$.",
+          "response": "expression"
         }
       ]
     }
@@ -108,7 +259,52 @@
       [
         "-1/25"
       ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-01": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-03": [
+      [
+        "-9"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-04": [
+      [
+        "1/6"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-05": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-06": [
+      [
+        "-1/4"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-07": [
+      [
+        "-1/4"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-08": [
+      [
+        "1/10"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-09": [
+      [
+        "-1/36"
+      ]
+    ],
+    "fm-ab-1.7-dfaa57fe17eb-p1-10": [
+      [
+        "1"
+      ]
     ]
   },
-  "version": "calc-ab-1.7-52f760154a63"
+  "version": "calc-ab-1.7-3618ff1eb30d"
 }

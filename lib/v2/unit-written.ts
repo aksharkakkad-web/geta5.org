@@ -3,7 +3,6 @@ import path from 'node:path'
 import { getServerStudyPackages, stagingContentRoot } from './study-server'
 import { isHttpsUrl, isOfficialReferenceUrl, topicKey, type StudyPackage, type WrittenActivity } from './study-types'
 import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
-import calcReviewedTags from '@/docs/content/ap-calculus-ab/released-frq/reviewed-unit-tags.json'
 
 type ReleasedEntry = {
   kind: 'released'
@@ -101,7 +100,6 @@ async function readManifest(directory: string, staging: boolean): Promise<UnitWr
 }
 
 export function loadCalcReleasedPractice(): UnitWrittenPractice {
-  const revised = new Map(calcReviewedTags.items.map(item => [item.id, item.units]))
   const units = Array.from({ length: 8 }, (_, index) => ({ unit: String(index + 1), entries: [] as ReleasedEntry[] }))
   const items: ReleasedEntry[] = []
   const seen = new Set<string>()
@@ -113,7 +111,7 @@ export function loadCalcReleasedPractice(): UnitWrittenPractice {
     if (!entry || !identifier(item.id) || seen.has(item.id)) throw new Error('Invalid Calc AB released FRQ catalog')
     items.push(entry)
     seen.add(item.id)
-    for (const unit of new Set(revised.get(item.id) ?? item.units)) {
+    for (const unit of new Set(item.units)) {
       if (!Number.isInteger(unit) || unit < 1 || unit > units.length) throw new Error('Invalid Calc AB FRQ unit')
       units[unit - 1].entries.push(entry)
     }

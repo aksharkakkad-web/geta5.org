@@ -211,18 +211,7 @@ def prepare_formula_deck(document, lessons):
 
 def released_practice():
     directory = CONTENT / "released-frq"
-    release = json.loads((directory / "catalog.json").read_text())["items"]
-    reviews = json.loads((directory / "reviewed-unit-tags.json").read_text())
-    items = {row["id"]: row for row in release}
-    for review in reviews["items"]:
-        item = items[review["id"]]
-        if (item["questionUrl"] != reviews["sourceQuestionUrl"] or item["rubricUrl"] != reviews["sourceRubricUrl"]
-                or not set(review["topics"]) <= AB_TOPICS
-                or review["units"] != sorted({int(topic.split(".")[0]) for topic in review["topics"]})):
-            raise ValueError(f'Invalid reviewed FRQ mapping for {review["id"]}')
-        item["units"] = review["units"]
-        item["unitMapping"] = "reviewed"
-    return release
+    return json.loads((directory / "catalog.json").read_text())["items"]
 
 
 def coverage(units, lessons, raw_questions, frqs, reviewed):

@@ -57,6 +57,16 @@
               "caption": "The curve $y=\\sqrt{x}$ and its tangent line at $(9,3)$ share a point and slope. Near $x=9$, the line lies above the concave-down curve."
             }
           ]
+        },
+        {
+          "id": "estimate-to-the-left",
+          "title": "Use a negative change when the target is smaller",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Estimate $(1.98)^3$ using $f(x)=x^3$. The nearby value $a=2$ gives $f(2)=8$ and $f'(2)=12$. The target is to the left of $2$, so $x-a=1.98-2=-0.02$.\n\n$$L(1.98)=8+12(-0.02)=7.76.$$\n\nThe estimated **change** is $-0.24$. The estimated **new value** is $7.76$ because you add the change to the starting height. Since $f''(x)=6x>0$ between $1.98$ and $2$, the curve lies above its tangent throughout this stretch. The linearization gives a slight underestimate even though the target is to the left of the base point."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -76,6 +86,18 @@
           "kind": "concept",
           "prompt": "Near the base point on a concave-up portion of a graph, does the tangent approximation tend to overestimate or underestimate?",
           "answer": "It underestimates or agrees. On that concave-up interval, the curve lies on or above its tangent line."
+        },
+        {
+          "id": "calc-ab-card-4.6-negative-input-displacement",
+          "kind": "concept",
+          "prompt": "You linearize at $a=2$ to estimate a value at $x=1.98$. What input change goes into the slope term?",
+          "answer": "$x-a=1.98-2=-0.02$. Keep that negative sign. It records that the target input is to the left of the base point."
+        },
+        {
+          "id": "calc-ab-card-4.6-value-versus-change",
+          "kind": "concept",
+          "prompt": "A starting value is $50$ and linearization estimates a change of $-4$. What is the estimated new value?",
+          "answer": "$50+(-4)=46$. The slope times the input change estimates the change. Add it to the starting value to estimate the new value."
         }
       ]
     },
@@ -97,6 +119,66 @@
           "prompt": "At $x=4$, $f(4)=7$ and $f'(4)=-\\tfrac32$. The function is concave up on $[3.8,4]$. Estimate $f(3.8)$ and explain whether the estimate is too high or too low.",
           "answer": "$L(3.8)=7+(-3/2)(3.8-4)=7+0.3=7.3$. Concavity is up throughout the interval, so the tangent line is below the curve. The estimate is too low.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-66deee885583-p1-01",
+          "prompt": "Let $f(2)=-2$. At each point $(x,y)$ on the graph of $f$, the slope is $\\frac{x^2-1}{2y}$. Write an equation for the tangent line to $f$ at $x=2$, then use it to approximate $f(2.2)$.",
+          "answer": "Substitute $(2,-2)$ into the slope formula to get $\\frac{2^2-1}{2(-2)}=-\\frac34$. The tangent line is $y+2=-\\frac34(x-2)$, so $f(2.2)\\approx -2-\\frac34(0.2)=-2.15$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-66deee885583-p1-02",
+          "prompt": "Let $f(x)=x^2-5x$, which is concave up at $x=3$. Use the local linear approximation at $x=3$ to estimate $f(3.2)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "$f(3)=-6$ and $f'(3)=2(3)-5=1$, so the linear estimate is $-6+1(0.2)=-5.8$. Since $f''(x)=2>0$, the graph is above its tangent line. The estimate is an underestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-66deee885583-p1-03",
+          "prompt": "Let $f(x)=x\\cos x$, which is concave down at $x=\\frac{\\pi}{2}$. Use the local linear approximation at $x=\\frac{\\pi}{2}$ to estimate $f(1.5)$ to three decimal places. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "At $a=\\frac{\\pi}{2}$, $f(a)=0$ and $f'(a)=\\cos a-a\\sin a=-\\frac{\\pi}{2}$. The estimate is $-\\frac{\\pi}{2}(1.5-\\frac{\\pi}{2})\\approx 0.111$. On the interval from $1.5$ to $\\frac{\\pi}{2}$, $f''(x)=-2\\sin x-x\\cos x<0$, so the tangent line lies above the graph. This is an overestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-66deee885583-p1-04",
+          "prompt": "The function $f$ is concave up, with $f(-3)=2$ and $f'(-3)=4$. Use the local linear approximation at $x=-3$ to estimate $f(-2.9)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "The change in input is $-2.9-(-3)=0.1$, so $f(-2.9)\\approx 2+4(0.1)=2.4$. A concave-up graph bends above its tangent line, making this an underestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-66deee885583-p1-06",
+          "prompt": "The function $f$ is concave down, with $f(2)=-6$ and $f'(2)=2$. Use the local linear approximation at $x=2$ to estimate $f(1.8)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "The change in input is $1.8-2=-0.2$, so $f(1.8)\\approx -6+2(-0.2)=-6.4$. A concave-down graph bends below its tangent line, making this an overestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-f0fef5e13cb7-p1-01",
+          "prompt": "Let $f(3)=-5$. At each point $(x,y)$ on the graph of $f$, the slope is $\\frac{2x^2}{y}$. Write an equation for the tangent line to $f$ at $x=3$, then use it to approximate $f(2.9)$.",
+          "answer": "Substitute $(3,-5)$ into the slope formula to get $\\frac{2(3)^2}{-5}=-\\frac{18}{5}$. The tangent line is $y+5=-\\frac{18}{5}(x-3)$, so $f(2.9)\\approx -5-\\frac{18}{5}(-0.1)=-4.64$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-f0fef5e13cb7-p1-02",
+          "prompt": "Let $f(x)=\\cos(3x)$, which is concave down at $x=\\frac{2\\pi}{3}$. Use the local linear approximation at $x=\\frac{2\\pi}{3}$ to estimate $f(2)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "At $a=\\frac{2\\pi}{3}$, $f(a)=\\cos(2\\pi)=1$ and $f'(a)=-3\\sin(2\\pi)=0$. The tangent line is horizontal, so the estimate is $1$. Since $f''(x)=-9\\cos(3x)<0$ on the interval from $2$ to $a$, the tangent line lies above the graph. This is an overestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-f0fef5e13cb7-p1-03",
+          "prompt": "Let $f(x)=\\frac{x^2-3}{e^x+1}$, which is concave up at $x=0$. Use the local linear approximation at $x=0$ to estimate $f(0.3)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "$f(0)=-\\frac32$, and the quotient rule gives $f'(0)=\\frac{0\\cdot 2-(-3)\\cdot 1}{2^2}=\\frac34$. The estimate is $-\\frac32+\\frac34(0.3)=-1.275$. The graph is concave up from $0$ to $0.3$, so the tangent estimate is below the true value. Direct substitution gives $f(0.3)\\approx -1.238$, confirming the underestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-f0fef5e13cb7-p1-04",
+          "prompt": "The function $f$ is concave up, with $f(-1)=2$ and $f'(-1)=-2$. Use the local linear approximation at $x=-1$ to estimate $f(-0.9)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "The change in input is $-0.9-(-1)=0.1$, so $f(-0.9)\\approx 2-2(0.1)=1.8$. A concave-up graph bends above its tangent line, making this an underestimate.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.6-f0fef5e13cb7-p1-06",
+          "prompt": "The function $f$ is concave down, with $f(4)=-3$ and $f'(4)=1$. Use the local linear approximation at $x=4$ to estimate $f(4.2)$. Is the result an underestimate or an overestimate? Explain.",
+          "answer": "The change in input is $4.2-4=0.2$, so $f(4.2)\\approx -3+1(0.2)=-2.8$. A concave-down graph bends below its tangent line, making this an overestimate.",
+          "response": "self-check"
         }
       ]
     }
@@ -109,5 +191,5 @@
       ]
     ]
   },
-  "version": "calc-ab-4.6-c4901fc4a65b"
+  "version": "calc-ab-4.6-4887d34abf1a"
 }

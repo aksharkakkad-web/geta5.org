@@ -55,6 +55,16 @@
               "markdown": "Adding $9$ shifts every point up by $9$. The rise between any two points stays the same, so every secant and tangent keeps its slope. Multiplying the function by $4$ multiplies every rise by $4$ and leaves the horizontal distances fixed. Every tangent slope is therefore multiplied by $4$."
             }
           ]
+        },
+        {
+          "id": "keep-parentheses",
+          "title": "Keep the subtraction around the whole group",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When a polynomial has parentheses, differentiate each group first. For example, let\n\n$$\np(x)=5(2x^2-x)-(4x^2+x+3).\n$$\n\nThe derivative of the first group is $4x-1$, and the derivative of the second group is $8x+1$. Keep the outer operations to get $p'(x)=5(4x-1)-(8x+1)=12x-6$.\n\nYou can check the signs by simplifying the original expression to $6x^2-6x-3$. It has the same derivative. The $+x$ in the subtracted group contributes $-1$ to the slope."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -74,6 +84,18 @@
           "kind": "concept",
           "prompt": "Why does adding $10$ to a function leave its derivative unchanged?",
           "answer": "It moves the graph up without changing any rise between two outputs. Every secant slope, and therefore each tangent slope, stays the same."
+        },
+        {
+          "id": "calc-ab-card-2.6-constants-e-and-pi",
+          "kind": "formula",
+          "prompt": "What is $\\frac{d}{dx}(e^2x-\\pi^3)$?",
+          "answer": "It is $e^2$. The coefficient $e^2$ is constant, and the entire standalone term $-\\pi^3$ has derivative zero."
+        },
+        {
+          "id": "calc-ab-card-2.6-distribute-subtraction-to-slope",
+          "kind": "concept",
+          "prompt": "If $h(x)=f(x)-(g(x)+2x)$, what is its derivative?",
+          "answer": "$h'(x)=f'(x)-(g'(x)+2)=f'(x)-g'(x)-2$. The outside minus applies to the entire group."
         }
       ]
     },
@@ -100,6 +122,119 @@
               "label": "Answer"
             }
           ]
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q6",
+          "prompt": "Find the $x$-values where the function has a horizontal tangent.\n\n$f(x)=\\frac{x^3}3-3x^2+9x-10$",
+          "answer": "A horizontal tangent has $f'(x)=0$. Here $f'(x)=x^2-6x+9=(x-3)^2$, so the only input is $3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$y=3x^{100}-2x^8-7x$",
+          "answer": "Differentiate term by term with the power rule: $\\frac{dy}{dx}=300x^{99}-16x^7-7$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$V(r)=\\frac43\\pi r^3$",
+          "answer": "The coefficient $\\frac43\\pi$ is constant. Multiply it by $3r^2$ to obtain $V'(r)=4\\pi r^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac1{x^3}+\\frac{12}x$",
+          "answer": "Rewrite as $x^{-3}+12x^{-1}$ to get $f'(x)=-3x^{-4}-12x^{-2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$y=\\sqrt[3]{x^2}+8\\sqrt[4]{x^7}$",
+          "answer": "For $x>0$, rewrite as $x^{2/3}+8x^{7/4}$. The result is $\\frac{dy}{dx}=\\frac23x^{-1/3}+14x^{3/4}$. At $x=0$, the first term has no finite right derivative.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$y=\\frac1{x^3}-\\frac12x^4+ex^2$",
+          "answer": "Differentiate $x^{-3}$, $-\\frac12x^4$ and $ex^2$ separately. Since $e$ is constant, $\\frac{dy}{dx}=-3x^{-4}-2x^3+2ex$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$s(t)=-16t^2+40t+5$",
+          "answer": "Differentiate each term: $s'(t)=-32t+40$. The constant term contributes $0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac1{\\sqrt x}+\\frac3{\\sqrt[5]{x^2}}$",
+          "answer": "The square-root denominator requires $x>0$. Rewrite as $x^{-1/2}+3x^{-2/5}$ to get $f'(x)=-\\frac12x^{-3/2}-\\frac65x^{-7/5}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$y=\\frac32x^2-\\frac1{x^8}+4x$",
+          "answer": "Differentiate $\\frac32x^2-x^{-8}+4x$ term by term: $\\frac{dy}{dx}=3x+8x^{-9}+4$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac3{x^7}+2e^5$",
+          "answer": "$2e^5$ is constant, and differentiating $3x^{-7}$ gives $f'(x)=-21x^{-8}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=4x^{7/2}-\\pi^4$",
+          "answer": "$\\pi^4$ is constant and $4\\cdot\\frac72=14$. Thus $f'(x)=14x^{5/2}$ on the interior of its real domain.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q7",
+          "prompt": "Find the $x$-values where the function has a horizontal tangent.\n\n$f(x)=\\frac{x^4}4+x^3+x^2+1$",
+          "answer": "Factor the derivative: $f'(x)=x^3+3x^2+2x=x(x+1)(x+2)$. The zeros are $-2,-1,0$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q6",
+          "prompt": "Find the $x$-values where the function has a horizontal tangent.\n\n$f(x)=x^4+\\frac53x^3+\\frac{x^2}2+2$",
+          "answer": "Factor the derivative: $f'(x)=4x^3+5x^2+x=x(x+1)(4x+1)$. The zeros are $-1,-\\frac14,0$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q7",
+          "prompt": "Find the $x$-values where the function has a horizontal tangent.\n\n$f(x)=\\frac{x^4}4+3x^3+10x^2-5$",
+          "answer": "Factor the derivative: $f'(x)=x^3+9x^2+20x=x(x+4)(x+5)$. The zeros are $-5,-4,0$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q8",
+          "prompt": "Find the equations of the tangent line and the normal line at the given value of $x$.\n\n$y=x^2+6x+9$ at $x=-2$.",
+          "answer": "The point is $(-2,1)$ and the derivative is $2x+6$, so the tangent slope is $2$. The normal slope is $-\\frac12$. The equations are $y-1=2(x+2)$ and $y-1=-\\frac12(x+2)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca1-p1-q9",
+          "prompt": "Find the equations of the tangent line and the normal line at the given value of $x$.\n\n$y=-2\\sqrt x+4x$ at $x=9$.",
+          "answer": "The point is $(9,30)$. The derivative $4-\\frac1{\\sqrt x}$ gives tangent slope $\\frac{11}3$, so the normal slope is $-\\frac3{11}$. The lines are $y-30=\\frac{11}3(x-9)$ and $y-30=-\\frac3{11}(x-9)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q8",
+          "prompt": "Find the equations of the tangent line and the normal line at the given value of $x$.\n\n$y=x^2+\\frac x2-3$ at $x=-2$.",
+          "answer": "The point is $(-2,0)$. The derivative $2x+\\frac12$ gives tangent slope $-\\frac72$, so the normal slope is $\\frac27$. The lines are $y=-\\frac72(x+2)$ and $y=\\frac27(x+2)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.6-ca2-p1-q9",
+          "prompt": "Find the equations of the tangent line and the normal line at the given value of $x$.\n\n$g(x)=5-\\frac4x$ at $x=4$.",
+          "answer": "The point is $(4,4)$. The derivative $\\frac4{x^2}$ gives tangent slope $\\frac14$, so the normal slope is $-4$. The lines are $y-4=\\frac14(x-4)$ and $y-4=-4(x-4)$.",
+          "response": "self-check"
         }
       ]
     }
@@ -114,7 +249,12 @@
       [
         "6"
       ]
+    ],
+    "fm-ab-2.6-ca1-p1-q6": [
+      [
+        "3"
+      ]
     ]
   },
-  "version": "calc-ab-2.6-10335abd66da"
+  "version": "calc-ab-2.6-98ba672e2759"
 }

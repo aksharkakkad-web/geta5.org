@@ -91,6 +91,18 @@
           "kind": "concept",
           "prompt": "Why does differentiating $xy$ in an implicit equation give $y+xy'$?",
           "answer": "Both factors depend on $x$. The product rule gives $1\\cdot y+x\\cdot y'$."
+        },
+        {
+          "id": "calc-ab-card-3.2-zero-denominator-tangent",
+          "kind": "concept",
+          "prompt": "For $x^2+y^2=16$, what tangent line passes through $(4,0)$?",
+          "answer": "The tangent is vertical, $x=4$. Near the point $x=\\sqrt{16-y^2}$, and $\\frac{dx}{dy}=0$ at $y=0$."
+        },
+        {
+          "id": "calc-ab-card-3.2-implicit-factor-before-dividing",
+          "kind": "formula",
+          "prompt": "For $x^2+xy=10$, collect all terms containing $y'$ and solve for it.",
+          "answer": "$2x+y+xy'=0$, so $y'=-(2x+y)/x$ where $x\\ne0$. The derivative of $xy$ supplies both $y$ and $xy'$."
         }
       ]
     },
@@ -112,6 +124,60 @@
           "prompt": "Find the equation of the tangent line to $x^2+\\sin y=1$ at $(1,0)$. Explain why $y'$ exists there.",
           "answer": "Differentiate to get $2x+\\cos y\\,y'=0$. At $y=0$, $\\cos 0=1\\ne0$. The branch $y=\\arcsin(1-x^2)$ is differentiable near $x=1$, and the slope is $-2$. The line is $y=-2(x-1)$.",
           "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-01",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$(2y^4+1)^2=5x^2$",
+          "answer": "After differentiating, $16y^3(2y^4+1)y^{\\prime}=10x$. Divide by the coefficient of $y^{\\prime}$ to get $\\frac{dy}{dx}=\\frac{5x}{16y^7+8y^3}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-02",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$\\cos(2x+y)=5x$",
+          "answer": "$-\\sin(2x+y)(2+y^{\\prime})=5$. Isolating the derivative gives $\\frac{dy}{dx}=-\\frac{5}{\\sin(2x+y)}-2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-03",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$2x-e^{4y^4}=y^2$",
+          "answer": "$2-16y^3 e^{4y^4} y^{\\prime}=2yy^{\\prime}$. Collect the terms with $y^{\\prime}$ and divide to find $\\frac{dy}{dx}=\\frac{1}{y+8y^3 e^{4y^4}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-04",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$-4y+3y^2+7=4x^2$",
+          "answer": "$(-4+6y)y^{\\prime}=8x$, so $\\frac{dy}{dx}=\\frac{4x}{3y-2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-05",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$\\ln(2xy^2)=4x$",
+          "answer": "Differentiate to obtain $\\frac{1}{x}+\\frac{2y^{\\prime}}{y}=4$. Solving gives $\\frac{dy}{dx}=2y-\\frac{y}{2x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-06",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$4x^2-2x^4y^4=5$",
+          "answer": "The product rule gives $8x-8x^3y^4-8x^4y^3y^{\\prime}=0$. Rearrange to find $\\frac{dy}{dx}=\\frac{1-x^2y^4}{x^3y^3}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-78f28340c4c0-p1-07",
+          "prompt": "Find the equation of the tangent line at the given point.\n\n$x^2-y^2=27$ at $(6,-3)$.",
+          "answer": "$2x-2yy^{\\prime}=0$, so the slope is $x/y=-2$ at $(6,-3)$. The tangent line is $y+3=-2(x-6)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-93e6784bd420-p1-07",
+          "prompt": "Find the equation of the tangent line at the given point.\n\n$5x^3-x=\\ln(y)$ at $\\left(\\sqrt{\\frac15},1\\right)$.",
+          "answer": "$15x^2-1=y^{\\prime}/y$. Substituting $y=1$ and $x^2=1/5$ gives slope $2$. The tangent line is $y-1=2\\left(x-\\sqrt{\\frac15}\\right)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.2-93e6784bd420-p1-08",
+          "prompt": "Find the equation of the tangent line at the given point.\n\n$3y^4=x^4-2x^3y^2$ at $(-1,1)$.",
+          "answer": "$12y^3y^{\\prime}=4x^3-6x^2y^2-4x^3yy^{\\prime}$. At $(-1,1)$ this is $12y^{\\prime}=-10+4y^{\\prime}$, so the tangent line is $y-1=-\\frac54(x+1)$.",
+          "response": "expression"
         }
       ]
     }
@@ -123,5 +189,5 @@
       ]
     ]
   },
-  "version": "calc-ab-3.2-ee7e636146fa"
+  "version": "calc-ab-3.2-3b5e17ca335c"
 }

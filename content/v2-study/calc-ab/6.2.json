@@ -62,6 +62,49 @@
               "caption": "The step shape shows the tops of the two left rectangles."
             }
           ]
+        },
+        {
+          "id": "unequal-widths",
+          "title": "Use each interval’s own width",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose a stream’s flow rate is measured at the times in the table. Use a **right-endpoint sum** to estimate the number of liters that pass in the first six minutes."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time interval (minutes)",
+                "Width (minutes)",
+                "Rate at the right endpoint (liters per minute)",
+                "Estimated flow (liters)"
+              ],
+              "rows": [
+                [
+                  "$0$ to $1$",
+                  "$1$",
+                  "$8$",
+                  "$8$"
+                ],
+                [
+                  "$1$ to $4$",
+                  "$3$",
+                  "$11$",
+                  "$33$"
+                ],
+                [
+                  "$4$ to $6$",
+                  "$2$",
+                  "$14$",
+                  "$28$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The estimate is $8+33+28=69$ liters. The widths add to $6$, but you must multiply each sampled height by its corresponding width. Three intervals do not imply three equal widths. Since the table only gives sampled values, it does not establish that the rate increased between every pair of measurements."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -81,6 +124,18 @@
           "kind": "concept",
           "prompt": "For a positive increasing function, how do left and right rectangle sums compare with the integral?",
           "answer": "Left rectangles use each subinterval's lowest height, so they underestimate. Right rectangles use the highest height, so they overestimate."
+        },
+        {
+          "id": "calc-ab-card-6.2-unequal-steps-from-table",
+          "kind": "concept",
+          "prompt": "If recorded times are $0$, $2$, and $5$, what widths belong in the two rectangles?",
+          "answer": "Use widths $2$ and $3$. The width comes from each consecutive pair of inputs."
+        },
+        {
+          "id": "calc-ab-card-6.2-trapezoid-concavity",
+          "kind": "concept",
+          "prompt": "If a graph is concave down on the whole interval, are trapezoids above or below the graph?",
+          "answer": "Below it. The line segment joining two endpoint values lies below the concave-down curve, so the trapezoidal sum underestimates the signed integral."
         }
       ]
     },
@@ -102,6 +157,207 @@
           "prompt": "A function is positive, increasing, and concave down throughout $[a,b]$. Which estimates are too high or too low: the right-endpoint sum and trapezoidal sum? Explain both.",
           "answer": "The right-endpoint sum is too high because each right endpoint gives the largest height on its interval. The trapezoidal sum is too low because each segment connecting the endpoints lies below the concave-down curve.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-02",
+          "prompt": "What is the width of each rectangle?",
+          "answer": "The nine rectangles fill the interval from $x=2$ to $x=5$. Divide the total width by the number of rectangles to get $\\Delta x=\\frac{5-2}{9}=\\frac13$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Width of each rectangle"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/d08320ecb450b613ac6327f6b2322e660528925a4056713a77c0cf7390aafc27.png",
+            "alt": "A wavy curve with nine equal-width rectangles from x = 2 to x = 5. The rectangle tops meet the curve at one side of each subinterval.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-7acbcb6193d8-p1-01",
+          "prompt": "Use the given midpoint Riemann sum to approximate the area under the curve.\n\n$f(x)=\\frac15x^3-x+7$. Use the interval $[-1,2]$ with $n=3$ subintervals.",
+          "answer": "The width is $1$. Use the midpoints $-\\frac12,\\frac12,\\frac32$. The sum is $1[f(-\\frac12)+f(\\frac12)+f(\\frac32)]$. The result is $\\frac{807}{40}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area approximation"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-7acbcb6193d8-p1-02",
+          "prompt": "Use the given left Riemann sum to approximate the signed area.\n\n$f(x)=6x+5$. Use the interval $[-2,2]$ with $n=5$ subintervals.",
+          "answer": "The width is $\\frac{4}{5}$. Use the left endpoints $-2,-1.2,-0.4,0.4,1.2$. The sum is $0.8(-7-2.2+2.6+7.4+12.2)$. The result is $\\frac{52}{5}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area approximation"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-7acbcb6193d8-p1-03",
+          "prompt": "Use the given trapezoidal approximation to approximate the area under the curve.\n\n$f(x)=-0.2x^2-x+12$. Use the interval $[-1,3]$ with $n=4$ subintervals.",
+          "answer": "The width is $1$. Use the points $-1,0,1,2,3$. Give the endpoints half weight: $\\tfrac12f(-1)+f(0)+f(1)+f(2)+\\tfrac12f(3)$. The result is $42$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area approximation"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-9c68d233c3c3-p1-01",
+          "prompt": "Use the given right Riemann sum to approximate the area under the curve.\n\n$f(x)=-0.2x^2-x+12$. Use the interval $[-1,3]$ with $n=8$ subintervals.",
+          "answer": "The width is $\\frac{1}{2}$. Use the right endpoints $-0.5,0,0.5,1,1.5,2,2.5,3$. Add the eight values of $f$ and multiply by $0.5$. The result is $\\frac{407}{10}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area approximation"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-9c68d233c3c3-p1-02",
+          "prompt": "Use the given trapezoidal approximation to approximate the area under the curve.\n\n$f(x)=\\frac6x+5$. Use the interval $[1,3]$ with $n=3$ subintervals. Give an exact value or round to three decimal places.",
+          "answer": "The width is $\\frac{2}{3}$. Use the points $1,\\frac53,\\frac73,3$. The sum is $\\frac23[\\tfrac12 f(1)+f(\\frac53)+f(\\frac73)+\\tfrac12 f(3)]$. The result is $\\frac{1762}{105}\\approx 16.781$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area approximation"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-7acbcb6193d8-p2-01",
+          "prompt": "The differentiable function $v(t)$ gives the rate of change of a hot air balloon’s height. The balloon is 50 meters high at $t=0$.\n\n| Time (minutes) | 0 | 4 | 6 | 9 | 11 |\n| --- | --- | --- | --- | --- | --- |\n| $v(t)$ (meters per minute) | 5.2 | 6.3 | 7.1 | 7.9 | 8.4 |\n\n**(a)** Use a trapezoidal approximation with four subintervals to estimate the change in height. Show your calculations on paper.\n\n**(b)** What is the approximate height of the balloon at 11 minutes?",
+          "answer": "For (a), average the rates at the ends of each interval and multiply by its width. The total is $4\\cdot\\frac{5.2+6.3}{2}+2\\cdot\\frac{6.3+7.1}{2}+3\\cdot\\frac{7.1+7.9}{2}+2\\cdot\\frac{7.9+8.4}{2}=75.2$ meters.\n\nFor (b), add the initial height. The balloon is about $50+75.2=125.2$ meters high.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "(a) Change in height (meters)"
+            },
+            {
+              "label": "(b) Height at 11 minutes (meters)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The differentiable function $v(t)$ gives the rate of change of a hot air balloon’s height. The balloon is 50 meters high at $t=0$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time (minutes)",
+                "0",
+                "4",
+                "6",
+                "9",
+                "11"
+              ],
+              "rows": [
+                [
+                  "$v(t)$ (meters per minute)",
+                  "5.2",
+                  "6.3",
+                  "7.1",
+                  "7.9",
+                  "8.4"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** Use a trapezoidal approximation with four subintervals to estimate the change in height. Show your calculations on paper.\n\n**(b)** What is the approximate height of the balloon at 11 minutes?"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-01",
+          "prompt": "Is the rectangular approximation shown to the right a left endpoint, right endpoint, or midpoint approximation?",
+          "answer": "This is a **right endpoint approximation**. Each rectangle’s height is the function value at the right edge of its subinterval. On the downward-sloping part of the graph, this means the top right corner meets the curve.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/d08320ecb450b613ac6327f6b2322e660528925a4056713a77c0cf7390aafc27.png",
+            "alt": "A wavy curve with nine equal-width rectangles from x = 2 to x = 5. The rectangle tops meet the curve at one side of each subinterval.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-03",
+          "prompt": "Sketch the following rectangular approximations. Find the width of each subinterval.\n\nMidpoint on the interval $[1,4]$ with $n=6$ subintervals.",
+          "answer": "The width is $\\Delta x=\\frac{4-1}{6}=\\frac12$. Divide $[1,4]$ at $1,1.5,2,2.5,3,3.5,4$. For each rectangle, set its height by the graph at the midpoint of its base so the midpoint of its top edge touches the curve.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/5270daca829fc28fedbd0acf4d0524968b775de6f7a92b52ad12feb0ef7c0a53.png",
+            "alt": "A positive curve that falls to a low point around x = 2, rises toward x = 4, then falls again.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-04",
+          "prompt": "Sketch the following rectangular approximations. Find the width of each subinterval.\n\nRight Endpoint on $[-2,2]$ with $n=5$ subintervals.",
+          "answer": "The width is $\\Delta x=\\frac{2-(-2)}5=\\frac45$. The right endpoints are $-1.2,-0.4,0.4,1.2,2$. Use the curve’s value at each of those inputs as the height of the rectangle immediately to its left.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/9de6766fb748bb85c14b4c1a11040ec227206a5a9a6c5734a1c56197265d74c3.png",
+            "alt": "A downward-opening parabola with a peak near (1, 5). The grid shows the full interval from x = −2 to x = 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-05",
+          "prompt": "Sketch the following rectangular approximations. Find the width of each subinterval.\n\nLeft Endpoint on $[-2,4]$ with $n=10$ subintervals.",
+          "answer": "The width is $\\Delta x=\\frac{4-(-2)}{10}=\\frac35$. Start at $-2$ and move in steps of $0.6$ until you reach $4$. Each rectangle starts at the curve’s value at its left edge. When that value is negative, its rectangle extends below the horizontal axis.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/7d45e41a17d22fde128a75c09596ed7d72b75638a7b36edcbf10d715aa89afe5.png",
+            "alt": "An upward-opening parabola with a low point near (0, −3). It crosses the horizontal axis once on either side of the origin.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-06",
+          "prompt": "Approximate the area under the curve using the given Riemann Sum. Include a sketch!\n\n$f(x)=\\sqrt{9-x^2}$. Right Riemann sum with 3 subintervals on the interval $[-2,1]$.",
+          "answer": "The width is $1$ and the right endpoints are $-1,0,1$. Draw three rectangles whose right edges meet the curve at heights $\\sqrt8$, $3$, and $\\sqrt8$. The sum is $3+2\\sqrt8\\approx 8.65685$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/29235c7f587742bd12e4ac05d9e34072ab62fb42848e7086c1ae04ce370f0d07.png",
+            "alt": "The upper semicircle centered at the origin, with radius 3, crosses the horizontal axis at x = −3 and x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p4-07",
+          "prompt": "Approximate the area under the curve using the given Riemann Sum. Include a sketch!\n\n$f(x)=\\frac12x^3-x^2+x+2$. Left Riemann sum with 4 subintervals on the interval $[1,3]$.",
+          "answer": "The rectangle width is $\\frac12$. The left endpoints are $1$, $1.5$, $2$, and $2.5$. The heights are $2.5$, $2.9375$, $4$, and $6.0625$, respectively, so the left sum is $\\frac12(2.5+2.9375+4+6.0625)=\\frac{31}{4}=7.75$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/4d45e0d7d5af0bc8a157ad05b99ee2b7f2d760248b6eb77cf3d870335985aee4.png",
+            "alt": "A cubic curve rising through the positive grid on the interval from x = 1 to x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.2-1f3ecbfb6436-p5-01",
+          "prompt": "Approximate the area under the curve using the given Riemann Sum. Include a sketch!\n\n$f(x)=6-\\frac14x^2$. Trapezoidal approximation with 3 subintervals on the interval $[-2,4]$.",
+          "answer": "The width is $2$ and the inputs are $-2,0,2,4$, with heights $5,6,5,2$. Join consecutive points on the curve with straight segments for the tops of the three trapezoids. Their combined area is $\\frac22(5+2\\cdot6+2\\cdot5+2)=29$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/8cd76e9dc0ed872a0bb5f79ff42924f0a84f7be1072e07daa47ab3a8d1f7cd7a.png",
+            "alt": "A downward-opening parabola symmetric about the vertical axis, with a peak at (0, 6).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.2_packet.pdf"
+          }
         }
       ]
     }
@@ -111,7 +367,46 @@
       [
         "14"
       ]
+    ],
+    "fm-ab-6.2-1f3ecbfb6436-p4-02": [
+      [
+        "1/3"
+      ]
+    ],
+    "fm-ab-6.2-7acbcb6193d8-p1-01": [
+      [
+        "807/40"
+      ]
+    ],
+    "fm-ab-6.2-7acbcb6193d8-p1-02": [
+      [
+        "52/5"
+      ]
+    ],
+    "fm-ab-6.2-7acbcb6193d8-p1-03": [
+      [
+        "42"
+      ]
+    ],
+    "fm-ab-6.2-9c68d233c3c3-p1-01": [
+      [
+        "407/10"
+      ]
+    ],
+    "fm-ab-6.2-9c68d233c3c3-p1-02": [
+      [
+        "1762/105",
+        "16.781"
+      ]
+    ],
+    "fm-ab-6.2-7acbcb6193d8-p2-01": [
+      [
+        "376/5"
+      ],
+      [
+        "626/5"
+      ]
     ]
   },
-  "version": "calc-ab-6.2-b2e4b5452a37"
+  "version": "calc-ab-6.2-4c766e5aa92e"
 }

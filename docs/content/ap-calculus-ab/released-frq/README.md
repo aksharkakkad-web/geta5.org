@@ -6,6 +6,7 @@ The December 4, 2026 source audit verified **138 questions across 23 College Boa
 
 - `sources.json` records publisher URLs, SHA-256 hashes, PDF page numbers, calculator evidence, and source gaps.
 - `catalog.json` is the deterministic integration payload. Append `#page=` and the matching page number to each URL when displaying it. Entries are sorted from newest to oldest, then by form and question number.
+- `reviewed-unit-tags.json` records the topics directly tested by 60 questions, grouped by the matching official question and scoring-guide URLs.
 - `scripts/content/calc_ab_released_frq.py` builds the catalog from the source ledger and the existing local FRQ unit metadata. The normal build is offline.
 
 Run from the repository root:
@@ -21,8 +22,8 @@ On macOS with Swift and PDFKit, recheck source headers, expected PDF hashes, pag
 python3 scripts/content/calc_ab_released_frq.py --verify --cache /tmp/geta5-calc-ab-released-pdfs
 ```
 
-`calculator` comes from the original PDF directions, so older releases can have a different calculator split from the current exam. `units` come from matching legacy standard form records and carry the label `unitMapping: "legacy"`. New release and Form B entries without an inherited map carry `unitMapping: "unmapped"`. No legacy prompt, response, rubric, or example text is included in the output. The course staging build layers the six independently reviewed 2026 topic associations from `reviewed-unit-tags.json` onto that catalog. The underlying link-only export remains reproducible from its original inputs.
+`calculator` comes from the original PDF directions, so older releases can have a different calculator split from the current exam. The 78 inherited mappings carry `unitMapping: "legacy"`. The 60 mappings reviewed from the official questions and scoring guides cover 2026, 2004 standard, and Form B from 2004 through 2011. The offline catalog build validates their source URLs and topic codes, derives their unit assignments, and labels them `unitMapping: "reviewed"`. Both student views use this same link-only catalog.
 
 ## Source gaps
 
-All 120 legacy records parse after a one-character JSON escape repair in 2023 question 4. The older 2014–2018 and 2021–2022 standard sets still have local metadata. This audit did not verify a working public official question/rubric pair for those years. A 2014 rubric is reachable but its matching question PDF returned access denied to the local verifier. Public official 2002–2003 prompts were verified, with scoring guides still unpaired. A public official pair was not verified for the exceptional 2020 administration. The detailed gaps are in `sources.json`. Older and alternate-form coverage is limited to the releases found and verified during this audit.
+All 120 legacy records parse after a one-character JSON escape repair in 2023 question 4. The older 2014–2018 and 2021–2022 standard sets still have local metadata. The follow-up checks did not obtain working public official question and scoring pairs for those years. Some indexed PDFs, including the 2018 prompts and 2021 scoring guide, currently redirect to a general archive page. The 2014 scoring guide and 2002–2003 prompts have unpaired sources. A public official pair was not verified for the exceptional 2020 administration. The detailed gaps are in `sources.json`.

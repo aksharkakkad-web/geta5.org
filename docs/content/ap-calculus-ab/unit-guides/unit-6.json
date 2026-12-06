@@ -73,6 +73,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "choose-the-quantity",
+          "title": "Choose what to accumulate",
+          "markdown": "A freezer begins at $-2^\\circ\\mathrm C$. Its temperature changes at a constant rate on each interval below. Multiply the rate by the length of its own interval.\n\n| Time (hours) | Rate (degrees Celsius per hour) | Signed change (degrees Celsius) |\n| --- | --- | --- |\n| $0$ to $1$ | $+3$ | $+3$ |\n| $1$ to $3$ | $-2$ | $-4$ |\n| $3$ to $4$ | $+1$ | $+1$ |\n\nThe **net change** is $3-4+1=0^\\circ\\mathrm C$, so the freezer ends at $-2^\\circ\\mathrm C$. The temperature still changed during all three intervals. Adding the magnitudes gives $3+4+1=8^\\circ\\mathrm C$ of total warming and cooling. Check which of those quantities the question asks for."
         }
       ],
       "practice": [
@@ -235,6 +240,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "unequal-widths",
+          "title": "Use each interval’s own width",
+          "markdown": "Suppose a stream’s flow rate is measured at the times in the table. Use a **right-endpoint sum** to estimate the number of liters that pass in the first six minutes.\n\n| Time interval (minutes) | Width (minutes) | Rate at the right endpoint (liters per minute) | Estimated flow (liters) |\n| --- | --- | --- | --- |\n| $0$ to $1$ | $1$ | $8$ | $8$ |\n| $1$ to $4$ | $3$ | $11$ | $33$ |\n| $4$ to $6$ | $2$ | $14$ | $28$ |\n\nThe estimate is $8+33+28=69$ liters. The widths add to $6$, but you must multiply each sampled height by its corresponding width. Three intervals do not imply three equal widths. Since the table only gives sampled values, it does not establish that the rate increased between every pair of measurements."
         }
       ],
       "practice": [
@@ -271,6 +281,111 @@
           "id": "worked",
           "title": "Match the width, sample points, and height",
           "markdown": "In $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n (2+3i/n)^3(3/n)$, the width $3/n$ means the interval has length $3$. The sampling formula starts from $2$ and ends at $2+3=5$. The height is the cube of the sampled input, so the expression represents $\\int_2^5 x^3\\,dx$.\n\nWatch the place of the width factor. It multiplies each height. The sample position determines the bounds, so a shifted input can look like a different integrand if you pick a different interval. Use a consistent interval and integrand pair."
+        },
+        {
+          "id": "read-one-rectangle",
+          "title": "See where the sample points come from",
+          "markdown": "Read the midpoint sum below by separating the height and the width.\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\underbrace{2\\left(1+\\frac{3(i-\\tfrac12)}n\\right)}_{\\text{height}}\\underbrace{\\frac3n}_{\\text{width}}$$\n\nThe width is $3/n$, so $n$ rectangles cover length $3$. The sampling points start half a rectangle to the right of $1$. The right edge of the last rectangle is $4$. The function doubles the sampled input, so the sum represents $\\int_1^4 2x\\,dx$.\n\n| Rectangle when $n=3$ | Midpoint input | Height from $f(x)=2x$ |\n| --- | --- | --- |\n| $[1,2]$ | $1.5$ | $3$ |\n| $[2,3]$ | $2.5$ | $5$ |\n| $[3,4]$ | $3.5$ | $7$ |\n\nEach rectangle in the picture has width $1$, so their signed areas add to $15$. For this straight line, the extra area on one side of each midpoint cancels the missing area on the other side. For a curved graph, the same rectangle setup generally gives an estimate for finite $n$.",
+          "figure": {
+            "caption": "Each rectangle has width $1$. Its height comes from the marked midpoint on the line $y=2x$.",
+            "description": "The line y equals 2x crosses the midpoint of each rectangle top. The first rectangle spans 1 to 2 and has height 3. The second spans 2 to 3 and has height 5. The third spans 3 to 4 and has height 7.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              0,
+              8
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    8
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1.5,
+                "y": 3
+              },
+              {
+                "x": 2.5,
+                "y": 5
+              },
+              {
+                "x": 3.5,
+                "y": 7
+              }
+            ]
+          }
         }
       ],
       "practice": [
@@ -301,6 +416,11 @@
           "id": "worked",
           "title": "Apply the chain rule to moving bounds",
           "markdown": "If $A(x)=\\int_1^{x^2+2}\\sqrt{1+t}\\,dt$, substitute $x^2+2$ for $t$ to get the height at the moving endpoint. Then multiply by the derivative $2x$ of that endpoint. Thus $A'(x)=2x\\sqrt{x^2+3}$, and $A'(1)=2(1)\\sqrt{1+3}=4$.\n\nIf both endpoints move, split the accumulation into the contribution up to the upper endpoint minus the contribution up to the lower endpoint. For continuous $f$ and differentiable $u,v$,\n$$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt=f(v(x))v'(x)-f(u(x))u'(x).$$\nMoving the lower limit forward removes the area near that endpoint, which explains the subtraction."
+        },
+        {
+          "id": "moving-lower-bound",
+          "title": "Watch what happens when the lower bound moves",
+          "markdown": "For $B(x)=\\int_{x^2}^3 (1+t)\\,dt$, the **upper bound is fixed**. Near $x=1$, raising $x$ pushes the lower bound to the right and cuts off a strip of positive area. So $B$ is decreasing there.\n\nThe height of the strip is $1+x^2$, and its left edge moves at rate $2x$. Multiply and subtract to get $B'(x)=-2x(1+x^2)$, so $B'(1)=-4$.\n\nA moving lower bound contributes a minus sign, but that does not guarantee a negative derivative. For example, at $x=-1$ the lower bound moves left as $x$ increases, so $B'(-1)=4$."
         }
       ],
       "practice": [
@@ -372,6 +492,167 @@
               }
             ]
           }
+        },
+        {
+          "id": "touch-zero",
+          "title": "Read through a zero where the rate keeps its sign",
+          "markdown": "Let $A(x)=\\int_0^x (t-2)^2\\,dt$. The rate graph touches the horizontal axis at $x=2$. That gives $A'(2)=0$. The rate is positive on both sides, so $A$ keeps increasing through $2$ and has **no local extremum** there.\n\nFor concavity, ask whether the rate is rising or falling. The rate falls until $2$ and rises afterward. So $A$ changes from concave down to concave up at $2$, even though it keeps increasing.",
+          "figure": {
+            "caption": "The rate touches zero at $2$ and stays positive on either side. Its slope switches from negative to positive there.",
+            "description": "The rate y equals the square of x minus two. The parabola falls from (0, 4) to (2, 0), then rises to (4, 4). It never goes below the horizontal axis.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              -2,
+              6
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    4.0
+                  ],
+                  [
+                    0.125,
+                    3.515625
+                  ],
+                  [
+                    0.25,
+                    3.0625
+                  ],
+                  [
+                    0.375,
+                    2.640625
+                  ],
+                  [
+                    0.5,
+                    2.25
+                  ],
+                  [
+                    0.625,
+                    1.890625
+                  ],
+                  [
+                    0.75,
+                    1.5625
+                  ],
+                  [
+                    0.875,
+                    1.265625
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.125,
+                    0.765625
+                  ],
+                  [
+                    1.25,
+                    0.5625
+                  ],
+                  [
+                    1.375,
+                    0.390625
+                  ],
+                  [
+                    1.5,
+                    0.25
+                  ],
+                  [
+                    1.625,
+                    0.140625
+                  ],
+                  [
+                    1.75,
+                    0.0625
+                  ],
+                  [
+                    1.875,
+                    0.015625
+                  ],
+                  [
+                    2.0,
+                    0.0
+                  ],
+                  [
+                    2.125,
+                    0.015625
+                  ],
+                  [
+                    2.25,
+                    0.0625
+                  ],
+                  [
+                    2.375,
+                    0.140625
+                  ],
+                  [
+                    2.5,
+                    0.25
+                  ],
+                  [
+                    2.625,
+                    0.390625
+                  ],
+                  [
+                    2.75,
+                    0.5625
+                  ],
+                  [
+                    2.875,
+                    0.765625
+                  ],
+                  [
+                    3.0,
+                    1.0
+                  ],
+                  [
+                    3.125,
+                    1.265625
+                  ],
+                  [
+                    3.25,
+                    1.5625
+                  ],
+                  [
+                    3.375,
+                    1.890625
+                  ],
+                  [
+                    3.5,
+                    2.25
+                  ],
+                  [
+                    3.625,
+                    2.640625
+                  ],
+                  [
+                    3.75,
+                    3.0625
+                  ],
+                  [
+                    3.875,
+                    3.515625
+                  ],
+                  [
+                    4.0,
+                    4.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
         }
       ],
       "practice": [
@@ -408,6 +689,11 @@
           "id": "worked",
           "title": "Recover the unknown piece",
           "markdown": "Suppose $\\int_1^5 f(x)\\,dx=9$ and $\\int_1^3 f(x)\\,dx=4$. Splitting the first interval at $3$ gives $\\int_3^5 f(x)\\,dx=9-4=5$. Now reverse the bounds and apply linearity.\n\n$$\\int_5^3(2f(x)-1)\\,dx=2(-5)-(3-5)=-8.$$\n\nThe constant term is integrated over directed width $3-5=-2$. Check the subtraction when reversing an interval containing a negative contribution."
+        },
+        {
+          "id": "symmetry-with-a-shift",
+          "title": "Separate the part that cancels",
+          "markdown": "Evaluate $\\int_{-2}^{2}(x^3+3)\\,dx$ by splitting the integrand. The $x^3$ part cancels because the interval is centered at $0$ and opposite inputs give opposite heights. The constant $3$ contributes a rectangle of height $3$ and width $4$.\n\n$$\\int_{-2}^{2} x^3\\,dx + \\int_{-2}^{2}3\\,dx = 0+12=12.$$\n\nThe **whole function** $x^3+3$ is neither even nor odd. Instead of trying to classify the whole expression, separate the pieces whose behavior you can explain."
         }
       ],
       "practice": [
@@ -444,6 +730,11 @@
           "id": "worked",
           "title": "Evaluate signed and unsigned results",
           "markdown": "For $\\int_{-1}^2(2x+1)\\,dx$, an antiderivative is $F(x)=x^2+x$. Substituting the endpoints gives $F(2)=4+2=6$ and $F(-1)=1-1=0$, so the signed integral is $6-0=6$.\n\nThe integrand crosses the axis at $x=-\\frac12$. Since $F(-\\frac12)=\\frac14-\\frac12=-\\frac14$, the first piece has signed integral $-\\frac14$ and the second piece has signed integral $6-(-\\frac14)=\\frac{25}{4}$. The geometric area is $\\frac14+\\frac{25}{4}=\\frac{13}{2}$. The two computations answer different questions about the same graph."
+        },
+        {
+          "id": "subtract-a-negative",
+          "title": "Keep the lower endpoint in parentheses",
+          "markdown": "Evaluate $\\int_1^4(x-4)\\,dx$. An antiderivative is $F(x)=x^2/2-4x$. Its endpoint values are $F(4)=-8$ and $F(1)=-7/2$. Write **upper value minus lower value** before simplifying.\n\n$$F(4)-F(1)=-8-\\left(-\\frac72\\right)=-\\frac92.$$\n\nYou can check the sign and size without another antiderivative. The graph lies below the axis on this interval and forms a triangle of base $3$ and height $3$. The geometric area is $9/2$, and the signed integral is $-9/2$."
         }
       ],
       "practice": [
@@ -480,6 +771,11 @@
           "id": "worked",
           "title": "Use an initial value to find the constant",
           "markdown": "If $F'(x)=6x^2-2\\sin x$ and $F(0)=5$, integrate the two terms to get $F(x)=2x^3+2\\cos x+C$. Substitute $x=0$. Then $5=0+2(1)+C$, so $C=3$ and the particular antiderivative is $2x^3+2\\cos x+3$.\n\nA constant determined on one interval applies throughout that interval. For example, a condition for an antiderivative of $1/x$ at $x=1$ leaves the constant on the negative side of zero undetermined."
+        },
+        {
+          "id": "bases-and-exponents",
+          "title": "Tell an exponential from a power",
+          "markdown": "The position of $x$ determines which rule to use. For $x^3$, the exponent is fixed, so adding one to the exponent gives $x^4/4$. For $3^x$, the **base** is fixed, and its derivative would multiply by $\\ln 3$. Undo that factor instead.\n\n$$\\int (x^3+3^x)\\,dx=\\frac{x^4}{4}+\\frac{3^x}{\\ln 3}+C.$$\n\nDifferentiate each term to confirm it. This also explains why $e^x$ is its own antiderivative up to a constant, since $\\ln e=1$."
         }
       ],
       "practice": [
@@ -517,6 +813,11 @@
           "id": "worked",
           "title": "Change both bounds if you evaluate in the new variable",
           "markdown": "For $\\int_0^1 2x\\cos(1+x^2)\\,dx$, set $u=1+x^2$ and $du=2x\\,dx$. The old endpoints $x=0$ and $x=1$ give $u=1$ and $u=2$. The result is $\\int_1^2 \\cos u\\,du=\\sin2-\\sin1$.\n\nAnother option is to back-substitute into the antiderivative first and then use the original endpoints. Both routes agree when the variable and bounds match. If a substitution reverses the endpoints, keep the new order or reverse it and include a minus sign."
+        },
+        {
+          "id": "leftover-factors",
+          "title": "Rewrite a factor that is left over",
+          "markdown": "Try $\\int x^3\\sqrt{1+x^2}\\,dx$. If $u=1+x^2$, then $du=2x\\,dx$. Split $x^3\\,dx$ into $x^2$ and $x\\,dx$. The second factor becomes $du/2$, and the first becomes $u-1$.\n\n$$\n\\frac12\\int (u-1)\\sqrt u\\,du\n=\\frac{u^{5/2}}5-\\frac{u^{3/2}}3+C.\n$$\n\nReplace $u$ by $1+x^2$ at the end. The key move is **finishing the rewrite**: neither $x$ nor $dx$ should remain in an integral in $u$."
         }
       ],
       "practice": [
@@ -554,6 +855,11 @@
           "id": "square",
           "title": "Look for an inverse trig form",
           "markdown": "In $\\int dx/(x^2-4x+13)$, complete the square to get $(x-2)^2+9$ in the denominator. An expression with a square plus a positive constant can fit the derivative $1/(1+u^2)$ of $\\arctan u$. Set $u=(x-2)/3$, so $dx=3\\,du$. The denominator becomes $9(1+u^2)$. Thus the integral is\n$$\\frac13\\int\\frac{du}{1+u^2}=\\frac13\\arctan\\!\\left(\\frac{x-2}{3}\\right)+C.$$\n\nWith a square root of a positive constant minus a square in the denominator, look for the arcsine pattern $1/\\sqrt{1-u^2}$. For example, $\\sqrt{4-(x-1)^2}$ suggests $u=(x-1)/2$. Check the scale factor from the substitution and the interval where the integrand is defined."
+        },
+        {
+          "id": "square-root-scale",
+          "title": "Track the scale in an arcsine substitution",
+          "markdown": "Complete the square in $\\int dx/\\sqrt{-x^2-2x+8}$. The radicand becomes $9-(x+1)^2$, which is positive for $-4<x<2$.\n\nSet $u=(x+1)/3$. Then $dx=3\\,du$ and the square root becomes $3\\sqrt{1-u^2}$. The two factors of $3$ cancel, leaving\n\n$$\\int\\frac{du}{\\sqrt{1-u^2}}=\\arcsin\\!\\left(\\frac{x+1}{3}\\right)+C.$$\n\nCheck both scale factors before adding a coefficient. For this integrand there is no $1/3$ out front, because the differential and the square root contribute equal factors."
         }
       ],
       "practice": [
@@ -584,6 +890,11 @@
           "id": "worked",
           "title": "Compare two valid approaches",
           "markdown": "For $\\int x^3/(1+x^2)\\,dx$, choose $u=1+x^2$. The factor $x\\,dx$ equals $du/2$ and the remaining $x^2$ equals $u-1$. Then\n$$\\frac12\\int\\frac{u-1}{u}\\,du=\\frac12(u-\\ln u)+C=\\frac12\\left(1+x^2-\\ln(1+x^2)\\right)+C.$$\n\nDivision also gives the simpler integrand $x-x/(1+x^2)$. It leads to $x^2/2-\\ln(1+x^2)/2+C$. The two forms differ only by an additive constant and differentiate to the same function."
+        },
+        {
+          "id": "combine-two-techniques",
+          "title": "Split a numerator to use two techniques",
+          "markdown": "Consider $\\int (x+3)/(x^2+2x+5)\\,dx$. The denominator’s derivative is $2x+2$. Rewrite the numerator as $(x+1)+2$ so you can use that derivative in one part.\n\n| Part of the integrand | Method |\n| --- | --- |\n| $(x+1)/(x^2+2x+5)$ | Substitute the denominator. The numerator is half its derivative. |\n| $2/(x^2+2x+5)$ | Complete the square to get $(x+1)^2+4$ and use arctangent. |\n\nThe result is $\\tfrac12\\ln(x^2+2x+5)+\\arctan((x+1)/2)+C$. Differentiating the logarithm gives $(x+1)/(x^2+2x+5)$, and differentiating the arctangent gives $2/(x^2+2x+5)$. Adding recovers the original integrand."
         }
       ],
       "practice": [

@@ -58,6 +58,16 @@
               "caption": "With a half-life of $3$ hours, the amount halves over each $3$-hour interval."
             }
           ]
+        },
+        {
+          "id": "fit-two-times",
+          "title": "Fit a model from measurements at two times",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A culture is modeled by exponential decay. It measures $90$ units at hour $2$ and $72$ units at hour $5$. The multiplier over those three hours is $\\frac{72}{90}=0.8$. Use $Q(t)=90(0.8)^{(t-2)/3}$. At hour $2$ the exponent is $0$; at hour $5$ it is $1$. Both measurements match.\n\nHour $8$ is three more hours later, so the model predicts $72(0.8)=57.6$ units. This is a $20\\%$ drop per three hours. The one-hour multiplier is $0.8^{1/3}$, and the instantaneous relative rate in $Q\\prime=kQ$ is $k=\\frac{\\ln(0.8)}{3}$ per hour."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -77,6 +87,18 @@
           "kind": "concept",
           "prompt": "Why does losing $10\\%$ of the current amount per equal time interval suggest exponential decay?",
           "answer": "Each interval leaves the same fraction of what was present at its start. Repeated multiplication by that fraction gives exponential behavior."
+        },
+        {
+          "id": "calc-ab-card-7.8-fit-relative-rate",
+          "kind": "formula",
+          "prompt": "If $Q\\prime=kQ$ and $Q$ is positive, how do you find $k$ from measurements at $t=a$ and $t=b$?",
+          "answer": "For $a\\ne b$, divide the two measurements to get $Q(b)/Q(a)=e^{k(b-a)}$. Then $k=\\frac{\\ln(Q(b)/Q(a))}{b-a}$."
+        },
+        {
+          "id": "calc-ab-card-7.8-instantaneous-vs-interval-percent",
+          "kind": "concept",
+          "prompt": "For $Q\\prime=0.05Q$ with time in hours, what is the multiplier over one hour?",
+          "answer": "The multiplier is $e^{0.05}\\approx1.0513$. The instantaneous relative rate is $0.05$ per hour, and the amount increases by about $5.13\\%$ over an hour."
         }
       ]
     },
@@ -103,6 +125,126 @@
               "label": "Initial rate in grams per hour"
             }
           ]
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p2-06",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $11$ years, then what is the value of $k$? Round to three decimal places.",
+          "answer": "The model is $y(t)=y(0)e^{kt}$. Doubling after $11$ years means $e^{11k}=2$. Taking logarithms gives $k=\\dfrac{\\ln 2}{11}\\approx 0.063$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Growth constant k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p3-02",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $25$ years, then what is the value of $k$? Round to four decimal places.",
+          "answer": "The model is $y(t)=y(0)e^{kt}$. Doubling after $25$ years means $e^{25k}=2$. Taking logarithms gives $k=\\dfrac{\\ln 2}{25}\\approx 0.0277$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Growth constant k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-0520a8a78283-p1-05",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $4$ years, then what is the value of $k$? Round to three decimal places.",
+          "answer": "The model is $y(t)=y(0)e^{kt}$. Doubling after $4$ years means $e^{4k}=2$. Taking logarithms gives $k=\\dfrac{\\ln 2}{4}\\approx 0.173$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Growth constant k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-b8b7013b0581-p1-04",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $19$ years, then what is the value of $k$? Round to three decimal places.",
+          "answer": "The model is $y(t)=y(0)e^{kt}$. Doubling after $19$ years means $e^{19k}=2$. Taking logarithms gives $k=\\dfrac{\\ln 2}{19}\\approx 0.036$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Growth constant k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-b8b7013b0581-p1-05",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $3$ years, then what is the value of $k$? Round to three decimal places.",
+          "answer": "The model is $y(t)=y(0)e^{kt}$. Doubling after $3$ years means $e^{3k}=2$. Taking logarithms gives $k=\\dfrac{\\ln 2}{3}\\approx 0.231$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Growth constant k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p3-03",
+          "prompt": "A population of fruit flies is increasing at an exponential rate. If on the 3rd day there were $400$ fruit flies, and on the 7th day there were $600$ fruit flies, approximately how many flies were in the original population (day 0)? Round to the nearest fly.",
+          "answer": "The growth multiplier over four days is $\\dfrac{600}{400}=\\dfrac32$. Divide the day-3 count by the growth over three days to get $P(0)=400(2/3)^{3/4}\\approx295.115$, so the initial population was about $295$ flies.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Initial number of flies"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p2-01",
+          "prompt": "Find the particular solution $y=f(t)$ for the differential equation.\n\n$\\dfrac{dy}{dt}=8y$ and $y=-2$ when $t=0$.",
+          "answer": "The equation $y^{\\prime}=8y$ has solutions $y=Ce^{8t}$. At $t=0$, $e^0=1$ and $C=-2$. Thus $y=-2e^{8t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p2-02",
+          "prompt": "Find the particular solution $y=f(t)$ for the differential equation.\n\n$\\dfrac{dy}{dt}=-4y$ and $y=10$ when $t=0$.",
+          "answer": "The equation $y^{\\prime}=-4y$ has solutions $y=Ce^{-4t}$. At $t=0$, $e^0=1$ and $C=10$. Thus $y=10e^{-4t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p2-03",
+          "prompt": "Find the particular solution $y=f(t)$ for the differential equation.\n\n$\\dfrac{dy}{dt}=16y$ and $y=5$ when $t=0$.",
+          "answer": "The equation $y^{\\prime}=16y$ has solutions $y=Ce^{16t}$. At $t=0$, $e^0=1$ and $C=5$. Thus $y=5e^{16t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p2-04",
+          "prompt": "Find the particular solution $y=f(t)$ for the differential equation.\n\n$\\dfrac{dy}{dt}=-7y$ and $y=-4$ when $t=0$.",
+          "answer": "The equation $y^{\\prime}=-7y$ has solutions $y=Ce^{-7t}$. At $t=0$, $e^0=1$ and $C=-4$. Thus $y=-4e^{-7t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p3-01",
+          "prompt": "A certain animal weighs $30$ grams at birth. During the first $4$ weeks after the animal’s birth, its weight in grams is given by the function $W$ that satisfies the differential equation $\\dfrac{dW}{dt}=0.01W$, where $t$ is measured in days. What is an expression for $W(t)$?",
+          "answer": "Use $W(t)=Ce^{0.01t}$ because the rate is $0.01$ times the current weight. Since $W(0)=30$, the model is $W(t)=30e^{0.01t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0520a8a78283-p1-04",
+          "prompt": "A dose of $75$ milligrams of a drug is administered to a patient. The amount of the drug, in milligrams, in the person’s bloodstream at time $t$, in hours, is given by $A(t)$. The rate at which the drug leaves the bloodstream can be modeled by the differential equation $\\dfrac{dA}{dt}=-0.09A$. Write an expression for $A(t)$.",
+          "answer": "The amount follows $A(t)=Ce^{-0.09t}$. Apply $A(0)=75$ to find $A(t)=75e^{-0.09t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0520a8a78283-p1-06",
+          "prompt": "A population $y$ grows according to the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the population doubles every $28$ years, then what is the value of $k$?",
+          "answer": "Use $y(t)=y(0)e^{kt}$. Doubling after $28$ years means $e^{28k}=2$, so $k=\\dfrac{\\ln 2}{28}\\approx0.024755$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p3-05",
+          "prompt": "A radioactive substance has a rate of decay that can be modeled by the equation $\\dfrac{dy}{dt}=ky$, where $k$ is a constant and $t$ is measured in years. If the half-life of the radioactive substance is $300$ years, then what is the value of $k$?",
+          "answer": "Half-life means $y(300)=\\dfrac12y(0)$. Substitute into $y(t)=y(0)e^{kt}$ to get $e^{300k}=\\dfrac12$. Thus $k=\\dfrac{\\ln(1/2)}{300}\\approx-0.00231$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.8-0e8d9e389c1f-p3-06",
+          "prompt": "A dose of $100$ milligrams of a drug is administered to a patient. The amount of the drug, in milligrams, in the person’s bloodstream at time $t$, in hours, is given by $A(t)$. The rate at which the drug leaves the bloodstream can be modeled by the differential equation $\\dfrac{dA}{dt}=-0.5A$. Write an expression for $A(t)$.",
+          "answer": "The amount follows $A(t)=Ce^{-0.5t}$. At $t=0$ there are $100$ milligrams, so $A(t)=100e^{-0.5t}$.",
+          "response": "expression"
         }
       ]
     }
@@ -117,7 +259,37 @@
       [
         "-48"
       ]
+    ],
+    "fm-ab-7.8-0e8d9e389c1f-p2-06": [
+      [
+        "0.063"
+      ]
+    ],
+    "fm-ab-7.8-0e8d9e389c1f-p3-02": [
+      [
+        "0.0277"
+      ]
+    ],
+    "fm-ab-7.8-0520a8a78283-p1-05": [
+      [
+        "0.173"
+      ]
+    ],
+    "fm-ab-7.8-b8b7013b0581-p1-04": [
+      [
+        "0.036"
+      ]
+    ],
+    "fm-ab-7.8-b8b7013b0581-p1-05": [
+      [
+        "0.231"
+      ]
+    ],
+    "fm-ab-7.8-0e8d9e389c1f-p3-03": [
+      [
+        "295"
+      ]
     ]
   },
-  "version": "calc-ab-7.8-d1300bdd5c1f"
+  "version": "calc-ab-7.8-4fc3c9eac16c"
 }

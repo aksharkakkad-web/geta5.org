@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from calc_ab_released_frq import build_catalog, locate_questions, official_pdf_url, read_legacy
+from calc_ab_released_frq import apply_reviewed_tags, build_catalog, locate_questions, official_pdf_url, read_legacy
 
 
 class ReleasedFrqTests(unittest.TestCase):
@@ -55,3 +55,16 @@ class ReleasedFrqTests(unittest.TestCase):
     def test_bad_form_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "form"):
             build_catalog({"releases": [{"year": 2026, "form": "unknown"}], "gaps": []}, {}, {})
+
+    def test_reviewed_topics_match_the_pinned_release_and_claimed_units(self):
+        pair = {"questionUrl": "questions", "rubricUrl": "rubric"}
+        item = {"id": "calc-ab-2004-form-b-frq-1", "units": [], **pair}
+        review = {"id": item["id"], "units": [2, 8], "topics": ["2.3", "8.4"]}
+        catalog = {"items": [item]}
+        with self.assertRaisesRegex(ValueError, "Invalid reviewed FRQ mapping"):
+            apply_reviewed_tags(catalog, {"releases": [{**pair, "rubricUrl": "wrong", "items": [review]}]})
+        with self.assertRaisesRegex(ValueError, "Invalid reviewed FRQ mapping"):
+            apply_reviewed_tags(catalog, {"releases": [{**pair, "items": [{**review, "units": [2]}]}]})
+        apply_reviewed_tags(catalog, {"releases": [{**pair, "items": [review]}]})
+        self.assertEqual(item["units"], [2, 8])
+        self.assertEqual(item["unitMapping"], "reviewed")

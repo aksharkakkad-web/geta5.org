@@ -47,7 +47,14 @@
             },
             {
               "type": "markdown",
-              "markdown": "The second derivative $f''$ means two differentiations. Squaring the first derivative gives the different expression $(f')^2$. Evaluate a requested higher derivative at a point *after* you have found the needed derivative expression."
+              "markdown": "The second derivative $f''$ means two differentiations. Squaring the first derivative gives the different expression $(f')^2$. Evaluate a requested higher derivative at a point *after* you have found the needed derivative expression.\n\n**Read a second derivative on a graph.** For $f(x)=x^3$, the tangent has slope $3$ at both $x=-1$ and $x=1$. But $f''(x)=6x$, so the slope is decreasing at $x=-1$ and increasing at $x=1$. Two tangents can be equally steep even though the slope is changing in opposite ways near those points."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/507edea37dd11b1f5d5a734805c427289504c9dfc3a2913f6fe6d4233ecf41df.png",
+              "alt": "The cubic y equals x cubed passes through marked points (−1, −1) and (1, 1). Parallel tangent segments rise through both points. The graph bends downward near the left point and upward near the right point.",
+              "caption": "Both tangent lines have slope 3. At x = −1 the cubic’s slope is decreasing. At x = 1 it is increasing."
             }
           ]
         },
@@ -89,6 +96,18 @@
           "kind": "concept",
           "prompt": "How do the notations $f''(x)$ and $(f'(x))^2$ differ?",
           "answer": "$f''$ differentiates the first derivative. $(f')^2$ multiplies the first derivative by itself. For $f(x)=x^2$, these give $2$ and $4x^2$."
+        },
+        {
+          "id": "calc-ab-card-3.6-same-first-different-second",
+          "kind": "concept",
+          "prompt": "For $f(x)=x^3$, the tangent slopes at $x=-1$ and $x=1$ match. How do the second derivatives compare?",
+          "answer": "$f''(-1)=-6$ and $f''(1)=6$. The slope decreases near $-1$ and increases near $1$."
+        },
+        {
+          "id": "calc-ab-card-3.6-implicit-product-second-derivative",
+          "kind": "formula",
+          "prompt": "When taking a second derivative, how does $\\frac{d}{dx}(yy')$ expand?",
+          "answer": "Apply the product rule: $(y')^2+yy''$. Differentiating the first factor gives $y'$ and differentiating the second gives $y''$."
         }
       ]
     },
@@ -110,6 +129,69 @@
           "prompt": "On $x^2+y^2=13$, find $y'$ and $y''$ at $(2,3)$. Explain why a $y''$ term appears in the second step.",
           "answer": "First, $2x+2yy'=0$ gives $y'=-\\frac23$. Next, $2+2(y')^2+2yy''=0$ by the product rule, because differentiating the factor $y'$ gives $y''$. At $(2,3)$, $2+2(\\frac49)+6y''=0$, so $y''=-\\frac{13}{27}$.",
           "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-04",
+          "prompt": "If $f(x)=4x^3-2x^{-3}$, find $f^{\\prime\\prime}(-1)$.",
+          "answer": "$f^{\\prime}(x)=12x^2+6x^{-4}$ and $f^{\\prime\\prime}(x)=24x-24x^{-5}$. At $x=-1$ the two terms cancel, giving $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Second derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-06",
+          "prompt": "If $\\frac{dy}{dx}=x^2-5y^2$, find $\\frac{d^2y}{dx^2}$ at $\\left(2,\\frac12\\right)$.",
+          "answer": "At the point, $y^{\\prime}=4-5/4=11/4$. Differentiating the equation gives $y^{\\prime\\prime}=2x-10yy^{\\prime}$, so $y^{\\prime\\prime}=4-5(11/4)=-39/4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Second derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.6-0f404aaa3970-p1-04",
+          "prompt": "If $f(x)=2x^4-\\frac8x+5$, find $f^{\\prime\\prime}(2)$.",
+          "answer": "$f^{\\prime}(x)=8x^3+8x^{-2}$. Thus $f^{\\prime\\prime}(2)=24(2)^2-16(2)^{-3}=96-2=94$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Second derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-01",
+          "prompt": "Find $\\frac{d^2y}{dx^2}$ based on the given information.\n\n$y=2xe^{-x}$",
+          "answer": "The product rule gives $y^{\\prime}=2e^{-x}(1-x)$. Apply it again to get $y^{\\prime\\prime}=2e^{-x}(x-2)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-02",
+          "prompt": "Find $\\frac{d^2y}{dx^2}$ based on the given information.\n\n$x^2y=5$",
+          "answer": "Differentiate once to get $y^{\\prime}=-2y/x$. Differentiate again to get $y^{\\prime\\prime}=2y/x^2-2y^{\\prime}/x=6y/x^2$, which also equals $30/x^4$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-03",
+          "prompt": "Find $\\frac{d^2y}{dx^2}$ based on the given information.\n\n$\\cos y=2x^2$",
+          "answer": "Implicit differentiation gives $y^{\\prime}=-4x\\csc y$. Differentiate again to obtain $-4\\csc y+4x\\csc y\\cot y\\,y^{\\prime}=-4\\csc y-16x^2\\csc^2y\\cot y$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-05",
+          "prompt": "If $f(x)=\\sin x-\\cos x$, find $f^{\\prime\\prime}(\\frac{\\pi}{6})$.",
+          "answer": "$f^{\\prime\\prime}(x)=-\\sin x+\\cos x$. At $\\pi/6$, the value is $-\\frac12+\\frac{\\sqrt3}{2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-3.6-f8c4fddc555f-p1-07",
+          "prompt": "If $\\frac{dy}{dx}=y^2\\sin x$, find $\\frac{d^2y}{dx^2}$ at $\\left(\\frac{\\pi}{6},1\\right)$.",
+          "answer": "The product and chain rules give $y^{\\prime\\prime}=2yy^{\\prime}\\sin x+y^2\\cos x$. Use $y^{\\prime}=1/2$ at the point to get $\\frac12+\\frac{\\sqrt3}{2}$.",
+          "response": "expression"
         }
       ]
     }
@@ -119,7 +201,22 @@
       [
         "6"
       ]
+    ],
+    "fm-ab-3.6-f8c4fddc555f-p1-04": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-3.6-f8c4fddc555f-p1-06": [
+      [
+        "-39/4"
+      ]
+    ],
+    "fm-ab-3.6-0f404aaa3970-p1-04": [
+      [
+        "94"
+      ]
     ]
   },
-  "version": "calc-ab-3.6-c1185ee3b502"
+  "version": "calc-ab-3.6-7709e1f06730"
 }

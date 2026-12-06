@@ -26,6 +26,16 @@
               "markdown": "For $\\int_{-1}^2(2x+1)\\,dx$, an antiderivative is $F(x)=x^2+x$. Substituting the endpoints gives $F(2)=4+2=6$ and $F(-1)=1-1=0$, so the signed integral is $6-0=6$.\n\nThe integrand crosses the axis at $x=-\\frac12$. Since $F(-\\frac12)=\\frac14-\\frac12=-\\frac14$, the first piece has signed integral $-\\frac14$ and the second piece has signed integral $6-(-\\frac14)=\\frac{25}{4}$. The geometric area is $\\frac14+\\frac{25}{4}=\\frac{13}{2}$. The two computations answer different questions about the same graph."
             }
           ]
+        },
+        {
+          "id": "subtract-a-negative",
+          "title": "Keep the lower endpoint in parentheses",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Evaluate $\\int_1^4(x-4)\\,dx$. An antiderivative is $F(x)=x^2/2-4x$. Its endpoint values are $F(4)=-8$ and $F(1)=-7/2$. Write **upper value minus lower value** before simplifying.\n\n$$F(4)-F(1)=-8-\\left(-\\frac72\\right)=-\\frac92.$$\n\nYou can check the sign and size without another antiderivative. The graph lies below the axis on this interval and forms a triangle of base $3$ and height $3$. The geometric area is $9/2$, and the signed integral is $-9/2$."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +55,18 @@
           "kind": "concept",
           "prompt": "Why does the choice of integration constant make no difference when evaluating a definite integral?",
           "answer": "The same constant is added to both endpoint values. It cancels when you subtract the lower endpoint value from the upper one."
+        },
+        {
+          "id": "calc-ab-card-6.7-negative-lower-value",
+          "kind": "concept",
+          "prompt": "If $F'=f$, $F(a)=-4$ and $F(b)=-1$, what is $\\int_a^b f(x)\\,dx$?",
+          "answer": "$-1-(-4)=3$. Subtract the entire lower endpoint value."
+        },
+        {
+          "id": "calc-ab-card-6.7-recover-value-backward",
+          "kind": "formula",
+          "prompt": "Given $F(b)$ and $F'=f$, how do you recover $F(a)$ from the integral on $[a,b]$?",
+          "answer": "$F(a)=F(b)-\\int_a^b f(x)\\,dx$. Subtract the forward change from the ending value."
         }
       ]
     },
@@ -66,6 +88,151 @@
           "prompt": "A particle starts at position $7$ m at $t=0$ and has velocity $4-2t$ m/s. Find its position at $t=3$ and its total distance over the three seconds.",
           "answer": "Use the antiderivative $4t-t^2$ to find displacement $12-9=3$ m. Final position is $7+3=10$ m. Velocity changes sign at $t=2$. From $0$ to $2$ the change is $4$ m and from $2$ to $3$ it is $-1$ m, so the total distance is $5$ m.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-01",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{4} (4x+5)\\,dx$",
+          "answer": "Use $2x^2+5x$ as an antiderivative. Taking its value at $4$ minus its value at $0$ gives $52$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-03",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{4}^{16} -\\sqrt x\\,dx$",
+          "answer": "Use $-\\frac23x^{3/2}$ as an antiderivative. Taking its value at $16$ minus its value at $4$ gives $-\\frac{112}{3}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-ca2-p1-q1",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{1}^{4} \\left(\\frac1{\\sqrt x}-x^2\\right)\\,dx$",
+          "answer": "Use $2\\sqrt x-\\frac{x^3}{3}$ as an antiderivative. Taking its value at $4$ minus its value at $1$ gives $-19$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-02",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{-1}^{2} (3x-10x^4-1)\\,dx$",
+          "answer": "Use $\\frac32x^2-2x^5-x$ as an antiderivative. Taking its value at $2$ minus its value at $-1$ gives $-64.5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-03",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{1}^{2} \\left(2x+\\frac1{x^3}\\right)\\,dx$",
+          "answer": "Use $x^2-\\frac1{2x^2}$ as an antiderivative. Taking its value at $2$ minus its value at $1$ gives $\\frac{27}8$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-06",
+          "prompt": "If $g'(x)=\\cos x$ and $g(\\pi)=7$, find $g(\\frac{3\\pi}{2})$.",
+          "answer": "$g(\\frac{3\\pi}{2})=7+[\\sin x]_{\\pi}^{3\\pi/2}=7-1=6$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-07",
+          "prompt": "Let $h(x)$ be an antiderivative of $x^2-2x$. If $h(-3)=4$, find $h(1)$.",
+          "answer": "Add the net change $[x^3/3-x^2]_{-3}^1=-2/3+18$ to $4$ to get $64/3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-08",
+          "prompt": "Let $f$ be a differentiable function such that $f(2)=6$ and $f'(x)=3x^2-x$. What is the value of $f(3)$?",
+          "answer": "Add $[x^3-x^2/2]_2^3=16.5$ to $6$ to get $22.5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-06",
+          "prompt": "If $f'(x)=6-x$ and $f(5)=-7$, find $f(2)$.",
+          "answer": "Add the signed change $[6x-x^2/2]_5^2=-7.5$ to $-7$ to get $-14.5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-07",
+          "prompt": "Let $g(x)$ be an antiderivative of $2x+3x^2-1$. If $g(1)=2$, find $g(5)$.",
+          "answer": "Add $[x^2+x^3-x]_1^5=144$ to $2$ to get $146$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-09",
+          "prompt": "Let $f$ be a differentiable function such that $f(0)=2$ and $f'(x)=\\sin x$. What is the value of $f(\\pi)$?",
+          "answer": "Add $[-\\cos x]_0^{\\pi}=2$ to $2$ to get $4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-04",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{-\\pi}^{-\\frac\\pi2} (1-\\cos x)\\,dx$",
+          "answer": "Use $x-\\sin x$ as an antiderivative. Taking its value at $-\\frac\\pi2$ minus its value at $-\\pi$ gives $\\frac\\pi2+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.7-c7d874bb9d5d-p1-05",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{\\pi} (3-\\sin x)\\,dx$",
+          "answer": "Use $3x+\\cos x$ as an antiderivative. Taking its value at $\\pi$ minus its value at $0$ gives $3\\pi-2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-04",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{\\pi} (\\sin x-1)\\,dx$",
+          "answer": "Use $-\\cos x-x$ as an antiderivative. Taking its value at $\\pi$ minus its value at $0$ gives $2-\\pi$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.7-b0e5c9b09213-p1-05",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{-\\pi}^{\\pi} (\\cos x+4)\\,dx$",
+          "answer": "Use $\\sin x+4x$ as an antiderivative. Taking its value at $\\pi$ minus its value at $-\\pi$ gives $8\\pi$.",
+          "response": "expression"
         }
       ]
     }
@@ -75,7 +242,62 @@
       [
         "9"
       ]
+    ],
+    "fm-ab-6.7-c7d874bb9d5d-p1-01": [
+      [
+        "52"
+      ]
+    ],
+    "fm-ab-6.7-c7d874bb9d5d-p1-03": [
+      [
+        "-112/3"
+      ]
+    ],
+    "fm-ab-6.7-ca2-p1-q1": [
+      [
+        "-19"
+      ]
+    ],
+    "fm-ab-6.7-b0e5c9b09213-p1-02": [
+      [
+        "-64.5"
+      ]
+    ],
+    "fm-ab-6.7-b0e5c9b09213-p1-03": [
+      [
+        "27/8"
+      ]
+    ],
+    "fm-ab-6.7-c7d874bb9d5d-p1-06": [
+      [
+        "6"
+      ]
+    ],
+    "fm-ab-6.7-c7d874bb9d5d-p1-07": [
+      [
+        "64/3"
+      ]
+    ],
+    "fm-ab-6.7-c7d874bb9d5d-p1-08": [
+      [
+        "22.5"
+      ]
+    ],
+    "fm-ab-6.7-b0e5c9b09213-p1-06": [
+      [
+        "-14.5"
+      ]
+    ],
+    "fm-ab-6.7-b0e5c9b09213-p1-07": [
+      [
+        "146"
+      ]
+    ],
+    "fm-ab-6.7-b0e5c9b09213-p1-09": [
+      [
+        "4"
+      ]
     ]
   },
-  "version": "calc-ab-6.7-1f26afd4e2d3"
+  "version": "calc-ab-6.7-9e82cac1e145"
 }

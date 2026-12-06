@@ -26,6 +26,16 @@
               "markdown": "Suppose $\\int_1^5 f(x)\\,dx=9$ and $\\int_1^3 f(x)\\,dx=4$. Splitting the first interval at $3$ gives $\\int_3^5 f(x)\\,dx=9-4=5$. Now reverse the bounds and apply linearity.\n\n$$\\int_5^3(2f(x)-1)\\,dx=2(-5)-(3-5)=-8.$$\n\nThe constant term is integrated over directed width $3-5=-2$. Check the subtraction when reversing an interval containing a negative contribution."
             }
           ]
+        },
+        {
+          "id": "symmetry-with-a-shift",
+          "title": "Separate the part that cancels",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Evaluate $\\int_{-2}^{2}(x^3+3)\\,dx$ by splitting the integrand. The $x^3$ part cancels because the interval is centered at $0$ and opposite inputs give opposite heights. The constant $3$ contributes a rectangle of height $3$ and width $4$.\n\n$$\\int_{-2}^{2} x^3\\,dx + \\int_{-2}^{2}3\\,dx = 0+12=12.$$\n\nThe **whole function** $x^3+3$ is neither even nor odd. Instead of trying to classify the whole expression, separate the pieces whose behavior you can explain."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +55,18 @@
           "kind": "concept",
           "prompt": "A region above the axis has area $9$ and one below has area $4$. What are the integral and the total geometric area?",
           "answer": "The integral is $9-4=5$. Geometric area counts both regions positively, so it is $9+4=13$."
+        },
+        {
+          "id": "calc-ab-card-6.6-use-integrand-bounds",
+          "kind": "formula",
+          "prompt": "If $m\\le f(x)\\le M$ on $[a,b]$ with $a<b$, bound $\\int_a^b f(x)\\,dx$.",
+          "answer": "$m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$. The signed integral lies between the signed areas of the two constant-height rectangles."
+        },
+        {
+          "id": "calc-ab-card-6.6-odd-integrand-symmetry",
+          "kind": "concept",
+          "prompt": "Why is $\\int_{-2}^{2}x^5\\,dx=0$?",
+          "answer": "The interval is symmetric and $x^5$ is odd, so equal-width pieces at opposite inputs contribute opposite signed areas."
         }
       ]
     },
@@ -66,6 +88,138 @@
           "prompt": "For $2\\le x\\le7$, a continuous function satisfies $-1\\le f(x)\\le3$. Give and justify bounds for its integral on that interval.",
           "answer": "Compare with horizontal lines at heights $-1$ and $3$. Over width $7-2=5$ their signed integrals are $-5$ and $15$. Hence $-5\\le\\int_2^7 f(x)\\,dx\\le15$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-06",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-4}^{6}f(x)\\,dx=2$ and $\\int_{6}^{8}f(x)\\,dx=-5$.\n\nFind $\\int_{-4}^{6}5f(x)\\,dx$.",
+          "answer": "Move the constant multiplier outside the integral. $\\int_{-4}^{6}5f(x)\\,dx=5\\int_{-4}^{6}f(x)\\,dx=5(2)=10$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-05",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-4}^{6}f(x)\\,dx=2$ and $\\int_{6}^{8}f(x)\\,dx=-5$.\n\nFind $\\int_{-4}^{8}f(x)\\,dx$.",
+          "answer": "Add the integrals over the two adjacent intervals. $\\int_{-4}^{8}f(x)\\,dx=\\int_{-4}^{6}f(x)\\,dx+\\int_{6}^{8}f(x)\\,dx=(2)+(-5)=-3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-07",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-4}^{6}f(x)\\,dx=2$ and $\\int_{6}^{8}f(x)\\,dx=-5$.\n\nFind $\\int_{8}^{6}f(x)\\,dx$.",
+          "answer": "Reversing the limits changes the sign of a definite integral. $\\int_{8}^{6}f(x)\\,dx=-\\int_{6}^{8}f(x)\\,dx=-(-5)=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-09",
+          "prompt": "Let $f$ be a continuous function with $\\int_{0}^{3}f(x)\\,dx=-4$ and $\\int_{3}^{7}f(x)\\,dx=2$.\n\nFind $\\int_{3}^{0}f(x)\\,dx$.",
+          "answer": "Reversing the limits changes the sign of a definite integral. $\\int_{3}^{0}f(x)\\,dx=-\\int_{0}^{3}f(x)\\,dx=-(-4)=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-08",
+          "prompt": "Let $f$ be a continuous function with $\\int_{0}^{3}f(x)\\,dx=-4$ and $\\int_{3}^{7}f(x)\\,dx=2$.\n\nFind $\\int_{3}^{3}f(x)\\,dx$.",
+          "answer": "The lower and upper limits are both $3$, so the definite integral is $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-9a600f63ad5e-p1-10",
+          "prompt": "Let $f$ be a continuous function with $\\int_{0}^{3}f(x)\\,dx=-4$ and $\\int_{3}^{7}f(x)\\,dx=2$.\n\nFind $\\int_{3}^{7}6f(x)\\,dx$.",
+          "answer": "Move the constant multiplier outside the integral. $\\int_{3}^{7}6f(x)\\,dx=6\\int_{3}^{7}f(x)\\,dx=6(2)=12$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-05",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-2}^{1}f(x)\\,dx=5$ and $\\int_{-2}^{5}f(x)\\,dx=8$.\n\nFind $\\int_{1}^{-2}f(x)\\,dx$.",
+          "answer": "Reversing the limits changes the sign of a definite integral. $\\int_{1}^{-2}f(x)\\,dx=-\\int_{-2}^{1}f(x)\\,dx=-(5)=-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-06",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-2}^{1}f(x)\\,dx=5$ and $\\int_{-2}^{5}f(x)\\,dx=8$.\n\nFind $\\int_{-2}^{1}[-f(x)]\\,dx$.",
+          "answer": "Move the constant multiplier outside the integral. $\\int_{-2}^{1}[-f(x)]\\,dx=-\\int_{-2}^{1}f(x)\\,dx=-(5)=-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-07",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-2}^{1}f(x)\\,dx=5$ and $\\int_{-2}^{5}f(x)\\,dx=8$.\n\nFind $\\int_{1}^{5}f(x)\\,dx$.",
+          "answer": "Subtract the integral over the shared starting interval from the integral over the full interval. $\\int_{1}^{5}f(x)\\,dx=\\int_{-2}^{5}f(x)\\,dx-\\int_{-2}^{1}f(x)\\,dx=(8)-(5)=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-08",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-6}^{-2}f(x)\\,dx=-3$ and $\\int_{-6}^{4}f(x)\\,dx=2$.\n\nFind $\\int_{-2}^{4}f(x)\\,dx$.",
+          "answer": "Subtract the integral over the shared starting interval from the integral over the full interval. $\\int_{-2}^{4}f(x)\\,dx=\\int_{-6}^{4}f(x)\\,dx-\\int_{-6}^{-2}f(x)\\,dx=(2)-(-3)=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-09",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-6}^{-2}f(x)\\,dx=-3$ and $\\int_{-6}^{4}f(x)\\,dx=2$.\n\nFind $\\int_{-2}^{-6}f(x)\\,dx$.",
+          "answer": "Reversing the limits changes the sign of a definite integral. $\\int_{-2}^{-6}f(x)\\,dx=-\\int_{-6}^{-2}f(x)\\,dx=-(-3)=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.6-027811242116-p1-10",
+          "prompt": "Let $f$ be a continuous function with $\\int_{-6}^{-2}f(x)\\,dx=-3$ and $\\int_{-6}^{4}f(x)\\,dx=2$.\n\nFind $\\int_{-6}^{4}5f(x)\\,dx$.",
+          "answer": "Move the constant multiplier outside the integral. $\\int_{-6}^{4}5f(x)\\,dx=5\\int_{-6}^{4}f(x)\\,dx=5(2)=10$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Definite integral"
+            }
+          ]
         }
       ]
     }
@@ -75,7 +229,67 @@
       [
         "-19"
       ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-06": [
+      [
+        "10"
+      ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-05": [
+      [
+        "-3"
+      ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-07": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-09": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-08": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-6.6-9a600f63ad5e-p1-10": [
+      [
+        "12"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-05": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-06": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-07": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-08": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-09": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-6.6-027811242116-p1-10": [
+      [
+        "10"
+      ]
     ]
   },
-  "version": "calc-ab-6.6-0c1de57e2df4"
+  "version": "calc-ab-6.6-9b52fa2550bd"
 }

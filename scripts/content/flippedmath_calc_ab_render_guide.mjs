@@ -7,6 +7,12 @@ import rehypeKatex from 'rehype-katex'
 const mathPlugins = [remarkMath]
 const htmlPlugins = [rehypeKatex]
 
+function checkedMarkup(markup, label) {
+  const error = /<span class="katex-error"[^>]*>[\s\S]*?<\/span>/.exec(markup)
+  if (error) throw new Error(`Invalid LaTeX in ${label}: ${error[0]}`)
+  return markup
+}
+
 function markdown(value, inline = false) {
   return h(ReactMarkdown, {
     skipHtml: true,
@@ -442,15 +448,16 @@ const {
   guides, questions, topics, courseUnits = [], courseCoverage, unitTitles, formulaDeck, packageFigures = [],
 } = JSON.parse(input)
 const result = {
-  ...(formulaDeck && { formulaDeck: renderFormulaDeck(formulaDeck) }),
-  courseUnits: Object.fromEntries(courseUnits.map(unit => ['unit-' + unit.unit, courseUnit(unit)])),
+  ...(formulaDeck && { formulaDeck: checkedMarkup(renderFormulaDeck(formulaDeck), 'the formula deck') }),
+  courseUnits: Object.fromEntries(courseUnits.map(unit => ['unit-' + unit.unit, checkedMarkup(courseUnit(unit), `Unit ${unit.unit}`)])),
   ...(courseCoverage && { courseIndex: courseIndex(courseUnits, courseCoverage, unitTitles) }),
   unit: renderUnitGuide(guides, topics),
   guides: Object.fromEntries(Object.entries(guides).map(([topic, notes]) => [topic, renderGuide(notes)])),
   questions: Object.fromEntries(Object.entries(questions).map(([id, sections]) => [
-    id, Object.fromEntries(Object.entries(sections).map(([field, blocks]) => [
-      field, renderToStaticMarkup(h('div', null, ...blockList(blocks, 'Question ' + id.split('-').at(-1)))),
-    ])),
+    id, Object.fromEntries(Object.entries(sections).map(([field, blocks]) => {
+      const markup = renderToStaticMarkup(h('div', null, ...blockList(blocks, 'Question ' + id.split('-').at(-1))))
+      return [field, checkedMarkup(markup, `${id} ${field}`)]
+    })),
   ])),
 }
 if (packageFigures.length) {

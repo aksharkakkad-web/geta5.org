@@ -26,6 +26,16 @@
               "markdown": "Consider $f(x)=\\frac{\\sqrt{x+1}}{x-2}$ on $[-1,1]$. The root is defined throughout. The denominator stays nonzero. Inside the interval both parts are continuous, so the quotient is continuous there. At the left endpoint, the right-hand limit is $0/(-3)=0=f(-1)$. At the right endpoint, the left-hand limit is $\\sqrt{2}/(-1)=-\\sqrt{2}=f(1)$. Thus $f$ is continuous on $[-1,1]$.\n\nOn $[-1,3]$, the denominator vanishes at the interior input $2$. The function is discontinuous there, so that larger interval fails the test."
             }
           ]
+        },
+        {
+          "id": "identify-safe-domain-intervals",
+          "title": "Split the domain at every excluded input",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "To find where a formula is continuous, make a quick list of inputs where the formula cannot be evaluated. Separate the domain into intervals using those inputs.\n\nConsider $p(x)=\\frac{\\ln(x+2)}{x-1}$. The logarithm requires $x>-2$, and the denominator excludes $x=1$. Both pieces of the formula are continuous where defined, so $p$ is continuous on $(-2,1)$ and $(1,\\infty)$. It is continuous on $[0,\\frac12]$. It is not continuous on $[0,2]$ because that interval crosses the excluded input $1$.\n\nWhen a proposed interval includes an endpoint, check that the endpoint itself is in the domain before examining its one-sided limit."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +55,18 @@
           "kind": "concept",
           "prompt": "Where should you look first when checking whether a piecewise rational function is continuous over an interval?",
           "answer": "Look at branch joins and points where any denominator on its active branch is zero. Check those points and the included endpoints; each rational branch is continuous where its denominator is nonzero."
+        },
+        {
+          "id": "calc-ab-card-1.12-combine-log-and-fraction-domains",
+          "kind": "concept",
+          "prompt": "On which intervals is $\\frac{\\ln(x+2)}{x-1}$ continuous?",
+          "answer": "On $(-2,1)$ and $(1,\\infty)$. The log requires $x>-2$ and the denominator excludes $x=1$. Both operations are continuous wherever this formula is defined."
+        },
+        {
+          "id": "calc-ab-card-1.12-domain-exclusion-after-cancellation",
+          "kind": "concept",
+          "prompt": "Is the original rule $(x^2-1)/(x-1)$ continuous on $[0,2]$?",
+          "answer": "No. Its denominator is zero at the interior input $1$. The simplified expression $x+1$ describes the nearby values, but it does not assign the original a value at $1$."
         }
       ]
     },
@@ -61,10 +83,94 @@
           "prompt": "A function equals $x^2$ for $x\\le1$ and $4$ for $x>1$. Is it continuous on $[0,1]$? What about $[0,2]$?",
           "answer": "It is continuous on $[0,1]$. At $1$, only the left side matters for that interval and approaches $f(1)=1$. On $[0,2]$, $1$ is interior and the right limit is $4$, so continuity fails.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.12-ca1-p1-q1",
+          "prompt": "Find the domain of $g(t)=\\sqrt{6-2t}$.",
+          "answer": "The radicand must be nonnegative: $6-2t\\ge0$, so $t\\le3$. The domain is $(-\\infty,3]$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-02",
+          "prompt": "Find the domain of $f(x)=\\ln(3x-1)+4$.",
+          "answer": "The logarithm requires $3x-1>0$. The domain is $(\\frac13,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-04",
+          "prompt": "Find the domain of $v(t)=\\frac{2}{t^2+4}$.",
+          "answer": "For every real $t$, $t^2+4\\ge4>0$. The domain is all real numbers.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-05",
+          "prompt": "Find the domain of $g(w)=\\frac{7}{5-\\sqrt w}$.",
+          "answer": "Require $w\\ge0$ and $\\sqrt w\\ne5$. The domain is $[0,25)\\cup(25,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-06",
+          "prompt": "Find the domain of $v(t)=\\frac{2t}{t\\sqrt{t+6}}$.",
+          "answer": "The square root is in the denominator, so $t+6>0$. The factor $t$ also excludes $0$. The domain is $(-6,0)\\cup(0,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-07",
+          "prompt": "Find the domain of $g(x)=\\ln\\left(\\frac{2}{4x-5}\\right)$.",
+          "answer": "The numerator is positive, so the logarithm has positive input only when $4x-5>0$. The domain is $(\\frac54,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-339f677f5e2b-p1-08",
+          "prompt": "Find the domain of $h(x)=\\frac{\\sqrt{x-13}}{x+7}$.",
+          "answer": "The radicand requires $x\\ge13$. This already excludes $x=-7$, the only zero of the denominator. The domain is $[13,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-01",
+          "prompt": "Find the domain of $h(t)=\\frac{\\sqrt{1-t}}{t-3}$.",
+          "answer": "The square root requires $t\\le 1$, which already excludes the denominator zero at $3$. The domain is $(-\\infty,1]$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-02",
+          "prompt": "Find the domain of $g(x)=\\sqrt{5-x}$.",
+          "answer": "Require $5-x\\ge0$. The domain is $(-\\infty,5]$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-03",
+          "prompt": "Find the domain of $f(x)=\\ln(2-7x)$.",
+          "answer": "Require $2-7x>0$. The domain is $(-\\infty,\\frac27)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-04",
+          "prompt": "Find the domain of $h(t)=\\frac{t^2-t}{5t^3-7t^2+2t}$.",
+          "answer": "The denominator factors as $t(5t-2)(t-1)$. Exclude $0$, $\\frac25$, and $1$. Canceling factors does not restore excluded inputs.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-05",
+          "prompt": "Find the domain of $f(x)=\\ln(x-2)$.",
+          "answer": "Require $x-2>0$. The domain is $(2,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-06",
+          "prompt": "Find the domain of $v(x)=\\frac{3x}{x\\sqrt{x+9}}$.",
+          "answer": "Require $x+9>0$ to keep the square root in the denominator positive. Also exclude $x=0$. The domain is $(-9,0)\\cup(0,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.12-1557c9d10a4c-p1-07",
+          "prompt": "Find the domain of $s(t)=\\sqrt[3]{3t-9}$.",
+          "answer": "Cube roots accept every real radicand. The domain is all real numbers.",
+          "response": "expression"
         }
       ]
     }
   },
   "numericAnswers": {},
-  "version": "calc-ab-1.12-971bc9ec018b"
+  "version": "calc-ab-1.12-2a6bde3289bc"
 }

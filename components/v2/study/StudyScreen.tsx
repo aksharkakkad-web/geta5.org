@@ -9,7 +9,7 @@ import { useV2, V2AuthGate } from '@/components/v2/V2Provider'
 import { useWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
-import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVocab, type StudyActivities, type StudyActivity, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
+import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVocab, type StudyActivities, type StudyActivity, type StudyPackage, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
 import { McqStudy } from './McqStudy'
 import { VocabStudy } from './VocabStudy'
 import { GuideStudy } from './GuideStudy'
@@ -41,6 +41,7 @@ export type StudyScreenProps = {
   availableTopics: StudyTopic[]
   unavailableTopics: string[]
   content: Partial<StudyActivities>
+  localNumericKeys?: StudyPackage['numericAnswers']
   guideResources?: GuideResources
   unitGuide?: UnitGuide | CalcUnitGuide
   unitGuideStart?: string
@@ -54,7 +55,7 @@ function studyTopicTitle({ topic, title }: StudyTopic) {
   return titleNumber === topic ? title : topic + ' · ' + title
 }
 
-export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
+export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, localNumericKeys, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
   const { ready, authenticated } = useV2()
   const backdrop = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(true)
@@ -179,7 +180,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       </section> : !ready ? <div className="g5-card study-message" role="status">Loading your study session…</div>
       : authOnly && !authenticated ? <V2AuthGate href={guideReturnHref ?? href} />
       : activity === 'mcq' && content.mcq ? <McqStudy {...props} content={content.mcq} />
-      : activity === 'numeric' && content.numeric ? <CalcPractice {...props} content={content.numeric} />
+      : activity === 'numeric' && content.numeric ? <CalcPractice {...props} content={content.numeric} localNumericKeys={localNumericKeys} />
       : vocab && content.vocab ? <VocabStudy {...props} content={content.vocab} initialMode={initialVocabMode}
         mixed={mixedVocab} onModeChange={setVocabMode} topicMenu={vocabTopicMenu} />
       : activity === 'guide' && unitGuide ? <UnitGuideStudy guide={unitGuide} startTopic={unitGuideStart} />

@@ -33,6 +33,16 @@
               "caption": "The cubic is above the axis on the left lobe and below it on the right lobe."
             }
           ]
+        },
+        {
+          "id": "crossing-versus-touching",
+          "title": "Distinguish an order change from a touch",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the area between $y=x^2(x-1)$ and the $x$-axis on $[-1,2]$. The curve meets the axis at $x=0$ and $x=1$. Around $x=0$, the squared factor is positive away from the root and $x-1$ is negative on both sides. The curve touches the axis without going above it. At $x=1$, the factor $x-1$ changes sign, so the graph crosses the axis.\n\nThat gives one lower region over $[-1,1]$ and one upper region over $[1,2]$. Write\n\n$A=\\int_{-1}^{1}(x^2-x^3)\\,dx+\\int_1^2(x^3-x^2)\\,dx=\\frac23+\\frac{17}{12}=\\frac{25}{12}$.\n\nMark every intersection on your sketch. Change the integrand only where the boundary order changes."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -52,6 +62,18 @@
           "kind": "formula",
           "prompt": "Write one geometric-area formula valid even when the two vertical boundaries exchange order.",
           "answer": "Use $\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx$ for the enclosed strips over that interval. To evaluate, split wherever the order changes and subtract the lower curve from the upper one on each piece."
+        },
+        {
+          "id": "calc-ab-card-8.6-same-order-at-touch",
+          "kind": "concept",
+          "prompt": "If $f(x)-g(x)=(x-1)^2$, do you have to reverse the order at $x=1$ to compute geometric area?",
+          "answer": "No. The difference stays positive on both sides and equals zero at $1$. The curves touch without changing which curve is on top."
+        },
+        {
+          "id": "calc-ab-card-8.6-area-from-shared-boundary-pieces",
+          "kind": "formula",
+          "prompt": "On $[0,2]$, $f(x)-g(x)=x-1$. Set up and find the geometric area between the curves.",
+          "answer": "The difference is negative before $1$ and positive afterward. The area is $\\int_0^1(1-x)\\,dx+\\int_1^2(x-1)\\,dx=1/2+1/2=1$."
         }
       ]
     },
@@ -78,6 +100,54 @@
               "label": "Total area"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.6-20fae773852a-p1-01",
+          "prompt": "The given functions bound multiple regions. (a) Find their points of intersection by $x$-coordinate, labeling them $A,B,C$ from smallest to largest. (b) Set up integrals for their combined area.\n\n$y=(x-1)^3-1$ and $y=2x-3$.",
+          "answer": "The cubic minus the line is $D(x)=(x-1)^3-2x+2=(x-1)((x-1)^2-2)$. Thus $A=1-\\sqrt2$, $B=1$, and $C=1+\\sqrt2$. The cubic is above on $(A,B)$ and the line is above on $(B,C)$, giving $\\int_A^B D(x)\\,dx+\\int_B^C[-D(x)]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.6-20fae773852a-p1-02",
+          "prompt": "The given functions bound multiple regions. (a) Find their points of intersection by $x$-coordinate, labeling them $A,B,C$ from smallest to largest. (b) Set up integrals for their combined area.\n\n$y=-2x^3+3x^2+5x$ and $y=x^2-1$.",
+          "answer": "The cubic minus the parabola is $D(x)=-2x^3+2x^2+5x+1=(x+1)(-2x^2+4x+1)$. The roots in increasing order are $A=-1$, $B=1-\\sqrt6/2$, and $C=1+\\sqrt6/2$. The parabola is above on $(A,B)$ and the cubic is above on $(B,C)$, so use $\\int_A^B[-D(x)]\\,dx+\\int_B^C D(x)\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.6-20fae773852a-p1-03",
+          "prompt": "The figure shows $y=2\\cos x$ and $y=1$ for $-\\pi/2\\le x\\le\\pi/2$. Write a sum of integrals for the total shaded area. Use exact bounds.",
+          "answer": "The curves cross where $\\cos x=1/2$, at $x=\\pm\\pi/3$. The line is above on the two outside intervals, and the cosine curve is above in the center. The sum is $\\int_{-\\pi/2}^{-\\pi/3}(1-2\\cos x)\\,dx+\\int_{-\\pi/3}^{\\pi/3}(2\\cos x-1)\\,dx+\\int_{\\pi/3}^{\\pi/2}(1-2\\cos x)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/1629c485ebf99dbae282d584e02e0165c0afbc7751ad3f7dd91e3a150be82efd.png",
+            "alt": "Three shaded regions lie between y = 1 and the cosine arch over [−π/2, π/2]. The line is above on both ends, and the arch is above in the middle.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.6_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.6-ae1b371da2db-p1-01",
+          "prompt": "The given functions bound multiple regions. (a) Find their points of intersection by $x$-coordinate, labeling them $A,B,C$ from smallest to largest. (b) Set up integrals for their combined area.\n\n$y=x^3$ and $y=x$.",
+          "answer": "Solve $x^3-x=x(x-1)(x+1)=0$ to get $A=-1$, $B=0$, and $C=1$. A test point on each interval identifies which curve is on top. The area is $\\int_{-1}^0(x^3-x)\\,dx+\\int_0^1(x-x^3)\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.6-ae1b371da2db-p1-02",
+          "prompt": "The given functions bound multiple regions. (a) Find their points of intersection by $x$-coordinate, labeling them $A,B,C$ from smallest to largest. (b) Set up integrals for their combined area.\n\n$y=-x^3+3x^2-x$ and $y=-2x+1$.",
+          "answer": "The cubic minus the line is $D(x)=-x^3+3x^2+x-1$. Solving $D(x)=0$ numerically gives $A\\approx-0.6751$, $B\\approx0.4608$, and $C\\approx3.2143$. The difference is negative at $x=0$ and positive at $x=1$, so use $\\int_A^B[-D(x)]\\,dx+\\int_B^C D(x)\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.6-ae1b371da2db-p1-03",
+          "prompt": "The figure shows $y=-x$, $y=2x$, and $y=3+\\frac12x-\\frac12x^2$ on $-2\\le x\\le3$. The parabola intersects the left slanted boundary at $x_1$ and the right slanted boundary at $x_2$, where $x_1<x_2$. Write a sum of integrals for the shaded regions without solving for $x_1$ or $x_2$.",
+          "answer": "Let $P(x)=3+\\tfrac12x-\\tfrac12x^2$. Break at $x_1$, $0$, and $x_2$. On the left half compare $P(x)$ with $-x$; on the right half compare $P(x)$ with $2x$. The sum is $\\int_{-2}^{x_1}(-x-P(x))\\,dx+\\int_{x_1}^0(P(x)+x)\\,dx+\\int_0^{x_2}(P(x)-2x)\\,dx+\\int_{x_2}^3(2x-P(x))\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/cdf6d0ba1fe415b1abcadc333c9a7d2176fb209844db4e8ff69b78fc1cabe32c.png",
+            "alt": "The shaded regions lie between the downward parabola and a V-shaped boundary made from y = −x on the left and y = 2x on the right. The bounds are x = −2 and x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.6_ca2.pdf"
+          }
         }
       ]
     }
@@ -95,5 +165,5 @@
       ]
     ]
   },
-  "version": "calc-ab-8.6-f2f2175ef1a1"
+  "version": "calc-ab-8.6-dba12406ea34"
 }

@@ -66,6 +66,23 @@
               "caption": "Read the maximum from the rate’s zero at $2$ and the change in concavity from its turn at $4$."
             }
           ]
+        },
+        {
+          "id": "touch-zero",
+          "title": "Read through a zero where the rate keeps its sign",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $A(x)=\\int_0^x (t-2)^2\\,dt$. The rate graph touches the horizontal axis at $x=2$. That gives $A'(2)=0$. The rate is positive on both sides, so $A$ keeps increasing through $2$ and has **no local extremum** there.\n\nFor concavity, ask whether the rate is rising or falling. The rate falls until $2$ and rises afterward. So $A$ changes from concave down to concave up at $2$, even though it keeps increasing."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/268d2fd00166663e0b49d47763a4ac0da8387b609991cc74e0b78cfd4a781e58.png",
+              "alt": "The rate y equals the square of x minus two. The parabola falls from (0, 4) to (2, 0), then rises to (4, 4). It never goes below the horizontal axis.",
+              "caption": "The rate touches zero at $2$ and stays positive on either side. Its slope switches from negative to positive there."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -85,6 +102,18 @@
           "kind": "concept",
           "prompt": "Can an accumulation function have a negative value while it is increasing?",
           "answer": "Yes. Earlier negative contributions can leave its total below zero, while a positive integrand at the current endpoint makes the total increase."
+        },
+        {
+          "id": "calc-ab-card-6.5-rate-bend-versus-sign",
+          "kind": "concept",
+          "prompt": "If $f(x)<0$ and $f$ is increasing, how does $A(x)=\\int_0^x f(t)\\,dt$ behave?",
+          "answer": "$A$ is decreasing because $A'=f<0$, but it is concave up because its slope is increasing."
+        },
+        {
+          "id": "calc-ab-card-6.5-touching-zero-rate",
+          "kind": "concept",
+          "prompt": "If $f$ is positive on both sides of $c$ and $f(c)=0$, does $A(x)=\\int_0^x f(t)\\,dt$ turn at $c$?",
+          "answer": "No. $A'(c)=0$, but the slope is positive on both sides, so $A$ keeps increasing through $c$."
         }
       ]
     },
@@ -106,6 +135,292 @@
           "prompt": "On $(1,3)$, $f$ is negative and increasing. How does $A(x)=\\int_0^x f(t)\\,dt$ move and bend on that interval?",
           "answer": "$A'=f$ is negative, so $A$ decreases. Its slope becomes less negative as $f$ increases, so $A$ is concave up.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-01a",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative minimum of $g$.",
+          "answer": "By the Fundamental Theorem, $g'(x)=f(x)$. The graph of $f$ changes from negative to positive at $x=1$, giving a relative minimum.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/17373fdf869adfb489a8a57ff6a5b1dec905811881700cfbe91538eac39247e1.png",
+            "alt": "The graph of f is a rising line through (1, 0) and (2, 1). An upper semicircle rises through (3, 2) to (4, 1). A falling line then crosses (5, 0) and continues through (6, -1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-01b",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative maximum of $g$.",
+          "answer": "By the Fundamental Theorem, $g'(x)=f(x)$. The graph of $f$ changes from positive to negative at $x=5$, giving a relative maximum.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/17373fdf869adfb489a8a57ff6a5b1dec905811881700cfbe91538eac39247e1.png",
+            "alt": "The graph of f is a rising line through (1, 0) and (2, 1). An upper semicircle rises through (3, 2) to (4, 1). A falling line then crosses (5, 0) and continues through (6, -1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-01g",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nAt what $x$-value does $g$ have a point of inflection?",
+          "answer": "$g$ is concave up where $f$ increases and concave down where $f$ decreases. The graph of $f$ changes from increasing to decreasing at $x=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/17373fdf869adfb489a8a57ff6a5b1dec905811881700cfbe91538eac39247e1.png",
+            "alt": "The graph of f is a rising line through (1, 0) and (2, 1). An upper semicircle rises through (3, 2) to (4, 1). A falling line then crosses (5, 0) and continues through (6, -1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-01i",
+          "prompt": "Given $h(x)=\\int_0^{x/2+3}f(t)\\,dt$, find the $x$-value where $h$ has a relative minimum.",
+          "answer": "$h'(x)=\\frac12 f(x/2+3)$. The argument crosses the negative-to-positive zero of $f$ at $x/2+3=1$, so the relative minimum is at $x=-4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/17373fdf869adfb489a8a57ff6a5b1dec905811881700cfbe91538eac39247e1.png",
+            "alt": "The graph of f is a rising line through (1, 0) and (2, 1). An upper semicircle rises through (3, 2) to (4, 1). A falling line then crosses (5, 0) and continues through (6, -1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-02a",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative minimum of $g$.",
+          "answer": "The graph of $f$ crosses from negative to positive at $7$, so $g$ changes from decreasing to increasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f7d88753310d9cf02d74297a5ce4b5f1dd8e304e544a28b00f6666ca51a0954f.png",
+            "alt": "The graph of f begins with an upper semicircle from (0, 0) through (1, 1) to (2, 0). Straight segments then connect (2, 0), (4, -2), (5, -1), (6, -2), and (8, 2), crossing the axis at (7, 0).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-02b",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative maximum of $g$.",
+          "answer": "The graph of $f$ crosses from positive to negative at $2$, so $g$ changes from increasing to decreasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f7d88753310d9cf02d74297a5ce4b5f1dd8e304e544a28b00f6666ca51a0954f.png",
+            "alt": "The graph of f begins with an upper semicircle from (0, 0) through (1, 1) to (2, 0). Straight segments then connect (2, 0), (4, -2), (5, -1), (6, -2), and (8, 2), crossing the axis at (7, 0).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-02h",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nIf $g(4)=3$, what is the minimum **value** of $g$ on $[0,8]$?",
+          "answer": "Since $g'=f$, the minimum is at $7$ or an endpoint. From $4$ to $7$, the signed area is $-1.5-1.5-1=-4$, so $g(7)=-1$. Also $g(8)=g(7)+1=0$, and $g(0)=3-(\\pi/2-2)=5-\\pi/2>-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f7d88753310d9cf02d74297a5ce4b5f1dd8e304e544a28b00f6666ca51a0954f.png",
+            "alt": "The graph of f begins with an upper semicircle from (0, 0) through (1, 1) to (2, 0). Straight segments then connect (2, 0), (4, -2), (5, -1), (6, -2), and (8, 2), crossing the axis at (7, 0).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-02i",
+          "prompt": "Given $h(x)=\\int_0^{2x-6}f(t)\\,dt$, find the $x$-value where $h$ has a relative maximum.",
+          "answer": "$h'(x)=2f(2x-6)$. The positive-to-negative zero of $f$ is at $2$, so set $2x-6=2$. The relative maximum is at $x=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f7d88753310d9cf02d74297a5ce4b5f1dd8e304e544a28b00f6666ca51a0954f.png",
+            "alt": "The graph of f begins with an upper semicircle from (0, 0) through (1, 1) to (2, 0). Straight segments then connect (2, 0), (4, -2), (5, -1), (6, -2), and (8, 2), crossing the axis at (7, 0).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-01b",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative maximum of $g$.",
+          "answer": "The graph of $f$ crosses from positive to negative at $4$, so $g$ changes from increasing to decreasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/aff0d1bdb505747c1604e6345a67e8e1f167220e1beca2116b4fb008b349a825.png",
+            "alt": "The graph of f is constant at 2 for t from 0 to 2. A line falls through (4, 0) to (6, -2), then rises to (7, -1) and falls through (8, -2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-01h",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nIf $g(2)=-2$, what is the maximum value of $g$ on $[0,8]$?",
+          "answer": "$g'=f$ is positive before $4$ and negative after $4$. The area from $2$ to $4$ is a triangle of base and height $2$, so $g(4)=-2+2=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/aff0d1bdb505747c1604e6345a67e8e1f167220e1beca2116b4fb008b349a825.png",
+            "alt": "The graph of f is constant at 2 for t from 0 to 2. A line falls through (4, 0) to (6, -2), then rises to (7, -1) and falls through (8, -2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-01i",
+          "prompt": "Given $h(x)=\\int_0^{3x-2} f(t)\\,dt$, find the $x$-value where $h$ has a relative maximum.",
+          "answer": "$h'(x)=3f(3x-2)$. The positive-to-negative zero of $f$ is at $4$, so set $3x-2=4$. The relative maximum is at $x=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/aff0d1bdb505747c1604e6345a67e8e1f167220e1beca2116b4fb008b349a825.png",
+            "alt": "The graph of f is constant at 2 for t from 0 to 2. A line falls through (4, 0) to (6, -2), then rises to (7, -1) and falls through (8, -2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-02b",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-value of the relative maximum of $g$.",
+          "answer": "The graph of $f$ crosses from positive to negative at $4$, so $g$ changes from increasing to decreasing.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/7fd510e3f5e55c75942260b02797b2a363896b166fe1f255860dbe8662fa8f9f.png",
+            "alt": "The graph of f rises from below the axis through (1, 0) to (3, 2). It falls through (4, 0) to (5, -2), remains constant to (6, -2), and rises through (7, 0) and (8, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-02h",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nIf $g(3)=-4$, what is the minimum value of $g$ on $[3,8]$?",
+          "answer": "The signed area from $3$ to $7$ is $1-1-2-1=-3$, so $g(7)=-7$. Since $g(8)=g(7)+1=-6$ and $g(3)=-4$, the least value is $-7$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/7fd510e3f5e55c75942260b02797b2a363896b166fe1f255860dbe8662fa8f9f.png",
+            "alt": "The graph of f rises from below the axis through (1, 0) to (3, 2). It falls through (4, 0) to (5, -2), remains constant to (6, -2), and rises through (7, 0) and (8, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-02i",
+          "prompt": "Given $h(x)=\\int_0^{x/3+7}f(t)\\,dt$, find the $x$-value where $h$ has a relative maximum.",
+          "answer": "$h'(x)=\\frac13f(x/3+7)$. The positive-to-negative zero of $f$ is at $4$, so set $x/3+7=4$. The relative maximum is at $x=-9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/7fd510e3f5e55c75942260b02797b2a363896b166fe1f255860dbe8662fa8f9f.png",
+            "alt": "The graph of f rises from below the axis through (1, 0) to (3, 2). It falls through (4, 0) to (5, -2), remains constant to (6, -2), and rises through (7, 0) and (8, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-01h",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nIf $g(1)=-5$, what is the maximum **value** of $g$ on $[0,6]$?",
+          "answer": "The only interior candidates are $x=1$ (a local minimum) and $x=5$ (a local maximum). At the endpoints, $g(0)=-4.5$ and $g(6)=g(5)-0.5$. At $5$, the signed area from $1$ is $\\frac12+2+\\frac\\pi2+\\frac12=3+\\frac\\pi2$. Thus the maximum value is $-2+\\frac\\pi2$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/17373fdf869adfb489a8a57ff6a5b1dec905811881700cfbe91538eac39247e1.png",
+            "alt": "The graph of f is a rising line through (1, 0) and (2, 1). An upper semicircle rises through (3, 2) to (4, 1). A falling line then crosses (5, 0) and continues through (6, -1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-02ac2475bb0b-p1-02g",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nAt which $x$-values does $g$ have a point of inflection?",
+          "answer": "The concavity of $g$ changes where $f$ switches between increasing and decreasing. Those switches occur at $x=1,4,5,6$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/f7d88753310d9cf02d74297a5ce4b5f1dd8e304e544a28b00f6666ca51a0954f.png",
+            "alt": "The graph of f begins with an upper semicircle from (0, 0) through (1, 1) to (2, 0). Straight segments then connect (2, 0), (4, -2), (5, -1), (6, -2), and (8, 2), crossing the axis at (7, 0).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-01g",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nAt which $x$-values does $g$ have a point of inflection?",
+          "answer": "$g$ changes concavity where $f$ switches between decreasing and increasing. Those switches occur at $x=6$ and $x=7$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/aff0d1bdb505747c1604e6345a67e8e1f167220e1beca2116b4fb008b349a825.png",
+            "alt": "The graph of f is constant at 2 for t from 0 to 2. A line falls through (4, 0) to (6, -2), then rises to (7, -1) and falls through (8, -2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-6.5-b8351b063789-p1-02a",
+          "prompt": "Let $g(x)=\\int_a^x f(t)\\,dt$, where $a$ is a constant and $f$ is shown in the graph.\n\nFind the $x$-values of the relative minima of $g$.",
+          "answer": "The graph of $f$ crosses from negative to positive at $1$ and $7$. These are the two relative minima of $g$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/7fd510e3f5e55c75942260b02797b2a363896b166fe1f255860dbe8662fa8f9f.png",
+            "alt": "The graph of f rises from below the axis through (1, 0) to (3, 2). It falls through (4, 0) to (5, -2), remains constant to (6, -2), and rises through (7, 0) and (8, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_6.5_ca2.pdf"
+          }
         }
       ]
     }
@@ -115,7 +430,77 @@
       [
         "4"
       ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-01a": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-01b": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-01g": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-01i": [
+      [
+        "-4"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-02a": [
+      [
+        "7"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-02b": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-02h": [
+      [
+        "-1"
+      ]
+    ],
+    "fm-ab-6.5-02ac2475bb0b-p1-02i": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-01b": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-01h": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-01i": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-02b": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-02h": [
+      [
+        "-7"
+      ]
+    ],
+    "fm-ab-6.5-b8351b063789-p1-02i": [
+      [
+        "-9"
+      ]
     ]
   },
-  "version": "calc-ab-6.5-c98db9603a3c"
+  "version": "calc-ab-6.5-a0d50f1c6c14"
 }

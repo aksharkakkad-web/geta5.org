@@ -33,6 +33,23 @@
               "caption": "At $x=1/2$, the radius runs downward from the axis at $y=3$ to $y=3/2$."
             }
           ]
+        },
+        {
+          "id": "far-edge-switch",
+          "title": "Split when the farther edge changes",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The region lies between $y=x$ and $y=x+2$ for $0\\le x\\le2$. Rotate it about $y=2$. Each slice touches or crosses the axis, so it produces a disk. Its lower endpoint is $2-x$ units from the axis. Its upper endpoint is $x$ units from the axis.\n\nSet $2-x=x$ to find the switch at $x=1$. Below that $x$-value the lower endpoint is farther. Above it the upper endpoint is farther. So the volume is\n\n$V=\\pi\\int_0^1(2-x)^2\\,dx+\\pi\\int_1^2x^2\\,dx=\\frac{14\\pi}{3}$.\n\nAt the switch, both distances are $1$. They sweep the same disk when revolved. Adding two disk areas would count that part of the solid twice."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/5cf463be7dcd408c058e85e47d4cd1cfafec51272a3b67a468bfc56d0592d41c.png",
+              "alt": "The horizontal rotation line y equals two runs through the band between y equals x and y equals x plus two. Two sample vertical strips at x one half and x one and a half show the lower and upper edges taking turns as the farther edge.",
+              "caption": "At $x=1/2$ the lower side extends farther from $y=2$. At $x=3/2$ the upper side extends farther."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -52,6 +69,18 @@
           "kind": "concept",
           "prompt": "A strip crosses the axis of rotation. Why does it sweep a disk, and how do you choose the radius?",
           "answer": "The strip contains distance zero and every distance out to its farther endpoint. The radius is the larger of the two endpoint distances from the axis."
+        },
+        {
+          "id": "calc-ab-card-8.10-offset-vertical-disc-radius",
+          "kind": "formula",
+          "prompt": "A horizontal strip runs from $x=-2$ to $x=y^2+1$ and rotates about $x=-2$. What are the disk radius and slice area?",
+          "answer": "The horizontal radius is $(y^2+1)-(-2)=y^2+3$. The area is $\\pi(y^2+3)^2$, with thickness $dy$."
+        },
+        {
+          "id": "calc-ab-card-8.10-check-farther-edge-switch",
+          "kind": "concept",
+          "prompt": "A region crosses the shifted rotation axis, and the farther endpoint changes as you move along the solid. What must change in your integral?",
+          "answer": "Split it where the two endpoint distances are equal and the farther edge switches. On each interval use the larger distance as the disk radius."
         }
       ]
     },
@@ -78,6 +107,78 @@
               "label": "Coefficient of π"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-01",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=2x^2$, $x=2$, and $y=0$, about the line $x=2$.",
+          "answer": "Horizontal slices run from $x=\\sqrt{y/2}$ to the axis $x=2$. The radius is $2-\\sqrt{y/2}$ and $y$ runs from $0$ to $8$. Thus $V=\\pi\\int_0^8\\left(2-\\sqrt{y/2}\\right)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-02",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=x^2$, $x=-2$, and $y=1$, about the line $x=-2$.",
+          "answer": "Use the left branch $x=-\\sqrt y$ since the region shares the boundary $x=-2$. The horizontal radius is $2-\\sqrt y$ over $1\\le y\\le4$. Thus $V=\\pi\\int_1^4(2-\\sqrt y)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-03",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=x^2$ and $y=4$, about the line $y=4$.",
+          "answer": "The intersection points have $x=-2$ and $x=2$. The radius is $4-x^2$ because the upper edge is the axis. Therefore $V=\\pi\\int_{-2}^2(4-x^2)^2\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-04",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=x$, $y=0$, and $x=6$, about the line $x=6$.",
+          "answer": "For each $y$ from $0$ to $6$, the horizontal slice starts at $x=y$ and ends at the axis $x=6$. Then $V=\\pi\\int_0^6(6-y)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-05",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=x-1$, $y=3$, and $x=6$, about the line $y=3$.",
+          "answer": "The slanted line meets the horizontal axis of rotation at $x=4$. Over $4\\le x\\le6$ the radius is $(x-1)-3=x-4$, so $V=\\pi\\int_4^6(x-4)^2\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-123791692e51-p1-06",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=\\sqrt{x}$, $x=0$, $x=9$, and $y=-2$, about the line $y=-2$.",
+          "answer": "The vertical distance from $y=-2$ to the curve is $\\sqrt{x}+2$. The boundary reaches the axis, so the cross sections are discs and $V=\\pi\\int_0^9(\\sqrt{x}+2)^2\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-01",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=3-x^2$ and $y=-1$, about the line $y=-1$.",
+          "answer": "The curves intersect when $x^2=4$. The radius is $(3-x^2)-(-1)=4-x^2$, giving $V=\\pi\\int_{-2}^2(4-x^2)^2\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-02",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$x=y^2+3$, $x=1$, $y=-2$, and $y=1$, about the line $x=1$.",
+          "answer": "The horizontal radius is $(y^2+3)-1=y^2+2$. Using the two given horizontal boundaries gives $V=\\pi\\int_{-2}^1(y^2+2)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-03",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$x=\\sqrt y$, $y=4$, $x=-1$, and $y=1$, about the line $x=-1$.",
+          "answer": "The radius for a horizontal slice is $\\sqrt y-(-1)=\\sqrt y+1$. The volume is $V=\\pi\\int_1^4(\\sqrt y+1)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-04",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=\\sqrt x+1$, $y=1$, and $x=4$, about the line $y=1$.",
+          "answer": "The curve meets $y=1$ when $x=0$. The radius is $\\sqrt x$, so $V=\\pi\\int_0^4 x\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-05",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$x=3-y^2$ and $x=2$, about the line $x=2$.",
+          "answer": "The intersections satisfy $3-y^2=2$, so the bounds are $-1$ and $1$. The radius is $1-y^2$, and $V=\\pi\\int_{-1}^1(1-y^2)^2\\,dy$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.10-385b599a2866-p1-06",
+          "prompt": "Set up the integral for the volume obtained by revolving the bounded region around the given line. Do not evaluate it.\n\n$y=x^2+2$, $y=2$, and $x=2$, about the line $y=2$.",
+          "answer": "The curves meet at $x=0$. The radius is $x^2$, so $V=\\pi\\int_0^2 x^4\\,dx$.",
+          "response": "expression"
         }
       ]
     }
@@ -94,5 +195,5 @@
       ]
     ]
   },
-  "version": "calc-ab-8.10-a09f9460f4c4"
+  "version": "calc-ab-8.10-2aec1d804b94"
 }

@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from flippedmath_calc_ab_course import AB_TOPICS
+
 
 REPO = Path(__file__).resolve().parents[2]
 DOCUMENTATION = REPO / "docs/content/ap-calculus-ab/released-frq"
@@ -146,6 +148,23 @@ def build_catalog(sources, legacy, legacy_audit):
     }
 
 
+def apply_reviewed_tags(catalog, reviewed):
+    entries = {item["id"]: item for item in catalog["items"]}
+    seen = set()
+    for release in reviewed["releases"]:
+        for review in release["items"]:
+            item_id = review["id"]
+            item = entries.get(item_id)
+            topics = review["topics"]
+            if (item is None or item_id in seen or not topics or len(set(topics)) != len(topics)
+                    or not set(topics) <= AB_TOPICS
+                    or (item["questionUrl"], item["rubricUrl"]) != (release["questionUrl"], release["rubricUrl"])
+                    or review["units"] != sorted({int(topic.split(".")[0]) for topic in topics})):
+                raise ValueError(f"Invalid reviewed FRQ mapping for {item_id}")
+            seen.add(item_id)
+            item.update(units=review["units"], topics=topics, unitMapping="reviewed")
+
+
 def cached_pdf(url, digest, path):
     if not official_pdf_url(url):
         raise ValueError(f"Rejected unofficial or non-PDF source: {url}")
@@ -205,6 +224,7 @@ def main():
     parser.add_argument("--sources", type=Path, default=DOCUMENTATION / "sources.json")
     parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
     parser.add_argument("--out", type=Path, default=DOCUMENTATION / "catalog.json")
+    parser.add_argument("--reviewed-tags", type=Path, help="Reviewed topic mappings (defaults to the file beside sources.json)")
     parser.add_argument("--verify", action="store_true", help="Validate PDF hashes, covers, and page locations using macOS PDFKit")
     parser.add_argument("--cache", type=Path, help="Local PDF cache used only with --verify")
     args = parser.parse_args()
@@ -213,6 +233,9 @@ def main():
     sources = json.loads(args.sources.read_text())
     legacy, legacy_audit = read_legacy(args.legacy)
     catalog = build_catalog(sources, legacy, legacy_audit)
+    tags = args.reviewed_tags or args.sources.with_name("reviewed-unit-tags.json")
+    if args.reviewed_tags or tags.exists():
+        apply_reviewed_tags(catalog, json.loads(tags.read_text()))
     if args.verify:
         verify_sources(sources["releases"], args.cache)
     args.out.parent.mkdir(parents=True, exist_ok=True)

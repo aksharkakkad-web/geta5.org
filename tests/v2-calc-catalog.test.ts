@@ -39,16 +39,26 @@ test('the production loader accepts all Calc topics and their reviewed activity 
   const topicIds = await readdir('content/v2-study/calc-ab')
   expect(topicIds.filter(file => !catalog.some(packet => file === packet.topic + '.json'))).toEqual([])
   expect(catalog).toHaveLength(81)
+  expect(catalog.filter(({ activities }) =>
+    (activities.numeric?.questions.length ?? 0) + (activities.mcq?.questions.length ?? 0) < 8,
+  ).map(packet => packet.topic)).toEqual([])
   expect(catalog.every(({ activities }) => activities.guide?.youtubeId && activities.vocab?.practiceIds.length === 0)).toBe(true)
-  expect(catalog.flatMap(({ activities }) => activities.vocab!.cards)).toHaveLength(162)
-  expect(catalog.flatMap(({ activities }) => activities.mcq?.questions ?? [])).toHaveLength(30)
+  expect(catalog.filter(({ activities }) => (activities.guide?.sections.length ?? 0) < 3).map(packet => packet.topic)).toEqual([])
+  expect(catalog.filter(({ activities }) => (activities.vocab?.cards.length ?? 0) < 4).map(packet => packet.topic)).toEqual([])
+  expect(catalog.flatMap(({ activities }) => activities.mcq?.questions ?? []).length).toBeGreaterThanOrEqual(30)
   expect(catalog.flatMap(assignableMcqs)).toEqual([])
   const calcMcqPacket = catalog.find(({ activities }) => activities.mcq)!
   expect(assignableMcqs({ ...calcMcqPacket, course: 'world' })).toHaveLength(calcMcqPacket.activities.mcq!.questions.length)
   const practice = catalog.flatMap(({ activities }) => activities.numeric!.questions)
-  expect(practice).toHaveLength(180)
-  expect(practice.filter(question => question.response === 'numeric')).toHaveLength(103)
-  expect(practice.filter(question => question.response === 'expression')).toHaveLength(28)
+  expect(practice.length).toBeGreaterThanOrEqual(358)
+  expect(practice.filter(question => question.response === 'numeric').length).toBeGreaterThanOrEqual(198)
+  expect(practice.filter(question => question.response === 'expression').length).toBeGreaterThanOrEqual(41)
+  expect(practice.filter(question => question.response === 'self-check').length).toBeGreaterThanOrEqual(119)
+  const questionsIn = (topic: string) => catalog.find(packet => packet.topic === topic)!.activities.numeric!.questions
+  expect(questionsIn('5.4').length).toBeGreaterThanOrEqual(30)
+  expect(questionsIn('5.5').length).toBeGreaterThanOrEqual(18)
+  expect(questionsIn('1.2').filter(question => question.id.startsWith('fm-ab-') && question.figure)).toHaveLength(32)
+  expect(questionsIn('2.5').filter(question => question.id.startsWith('fm-ab-') && question.response === 'expression')).toHaveLength(13)
   expect(JSON.stringify(practice)).not.toContain('"accepted"')
   expect(practice.some(question => question.promptBlocks?.some(block => block.type === 'table'))).toBe(true)
   expect(await getServerStudyItem(practice.find(question => question.response === 'expression')!.id)).toBeUndefined()
@@ -60,7 +70,7 @@ test('the production loader accepts all Calc topics and their reviewed activity 
       ...question.choices.flatMap(choice => choice.image ? [choice.image] : []),
     ]),
   ])
-  expect(diagrams).toHaveLength(73)
+  expect(diagrams.length).toBeGreaterThanOrEqual(121)
   for (const { src } of diagrams) {
     expect((await stat(path.join(process.cwd(), 'public', src))).size).toBeGreaterThan(30)
   }

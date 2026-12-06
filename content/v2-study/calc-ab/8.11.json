@@ -33,6 +33,16 @@
               "caption": "The highlighted segment sits above the axis at $x=1/2$, leaving an inner hole when rotated."
             }
           ]
+        },
+        {
+          "id": "washer-left-of-axis",
+          "title": "Measure both radii on the left side",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $x=-4$ and $x=y-3$ for $0\\le y\\le2$ about the $y$-axis. The whole region lies left of the axis. At $y=1$, the endpoints are $-4$ and $-2$. Their distances to $x=0$ are $4$ and $2$. The left edge gives the outer radius.\n\nFor any $y$ in the interval, $R=4$ and $r=3-y$. The volume is\n\n$V=\\pi\\int_0^2[16-(3-y)^2],dy=\\pi\\left(32-\\frac{26}{3}\\right)=\\frac{70\\pi}{3}$.\n\nAs $y$ rises from $0$ to $2$, the outer radius stays fixed and the hole shrinks from radius $3$ to radius $1$. The cross-sectional area grows."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -52,6 +62,18 @@
           "kind": "concept",
           "prompt": "Why is a washer's area $\\pi(R^2-r^2)$ instead of $\\pi(R-r)^2$?",
           "answer": "It comes from subtracting the inner disk's area from the outer disk's area. Squaring the radial thickness gives the area of a different disk."
+        },
+        {
+          "id": "calc-ab-card-8.11-inner-zero-at-endpoint",
+          "kind": "concept",
+          "prompt": "A washer has $r=0$ at one boundary point and $r>0$ throughout the interior. Which cross-section formula works across the interval?",
+          "answer": "Use $\\pi(R^2-r^2)$ throughout. At the endpoint the same formula gives a disk because the hole has radius zero."
+        },
+        {
+          "id": "calc-ab-card-8.11-negative-coordinates-radii",
+          "kind": "formula",
+          "prompt": "A horizontal strip runs from $x=-6$ to $x=-2$ and rotates about the $y$-axis. Identify both radii and the area.",
+          "answer": "The farther edge is six units from $x=0$, and the nearer one is two units away. So $R=6$, $r=2$, and the ring area is $\\pi(36-4)=32\\pi$."
         }
       ]
     },
@@ -78,6 +100,94 @@
               "label": "Coefficient of π"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-01",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2+4$, $x=-1$, $x=1$, and $y=3$. Revolve around the $x$-axis.",
+          "answer": "The outer radius is $x^2+4$ and the inner radius is $3$. The volume is $V=\\pi\\int_{-1}^1\\left[(x^2+4)^2-3^2\\right]\\,dx\\approx61.994$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-02",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=\\frac{2}{x}$, $x=4$, and $y=3$. Revolve around the $y$-axis.",
+          "answer": "Use horizontal slices. They run from $x=2/y$ to $x=4$, and the lower bound is $y=2/4$. The volume is $V=\\pi\\int_{1/2}^{3}\\left[4^2-\\left(\\frac2y\\right)^2\\right]\\,dy\\approx104.720$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-03",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2$ and $y=2x$. Revolve around the $x$-axis.",
+          "answer": "The intersections are $(0,0)$ and $(2,4)$. The line is above the parabola between these points. The volume is $V=\\pi\\int_0^2\\left[(2x)^2-(x^2)^2\\right]\\,dx\\approx13.404$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-04",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2$ and $y=2x$. Revolve around the $y$-axis.",
+          "answer": "For $0\\le y\\le4$ the outer radius is $\\sqrt y$ and the inner radius is $y/2$. The volume is $V=\\pi\\int_0^4\\left[(\\sqrt y)^2-\\left(\\frac y2\\right)^2\\right]\\,dy\\approx8.378$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-01",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=4-x^2$ and $y=2-x$. Revolve around the $x$-axis.",
+          "answer": "The curves meet at $x=-1$ and $x=2$. The parabola is farther from the axis throughout this region. The volume is $V=\\pi\\int_{-1}^2\\left[(4-x^2)^2-(2-x)^2\\right]\\,dx\\approx67.858$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-02",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$x=3-y^2$ and $x=2$. Revolve around the $y$-axis.",
+          "answer": "The horizontal slices run from $x=2$ to $x=3-y^2$. The curves meet at $y=\\pm1$. The volume is $V=\\pi\\int_{-1}^1\\left[(3-y^2)^2-2^2\\right]\\,dy\\approx20.106$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-03",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=(x-3)^2-5$ and $y=-1$. Revolve around the $x$-axis.",
+          "answer": "The entire region is below the axis. The parabola is farther from the axis, giving outer radius $5-(x-3)^2$ and inner radius $1$. The volume is $V=\\pi\\int_1^5\\left[(5-(x-3)^2)^2-1^2\\right]\\,dx\\approx174.254$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-04",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=(x-3)^2-5$ and $y=-1$. Revolve around the $y$-axis.",
+          "answer": "The two branches of the parabola bound the horizontal slices. The right branch gives the outer radius; the left branch gives the inner radius. The volume is $V=\\pi\\int_{-5}^{-1}\\left[(3+\\sqrt{y+5})^2-(3-\\sqrt{y+5})^2\\right]\\,dy\\approx201.062$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
         }
       ]
     }
@@ -92,7 +202,47 @@
       [
         "16/3"
       ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-01": [
+      [
+        "61.994"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-02": [
+      [
+        "104.720"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-03": [
+      [
+        "13.404"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-04": [
+      [
+        "8.378"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-01": [
+      [
+        "67.858"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-02": [
+      [
+        "20.106"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-03": [
+      [
+        "174.254"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-04": [
+      [
+        "201.062"
+      ]
     ]
   },
-  "version": "calc-ab-8.11-fb49cbcde0b2"
+  "version": "calc-ab-8.11-edeb65a0be73"
 }

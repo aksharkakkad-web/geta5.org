@@ -67,6 +67,16 @@
               "caption": "The cosine curve falls through $(\\pi/2,0)$ with tangent slope $-1$."
             }
           ]
+        },
+        {
+          "id": "variable-base-or-exponent",
+          "title": "Look for where the variable lives",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "In $e^x$, the exponent changes. Its derivative is $e^x$. In $x^e$, the exponent is the fixed number $e$. Apply the power rule on $x>0$ to get $ex^{e-1}$.\n\nFor $h(x)=e^x-x^e$ on $x>0$, the two terms give\n\n$$\nh'(x)=e^x-ex^{e-1}.\n$$\n\nAt $x=1$, the two derivative terms are $e$ and $e\\cdot1^{e-1}=e$, so $h'(1)=0$. The first and second terms have the same slope there. Their heights are different: $e^1=e$ and $1^e=1$."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -86,6 +96,18 @@
           "kind": "concept",
           "prompt": "What does the derivative tell you about the direction of $\\ln x$ and $e^x$ on their real domains?",
           "answer": "$\\ln x$ increases because its derivative $1/x$ is positive on its domain $x>0$. The exponential also increases because its derivative is $e^x>0$ for every real $x$."
+        },
+        {
+          "id": "calc-ab-card-2.7-cosine-minus-sign",
+          "kind": "concept",
+          "prompt": "Use the cosine graph to check the sign of its derivative at $x=\\pi/2$.",
+          "answer": "Cosine crosses the axis from positive values to negative values as $x$ increases through $\\pi/2$. The slope is $-\\sin(\\pi/2)=-1$."
+        },
+        {
+          "id": "calc-ab-card-2.7-subtract-logarithm-slope",
+          "kind": "formula",
+          "prompt": "Find the slope of $f(x)=e^x-4\\ln x$ at $x=1$.",
+          "answer": "Differentiate to get $f'(x)=e^x-4/x$ on $x>0$. At $x=1$ the slope is $e-4$."
         }
       ]
     },
@@ -112,6 +134,139 @@
               "label": "Answer"
             }
           ]
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q6",
+          "prompt": "If $f(x)=6\\ln x+x^2$, find $f'(3)$.",
+          "answer": "$f'(x)=\\frac6x+2x$, so $f'(3)=2+6=8$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q8",
+          "prompt": "If $f(x)=3\\cos x+9e^x$, find $f'(0)$.",
+          "answer": "$f'(x)=-3\\sin x+9e^x$ and $f'(0)=9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q6",
+          "prompt": "If $f(x)=8\\ln x+x^4+\\pi$, find $f'(2)$.",
+          "answer": "$f'(x)=\\frac8x+4x^3$, so $f'(2)=4+32=36$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q7",
+          "prompt": "If $f(x)=-5\\cos x-\\sin x$, find $f'(\\frac\\pi2)$.",
+          "answer": "$f'(x)=5\\sin x-\\cos x$, so $f'(\\frac\\pi2)=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q8",
+          "prompt": "If $f(x)=6\\sin x-2e^x$, find $f'(0)$.",
+          "answer": "$f'(x)=6\\cos x-2e^x$, so $f'(0)=6-2=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=8\\sin x+2e^x$",
+          "answer": "Differentiate both terms: $f'(x)=8\\cos x+2e^x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=5e^x-\\cos x+3x^2$",
+          "answer": "The derivative of $-\\cos x$ is $\\sin x$, so $f'(x)=5e^x+\\sin x+6x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=6\\ln x-2\\cos x+e$",
+          "answer": "Use $(\\ln x)'=1/x$ and note that $e$ is constant. Then $f'(x)=\\frac6x+2\\sin x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=4^x-2\\sin x-\\frac1x$",
+          "answer": "Since $4^x=e^{x\\ln4}$ and $-\\frac1x=-x^{-1}$, $f'(x)=4^x\\ln4-2\\cos x+\\frac1{x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=3\\cos x+2\\log_4 x+5e^x$",
+          "answer": "Write $\\log_4 x=\\frac{\\ln x}{\\ln4}$. Then $f'(x)=-3\\sin x+\\frac2{x\\ln4}+5e^x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=6\\cos x+5e^x$",
+          "answer": "Differentiate both terms: $f'(x)=-6\\sin x+5e^x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=-2e^x-\\sin x+\\frac4{x^2}$",
+          "answer": "Differentiate the exponential, sine and power separately: $f'(x)=-2e^x-\\cos x-\\frac8{x^3}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=9^x-\\cos x+\\frac2x$",
+          "answer": "Since $9^x=e^{x\\ln9}$, $f'(x)=9^x\\ln9+\\sin x-\\frac2{x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=7\\sin x-3\\log_2 x-e^x$",
+          "answer": "Use $\\log_2 x=\\frac{\\ln x}{\\ln2}$. Then $f'(x)=7\\cos x-\\frac3{x\\ln2}-e^x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=3\\ln x-12\\sin x+e$",
+          "answer": "The constant $e$ has derivative zero. Thus $f'(x)=\\frac3x-12\\cos x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q7",
+          "prompt": "If $f(x)=2\\sin x-\\cos x$, find $f'(\\frac\\pi4)$.",
+          "answer": "$f'(x)=2\\cos x+\\sin x$. At $\\frac\\pi4$, sine and cosine both equal $\\frac{\\sqrt2}2$, so the result is $\\frac{3\\sqrt2}2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca1-p1-q9",
+          "prompt": "If $f(x)=4\\ln x-3e^x+e$, find $f'(1)$.",
+          "answer": "$f'(x)=\\frac4x-3e^x$, so $f'(1)=4-3e$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.7-ca2-p1-q9",
+          "prompt": "If $f(x)=8\\ln x+4e^x$, find $f'(1)$.",
+          "answer": "$f'(x)=\\frac8x+4e^x$, so $f'(1)=8+4e$.",
+          "response": "expression"
         }
       ]
     }
@@ -127,7 +282,32 @@
         "1/5",
         "0.2"
       ]
+    ],
+    "fm-ab-2.7-ca1-p1-q6": [
+      [
+        "8"
+      ]
+    ],
+    "fm-ab-2.7-ca1-p1-q8": [
+      [
+        "9"
+      ]
+    ],
+    "fm-ab-2.7-ca2-p1-q6": [
+      [
+        "36"
+      ]
+    ],
+    "fm-ab-2.7-ca2-p1-q7": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-2.7-ca2-p1-q8": [
+      [
+        "4"
+      ]
     ]
   },
-  "version": "calc-ab-2.7-d0489cda9373"
+  "version": "calc-ab-2.7-b9d543fafd50"
 }

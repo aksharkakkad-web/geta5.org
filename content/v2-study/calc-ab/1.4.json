@@ -61,6 +61,45 @@
               "markdown": "From the left, $4.81$ moves closer to $5$ at $4.9801$. From the right, $5.21$ moves closer to $5$ at $5.0201$. The table suggests $\\lim_{x\\to3}f(x)=5$. The row at $x=3$ says $f(3)=8$. It answers a different question."
             }
           ]
+        },
+        {
+          "id": "read-unevenly-spaced-rows",
+          "title": "Compare distances from the target",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The rows do not have to be evenly spaced or listed in order. Sort them mentally by **distance from the target**, separately for each side."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Input $x$",
+                "Output $p(x)$"
+              ],
+              "rows": [
+                [
+                  "$-0.001$",
+                  "$2.998$"
+                ],
+                [
+                  "$0.4$",
+                  "$3.8$"
+                ],
+                [
+                  "$-0.1$",
+                  "$2.8$"
+                ],
+                [
+                  "$0.002$",
+                  "$3.004$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "From the left, compare $2.8$ with $2.998$ as the input moves from $-0.1$ to $-0.001$. From the right, compare $3.8$ with $3.004$ as the input moves from $0.4$ to $0.002$. Both sides suggest a limit of $3$ at $0$. The closest rows give the most direct evidence here, and the farther rows help show the trend."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -80,6 +119,18 @@
           "kind": "concept",
           "prompt": "In a table near $x=0$, positive inputs give outputs growing without bound, while negative inputs give outputs decreasing without bound. Which limits do the rows suggest?",
           "answer": "The rows suggest a right-hand limit of $+\\infty$ and a left-hand limit of $-\\infty$. If more information confirms that pattern, the two-sided limit does not exist."
+        },
+        {
+          "id": "calc-ab-card-1.4-closest-table-rows",
+          "kind": "concept",
+          "prompt": "For a table near $x=2$, which input is closest to $2$ from the left: $1.9$, $1.999$, or $2.001$?",
+          "answer": "$1.999$ is below $2$ and only $0.001$ away. The equally close input $2.001$ belongs to the right-hand approach."
+        },
+        {
+          "id": "calc-ab-card-1.4-finite-samples-have-limits",
+          "kind": "concept",
+          "prompt": "A table shows $f(0.1)=f(0.01)=f(0.001)=3$. Does it prove the right-hand limit at $0$ is $3$?",
+          "answer": "No. It suggests $3$, but values at other nearby inputs can behave differently. A formula or additional conditions can justify an exact limit."
         }
       ]
     },
@@ -440,5 +491,5 @@
       ]
     ]
   },
-  "version": "calc-ab-1.4-86f5c9eab9a5"
+  "version": "calc-ab-1.4-3bd175127d6b"
 }

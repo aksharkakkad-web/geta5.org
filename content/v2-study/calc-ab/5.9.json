@@ -63,6 +63,23 @@
               "markdown": "For $f(x)=-x^3+3x$, we have $f'(x)=3-3x^2$ and $f''(x)=-6x$. At $x=1/2$, $f'(1/2)=3-3(1/4)=9/4>0$ and $f''(1/2)=-6(1/2)=-3<0$. So $f$ is increasing and concave down near $1/2$. It rises with progressively smaller slopes.\n\nAt zero, $f''$ changes from positive to negative, so $(0,0)$ is an inflection point. But $f'(0)=3$, so it does not mark an extremum of $f$. Instead, zero is where the derivative $f'$ reaches its local maximum."
             }
           ]
+        },
+        {
+          "id": "trace-three-levels",
+          "title": "Follow a point through all three graphs",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^3-x+2$, its height, slope, and change in slope are three separate measurements. At $x=0$, they are $f(0)=2$, $f'(0)=-1$, and $f''(0)=0$. The graph of $f$ goes through $(0,2)$ and is falling there. The graph of $f'$ has height $-1$ at that input.\n\nBecause $f''(x)=6x$ is negative to the left of zero and positive to the right, $f$ changes from concave down to concave up at $(0,2)$. The turning point on the graph of $f'$ and the inflection point on the graph of $f$ occur at the same input."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/cd8820fe8ada57e795d90f96364b25adf0e9dc0c9cf139e96a07f748f2ba5bd6.png",
+              "alt": "Three curves share coordinate axes. The cubic for f passes through zero two. The parabola for the first derivative has its minimum at zero negative one. The straight line for the second derivative crosses at the origin.",
+              "caption": "Follow the curves at $x=0$. The original function $f$ has height $2$, its derivative $f'$ has height $-1$, and its second derivative $f''$ is zero. The curves for $f$, $f'$, and $f''$ are green, blue, and brown, respectively."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -82,6 +99,18 @@
           "kind": "concept",
           "prompt": "The graph of $f''$ touches zero and remains positive on either side. Does this establish a point of inflection of $f$?",
           "answer": "No. The sign shows concavity stays up on both sides. An inflection point requires a change of concavity."
+        },
+        {
+          "id": "calc-ab-card-5.9-flat-first-derivative-graph",
+          "kind": "concept",
+          "prompt": "The graph of $f'$ is flat at height $3$ on an interval. What does the graph of $f$ look like there?",
+          "answer": "$f$ has constant slope $3$, so its graph is a rising line segment there. The constant derivative also gives $f''=0$ on the interval."
+        },
+        {
+          "id": "calc-ab-card-5.9-read-the-second-derivative-alone",
+          "kind": "concept",
+          "prompt": "If you know only that $f''>0$ on an interval, can you tell whether $f$ is rising or falling?",
+          "answer": "The slopes of $f$ increase. To tell whether $f$ rises or falls, you also need the sign of $f'$. It could stay negative while getting closer to zero."
         }
       ]
     },
@@ -98,10 +127,206 @@
           "prompt": "For $f(x)=x^3-6x^2+9x$, decide whether the graph rises or falls and how it bends near $x=2$.",
           "answer": "Compute $f'(2)=3(2)^2-12(2)+9=-3$. The graph is decreasing near $2$. Meanwhile $f''(x)=6x-12$ goes from negative to positive at $2$, so $f$ changes from concave down to concave up at $(2,2)$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p1-01",
+          "prompt": "A particle’s position along the $x$-axis is $x(t)=t^3-15t^2$ for $t>0$. Find the intervals on which the particle is speeding up and those on which it is slowing down.",
+          "answer": "$v=3t(t-10)$ and $a=6(t-5)$. They share a sign on $(0,5)$ and $(10,\\infty)$, where the particle speeds up. They have opposite signs on $(5,10)$, where it slows down.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p1-02",
+          "prompt": "A particle’s position along the $y$-axis is $y(t)=t^3-12t^2+45t+7$ for $t>0$. Find the intervals on which the particle is speeding up and those on which it is slowing down.",
+          "answer": "$v=3(t-3)(t-5)$ and $a=6(t-4)$. The particle speeds up on $(3,4)$ and $(5,\\infty)$ and slows down on $(0,3)$ and $(4,5)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p1-01",
+          "prompt": "A particle’s position along the $x$-axis is $x(t)=t^4-4t^3+2$ for $t>0$. Find the intervals on which the particle is speeding up and those on which it is slowing down.",
+          "answer": "$v=4t^2(t-3)$ and $a=12t(t-2)$. The particle speeds up on $(0,2)$ and $(3,\\infty)$ and slows down on $(2,3)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p1-02",
+          "prompt": "A particle’s position along the $y$-axis is $y(t)=3t^2-2t^3$ for $t\\ge0$. Find the intervals on which the particle is speeding up and those on which it is slowing down.",
+          "answer": "$v=6t(1-t)$ and $a=6(1-2t)$. The particle speeds up on $(0,\\frac12)$ and $(1,\\infty)$ and slows down on $(\\frac12,1)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p1-03",
+          "prompt": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?\n\n| $x$ | $f(x)$ |\n| --- | --- |\n| 0 | -10 |\n| 1 | -8 |\n| 2 | -5 |\n| 3 | -1 |",
+          "answer": "The successive secant slopes are $2,3,4$. They are all positive, so $f$ is increasing given the sign assumption. They increase, so $f$ is concave up.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "-10"
+                ],
+                [
+                  "1",
+                  "-8"
+                ],
+                [
+                  "2",
+                  "-5"
+                ],
+                [
+                  "3",
+                  "-1"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p1-04",
+          "prompt": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?\n\n| $x$ | $f(x)$ |\n| --- | --- |\n| 2 | -7 |\n| 3 | -8 |\n| 4 | -10 |\n| 5 | -13 |",
+          "answer": "The successive secant slopes are $-1,-2,-3$. They are all negative, so $f$ is decreasing given the sign assumption. They decrease, so $f$ is concave down.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "-7"
+                ],
+                [
+                  "3",
+                  "-8"
+                ],
+                [
+                  "4",
+                  "-10"
+                ],
+                [
+                  "5",
+                  "-13"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p1-03",
+          "prompt": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?\n\n| $x$ | $f(x)$ |\n| --- | --- |\n| -3 | -3 |\n| -2 | 2 |\n| -1 | 5 |\n| 0 | 6 |",
+          "answer": "The successive secant slopes are $5,3,1$. They are all positive, so $f$ is increasing given the sign assumption. They decrease, so $f$ is concave down.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$"
+              ],
+              "rows": [
+                [
+                  "-3",
+                  "-3"
+                ],
+                [
+                  "-2",
+                  "2"
+                ],
+                [
+                  "-1",
+                  "5"
+                ],
+                [
+                  "0",
+                  "6"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p1-04",
+          "prompt": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?\n\n| $x$ | $f(x)$ |\n| --- | --- |\n| -8 | -5 |\n| -7 | -3 |\n| -6 | 0 |\n| -5 | 4 |",
+          "answer": "The successive secant slopes are $2,3,4$. They are all positive, so $f$ is increasing given the sign assumption. They increase, so $f$ is concave up.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Selected values of $x$ and $f(x)$ are given. Assume $f^\\prime$ and $f^{\\prime\\prime}$ do not change sign over the interval shown.\n\nA. Is $f$ increasing or decreasing over the span of the table? B. Is $f$ concave up or concave down over that span?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$"
+              ],
+              "rows": [
+                [
+                  "-8",
+                  "-5"
+                ],
+                [
+                  "-7",
+                  "-3"
+                ],
+                [
+                  "-6",
+                  "0"
+                ],
+                [
+                  "-5",
+                  "4"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p2-01",
+          "prompt": "Given $g(x)=-x^3+2x^2$, find the interval where $g$ is concave down and increasing at the same time.",
+          "answer": "$g^\\prime=x(4-3x)$ is positive on $(0,\\frac43)$. Also $g^{\\prime\\prime}=4-6x<0$ when $x>\\frac23$. The overlap is $(\\frac23,\\frac43)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.9-4e86a9db0367-p2-02",
+          "prompt": "Given $h(x)=x^3+x^2-5x$, find the interval where $h$ is concave up and decreasing at the same time.",
+          "answer": "$h^\\prime=(3x+5)(x-1)<0$ on $(-\\frac53,1)$, and $h^{\\prime\\prime}=6x+2>0$ when $x>-\\frac13$. The overlap is $(-\\frac13,1)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p2-01",
+          "prompt": "Given $g(x)=x^3-\\frac92x^2-12x+5$, find the interval where $g$ is concave down and decreasing at the same time.",
+          "answer": "$g^\\prime=3(x+1)(x-4)<0$ on $(-1,4)$, and $g^{\\prime\\prime}=6x-9<0$ when $x<\\frac32$. The overlap is $(-1,\\frac32)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.9-c3df95c81630-p2-02",
+          "prompt": "Given $h(x)=-2x^3+2x^2+3$, find the interval where $h$ is concave up and increasing at the same time.",
+          "answer": "$h^\\prime=2x(2-3x)>0$ on $(0,\\frac23)$, and $h^{\\prime\\prime}=4-12x>0$ when $x<\\frac13$. The overlap is $(0,\\frac13)$.",
+          "response": "expression"
         }
       ]
     }
   },
   "numericAnswers": {},
-  "version": "calc-ab-5.9-e2ad2b9a01d0"
+  "version": "calc-ab-5.9-004a96263205"
 }

@@ -26,6 +26,52 @@
               "markdown": "In $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n (2+3i/n)^3(3/n)$, the width $3/n$ means the interval has length $3$. The sampling formula starts from $2$ and ends at $2+3=5$. The height is the cube of the sampled input, so the expression represents $\\int_2^5 x^3\\,dx$.\n\nWatch the place of the width factor. It multiplies each height. The sample position determines the bounds, so a shifted input can look like a different integrand if you pick a different interval. Use a consistent interval and integrand pair."
             }
           ]
+        },
+        {
+          "id": "read-one-rectangle",
+          "title": "See where the sample points come from",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Read the midpoint sum below by separating the height and the width.\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\underbrace{2\\left(1+\\frac{3(i-\\tfrac12)}n\\right)}_{\\text{height}}\\underbrace{\\frac3n}_{\\text{width}}$$\n\nThe width is $3/n$, so $n$ rectangles cover length $3$. The sampling points start half a rectangle to the right of $1$. The right edge of the last rectangle is $4$. The function doubles the sampled input, so the sum represents $\\int_1^4 2x\\,dx$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Rectangle when $n=3$",
+                "Midpoint input",
+                "Height from $f(x)=2x$"
+              ],
+              "rows": [
+                [
+                  "$[1,2]$",
+                  "$1.5$",
+                  "$3$"
+                ],
+                [
+                  "$[2,3]$",
+                  "$2.5$",
+                  "$5$"
+                ],
+                [
+                  "$[3,4]$",
+                  "$3.5$",
+                  "$7$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Each rectangle in the picture has width $1$, so their signed areas add to $15$. For this straight line, the extra area on one side of each midpoint cancels the missing area on the other side. For a curved graph, the same rectangle setup generally gives an estimate for finite $n$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/89e7ef066b9d87fa1d2dc16ac18f786c350689c45276167023313eca6dcb17b2.png",
+              "alt": "The line y equals 2x crosses the midpoint of each rectangle top. The first rectangle spans 1 to 2 and has height 3. The second spans 2 to 3 and has height 5. The third spans 3 to 4 and has height 7.",
+              "caption": "Each rectangle has width $1$. Its height comes from the marked midpoint on the line $y=2x$."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +91,18 @@
           "kind": "concept",
           "prompt": "In $\\sum f(x_i)\\Delta x$, what do the two factors represent?",
           "answer": "$f(x_i)$ is the sampled height and $\\Delta x$ is the width of a slice. A negative height contributes a negative amount to the signed total."
+        },
+        {
+          "id": "calc-ab-card-6.3-midpoint-sample",
+          "kind": "formula",
+          "prompt": "With $\\Delta x=(b-a)/n$, what is the midpoint of subinterval $i$ if counting starts at $i=1$?",
+          "answer": "$a+(i-\\tfrac12)\\Delta x$. Move half a width left from its right endpoint."
+        },
+        {
+          "id": "calc-ab-card-6.3-limit-width-with-offset",
+          "kind": "concept",
+          "prompt": "In $\\sum_{i=1}^n f(4+2i/n)(2/n)$, what interval is split into rectangles?",
+          "answer": "$[4,6]$. The construction begins at $4$ and the total width is $n(2/n)=2$."
         }
       ]
     },
@@ -311,5 +369,5 @@
     }
   },
   "numericAnswers": {},
-  "version": "calc-ab-6.3-ec866c04859f"
+  "version": "calc-ab-6.3-f92e2ae1a53d"
 }

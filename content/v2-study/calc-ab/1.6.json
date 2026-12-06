@@ -26,6 +26,16 @@
               "markdown": "For $\\lim_{x\\to3}\\frac{x^2-9}{x-3}$, factor the numerator as $(x-3)(x+3)$. For $x\\ne3$, the quotient equals $x+3$. Its limit is $3+3=6$.\n\nFor $\\lim_{x\\to0}\\frac{\\sqrt{4+x}-2}{x}$, multiply the top and bottom by the conjugate $\\sqrt{4+x}+2$. The new numerator is $(4+x)-4=x$. For $x\\ne0$ near zero, cancel $x$: the quotient is $1/(\\sqrt{4+x}+2)$. At zero the new denominator approaches $2+2=4$, so the limit is $1/4$."
             }
           ]
+        },
+        {
+          "id": "cancel-factors-only",
+          "title": "Factor the whole numerator before canceling",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Cancellation removes **common factors**. It cannot remove one term from a sum. For example, in $\\frac{x^2-x-6}{x-3}$, start by writing the entire numerator as $(x-3)(x+2)$. Then for $x\\ne3$, the quotient simplifies to $x+2$. Its limit at $3$ is $5$.\n\nCheck that the canceled factor divides the whole expression. In $\\frac{(x-3)(x+2)+1}{x-3}$, there is a leftover $1$. The quotient equals $x+2+\\frac1{x-3}$, so the extra term gives opposite infinite limits on either side of $3$. These expressions look similar, but the leftover term changes the behavior."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +55,18 @@
           "kind": "concept",
           "prompt": "What algebraic move helps with $(\\sqrt{x+4}-2)/x$ as $x\\to0$, and why?",
           "answer": "Multiply by the conjugate over itself. The numerator becomes $(x+4)-4=x$, which cancels the denominator's $x$ for nearby nonzero inputs."
+        },
+        {
+          "id": "calc-ab-card-1.6-factor-before-canceling",
+          "kind": "concept",
+          "prompt": "Why can you cancel $x-3$ in $\\frac{(x-3)(x+2)}{x-3}$ but not in $\\frac{(x-3)(x+2)+1}{x-3}$?",
+          "answer": "The first numerator has $x-3$ as a factor of the whole expression. The second has a leftover term, which gives $\\frac1{x-3}$ after dividing."
+        },
+        {
+          "id": "calc-ab-card-1.6-difference-of-reciprocals",
+          "kind": "formula",
+          "prompt": "How does $\\frac{1/x-1/a}{x-a}$ simplify for nonzero $a$ and $x\\ne0,a$?",
+          "answer": "Combine the numerator as $(a-x)/(ax)$. Divide by $x-a$ and get $-1/(ax)$, so the limit at $a$ is $-1/a^2$."
         }
       ]
     },
@@ -66,6 +88,111 @@
           "prompt": "Evaluate $\\lim_{x\\to0}\\frac{\\sqrt{9+x}-3}{x}$. Explain why the cancellation is valid for finding the limit.",
           "answer": "Multiply by the conjugate to get $x/[x(\\sqrt{9+x}+3)]$. For $x\\ne0$ near zero, this is $1/(\\sqrt{9+x}+3)$, which tends to $1/(3+3)=1/6$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-01",
+          "prompt": "Evaluate $\\lim_{x\\to -3}(2x^2+x-5)$.",
+          "answer": "Substitute $x=-3$ in the polynomial: $2\\cdot9-3-5=10$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-03",
+          "prompt": "Evaluate $\\lim_{x\\to 5}\\sqrt{3x-11}$.",
+          "answer": "The radicand approaches $15-11=4$, so its square root approaches $2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-04",
+          "prompt": "Evaluate $\\lim_{x\\to 0}(-5)$.",
+          "answer": "A constant keeps the same value as $x$ approaches any input. The limit is $-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-05",
+          "prompt": "Evaluate $\\lim_{x\\to -1}\\frac{x^2-3x+9}{x}$.",
+          "answer": "The denominator is nonzero at $-1$, so substitute to get $\\frac{1+3+9}{-1}=-13$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-07",
+          "prompt": "Evaluate $\\lim_{x\\to -3}\\frac{2x^2+7x+3}{x+3}$.",
+          "answer": "Factor the numerator as $(2x+1)(x+3)$. For $x\\ne -3$, cancel $x+3$ and take the limit of $2x+1$, which is $-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-08",
+          "prompt": "Evaluate $\\lim_{x\\to 7}\\frac{-x^2+13x-42}{x-7}$.",
+          "answer": "The numerator is $-(x-6)(x-7)$. Cancel $x-7$ for $x\\ne7$, then evaluate $-(7-6)=-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-09",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{\\sin(4x)}{3x}$.",
+          "answer": "Rewrite as $\\frac43\\frac{\\sin(4x)}{4x}$. The sine ratio approaches $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-10",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{1-\\cos(4x)}{2x}$.",
+          "answer": "Use $1-\\cos(4x)=2\\sin^2(2x)$. The quotient is $2\\sin(2x)\\frac{\\sin(2x)}{2x}$, which approaches $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-3c1ca9fc0b32-p1-11",
+          "prompt": "Evaluate $\\lim_{x\\to 0}\\frac{\\sin^2(5x)}{4x^2}$.",
+          "answer": "Rewrite as $\\frac{25}{4}\\left(\\frac{\\sin(5x)}{5x}\\right)^2$. The sine ratio tends to $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.6-ca1-p1-q5",
+          "prompt": "Evaluate $\\lim_{x\\to 2}\\frac{x^2+3x}{x-2}$.",
+          "answer": "The numerator approaches $10$. The denominator approaches zero through negative values from the left and positive values from the right. The sides diverge in opposite directions, so the limit does not exist.",
+          "response": "self-check"
         }
       ]
     }
@@ -75,7 +202,52 @@
       [
         "8"
       ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-01": [
+      [
+        "10"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-03": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-04": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-05": [
+      [
+        "-13"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-07": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-08": [
+      [
+        "-1"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-09": [
+      [
+        "4/3"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-10": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.6-3c1ca9fc0b32-p1-11": [
+      [
+        "25/4"
+      ]
     ]
   },
-  "version": "calc-ab-1.6-47a476deeb24"
+  "version": "calc-ab-1.6-7f530fe381ba"
 }

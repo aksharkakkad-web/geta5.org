@@ -58,6 +58,16 @@
               "caption": "The simplified line gives the limit, and the original denominator explains the hole."
             }
           ]
+        },
+        {
+          "id": "reconcile-evidence-that-disagrees",
+          "title": "Check for a closer input when evidence conflicts",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose a rough graph seems to have a single height near $x=2$. A nearby table and the formula can show if the graph hid a small jump.\n\nLet $g(x)=2x$ for $x<2$ and $g(x)=2x+0.08$ for $x\\ge2$. At $1.999$, $g(x)=3.998$. At $2.001$, $g(x)=4.082$. A graph with one-unit tick marks may make these heights appear to match. The two formulas give exact side limits of $4$ and $4.08$. Since they differ, the two-sided limit does not exist.\n\nLine up the same target input and direction in every representation before deciding which evidence is most precise."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -77,6 +87,18 @@
           "kind": "concept",
           "prompt": "A graph and table suggest the two-sided limit is $2$. What can a piecewise formula check more precisely?",
           "answer": "Compute the limit using the branch to the left and the branch to the right. The exact one-sided limits confirm whether both approach $2$."
+        },
+        {
+          "id": "calc-ab-card-1.9-spot-a-small-jump",
+          "kind": "concept",
+          "prompt": "A rough graph looks smooth at $x=2$, but an exact formula gives side limits of $4$ and $4.08$. Which result should you use?",
+          "answer": "Use the exact one-sided limits. Their difference means the two-sided limit does not exist. A coarse graph can hide a small jump."
+        },
+        {
+          "id": "calc-ab-card-1.9-representations-describe-the-same-input",
+          "kind": "concept",
+          "prompt": "A table gives $f(3)=6$. A graph shows nearby values from both sides approaching $2$ at $3$. Are these facts consistent?",
+          "answer": "Yes. The table row gives the value at $3$, and the graph gives the limit near $3$. Both can be true when there is a hole at height $2$ and a filled point at height $6$."
         }
       ]
     },
@@ -98,6 +120,50 @@
           "prompt": "A table of $g$ suggests that the limit at $x=3$ is $6$, and the graph shows an open circle at $(3,6)$ and a filled dot at $(3,1)$. Explain how those facts fit together.",
           "answer": "The values near $x=3$ approach $6$ on both sides, as suggested by the table and the graph. The filled dot gives $g(3)=1$. It does not change the limit.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.9-b6b6319a72e0-p1-01",
+          "prompt": "Evaluate $\\lim_{x\\to 3^-}\\frac{|x-3|}{x-3}$.",
+          "answer": "For $x<3$, $|x-3|=-(x-3)$, so the quotient is $-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.9-b6b6319a72e0-p1-02",
+          "prompt": "Evaluate $\\lim_{x\\to 4^+}\\frac{|x-4|}{x-4}$.",
+          "answer": "For $x>4$, $|x-4|=x-4$, so the quotient is $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.9-b6b6319a72e0-p1-03",
+          "prompt": "Evaluate $\\lim_{x\\to -5^-}\\frac{x+5}{|x+5|}$.",
+          "answer": "For $x<-5$, $|x+5|=-(x+5)$, so the quotient is $-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.9-ca1-p1-q4",
+          "prompt": "Evaluate $\\lim_{x\\to -6^+}\\frac{|x+6|}{x+6}$.",
+          "answer": "For $x>-6$, $|x+6|=x+6$, so the quotient is $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
         }
       ]
     },
@@ -236,7 +302,27 @@
       [
         "4"
       ]
+    ],
+    "fm-ab-1.9-b6b6319a72e0-p1-01": [
+      [
+        "-1"
+      ]
+    ],
+    "fm-ab-1.9-b6b6319a72e0-p1-02": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.9-b6b6319a72e0-p1-03": [
+      [
+        "-1"
+      ]
+    ],
+    "fm-ab-1.9-ca1-p1-q4": [
+      [
+        "1"
+      ]
     ]
   },
-  "version": "calc-ab-1.9-2c9082ff693d"
+  "version": "calc-ab-1.9-baee22f9a24d"
 }

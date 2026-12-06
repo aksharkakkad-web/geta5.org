@@ -33,6 +33,16 @@
               "caption": "The secant through (1, 1) and (3, 9) is parallel to the tangent at (2, 4)."
             }
           ]
+        },
+        {
+          "id": "interpret-mean-value",
+          "title": "What the guaranteed slope means",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A scooter travels $120$ meters in $20$ seconds. Its average velocity is $120/20=6$ meters per second. If the position is continuous on $[0,20]$ and differentiable on $(0,20)$, at some instant in that interval the scooter's **instantaneous velocity** is $6$ meters per second.\n\nThe theorem guarantees an instant. To find its time, you'd need a position formula, velocity graph, or other information about the trip."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -52,6 +62,18 @@
           "kind": "concept",
           "prompt": "If $f(a)=f(b)$, which slope does the Mean Value Theorem guarantee and why does an interior corner matter?",
           "answer": "Under the theorem's conditions, some interior slope is zero. A corner can violate interior differentiability, so those conditions need checking before you claim the guaranteed slope."
+        },
+        {
+          "id": "calc-ab-card-5.1-mean-slope-sign",
+          "kind": "concept",
+          "prompt": "A function finishes at a lower height than it starts. If the Mean Value Theorem applies, what sign must at least one interior tangent slope have?",
+          "answer": "Negative. The average slope has a negative numerator $f(b)-f(a)$ and a positive denominator $b-a$. At least one interior tangent matches that negative slope."
+        },
+        {
+          "id": "calc-ab-card-5.1-derivative-bounds-average",
+          "kind": "formula",
+          "prompt": "If $f$ meets the Mean Value Theorem conditions on $[1,4]$ and $2\\le f'(x)\\le 5$ in the interior, what bounds follow for $f(4)-f(1)$?",
+          "answer": "The average slope equals an interior derivative, so it lies between $2$ and $5$. Multiply by the interval width $3$ to get $6\\le f(4)-f(1)\\le15$."
         }
       ]
     },
@@ -68,10 +90,169 @@
           "prompt": "Explain why the Mean Value Theorem does not guarantee a point with slope zero for $f(x)=\\lvert x-2\\rvert$ on $[0,4]$. Is there such an interior point?",
           "answer": "The function is continuous and the average slope is $(2-2)/4=0$, but $f$ is not differentiable at $2$. The derivative is $-1$ to the left and $1$ to the right, so there is no interior point with slope zero.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.1-2019005e03ef-p1-03",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=x^2-8x+14$ on $[1,6]$.",
+          "answer": "The secant slope is $-1$. Since $y^\\prime=2x-8$, solve $2x-8=-1$ to get $x=\\frac72$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-2019005e03ef-p1-04",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=-(x+1)^{2/3}$ on $[-1,7]$.",
+          "answer": "The secant slope is $-\\frac12$. Set $-\\frac{2}{3(x+1)^{1/3}}=-\\frac12$, so $(x+1)^{1/3}=\\frac43$ and $x=\\frac{37}{27}$. The derivative only needs to exist inside the interval.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-2019005e03ef-p1-05",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=\\sqrt{3x}$ on $[0,3]$.",
+          "answer": "The secant slope is $1$. The derivative is $\\frac{3}{2\\sqrt{3x}}$, so setting it equal to $1$ gives $x=\\frac34$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-fc47bc731d9d-p1-03",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=x^2+6x+9$ on $[-4,-2]$.",
+          "answer": "Both endpoints have value $1$, so the secant slope is $0$. Solve $2x+6=0$ to get $x=-3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-fc47bc731d9d-p1-04",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=-\\sqrt{7x+21}$ on $[-3,1]$.",
+          "answer": "The secant slope is $-\\frac{\\sqrt7}{2}$. Set $-\\frac{7}{2\\sqrt{7x+21}}=-\\frac{\\sqrt7}{2}$, giving $7x+21=7$ and $x=-2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-fc47bc731d9d-p1-05",
+          "prompt": "Using the Mean Value Theorem, find the input where the instantaneous rate of change equals the average rate of change.\n\n$y=\\frac{-x^2+1}{4}$ on $[1,3]$.",
+          "answer": "The secant slope is $-1$. The derivative is $-\\frac x2$, which equals $-1$ at $x=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-fc47bc731d9d-p1-01",
+          "prompt": "Skater Sully rides a skateboard back and forth on a north–south street. The twice-differentiable function $S$ gives his signed position in meters north of his starting point, $t$ seconds after his ride begins.\n\nFor $4\\leq t\\leq 10$, must there be a time $t$ when Sully is $30$ meters from his starting point? Justify your answer.\n\n| $t$ (seconds) | 0 | 4 | 10 | 20 |\n| --- | --- | --- | --- | --- |\n| $S(t)$ (meters) | 0 | 20 | 32 | −10 |",
+          "answer": "Yes. The differentiability of $S$ implies continuity, and $S(4)=20$ and $S(10)=32$. By the Intermediate Value Theorem, $S(t)=30$ at some $t$ between $4$ and $10$.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Skater Sully rides a skateboard back and forth on a north–south street. The twice-differentiable function $S$ gives his signed position in meters north of his starting point, $t$ seconds after his ride begins.\n\nFor $4\\leq t\\leq 10$, must there be a time $t$ when Sully is $30$ meters from his starting point? Justify your answer."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (seconds)",
+                "0",
+                "4",
+                "10",
+                "20"
+              ],
+              "rows": [
+                [
+                  "$S(t)$ (meters)",
+                  "0",
+                  "20",
+                  "32",
+                  "−10"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.1-fc47bc731d9d-p1-02",
+          "prompt": "Skater Sully rides a skateboard back and forth on a north–south street. The twice-differentiable function $S$ gives his signed position in meters north of his starting point, $t$ seconds after his ride begins.\n\nFor $0\\leq t\\leq 4$, must there be a time $t$ when Sully’s velocity is $2.7$ meters per second? Justify your answer.\n\n| $t$ (seconds) | 0 | 4 | 10 | 20 |\n| --- | --- | --- | --- | --- |\n| $S(t)$ (meters) | 0 | 20 | 32 | −10 |",
+          "answer": "No. The Mean Value Theorem guarantees a velocity of $\\frac{20-0}{4-0}=5$ meters per second somewhere in $(0,4)$. It does not guarantee $2.7$. For example, the velocity could be $5$ everywhere on $[0,4]$ and change after $t=4$.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Skater Sully rides a skateboard back and forth on a north–south street. The twice-differentiable function $S$ gives his signed position in meters north of his starting point, $t$ seconds after his ride begins.\n\nFor $0\\leq t\\leq 4$, must there be a time $t$ when Sully’s velocity is $2.7$ meters per second? Justify your answer."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (seconds)",
+                "0",
+                "4",
+                "10",
+                "20"
+              ],
+              "rows": [
+                [
+                  "$S(t)$ (meters)",
+                  "0",
+                  "20",
+                  "32",
+                  "−10"
+                ]
+              ]
+            }
+          ]
         }
       ]
     }
   },
-  "numericAnswers": {},
-  "version": "calc-ab-5.1-2a2b8a37cc84"
+  "numericAnswers": {
+    "fm-ab-5.1-2019005e03ef-p1-03": [
+      [
+        "7/2"
+      ]
+    ],
+    "fm-ab-5.1-2019005e03ef-p1-04": [
+      [
+        "37/27"
+      ]
+    ],
+    "fm-ab-5.1-2019005e03ef-p1-05": [
+      [
+        "3/4"
+      ]
+    ],
+    "fm-ab-5.1-fc47bc731d9d-p1-03": [
+      [
+        "-3"
+      ]
+    ],
+    "fm-ab-5.1-fc47bc731d9d-p1-04": [
+      [
+        "-2"
+      ]
+    ],
+    "fm-ab-5.1-fc47bc731d9d-p1-05": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.1-f49578b97340"
 }

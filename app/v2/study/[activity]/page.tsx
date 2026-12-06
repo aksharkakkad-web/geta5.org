@@ -95,6 +95,8 @@ export default async function StudyPage({
   }
 
   const initialVocabMode = calc ? 'flashcards' : search.mode === 'flashcards' || search.mode === 'bank' ? search.mode : 'recall'
+  const localNumericKeys = content.numeric && process.env.NODE_ENV === 'development' &&
+    process.env.GETA5_V2_DEMO === '1' && !process.env.NEXT_PUBLIC_SUPABASE_URL ? current?.numericAnswers : undefined
   return <StudyScreen
     key={JSON.stringify([activity, scope, currentTopic?.topic, currentTopic?.version, mixedVocab?.scope.version, initialVocabMode])}
     activity={activity}
@@ -106,6 +108,7 @@ export default async function StudyPage({
     availableTopics={material.topics}
     unavailableTopics={material.unavailable}
     content={content}
+    localNumericKeys={localNumericKeys}
     unitGuide={unitGuide ?? undefined}
     unitGuideStart={unitGuide && currentTopic && search.view !== 'overview' &&
       (requested || !unitGuide.topics.every(topic => scope?.topics.includes(topic.id))) ? currentTopic.topic : undefined}

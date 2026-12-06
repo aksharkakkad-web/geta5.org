@@ -160,6 +160,18 @@
           "kind": "concept",
           "prompt": "The largest candidate output is $9$ and occurs at $x=4$. How do you report the absolute maximum value and where it occurs?",
           "answer": "The maximum value is $9$. It occurs at the input $x=4$."
+        },
+        {
+          "id": "calc-ab-card-5.5-ties-in-a-candidates-list",
+          "kind": "concept",
+          "prompt": "You compare all endpoint and interior candidate values. The largest value, $12$, occurs at both $x=-2$ and $x=5$. What is the result?",
+          "answer": "The absolute maximum value is $12$, attained at both $x=-2$ and $x=5$. Report both inputs if the question asks where it occurs."
+        },
+        {
+          "id": "calc-ab-card-5.5-absolute-extrema-no-interior-zeros",
+          "kind": "concept",
+          "prompt": "If $f'(x)>0$ on $(a,b)$ and $f$ is continuous on $[a,b]$, where are its absolute extrema?",
+          "answer": "The function increases on the whole interval. The absolute minimum is $f(a)$ and the absolute maximum is $f(b)$."
         }
       ]
     },
@@ -181,6 +193,130 @@
               "label": "Minimum value"
             }
           ]
+        },
+        {
+          "id": "fm-ab-5.5-packet-001",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=1+(x+1)^2,\\quad [-2,5]$",
+          "answer": "The derivative vanishes at $x=-1$. The candidate outputs at $x=-2,-1,5$ are $2,1,37$. The absolute maximum is $37$ at $x=5$, and the absolute minimum is $1$ at $x=-1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-002",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=2x^3+3x^2+4\\quad [-2,1]$",
+          "answer": "$f'(x)=6x(x+1)$, so test $x=-1$ and $x=0$ with the endpoints. At $x=-2,-1,0,1$, the outputs are $0,5,4,9$. The absolute maximum is $9$ at $x=1$, and the absolute minimum is $0$ at $x=-2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-003",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=\\frac{x}{x^2+1},\\quad [-2,2]$",
+          "answer": "$f'(x)=\\dfrac{1-x^2}{(x^2+1)^2}$ vanishes at $x=\\pm1$. The outputs at $x=-2,-1,1,2$ are $-\\frac25,-\\frac12,\\frac12,\\frac25$. The absolute maximum is $\\frac12$ at $x=1$, and the absolute minimum is $-\\frac12$ at $x=-1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-004",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=\\sin\\left(x+\\frac{\\pi}{4}\\right),\\quad \\left[0,\\frac{7\\pi}{4}\\right]$",
+          "answer": "The cosine derivative is zero at $x=\\frac{\\pi}{4}$ and $x=\\frac{5\\pi}{4}$ on this interval. Those candidates give $1$ and $-1$. The endpoints give $\\frac{\\sqrt2}{2}$ and $0$. The absolute maximum is $1$ at $x=\\frac{\\pi}{4}$, and the absolute minimum is $-1$ at $x=\\frac{5\\pi}{4}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-005",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$g(x)=xe^{2x},\\quad [-1,1]$",
+          "answer": "$g'(x)=e^{2x}(1+2x)$, so $x=-\\frac12$ is the only interior critical number. The outputs at $x=-1,-\\frac12,1$ are $-e^{-2},-\\frac{1}{2e},e^2$. The absolute maximum is $e^2$ at $x=1$, and the absolute minimum is $-\\frac{1}{2e}$ at $x=-\\frac12$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-006",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=x^3+2x^2+x-5\\quad [-2,2]$",
+          "answer": "$f'(x)=(3x+1)(x+1)$, so also test $x=-1$ and $x=-\\frac13$. The outputs at $x=-2,-1,-\\frac13,2$ are $-7,-5,-\\frac{139}{27},13$. The absolute maximum is $13$ at $x=2$, and the absolute minimum is $-7$ at $x=-2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-packet-007",
+          "prompt": "The graph of $f'$, the derivative of $f$, is shown for each problem. At what $x$-value does $f$ have an absolute maximum and absolute minimum?\n\nDomain: $-2\\le x\\le 3$",
+          "answer": "$f$ increases up to $x=0$ and decreases after that, so its absolute maximum is at $x=0$. The region below the axis between $0$ and $3$ has more area than the positive region between $-2$ and $0$, so $f(3)<f(-2)$. The absolute minimum is at $x=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Absolute max at x ="
+            },
+            {
+              "label": "Absolute min at x ="
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f2b5d053cdd18f65a02b25c7de07b8e744ccbb0bf59c0aa7f76d794f589759b8.png",
+            "alt": "Graph of f prime. It starts at (−2, 0), follows an upward curve to (−1, 2), then follows a straight line through (0, 0) to (1, −2). It curves upward from there to (3, 0). The endpoints are filled.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.5_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-5.5-packet-008",
+          "prompt": "The graph of $f'$, the derivative of $f$, is shown for each problem. At what $x$-value does $f$ have an absolute maximum and absolute minimum?\n\nDomain: $-3.5\\le x\\le 3$",
+          "answer": "The absolute maximum is at $x=-3$, and the absolute minimum is at $x=0$. The fall from $-3$ to $0$ has more area in magnitude than the rise from $0$ to $2$, so $f(-3)>f(2)$. It also outweighs the smaller rise from $-3.5$ to $-3$. From $0$ to $3$, the positive triangle has area $2$ and the negative triangle has magnitude $1$, so $f(3)>f(0)$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Absolute max at x ="
+            },
+            {
+              "label": "Absolute min at x ="
+            }
+          ],
+          "figure": {
+            "src": "/study-media/a28030bca27219840186a3e0390ca2c524d6cfd9d03f0d45003c743e96f0408f.png",
+            "alt": "Graph of f prime. A curve falls from a filled point near (−3.5, 4), crosses (−3, 0), bottoms out near (−2, −3), and rises to (0, 0). A straight segment rises to (1, 2). A second segment passes through (2, 0) and ends at the filled point (3, −2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.5_packet.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-5.5-ca1-001",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=-x^2+3x,\\quad [0,3]$",
+          "answer": "$f'(x)=3-2x$, so compare $x=\\frac32$ with both endpoints. The outputs at $x=0,\\frac32,3$ are $0,\\frac94,0$. The absolute maximum is $\\frac94$ at $x=\\frac32$, and the absolute minimum is $0$ at both endpoints.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca1-002",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=x^3-12x,\\quad [0,4]$",
+          "answer": "$f'(x)=3(x^2-4)$, and only $x=2$ is in the interior of the interval. The outputs at $x=0,2,4$ are $0,-16,16$. The absolute maximum is $16$ at $x=4$, and the absolute minimum is $-16$ at $x=2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca1-003",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=3x^{\\frac{2}{3}}-2x,\\quad [-1,1]$",
+          "answer": "The interior candidate is $x=0$, where $f$ exists but its derivative is undefined. The outputs at $x=-1,0,1$ are $5,0,1$. The absolute maximum is $5$ at $x=-1$, and the absolute minimum is $0$ at $x=0$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca1-004",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=\\cos \\pi x,\\quad \\left[0,\\frac{3}{2}\\right]$",
+          "answer": "The only interior zero of $f'$ is at $x=1$. The outputs at $x=0,1,\\frac32$ are $1,-1,0$. The absolute maximum is $1$ at $x=0$, and the absolute minimum is $-1$ at $x=1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca2-001",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=x^3-27x+2,\\quad [0,4]$",
+          "answer": "$f'(x)=3(x^2-9)$, and only $x=3$ is in the interior of the interval. The outputs at $x=0,3,4$ are $2,-52,-42$. The absolute maximum is $2$ at $x=0$, and the absolute minimum is $-52$ at $x=3$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca2-002",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$h(x)=3x^{\\frac{2}{3}}-2x,\\quad [-1,1]$",
+          "answer": "The interior candidate is $x=0$, where $h$ exists but its derivative is undefined. The outputs at $x=-1,0,1$ are $5,0,1$. The absolute maximum is $5$ at $x=-1$, and the absolute minimum is $0$ at $x=0$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca2-003",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$g(x)=x^2+\\frac{2}{x},\\quad \\left[\\frac{1}{2},2\\right]$",
+          "answer": "$g'(x)=2x-\\dfrac{2}{x^2}$, which vanishes at $x=1$. The outputs at $x=\\frac12,1,2$ are $\\frac{17}{4},3,5$. The absolute maximum is $5$ at $x=2$, and the absolute minimum is $3$ at $x=1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.5-ca2-004",
+          "prompt": "Find the absolute maximum value and the absolute minimum value of the function on the given interval. Remember to show that you checked ALL the candidates.\n\n$f(x)=\\sin 3x,\\quad \\left[-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right]$",
+          "answer": "Check both endpoints and the interior derivative zeros $x=-\\frac{\\pi}{6},\\frac{\\pi}{6}$. In that ordered list of candidates from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$, the outputs are $1,-1,1,-1$. The absolute maximum is $1$ at $x=-\\frac{\\pi}{2}$ and $x=\\frac{\\pi}{6}$. The absolute minimum is $-1$ at $x=-\\frac{\\pi}{6}$ and $x=\\frac{\\pi}{2}$.",
+          "response": "self-check"
         }
       ]
     }
@@ -190,7 +326,23 @@
       [
         "3"
       ]
+    ],
+    "fm-ab-5.5-packet-007": [
+      [
+        "0"
+      ],
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-5.5-packet-008": [
+      [
+        "-3"
+      ],
+      [
+        "0"
+      ]
     ]
   },
-  "version": "calc-ab-5.5-83882118c7de"
+  "version": "calc-ab-5.5-e178ea599e4f"
 }

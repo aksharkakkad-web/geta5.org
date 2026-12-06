@@ -55,6 +55,16 @@
               "markdown": "Find $\\lim_{x\\to2}\\frac{x^2+3x-1}{x+4}$. The numerator tends to $2^2+3(2)-1=9$. The denominator tends to $2+4=6$, which is nonzero. The quotient tends to $9/6=3/2$.\n\n**Decide before dividing.** The quotient law does not settle a limit with a denominator tending to zero. That result tells you to inspect the expression or the one-sided behavior."
             }
           ]
+        },
+        {
+          "id": "continuous-outer-function",
+          "title": "Apply a continuous function after taking a limit",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If a function inside a larger expression approaches a value, ask whether the **outside function** is continuous at that value. If it is, take the inside limit first, then apply the outside function.\n\nSuppose $u(x)\\to9$ and $v(x)\\to-1$ as $x\\to2$. For $\\sqrt{u(x)}-2v(x)$, the square root is continuous at $9$. The limit is $\\sqrt9-2(-1)=5$. What matters is the nearby trend of $u$ and $v$, even if their values at $2$ are unavailable.\n\nCheck the domain before using this shortcut. For example, if $u(x)\\to0$ through positive values, $\\ln(u(x))$ heads to $-\\infty$ because $\\ln$ is undefined at $0$ and becomes unbounded there."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -74,6 +84,18 @@
           "kind": "concept",
           "prompt": "Why does direct substitution work for a polynomial at any real input?",
           "answer": "A polynomial is continuous at every real input. Its limit at $x=a$ equals its value at $a$, so you can substitute directly."
+        },
+        {
+          "id": "calc-ab-card-1.5-continuous-outer-rule",
+          "kind": "formula",
+          "prompt": "If $u(x)\\to L$ and $g$ is continuous at $L$, how can you find the limit of $g(u(x))$?",
+          "answer": "For $u(x)$ in the domain of $g$ near the target, $g(u(x))\\to g(L)$. For example, $u(x)\\to9$ gives $\\sqrt{u(x)}\\to3$."
+        },
+        {
+          "id": "calc-ab-card-1.5-combine-sum-and-product-laws",
+          "kind": "formula",
+          "prompt": "If $f(x)\\to-2$ and $g(x)\\to5$, what is the limit of $3f(x)+f(x)g(x)$?",
+          "answer": "Apply the constant-multiple, product, and sum laws: $3(-2)+(-2)(5)=-16$."
         }
       ]
     },
@@ -95,6 +117,89 @@
           "prompt": "If $\\lim_{x\\to4}f(x)=2$ and $\\lim_{x\\to4}g(x)=0$, can the quotient law tell you the limit of $f(x)/g(x)$? Explain.",
           "answer": "The denominator’s limit is zero, so the quotient law does not apply. Inspect what happens on the two sides, especially the sign of $g(x)$.",
           "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-01-a",
+          "prompt": "Use these limits: $\\lim_{x\\to2}f(x)=4$, $\\lim_{x\\to-2}f(x)=-3$, $\\lim_{x\\to2}g(x)=1$, and $\\lim_{x\\to-2}g(x)=6$. Evaluate $\\lim_{x\\to2}\\left(f(x)+\\frac{g(-x)}2\\right)$.",
+          "answer": "As $x\\to2$, $-x\\to-2$. Apply the sum and constant rules to get $4+\\frac62=7$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-01-b",
+          "prompt": "Use these limits: $\\lim_{x\\to2}f(x)=4$, $\\lim_{x\\to-2}f(x)=-3$, $\\lim_{x\\to2}g(x)=1$, and $\\lim_{x\\to-2}g(x)=6$. Evaluate $\\lim_{x\\to2}\\bigl(f(-x)g(x)\\bigr)$.",
+          "answer": "Use the limit of $f$ at $-2$ and the limit of $g$ at $2$. The product is $(-3)(1)=-3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-03-a",
+          "prompt": "Use the following values and limits: $f(3)=-2$, $g(3)=-4$, $h(3)=-6$, $\\lim_{x\\to3}f(x)=1$, $\\lim_{x\\to3}g(x)=2$, and $\\lim_{x\\to3}h(x)=3$. Evaluate $\\lim_{x\\to3}\\frac{h(x)}{f(x)+2g(x)}+h(3)$.",
+          "answer": "The denominator approaches $1+2(2)=5$. Divide the limiting values and then add the actual value $h(3)=-6$. This gives $\\frac35-6=-\\frac{27}5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-03-b",
+          "prompt": "Use the following values and limits: $f(3)=-2$, $g(3)=-4$, $h(3)=-6$, $\\lim_{x\\to3}f(x)=1$, $\\lim_{x\\to3}g(x)=2$, and $\\lim_{x\\to3}h(x)=3$. Evaluate $g(3)+\\lim_{x\\to3}\\bigl(h(x)f(x)\\bigr)$.",
+          "answer": "Use $g(3)=-4$ and multiply the two limits to get $-4+(3)(1)=-1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-04-a",
+          "prompt": "Use $g(x)=\\begin{cases}\\frac5x-\\frac x2,&x<-5\\\\x^2-\\frac6x,&-5\\le x<2\\\\\\sqrt{3-x},&x\\ge2\\end{cases}$. Evaluate $\\lim_{x\\to-5^-}g(x)$.",
+          "answer": "Use the first piece: $\\frac5{-5}-\\frac{-5}{2}=-1+\\frac52=\\frac32$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-04-b",
+          "prompt": "Use $g(x)=\\begin{cases}\\frac5x-\\frac x2,&x<-5\\\\x^2-\\frac6x,&-5\\le x<2\\\\\\sqrt{3-x},&x\\ge2\\end{cases}$. Evaluate $\\lim_{x\\to-5^+}g(x)$.",
+          "answer": "Use the middle piece: $(-5)^2-\\frac6{-5}=25+\\frac65=\\frac{131}{5}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-04-d",
+          "prompt": "Use $g(x)=\\begin{cases}\\frac5x-\\frac x2,&x<-5\\\\x^2-\\frac6x,&-5\\le x<2\\\\\\sqrt{3-x},&x\\ge2\\end{cases}$. Evaluate $\\lim_{x\\to2}g(x)$.",
+          "answer": "The middle piece approaches $2^2-\\frac62=1$ from the left. The square-root piece approaches $\\sqrt{3-2}=1$ from the right, so the two-sided limit is $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.5-4236d8a13285-p1-04-c",
+          "prompt": "Use $g(x)=\\begin{cases}\\frac5x-\\frac x2,&x<-5\\\\x^2-\\frac6x,&-5\\le x<2\\\\\\sqrt{3-x},&x\\ge2\\end{cases}$. Evaluate $\\lim_{x\\to-5}g(x)$.",
+          "answer": "The left limit is $\\frac32$ and the right limit is $\\frac{131}{5}$. They disagree, so the two-sided limit does not exist.",
+          "response": "self-check"
         }
       ]
     }
@@ -104,7 +209,42 @@
       [
         "3/2"
       ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-01-a": [
+      [
+        "7"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-01-b": [
+      [
+        "-3"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-03-a": [
+      [
+        "-27/5"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-03-b": [
+      [
+        "-1"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-04-a": [
+      [
+        "3/2"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-04-b": [
+      [
+        "131/5"
+      ]
+    ],
+    "fm-ab-1.5-4236d8a13285-p1-04-d": [
+      [
+        "1"
+      ]
     ]
   },
-  "version": "calc-ab-1.5-c7f478a83439"
+  "version": "calc-ab-1.5-4885f0ee30fd"
 }

@@ -4,9 +4,9 @@ Calc uses the same course, unit and topic picker, guide reader, flashcards, MCQ 
 
 ## Course coverage
 
-- Eight unit guides cover all 81 AB topics with reviewed FlippedMath video links, diagrams and examples.
-- Formulas & Concepts has 162 original flashcards. The practice collection holds 162 original questions and 18 reviewed FlippedMath numeric questions. Of the 180, 103 have numeric grading. A set of 30 reviewed FlippedMath MCQs is available for the topics covered by those questions.
-- Released FRQs lists 138 official prompt and scoring-guide pairs. The unit tabs use 78 inherited and six reviewed mappings. The complete list includes 54 questions for which no unit is assigned. A question's completion mark follows it across unit tabs.
+- Eight unit guides cover all 81 AB topics with a FlippedMath video in each topic, 251 teaching sections and 67 guide figures.
+- Formulas & Concepts has 324 original flashcards, four per topic. The practice collection holds 1,162 playable questions across the 81 topics, with at least eight in each. It includes 425 numeric questions, 360 with visual expression entry and worked self-check, 347 paper self-checks, and 30 MCQs.
+- Released FRQs lists 138 official prompt and scoring-guide pairs. Every question appears in the relevant unit tabs using 78 inherited and 60 reviewed mappings. A question's completion mark follows it across unit tabs.
 - The larger extracted worksheet candidate list remains an editorial artifact. Regeneration and grading are documented in [the native catalog notes](content/ap-calculus-ab/NATIVE-CATALOG.md). Source coverage and known gaps are in [the Calc content notes](content/ap-calculus-ab/unit-guides/README.md).
 - The first release is for personal study. The classroom question picker needs its own Calc math and figure support before it offers these questions.
 

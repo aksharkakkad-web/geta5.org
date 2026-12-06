@@ -1,8 +1,8 @@
 # Native Calc AB catalog
 
-The native course has 81 topic packages across eight units, with a video in each topic guide, 162 Formula & Concept cards, and 162 original practice prompts. The reviewed FlippedMath worksheets add 30 multiple-choice questions and 18 numeric blanks. The 180 typed and self-check practice prompts include 103 numeric questions, 28 visual expression self-checks and 49 other self-checks.
+The native course has 81 topic packages across eight units, with a video in each topic guide, 324 Formula & Concept cards, and 162 original practice prompts. The reviewed FlippedMath worksheets add 30 multiple-choice questions, 340 numeric blanks and 630 expression or paper self-checks. The 1,162 playable questions include 425 numeric questions, 360 visual expression self-checks, 347 paper self-checks, and the 30 MCQs.
 
-Worksheet imports require an eligible first-party review record and the exact source PDF when an image is needed. Existing source lesson mappings are reused. Three review-sheet questions map by the skill in their verified solution. The two Unit 1 questions are on connecting representations of limits (1.9), and the Unit 6 question uses a Riemann sum (6.3). Held or wholesale worksheet extracts are outside the package. Original guide images come from the existing reviewed graphs, sign chart and diagrams. The PNGs are content-addressed and rendered with the existing guide chart code.
+The worksheet imports include all 44 reviewed prompts from the 5.4 and 5.5 pilot, along with pinned graph, limit, Intermediate Value Theorem, Power Rule, inverse-derivative, local-linearity, Riemann-sum and definite-integral question families. The package generator checks source hashes against the AB inventory and preserves shared directions, graphs and tables. Numeric prompts need an exact reviewed key per field. Expression and notebook prompts use the worked solution. Three review-sheet questions map to the skill in their verified solution, two to 1.9 and one to 6.3. The remaining candidate inventory stays in editorial review. All images are content-addressed.
 
 The launch covers personal Calc study. Classroom assignment creation requires a player that preserves Calc math and image answer choices.
 
@@ -10,16 +10,22 @@ The launch covers personal Calc study. Classroom assignment creation requires a 
 
 The checked-in `content/v2-study/calc-ab/`, `content/v2-study/calc-ab-units.json` and `public/study-media/` assets are ready for the native Next build. The source PDFs and lesson cache are needed to regenerate them. They stay out of the deployed artifact.
 
-Use the [FlippedMath extraction instructions](flippedmath-course/README.md) to create the pinned inventory and cached lesson pages, and the [pilot instructions](../flippedmath-calculus-ab-pilot.md) for the worksheet cache. The worksheet cache uses the original PDF filenames. The package generator runs offline and rejects a missing or changed pinned source if it needs a worksheet image. In a worktree, use the full paths to those inventories and caches.
+Use the [FlippedMath extraction instructions](flippedmath-course/README.md) to create the pinned inventory and cache, or the read-only worksheet cache from the [pilot instructions](../flippedmath-calculus-ab-pilot.md). The generator accepts the course cache's URL-hashed PDFs and the pilot cache's original filenames. It runs offline and rejects missing or changed pinned PDFs when it needs a worksheet image.
 
 ```sh
 python3 scripts/content/calc_ab_packages.py \
   --inventory .content-runs/calculus-ab/flippedmath/inventory.json \
   --lesson-cache "$LESSON_CACHE" \
-  --pdf-cache "$WORKSHEET_CACHE"
+  --pdf-cache "$WORKSHEET_CACHE" \
+  --minimum-practice 8 \
+  --verify-rendering
 ```
 
+The release build checks each subtopic for at least eight questions across typed practice, worked self-checks, and MCQs. Extra verified questions are included. The build checks original question and answer source hashes against the inventory, rejects repeated source question locators, and renders the guides, flashcards, prompts, solutions, and choices to check their math markup.
+
 The build keeps IDs stable and versions change with the topic payload. Flashcard IDs have their own namespace. Numeric answer alternatives are stored separately in the server package and omitted from the student activity payload. Worked explanations are available for self-checking.
+
+The offline topic scripts in `scripts/content/flippedmath_calc_ab_topic_*.py` regenerate the 1.2, 1.16, 2.5, 6.2 corrective and 6.6 manifests. Each accepts the pinned `--cache`. The 6.2 and 6.6 scripts also take `--bank` with the extracted candidate index. Use `--help` for their output paths. These scripts independently check the worksheet answers against the graph, interval crossings, derivative rules or integral calculations. The other reviewed source manifests are checked in directly.
 
 ## Numeric progress
 

@@ -54,6 +54,16 @@
               "caption": "The segment at $x=1/2$ has length 1. It becomes one side of the square or rectangle."
             }
           ]
+        },
+        {
+          "id": "constant-rectangle-height",
+          "title": "A constant rectangle height stays constant",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The base region lies between $x=y^2$ and $x=4$ for $0\\le y\\le2$. The rectangular cross sections are perpendicular to the $y$-axis and each rectangle has height $3$.\n\nFix a value of $y$. The base segment is horizontal, with width $4-y^2$. The height points out of the base plane and stays at $3$. Each slice therefore has area $A(y)=3(4-y^2)$. Use $dy$ to move from one slice to the next:\n\n$V=\\int_0^2 3(4-y^2)\\,dy=[12y-y^3]_0^2=16$ cubic units.\n\nAt $y=2$, the two boundaries meet, so the width and area are both zero. That gives a quick way to check the setup."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -73,6 +83,18 @@
           "kind": "concept",
           "prompt": "A base region supplies a slice length $w(x)$, and the rectangular cross section is twice as tall as it is wide. Why is the slice area $2w(x)^2$?",
           "answer": "The rectangle has width $w(x)$ and height $2w(x)$. Multiplying gives the cross-sectional area to integrate."
+        },
+        {
+          "id": "calc-ab-card-8.7-constant-height-versus-width",
+          "kind": "formula",
+          "prompt": "A rectangle’s base segment has length $5-y$, and its height is always $4$. What is its cross-sectional area?",
+          "answer": "$A(y)=4(5-y)$. The height stays at $4$ as the width shrinks."
+        },
+        {
+          "id": "calc-ab-card-8.7-area-before-thickness",
+          "kind": "concept",
+          "prompt": "Why does $A(y)\\,dy$ represent a small piece of volume?",
+          "answer": "$A(y)$ has square units and $dy$ is a small length along the slicing direction. Their product has cubic units and approximates a thin layer of the solid."
         }
       ]
     },
@@ -99,6 +121,232 @@
               "label": "Volume"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-01",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=2\\sin\\left(\\frac{\\pi x}4\\right)$ and $y=x$. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "The vertical side is the sine curve minus the line, between the intersections at $x=0$ and $x=2$. Thus $V=\\int_{0}^{2}\\left(2\\sin\\left(\\frac{\\pi x}{4}\\right)-x\\right)^2\\,dx\\approx0.182$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f3237c3abbcd4627c5e3247648e35e909f3c75d7b8b6eb5ae8119c8cd9ab1af5.png",
+            "alt": "The shaded region is above y = x and below the sine curve, between their intersections at (0, 0) and (2, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-02",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=2\\sin\\left(\\frac{\\pi x}4\\right)$ and $y=x$. The square cross sections are perpendicular to the $y$-axis.",
+          "answer": "The right boundary is $x=y$. Invert the sine curve on the shaded branch to get the left boundary, $x=\\frac4\\pi\\arcsin(y/2)$. Square the difference. Thus $V=\\int_{0}^{2}\\left(y-\\frac4\\pi\\arcsin\\frac y2\\right)^2\\,dy\\approx0.182$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/f3237c3abbcd4627c5e3247648e35e909f3c75d7b8b6eb5ae8119c8cd9ab1af5.png",
+            "alt": "The shaded region is above y = x and below the sine curve, between their intersections at (0, 0) and (2, 2).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-03",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\sqrt x$, $y=-\\sqrt x$, and $x=3$. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "The vertical side runs from $-\\sqrt x$ to $\\sqrt x$, giving side length $2\\sqrt x$. The area simplifies to $4x$. Thus $V=\\int_{0}^{3}(2\\sqrt{x})^2\\,dx=18$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/0c801746751512574e8ee474ec594763a604ee5e838c6a006c650b1535427a1b.png",
+            "alt": "The shaded region is right of the two square-root branches and left of x = 3. The branches meet at the origin.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-04",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\sqrt x$, $y=-\\sqrt x$, and $x=3$. The square cross sections are perpendicular to the $y$-axis.",
+          "answer": "The left boundary is $x=y^2$ and the right boundary is $x=3$. The two meet when $y=\\pm\\sqrt3$. Thus $V=\\int_{-\\sqrt3}^{\\sqrt3}(3-y^2)^2\\,dy\\approx16.628$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/0c801746751512574e8ee474ec594763a604ee5e838c6a006c650b1535427a1b.png",
+            "alt": "The shaded region is right of the two square-root branches and left of x = 3. The branches meet at the origin.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-05",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=-\\frac1{x^2}$, $y=3$, $x=-3$, and $x=-1$. Cross sections perpendicular to the $x$-axis are rectangles whose height is twice the width.",
+          "answer": "The width is $3-(-1/x^2)=3+1/x^2$. Multiplying width by twice the width gives the cross-sectional area. Thus $V=\\int_{-3}^{-1}2\\left(3+\\frac1{x^2}\\right)^2\\,dx\\approx44.642$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/65361c125736d2b5044a3ec74372ab286a6922b86b57846a4366c6b3c7719b72.png",
+            "alt": "Shaded region R lies between x = -3 and x = -1, below y = 3 and above the negative reciprocal-square curve.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p1-06",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by the $y$-axis, $y=2\\sqrt x$, and $y=4$. Cross sections perpendicular to the $y$-axis are rectangles whose height is $3$.",
+          "answer": "At a fixed $y$, the horizontal width runs from $x=0$ to $x=y^2/4$. Multiply this width by the constant height $3$. Thus $V=\\int_{0}^{4}3\\frac{y^2}{4}\\,dy=16$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/af5c9d68699df4401aa057462d8b0a2a394447a78d35781f0d12c3ced8b5d3dc.png",
+            "alt": "The shaded area lies between the y-axis and the square-root curve, with a horizontal top at y = 4.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p2-01",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\sin\\left(\\frac{\\pi x}3\\right)$ and the $x$-axis. Cross sections perpendicular to the $x$-axis are rectangles whose height is four times the width.",
+          "answer": "The shaded sine arch runs from $x=0$ to $x=3$. Its height is the width of each rectangle, so the area is four times the sine squared. Thus $V=\\int_{0}^{3}4\\sin^2\\left(\\frac{\\pi x}3\\right)\\,dx=6$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/cfeee3ad77a728d8b4f0c07be4f709c71b07c71b5611e4398a22f84a614297a9.png",
+            "alt": "The figure shades the positive arch between the sine curve and the x-axis from x = 0 through x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p2-02",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\ln x$, $y=5-x$, and the $x$-axis. Cross sections perpendicular to the $y$-axis are rectangles whose height is six times the width.",
+          "answer": "Let $a$ be the $x$-coordinate where $\\ln a=5-a$. For horizontal slices, the right boundary is $x=5-y$ and the left one is $x=e^y$. The cross-sectional area is six times the square of that width. Thus $V=\\int_{0}^{\\ln a}6(5-y-e^y)^2\\,dy\\approx51.137$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/65018ad7dc51832ca57670974a86d49c44defd2951bef1d6beee7f019f0cdebc.png",
+            "alt": "The shaded area sits above the x-axis below the curve on the left and below the line on the right. The line and curve intersect near (3.6934, 1.3065).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-43d531d61136-p2-03",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the region bounded by $y=x^2-4$ and $y=4-2x$. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "Set the curves equal to get the bounds $-4$ and $2$. Each square has side length $(4-2x)-(x^2-4)$. Thus $V=\\int_{-4}^{2}(-x^2-2x+8)^2\\,dx=259.2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.7-811102a2eb94-p1-01",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\sqrt{3x}+1$ and $y=x+1$. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "The two curves meet at $x=0$ and $x=3$. The side length is their vertical difference, $\\sqrt{3x}-x$. Thus $V=\\int_{0}^{3}(\\sqrt{3x}-x)^2\\,dx=0.9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/24825c679f3ea121a87cf6f0140cb60bddb66d7dd97e8ae57256ddc4632574af.png",
+            "alt": "The shaded area lies between the upper square-root curve and the lower line, from their intersection at (0, 1) to their intersection at (3, 4).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-811102a2eb94-p1-02",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\sqrt{3x}+1$ and $y=x+1$. The square cross sections are perpendicular to the $y$-axis.",
+          "answer": "The right edge is $x=y-1$ and the left edge is $x=(y-1)^2/3$. Square their difference for $1\\le y\\le4$. Thus $V=\\int_{1}^{4}\\left(y-1-\\frac{(y-1)^2}3\\right)^2\\,dy=0.9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/24825c679f3ea121a87cf6f0140cb60bddb66d7dd97e8ae57256ddc4632574af.png",
+            "alt": "The shaded area lies between the upper square-root curve and the lower line, from their intersection at (0, 1) to their intersection at (3, 4).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-811102a2eb94-p1-03",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\ln x$, $y=3-x$, and the $x$-axis. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "Let $a$ solve $\\ln a=3-a$. The top boundary is $\\ln x$ for $1\\le x\\le a$, then $3-x$ for $a\\le x\\le3$. The bottom is $y=0$. Thus $V=\\int_{1}^{a}(\\ln x)^2\\,dx+\\int_{a}^{3}(3-x)^2\\,dx\\approx0.469$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/d1a527360b4051ef22557c16495604baf333060891ef8981f4cb6d1676f77f13.png",
+            "alt": "The shaded area is above the x-axis, below the logarithm on the left, and below the descending line on the right. The line and curve intersect near (2.2079, 0.792).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-811102a2eb94-p1-04",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the shaded region bounded by $y=\\ln x$, $y=3-x$, and the $x$-axis. The square cross sections are perpendicular to the $y$-axis.",
+          "answer": "Let $a$ solve $\\ln a=3-a$. At each $y$ between $0$ and $\\ln a$, the right edge is $x=3-y$ and the left edge is $x=e^y$. Thus $V=\\int_{0}^{\\ln a}(3-y-e^y)^2\\,dy\\approx1.184$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ],
+          "figure": {
+            "src": "/study-media/d1a527360b4051ef22557c16495604baf333060891ef8981f4cb6d1676f77f13.png",
+            "alt": "The shaded area is above the x-axis, below the logarithm on the left, and below the descending line on the right. The line and curve intersect near (2.2079, 0.792).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.7_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.7-811102a2eb94-p2-05",
+          "prompt": "The indicated region is the base of a solid. Set up the volume integral first, then use a calculator to evaluate. Round to three decimal places if needed.\n\nThe base is the region bounded by $y=x^2-x-3$ and $y=x$. The square cross sections are perpendicular to the $x$-axis.",
+          "answer": "The graphs intersect at $x=-1$ and $x=3$. Subtract the lower curve from the upper line to find the square side. Thus $V=\\int_{-1}^{3}(-x^2+2x+3)^2\\,dx\\approx34.133$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
         }
       ]
     }
@@ -113,7 +361,77 @@
       [
         "8"
       ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-01": [
+      [
+        "0.182"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-02": [
+      [
+        "0.182"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-03": [
+      [
+        "18"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-04": [
+      [
+        "16.628"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-05": [
+      [
+        "44.642"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p1-06": [
+      [
+        "16"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p2-01": [
+      [
+        "6"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p2-02": [
+      [
+        "51.137"
+      ]
+    ],
+    "fm-ab-8.7-43d531d61136-p2-03": [
+      [
+        "259.2"
+      ]
+    ],
+    "fm-ab-8.7-811102a2eb94-p1-01": [
+      [
+        "0.9"
+      ]
+    ],
+    "fm-ab-8.7-811102a2eb94-p1-02": [
+      [
+        "0.9"
+      ]
+    ],
+    "fm-ab-8.7-811102a2eb94-p1-03": [
+      [
+        "0.469"
+      ]
+    ],
+    "fm-ab-8.7-811102a2eb94-p1-04": [
+      [
+        "1.184"
+      ]
+    ],
+    "fm-ab-8.7-811102a2eb94-p2-05": [
+      [
+        "34.133"
+      ]
     ]
   },
-  "version": "calc-ab-8.7-c41e454b9932"
+  "version": "calc-ab-8.7-da823a3658cd"
 }

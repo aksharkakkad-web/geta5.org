@@ -152,6 +152,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "uneven-time-average",
+          "title": "Average measurements taken at uneven times",
+          "markdown": "A room’s temperature is recorded at hours $0$, $1$, and $3$. The readings are $18$, $20$, and $26$ degrees Celsius. To estimate the average temperature over the three hours, approximate the area first. Each trapezoid has a height equal to the mean of its two readings and a width equal to the time between them.\n\n| Time interval | Width in hours | Estimated integral in degree-hours |\n| --- | --- | --- |\n| $[0,1]$ | $1$ | $1(18+20)/2=19$ |\n| $[1,3]$ | $2$ | $2(20+26)/2=46$ |\n\nThe estimated integral is $19+46=65$ degree-hours. Divide by the full three hours to get an average of about $21.7$ degrees Celsius. The second interval contributes more because it lasts twice as long."
         }
       ],
       "practice": [
@@ -240,6 +245,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "signs-tell-different-stories",
+          "title": "Read direction and speeding up separately",
+          "markdown": "Suppose a particle has $v(t)=t-2$ meters per second and $s(0)=5$ meters on $[0,4]$. Its acceleration is $a(t)=1$ meter per second squared. From $0$ to $2$, its velocity is negative, so position decreases. Its speed is $2-t$, so it slows down as its velocity rises toward zero. After $2$ seconds it moves in the positive direction and speeds up.\n\nTo locate the particle at the turn, start at $5$ and add its signed change: $s(2)=5+\\int_0^2(t-2)\\,dt=5-2=3$ meters. The other half contributes $\\int_2^4(t-2)\\,dt=2$ meters. So it ends at $s(4)=5$ meters and travels $2+2=4$ meters in total."
         }
       ],
       "practice": [
@@ -290,6 +300,63 @@
           "id": "worked",
           "title": "A tank that fills and then drains",
           "markdown": "A tank starts with $12$ liters. Over $0\\le t\\le4$, the inflow is $6+t$ and the outflow is $4+2t$, both in liters per minute. The net rate is $(6+t)-(4+2t)=2-t$. Thus $Q(t)=12+[2u-u^2/2]_0^t=12+2t-t^2/2$.\n\nAt $t=4$, $Q(4)=12+8-8=12$. The tank ends where it started even though its amount changes along the way. The net rate is positive before $t=2$ and negative after it, so the greatest amount is $Q(2)=12+4-2=14$ liters. For an absolute maximum or minimum on a closed interval, consider endpoints as well as interior candidate times.\n\n**Read the wording.** Total fluid entering would be $\\int_0^4(6+t)\\,dt$, while total fluid leaving would be $\\int_0^4(4+2t)\\,dt$. Neither is the signed net change."
+        },
+        {
+          "id": "read-accumulation-from-graph",
+          "title": "Use signed areas and compare amounts",
+          "markdown": "A battery begins with $8$ watt-hours stored. Its net power $r(t)$ is $2$ watts from hour $0$ to hour $3$, falls along a straight line from $2$ to $-2$ watts over the next two hours, and stays at $-2$ watts from hour $5$ to hour $6$.\n\nThe amount peaks at hour $4$, where the power changes from positive to negative. The positive contributions up to then are a rectangle of area $3\\cdot2=6$ and a triangle of area $1\\cdot2/2=1$. The battery reaches $8+6+1=15$ watt-hours. The next triangle contributes $-1$ and the final rectangle contributes $-2$, leaving $12$ watt-hours at hour $6$.\n\nThe rate is highest early on, when the graph is at height $2$. The amount keeps rising throughout the whole time the rate is positive, so its peak is later.",
+          "figure": {
+            "caption": "Read the horizontal axis as time and the vertical axis as net power. Positive area before $t=4$ adds energy. Negative area after $t=4$ removes energy.",
+            "description": "Net power versus time. The rate is two watts from zero to three hours, decreases linearly through zero at four hours to negative two at five hours, and remains at negative two until hour six.",
+            "x": [
+              0,
+              8
+            ],
+            "y": [
+              -4,
+              4
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    -2
+                  ],
+                  [
+                    6,
+                    -2
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 4,
+                "y": 0
+              }
+            ]
+          }
         }
       ],
       "practice": [
@@ -579,6 +646,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "given-vertical-boundaries",
+          "title": "Use the bounds named in the problem",
+          "markdown": "Find the area between $y=5-x$ and $y=x-1$ **from $x=1$ to $x=2$**. The lines intersect at $x=3$, but the two stated vertical lines close off this region first. Use $1$ and $2$ as the integral bounds.\n\nAt $x=1.5$, the upper curve has height $3.5$ and the lower curve has height $0.5$. Their gap is $(5-x)-(x-1)=6-2x$ throughout $[1,2]$. Thus\n\n$A=\\int_1^2 (6-2x)\\,dx=[6x-x^2]_1^2=3$ square units.\n\nA quick check is to see that the slice height falls linearly from $4$ to $2$ over a width of $1$. That makes a trapezoid of area $3$."
         }
       ],
       "practice": [
@@ -775,6 +847,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "choose-fewer-pieces",
+          "title": "Choose the direction that avoids an extra split",
+          "markdown": "Find the area in the first quadrant bounded by $x=0$, $x=y$, and $x=4-y$. The two slanted lines meet when $y=4-y$, so they cross at $(2,2)$. A vertical strip runs from $y=x$ to $y=4-x$ throughout $0\\le x\\le2$. Its area integral is $\\int_0^2(4-2x)\\,dx=4$.\n\nTry a horizontal strip. The left edge is always $x=0$. The right edge follows $x=y$ below $y=2$ and $x=4-y$ above it, so the setup is $\\int_0^2y\\,dy+\\int_2^4(4-y)\\,dy=2+2=4$. Both directions work. Sketch one strip in each direction and choose the one with fewer boundary changes."
         }
       ],
       "practice": [
@@ -1035,6 +1112,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "crossing-versus-touching",
+          "title": "Distinguish an order change from a touch",
+          "markdown": "Find the area between $y=x^2(x-1)$ and the $x$-axis on $[-1,2]$. The curve meets the axis at $x=0$ and $x=1$. Around $x=0$, the squared factor is positive away from the root and $x-1$ is negative on both sides. The curve touches the axis without going above it. At $x=1$, the factor $x-1$ changes sign, so the graph crosses the axis.\n\nThat gives one lower region over $[-1,1]$ and one upper region over $[1,2]$. Write\n\n$A=\\int_{-1}^{1}(x^2-x^3)\\,dx+\\int_1^2(x^3-x^2)\\,dx=\\frac23+\\frac{17}{12}=\\frac{25}{12}$.\n\nMark every intersection on your sketch. Change the integrand only where the boundary order changes."
         }
       ],
       "practice": [
@@ -1132,6 +1214,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "constant-rectangle-height",
+          "title": "A constant rectangle height stays constant",
+          "markdown": "The base region lies between $x=y^2$ and $x=4$ for $0\\le y\\le2$. The rectangular cross sections are perpendicular to the $y$-axis and each rectangle has height $3$.\n\nFix a value of $y$. The base segment is horizontal, with width $4-y^2$. The height points out of the base plane and stays at $3$. Each slice therefore has area $A(y)=3(4-y^2)$. Use $dy$ to move from one slice to the next:\n\n$V=\\int_0^2 3(4-y^2)\\,dy=[12y-y^3]_0^2=16$ cubic units.\n\nAt $y=2$, the two boundaries meet, so the width and area are both zero. That gives a quick way to check the setup."
         }
       ],
       "practice": [
@@ -1326,6 +1413,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "right-triangle-base-choice",
+          "title": "Work out the triangle dimensions first",
+          "markdown": "The base region lies between $x=0$ and $x=3-y$ for $0\\le y\\le3$. Each horizontal segment has length $L=3-y$. Suppose the cross sections are isosceles right triangles.\n\n- If the segment is **a leg**, the other leg has length $L$ too. The area is $\\frac12L^2$.\n- If the segment is **the hypotenuse**, the Pythagorean theorem gives each leg as $L/\\sqrt2$. The area is $\\frac12(L/\\sqrt2)^2=L^2/4$.\n\nThe common integral is $\\int_0^3(3-y)^2\\,dy=9$. The leg version gives $9/2$ cubic units. The hypotenuse version gives $9/4$. The base region and slice direction stay the same. The phrase that identifies the triangle’s edge determines the answer."
         }
       ],
       "practice": [
@@ -1516,6 +1608,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "disk-below-the-axis",
+          "title": "Find a positive radius below the axis",
+          "markdown": "Rotate the region between $y=-2-x$ and the $x$-axis for $0\\le x\\le1$. The region is below the axis, so each vertical strip begins at the axis and extends downward. The distance from the axis to the curve is $0-(-2-x)=2+x$.\n\nUse that positive distance as the disk radius. The volume is\n\n$V=\\pi\\int_0^1(2+x)^2\\,dx=\\pi\\left[\\frac{(2+x)^3}{3}\\right]_0^1=\\frac{19\\pi}{3}$.\n\nCheck the end disks. The radius grows from $2$ at $x=0$ to $3$ at $x=1$. The average cross-sectional area must therefore lie between $4\\pi$ and $9\\pi$."
         }
       ],
       "practice": [
@@ -1609,6 +1706,95 @@
               {
                 "x": 2,
                 "y": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "far-edge-switch",
+          "title": "Split when the farther edge changes",
+          "markdown": "The region lies between $y=x$ and $y=x+2$ for $0\\le x\\le2$. Rotate it about $y=2$. Each slice touches or crosses the axis, so it produces a disk. Its lower endpoint is $2-x$ units from the axis. Its upper endpoint is $x$ units from the axis.\n\nSet $2-x=x$ to find the switch at $x=1$. Below that $x$-value the lower endpoint is farther. Above it the upper endpoint is farther. So the volume is\n\n$V=\\pi\\int_0^1(2-x)^2\\,dx+\\pi\\int_1^2x^2\\,dx=\\frac{14\\pi}{3}$.\n\nAt the switch, both distances are $1$. They sweep the same disk when revolved. Adding two disk areas would count that part of the solid twice.",
+          "figure": {
+            "caption": "At $x=1/2$ the lower side extends farther from $y=2$. At $x=3/2$ the upper side extends farther.",
+            "description": "The horizontal rotation line y equals two runs through the band between y equals x and y equals x plus two. Two sample vertical strips at x one half and x one and a half show the lower and upper edges taking turns as the farther edge.",
+            "x": [
+              0,
+              2
+            ],
+            "y": [
+              0,
+              4
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    0.5
+                  ],
+                  [
+                    0.5,
+                    2.5
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    1.5
+                  ],
+                  [
+                    1.5,
+                    3.5
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0.5,
+                "y": 2
+              },
+              {
+                "x": 1.5,
+                "y": 2
               }
             ]
           }
@@ -1808,6 +1994,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "washer-left-of-axis",
+          "title": "Measure both radii on the left side",
+          "markdown": "Rotate the region between $x=-4$ and $x=y-3$ for $0\\le y\\le2$ about the $y$-axis. The whole region lies left of the axis. At $y=1$, the endpoints are $-4$ and $-2$. Their distances to $x=0$ are $4$ and $2$. The left edge gives the outer radius.\n\nFor any $y$ in the interval, $R=4$ and $r=3-y$. The volume is\n\n$V=\\pi\\int_0^2[16-(3-y)^2],dy=\\pi\\left(32-\\frac{26}{3}\\right)=\\frac{70\\pi}{3}$.\n\nAs $y$ rises from $0$ to $2$, the outer radius stays fixed and the hole shrinks from radius $3$ to radius $1$. The cross-sectional area grows."
         }
       ],
       "practice": [
@@ -1928,6 +2119,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "washers-transition-to-disks",
+          "title": "Check where a washer turns into a disk",
+          "markdown": "Rotate the region between $y=0$ and $y=x+1$ for $0\\le x\\le2$ about $y=2$. For $x<1$ the whole vertical strip lies below the axis, leaving an inner hole. The top of the region reaches the axis at $x=1$. After that, the strip crosses the axis, so there is no hole.\n\nThe lower edge has distance $2$ from the axis throughout. After $x=1$, the upper edge extends at most $1$ unit above the axis, so the lower edge still determines the outer radius. For $0\\le x\\le1$, the inner radius is $2-(x+1)=1-x$. For $1\\le x\\le2$, it is zero. So\n\n$V=\\pi\\int_0^1[4-(1-x)^2]\\,dx+\\pi\\int_1^2 4\\,dx=\\frac{23\\pi}{3}$.\n\nExtending $1-x$ past $x=1$ would give a negative inner radius. Squaring it would incorrectly cut a hole from what is now a full disk."
         }
       ],
       "practice": [

@@ -51,6 +51,46 @@
               "markdown": "If the tangent is drawn, use two clearly readable points **on the tangent line**. For example, a tangent passing through $(1,5)$ and $(3,1)$ has slope $(1-5)/(3-1)=-2$. If the tangent is only implied, sketch its direction at the target first and then estimate its rise over run.\n\nWhen technology is allowed, a graphing calculator's numerical derivative feature can estimate $f'(a)$ from a formula at a chosen input. Check the input, the sign, and the magnitude against the graph. Near a corner or break, compare slopes from each side before treating a calculator output as evidence. A finite numerical estimate by itself does not establish that the derivative exists."
             }
           ]
+        },
+        {
+          "id": "centered-estimates",
+          "title": "Check whether the table is centered",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose you want a slope estimate at $x=3$ from the row below."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$2$",
+                "$3$",
+                "$4$",
+                "$5$"
+              ],
+              "rows": [
+                [
+                  "$y$",
+                  "$4$",
+                  "$9$",
+                  "$16$",
+                  "$25$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The centered estimate uses $x=2$ and $x=4$. Its slope is $(16-4)/(4-2)=6$. Using $x=2$ and $x=5$ instead gives $7$. Those input values are farther apart and their midpoint is $3.5$, so they need not give as good an estimate of the slope at $3$.\n\nThe chart uses $y=x^2$ to show what happened in this example. The blue secant gives a slope of $6$. The brown tangent at $x=3$ happens to have exactly the same slope, even though the two lines have different heights. With only a table, report the result as an **estimate**."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/134b0f4fb4deec4169909278ce49dabeb2bf7bdc6b4979b6ed4291d14974a294.png",
+              "alt": "An upward-opening parabola goes through the points (2, 4), (3, 9), and (4, 16). A blue secant links the first and third points. The brown line parallel to it is tangent at (3, 9).",
+              "caption": "The centered secant and the tangent both have slope $6$ for this parabola."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -70,6 +110,18 @@
           "kind": "concept",
           "prompt": "How can axis scales affect your estimate of a derivative from a graph?",
           "answer": "Count actual units on each axis before dividing rise by run. A grid square might represent different units horizontally and vertically."
+        },
+        {
+          "id": "calc-ab-card-2.3-one-sided-table-estimate",
+          "kind": "formula",
+          "prompt": "Estimate $f'(4)$ if your only nearby samples are $f(4)=7$ and $f(4.2)=6.4$.",
+          "answer": "A right-hand secant gives $(6.4-7)/(4.2-4)=-3$. This is approximate because both samples come from the target or its right side."
+        },
+        {
+          "id": "calc-ab-card-2.3-same-samples-different-curves",
+          "kind": "concept",
+          "prompt": "Does knowing three sampled points fix the exact derivative at the middle one?",
+          "answer": "A table gives heights at those inputs. Different smooth curves can pass through all the same points and have different tangent slopes at the middle point."
         }
       ]
     },
@@ -573,5 +625,5 @@
       ]
     ]
   },
-  "version": "calc-ab-2.3-9ce7804b58e9"
+  "version": "calc-ab-2.3-1f10134d0ce6"
 }

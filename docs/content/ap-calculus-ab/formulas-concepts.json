@@ -32,6 +32,18 @@
               "kind": "concept",
               "prompt": "On a position graph, what changes as the second point of a secant approaches the first?",
               "answer": "The secant slope measures an average velocity over a shrinking interval. If those slopes approach one value, that value is the tangent slope and instantaneous velocity."
+            },
+            {
+              "id": "calc-ab-1.1-corner-and-velocity",
+              "kind": "concept",
+              "prompt": "At the tip of $s(t)=|t-2|$, the position is defined. Is the instantaneous velocity defined?",
+              "answer": "No. At $t=2$, secant slopes from the left approach $-1$ and slopes from the right approach $1$. There is no single tangent slope."
+            },
+            {
+              "id": "calc-ab-1.1-signed-average-velocity",
+              "kind": "formula",
+              "prompt": "What is the average velocity on $[a,b]$? If positions drop from $9$ to $3$ metres in $2$ seconds, what is the rate?",
+              "answer": "Use $\\frac{s(b)-s(a)}{b-a}$. Here $(3-9)/2=-3$ metres per second. The minus sign gives the direction of the change."
             }
           ]
         },
@@ -49,6 +61,18 @@
               "kind": "concept",
               "prompt": "What does $\\lim_{x\\to a^+}f(x)=L$ say about the input and output?",
               "answer": "As $x$ approaches $a$ through values greater than $a$, the outputs approach $L$."
+            },
+            {
+              "id": "calc-ab-1.2-left-of-a-negative-number",
+              "kind": "concept",
+              "prompt": "Which inputs can approach $-3$ from the left: $-3.1,-3.01$ or $-2.9,-2.99$?",
+              "answer": "The inputs $-3.1,-3.01$ are less than $-3$. The superscript in $x\\to-3^-$ selects smaller inputs."
+            },
+            {
+              "id": "calc-ab-1.2-one-sided-information-only",
+              "kind": "concept",
+              "prompt": "You know $\\lim_{x\\to4^+}f(x)=7$. What else must you know to conclude $\\lim_{x\\to4}f(x)=7$?",
+              "answer": "You need the left-hand limit to exist and equal $7$. An actual value at $4$ cannot supply the missing left-hand information."
             }
           ]
         },
@@ -66,6 +90,18 @@
               "kind": "concept",
               "prompt": "Two branches meet visually at an open point $(4,7)$. A filled point lies at $(4,-2)$. Read the limit and function value.",
               "answer": "$\\lim_{x\\to4}f(x)=7$, because both branches approach height $7$. The filled point gives $f(4)=-2$."
+            },
+            {
+              "id": "calc-ab-1.3-estimate-from-scale",
+              "kind": "concept",
+              "prompt": "Both sides of a graph approach halfway between vertical ticks labelled $6$ and $10$. What limit does the graph suggest?",
+              "answer": "About $8$. Read the tick labels before counting grid lines. This scale marks steps of $4$."
+            },
+            {
+              "id": "calc-ab-1.3-one-branch-missing",
+              "kind": "concept",
+              "prompt": "A graph starts at $x=1$ and continues only for larger inputs. Which approach can you read at $1$?",
+              "answer": "You can read the limit from the right if the heights approach a value. The graph has no points approaching $1$ from the left."
             }
           ]
         },
@@ -83,6 +119,18 @@
               "kind": "concept",
               "prompt": "In a table near $x=0$, positive inputs give outputs growing without bound, while negative inputs give outputs decreasing without bound. Which limits do the rows suggest?",
               "answer": "The rows suggest a right-hand limit of $+\\infty$ and a left-hand limit of $-\\infty$. If more information confirms that pattern, the two-sided limit does not exist."
+            },
+            {
+              "id": "calc-ab-1.4-closest-table-rows",
+              "kind": "concept",
+              "prompt": "For a table near $x=2$, which input is closest to $2$ from the left: $1.9$, $1.999$, or $2.001$?",
+              "answer": "$1.999$ is below $2$ and only $0.001$ away. The equally close input $2.001$ belongs to the right-hand approach."
+            },
+            {
+              "id": "calc-ab-1.4-finite-samples-have-limits",
+              "kind": "concept",
+              "prompt": "A table shows $f(0.1)=f(0.01)=f(0.001)=3$. Does it prove the right-hand limit at $0$ is $3$?",
+              "answer": "No. It suggests $3$, but values at other nearby inputs can behave differently. A formula or additional conditions can justify an exact limit."
             }
           ]
         },
@@ -100,6 +148,18 @@
               "kind": "concept",
               "prompt": "Why does direct substitution work for a polynomial at any real input?",
               "answer": "A polynomial is continuous at every real input. Its limit at $x=a$ equals its value at $a$, so you can substitute directly."
+            },
+            {
+              "id": "calc-ab-1.5-continuous-outer-rule",
+              "kind": "formula",
+              "prompt": "If $u(x)\\to L$ and $g$ is continuous at $L$, how can you find the limit of $g(u(x))$?",
+              "answer": "For $u(x)$ in the domain of $g$ near the target, $g(u(x))\\to g(L)$. For example, $u(x)\\to9$ gives $\\sqrt{u(x)}\\to3$."
+            },
+            {
+              "id": "calc-ab-1.5-combine-sum-and-product-laws",
+              "kind": "formula",
+              "prompt": "If $f(x)\\to-2$ and $g(x)\\to5$, what is the limit of $3f(x)+f(x)g(x)$?",
+              "answer": "Apply the constant-multiple, product, and sum laws: $3(-2)+(-2)(5)=-16$."
             }
           ]
         },
@@ -117,6 +177,18 @@
               "kind": "concept",
               "prompt": "What algebraic move helps with $(\\sqrt{x+4}-2)/x$ as $x\\to0$, and why?",
               "answer": "Multiply by the conjugate over itself. The numerator becomes $(x+4)-4=x$, which cancels the denominator's $x$ for nearby nonzero inputs."
+            },
+            {
+              "id": "calc-ab-1.6-factor-before-canceling",
+              "kind": "concept",
+              "prompt": "Why can you cancel $x-3$ in $\\frac{(x-3)(x+2)}{x-3}$ but not in $\\frac{(x-3)(x+2)+1}{x-3}$?",
+              "answer": "The first numerator has $x-3$ as a factor of the whole expression. The second has a leftover term, which gives $\\frac1{x-3}$ after dividing."
+            },
+            {
+              "id": "calc-ab-1.6-difference-of-reciprocals",
+              "kind": "formula",
+              "prompt": "How does $\\frac{1/x-1/a}{x-a}$ simplify for nonzero $a$ and $x\\ne0,a$?",
+              "answer": "Combine the numerator as $(a-x)/(ax)$. Divide by $x-a$ and get $-1/(ax)$, so the limit at $a$ is $-1/a^2$."
             }
           ]
         },
@@ -134,6 +206,18 @@
               "kind": "concept",
               "prompt": "Why should you examine both sides when substitution into a quotient gives $3/0$?",
               "answer": "The denominator can approach zero with different signs. Those signs determine whether the quotient grows toward $+\\infty$ or $-\\infty$ on each side."
+            },
+            {
+              "id": "calc-ab-1.7-radians-sine-ratio",
+              "kind": "formula",
+              "prompt": "Which standard limit helps with $\\lim_{x\\to0}\\frac{\\sin(7x)}{2x}$?",
+              "answer": "Use $\\lim_{u\\to0}\\frac{\\sin u}{u}=1$ for radians. Write the quotient as $\\frac72\\frac{\\sin(7x)}{7x}$ to get $\\frac72$."
+            },
+            {
+              "id": "calc-ab-1.7-reassess-after-simplifying",
+              "kind": "concept",
+              "prompt": "After canceling, a quotient becomes $(x+2)/(x-1)$ near $x=1$. Which check comes next?",
+              "answer": "The numerator tends to $3$ while the denominator tends to $0$. Check the denominator sign on each side. The limit is $-\\infty$ from the left and $+\\infty$ from the right."
             }
           ]
         },
@@ -151,6 +235,18 @@
               "kind": "concept",
               "prompt": "Why does $x\\cos(1/x)$ approach $0$ as $x\\to0$ even though the cosine keeps oscillating?",
               "answer": "Its magnitude is at most $\\lvert x\\rvert$ because cosine stays between $-1$ and $1$. That bound shrinks to zero, forcing the product to zero."
+            },
+            {
+              "id": "calc-ab-1.8-bound-the-distance",
+              "kind": "formula",
+              "prompt": "If $|f(x)-L|\\le r(x)$ near $a$ and $r(x)\\to0$, what happens to $f(x)$?",
+              "answer": "$f(x)\\to L$. Rewrite the distance bound as $L-r(x)\\le f(x)\\le L+r(x)$ and apply the Squeeze Theorem."
+            },
+            {
+              "id": "calc-ab-1.8-unequal-bounds-are-inconclusive",
+              "kind": "concept",
+              "prompt": "If $-2\\le f(x)\\le 2$ near $0$, what does the Squeeze Theorem tell you about the limit of $f$ at $0$?",
+              "answer": "These bounds approach different values, so the theorem cannot determine the limit from them. For example, $f(x)=0$ has a limit, while $f(x)=\\sin(1/x)$ does not. Both fit the bounds."
             }
           ]
         },
@@ -168,6 +264,18 @@
               "kind": "concept",
               "prompt": "A graph and table suggest the two-sided limit is $2$. What can a piecewise formula check more precisely?",
               "answer": "Compute the limit using the branch to the left and the branch to the right. The exact one-sided limits confirm whether both approach $2$."
+            },
+            {
+              "id": "calc-ab-1.9-spot-a-small-jump",
+              "kind": "concept",
+              "prompt": "A rough graph looks smooth at $x=2$, but an exact formula gives side limits of $4$ and $4.08$. Which result should you use?",
+              "answer": "Use the exact one-sided limits. Their difference means the two-sided limit does not exist. A coarse graph can hide a small jump."
+            },
+            {
+              "id": "calc-ab-1.9-representations-describe-the-same-input",
+              "kind": "concept",
+              "prompt": "A table gives $f(3)=6$. A graph shows nearby values from both sides approaching $2$ at $3$. Are these facts consistent?",
+              "answer": "Yes. The table row gives the value at $3$, and the graph gives the limit near $3$. Both can be true when there is a hole at height $2$ and a filled point at height $6$."
             }
           ]
         },
@@ -185,6 +293,18 @@
               "kind": "concept",
               "prompt": "How does a vertical asymptote differ from a jump discontinuity?",
               "answer": "At a vertical asymptote, at least one one-sided limit is infinite. At a jump, both one-sided limits are finite and different."
+            },
+            {
+              "id": "calc-ab-1.10-recognize-oscillation",
+              "kind": "concept",
+              "prompt": "Why is the discontinuity of $\\sin(1/x)$ at $0$ different from a jump?",
+              "answer": "Each side keeps oscillating among different outputs. A jump has two different finite one-sided limits. Here neither side settles on one height."
+            },
+            {
+              "id": "calc-ab-1.10-remaining-denominator-after-canceling",
+              "kind": "concept",
+              "prompt": "Classify the discontinuity at $x=2$ of $\\frac{x-2}{(x-2)^2}$.",
+              "answer": "For $x\\ne2$, the quotient simplifies to $1/(x-2)$. A denominator factor remains, so the function has an infinite discontinuity at $2$."
             }
           ]
         },
@@ -202,6 +322,18 @@
               "kind": "concept",
               "prompt": "Why can two continuous formulas form a discontinuous piecewise function at their joining point?",
               "answer": "Each formula can be continuous on its own branch while the left limit, right limit, and assigned value disagree at the join."
+            },
+            {
+              "id": "calc-ab-1.11-record-three-continuity-quantities",
+              "kind": "concept",
+              "prompt": "The left limit is $1$, the right limit is $1$, and $f(a)=3$. Which continuity check fails?",
+              "answer": "The limit exists and equals $1$, but it is different from $f(a)$. Continuity requires the common limit to equal the point value."
+            },
+            {
+              "id": "calc-ab-1.11-continuous-at-corner",
+              "kind": "concept",
+              "prompt": "The graph of $f(x)=|x|$ has a corner at $0$. Does that prevent continuity there?",
+              "answer": "No. Both sides approach $0$, and $f(0)=0$. A corner can prevent a tangent slope without breaking continuity."
             }
           ]
         },
@@ -219,6 +351,18 @@
               "kind": "concept",
               "prompt": "Where should you look first when checking whether a piecewise rational function is continuous over an interval?",
               "answer": "Look at branch joins and points where any denominator on its active branch is zero. Check those points and the included endpoints; each rational branch is continuous where its denominator is nonzero."
+            },
+            {
+              "id": "calc-ab-1.12-combine-log-and-fraction-domains",
+              "kind": "concept",
+              "prompt": "On which intervals is $\\frac{\\ln(x+2)}{x-1}$ continuous?",
+              "answer": "On $(-2,1)$ and $(1,\\infty)$. The log requires $x>-2$ and the denominator excludes $x=1$. Both operations are continuous wherever this formula is defined."
+            },
+            {
+              "id": "calc-ab-1.12-domain-exclusion-after-cancellation",
+              "kind": "concept",
+              "prompt": "Is the original rule $(x^2-1)/(x-1)$ continuous on $[0,2]$?",
+              "answer": "No. Its denominator is zero at the interior input $1$. The simplified expression $x+1$ describes the nearby values, but it does not assign the original a value at $1$."
             }
           ]
         },
@@ -236,6 +380,18 @@
               "kind": "concept",
               "prompt": "When can you repair discontinuity by changing only the value at one point?",
               "answer": "When the nearby values have a single finite two-sided limit. Assign that limit as the point value."
+            },
+            {
+              "id": "calc-ab-1.13-parameter-in-both-rules",
+              "kind": "formula",
+              "prompt": "For $x\\ne1$, let $f(x)=\\frac{x^2-1}{k(x-1)}$. If $f(1)=k$, which $k$ make $f$ continuous there?",
+              "answer": "For $k\\ne0$, cancel $x-1$ and get the limit $2/k$. Solve $k=2/k$. Both $k=\\sqrt2$ and $k=-\\sqrt2$ work."
+            },
+            {
+              "id": "calc-ab-1.13-point-definition-cannot-fix-two-heights",
+              "kind": "concept",
+              "prompt": "At $a$, the left limit is $2$ and the right limit is $4$. Could choosing $f(a)=3$ remove the discontinuity?",
+              "answer": "No. The two sides still approach $2$ and $4$, so the two-sided limit does not exist. Choosing any single point value cannot join the branches."
             }
           ]
         },
@@ -253,6 +409,18 @@
               "kind": "concept",
               "prompt": "Why is a zero in the denominator only a clue to a vertical asymptote?",
               "answer": "A common factor may cancel, leaving a finite limit. A vertical asymptote requires unbounded behavior on at least one side."
+            },
+            {
+              "id": "calc-ab-1.14-odd-versus-even-pole",
+              "kind": "concept",
+              "prompt": "How does changing $1/(x-a)^3$ to $1/(x-a)^4$ affect its one-sided limits at $a$?",
+              "answer": "The cube changes sign at $a$, so its reciprocal tends to $-\\infty$ on the left and $+\\infty$ on the right. The fourth power is positive on both sides, so both limits are $+\\infty$."
+            },
+            {
+              "id": "calc-ab-1.14-one-infinite-side-is-enough",
+              "kind": "concept",
+              "prompt": "The left limit at $a$ is $4$ and the right limit is $+\\infty$. Does $x=a$ count as a vertical asymptote?",
+              "answer": "Yes. Unbounded output from even one side gives a vertical asymptote. The two-sided limit does not exist because the sides behave differently."
             }
           ]
         },
@@ -270,6 +438,18 @@
               "kind": "concept",
               "prompt": "Can a function approach different horizontal asymptotes on the two ends? Give a reason or example.",
               "answer": "Yes. For $f(x)=x/\\sqrt{x^2+1}$, the denominator behaves like $\\lvert x\\rvert$, so the limits are $1$ at $+\\infty$ and $-1$ at $-\\infty$."
+            },
+            {
+              "id": "calc-ab-1.15-horizontal-lines-can-be-crossed",
+              "kind": "concept",
+              "prompt": "Can a curve cross its horizontal asymptote at a finite input? Give an example.",
+              "answer": "Yes. For $f(x)=1+\\frac{x}{x^2+1}$, both ends approach $1$, but $f(0)=1$ and the curve crosses $y=1$ there."
+            },
+            {
+              "id": "calc-ab-1.15-numerator-degree-larger",
+              "kind": "concept",
+              "prompt": "Does $f(x)=\\frac{x^2+1}{x}$ have a horizontal asymptote?",
+              "answer": "No. Rewrite it as $x+1/x$. The $1/x$ term approaches $0$, but the $x$ term grows without bound on the right and decreases without bound on the left."
             }
           ]
         },
@@ -287,6 +467,18 @@
               "kind": "concept",
               "prompt": "What can the Intermediate Value Theorem establish about a root, and what question remains?",
               "answer": "It establishes that at least one root exists under its conditions. The exact location and whether there are other roots require more information."
+            },
+            {
+              "id": "calc-ab-1.16-separate-ivt-intervals",
+              "kind": "concept",
+              "prompt": "A continuous function satisfies $f(0)=1$, $f(2)=5$, and $f(4)=2$. How many solutions of $f(x)=3$ are guaranteed?",
+              "answer": "At least two. The IVT gives one in $(0,2)$ and another in $(2,4)$. The intervals do not overlap."
+            },
+            {
+              "id": "calc-ab-1.16-target-outside-endpoint-values",
+              "kind": "concept",
+              "prompt": "A continuous function has endpoint outputs $2$ and $5$. Can you conclude the function never reaches $6$ inside?",
+              "answer": "No. The IVT guarantees every height between $2$ and $5$. The graph can still rise above $5$ and come back down."
             }
           ]
         }
@@ -309,6 +501,18 @@
               "kind": "concept",
               "prompt": "Can a function's average rate on an interval be zero even if it is changing throughout most of the interval?",
               "answer": "Yes. Equal endpoint values give zero net change. The function can rise and then fall by the same amount in between."
+            },
+            {
+              "id": "calc-ab-2.1-signed-time-step",
+              "kind": "concept",
+              "prompt": "In $\\frac{f(a+h)-f(a)}h$, where is the second input when $h<0$?",
+              "answer": "It is to the left of $a$, at $a+h$. For example, $a=4$ and $h=-0.1$ give the second input $3.9$. The denominator is the same signed change, $-0.1$."
+            },
+            {
+              "id": "calc-ab-2.1-falling-at-right-end",
+              "kind": "concept",
+              "prompt": "Can a positive average temperature change over an interval go with a negative rate at the final instant?",
+              "answer": "Yes. The final temperature can be higher than the starting temperature even while it is dropping at the end. The average compares endpoints, and the instantaneous rate describes the slope at that single time."
             }
           ]
         },
@@ -326,6 +530,18 @@
               "kind": "concept",
               "prompt": "What does $f'(4)=2$ tell you about the graph, and what other value gives the tangent line?",
               "answer": "At $x=4$ the tangent slope is $2$. You also need its point $(4,f(4))$ to write the line."
+            },
+            {
+              "id": "calc-ab-2.2-identify-base-input",
+              "kind": "concept",
+              "prompt": "What derivative does $\\lim_{x\\to3}\\frac{\\ln x-\\ln3}{x-3}$ represent?",
+              "answer": "It represents $f'(3)$ for $f(x)=\\ln x$. The denominator identifies the fixed input $3$, and the numerator subtracts the output at that same input."
+            },
+            {
+              "id": "calc-ab-2.2-same-function-in-quotient",
+              "kind": "concept",
+              "prompt": "Why does $\\frac{f(x+h)-f(h)}h$ generally invalidate the definition of $f'(x)$?",
+              "answer": "The second output must be $f(x)$, the value at the fixed input. For $f(x)=x^2$ and $x=2$, using $f(h)$ makes the numerator approach $4$ instead of zero."
             }
           ]
         },
@@ -343,6 +559,18 @@
               "kind": "concept",
               "prompt": "How can axis scales affect your estimate of a derivative from a graph?",
               "answer": "Count actual units on each axis before dividing rise by run. A grid square might represent different units horizontally and vertically."
+            },
+            {
+              "id": "calc-ab-2.3-one-sided-table-estimate",
+              "kind": "formula",
+              "prompt": "Estimate $f'(4)$ if your only nearby samples are $f(4)=7$ and $f(4.2)=6.4$.",
+              "answer": "A right-hand secant gives $(6.4-7)/(4.2-4)=-3$. This is approximate because both samples come from the target or its right side."
+            },
+            {
+              "id": "calc-ab-2.3-same-samples-different-curves",
+              "kind": "concept",
+              "prompt": "Does knowing three sampled points fix the exact derivative at the middle one?",
+              "answer": "A table gives heights at those inputs. Different smooth curves can pass through all the same points and have different tangent slopes at the middle point."
             }
           ]
         },
@@ -360,6 +588,18 @@
               "kind": "concept",
               "prompt": "Why is $f(x)=\\lvert x\\rvert$ continuous at zero but not differentiable there?",
               "answer": "The function approaches its value $0$ from both sides. Its left slope is $-1$ and right slope is $1$, so the derivative limit does not exist."
+            },
+            {
+              "id": "calc-ab-2.4-piecewise-branch-check",
+              "kind": "concept",
+              "prompt": "What two checks show that two smooth pieces meet differentiably at an interior input?",
+              "answer": "Each branch must approach the actual function value there, and the left and right difference quotients must approach the same finite slope."
+            },
+            {
+              "id": "calc-ab-2.4-vertical-tangent-slopes",
+              "kind": "concept",
+              "prompt": "Why is the derivative of $f(x)=\\sqrt[3]x$ undefined at zero even though the graph has a tangent direction?",
+              "answer": "The quotient at zero is $h^{-2/3}$ for $h\\ne0$. It goes to positive infinity from both sides, so the vertical tangent has no finite slope."
             }
           ]
         },
@@ -377,6 +617,18 @@
               "kind": "concept",
               "prompt": "How does rewriting $\\sqrt[3]{x^2}$ help differentiate it for $x>0$?",
               "answer": "Write $x^{2/3}$ and use the power rule to get $\\frac23x^{-1/3}$. Check any point where a negative exponent would leave the derivative undefined."
+            },
+            {
+              "id": "calc-ab-2.5-constant-vs-variable-exponent",
+              "kind": "concept",
+              "prompt": "Which is a direct power-rule example, $x^3$ or $3^x$? Why?",
+              "answer": "$x^3$ uses the power rule because the base is variable and the exponent is fixed. In $3^x$ the exponent changes, so it is an exponential function."
+            },
+            {
+              "id": "calc-ab-2.5-negative-rational-at-negative-input",
+              "kind": "formula",
+              "prompt": "Use the power rule to find the slope of $y=\\sqrt[3]x$ at $x=-27$.",
+              "answer": "Use $y'=1/[3(\\sqrt[3]x)^2]$ for $x\\ne0$. Since the cube root of $-27$ is $-3$, the slope is $1/[3(9)]=1/27$."
             }
           ]
         },
@@ -394,6 +646,18 @@
               "kind": "concept",
               "prompt": "Why does adding $10$ to a function leave its derivative unchanged?",
               "answer": "It moves the graph up without changing any rise between two outputs. Every secant slope, and therefore each tangent slope, stays the same."
+            },
+            {
+              "id": "calc-ab-2.6-constants-e-and-pi",
+              "kind": "formula",
+              "prompt": "What is $\\frac{d}{dx}(e^2x-\\pi^3)$?",
+              "answer": "It is $e^2$. The coefficient $e^2$ is constant, and the entire standalone term $-\\pi^3$ has derivative zero."
+            },
+            {
+              "id": "calc-ab-2.6-distribute-subtraction-to-slope",
+              "kind": "concept",
+              "prompt": "If $h(x)=f(x)-(g(x)+2x)$, what is its derivative?",
+              "answer": "$h'(x)=f'(x)-(g'(x)+2)=f'(x)-g'(x)-2$. The outside minus applies to the entire group."
             }
           ]
         },
@@ -411,6 +675,18 @@
               "kind": "concept",
               "prompt": "What does the derivative tell you about the direction of $\\ln x$ and $e^x$ on their real domains?",
               "answer": "$\\ln x$ increases because its derivative $1/x$ is positive on its domain $x>0$. The exponential also increases because its derivative is $e^x>0$ for every real $x$."
+            },
+            {
+              "id": "calc-ab-2.7-cosine-minus-sign",
+              "kind": "concept",
+              "prompt": "Use the cosine graph to check the sign of its derivative at $x=\\pi/2$.",
+              "answer": "Cosine crosses the axis from positive values to negative values as $x$ increases through $\\pi/2$. The slope is $-\\sin(\\pi/2)=-1$."
+            },
+            {
+              "id": "calc-ab-2.7-subtract-logarithm-slope",
+              "kind": "formula",
+              "prompt": "Find the slope of $f(x)=e^x-4\\ln x$ at $x=1$.",
+              "answer": "Differentiate to get $f'(x)=e^x-4/x$ on $x>0$. At $x=1$ the slope is $e-4$."
             }
           ]
         },
@@ -428,6 +704,18 @@
               "kind": "concept",
               "prompt": "Why does multiplying two changing functions produce two derivative terms?",
               "answer": "Each factor can change while multiplying the other factor's current value. If one factor is constant, its derivative term drops out and only the constant multiple remains."
+            },
+            {
+              "id": "calc-ab-2.8-zero-factor-nonzero-rate",
+              "kind": "concept",
+              "prompt": "If $u(1)=0$ and $v(1)\\ne0$, must $(uv)'(1)=0$?",
+              "answer": "The product rule gives $(uv)'(1)=u'(1)v(1)$ because the other term vanishes. If $u'(1)\\ne0$, the product crosses through zero with a nonzero slope."
+            },
+            {
+              "id": "calc-ab-2.8-rate-of-product-from-data",
+              "kind": "formula",
+              "prompt": "At $x=3$, suppose $u=4$, $u'=2$, $v=-1$ and $v'=3$. Find $(uv)'(3)$.",
+              "answer": "Pair each slope with the other factor's value: $2(-1)+4(3)=10$."
             }
           ]
         },
@@ -445,6 +733,18 @@
               "kind": "concept",
               "prompt": "When can you simplify a quotient before taking its derivative, and what must you preserve?",
               "answer": "You can differentiate a simpler equivalent expression at points where the original is defined. Keep the original domain so canceling a factor does not fill a hole."
+            },
+            {
+              "id": "calc-ab-2.9-zero-numerator-quotient-slope",
+              "kind": "formula",
+              "prompt": "If $u(a)=0$ and $v(a)\\ne0$, what is $(u/v)'(a)$?",
+              "answer": "The term $u(a)v'(a)$ is zero, leaving $v(a)u'(a)/[v(a)]^2=u'(a)/v(a)$. This slope can be nonzero."
+            },
+            {
+              "id": "calc-ab-2.9-constant-denominator-quotient",
+              "kind": "concept",
+              "prompt": "Why is $(f(x)/5)'=f'(x)/5$?",
+              "answer": "The denominator is constant, so it has derivative zero. The quotient rule leaves $5f'(x)/25=f'(x)/5$."
             }
           ]
         },
@@ -462,6 +762,18 @@
               "kind": "concept",
               "prompt": "For angles in radians, what limits the domains of the derivative formulas for $\\sec x$ and $\\csc x$?",
               "answer": "Secant is $1/\\cos x$, so $\\sec x\\tan x$ applies where $\\cos x\\ne0$. Cosecant is $1/\\sin x$, so $-\\csc x\\cot x$ applies where $\\sin x\\ne0$. At a zero denominator the original function is undefined."
+            },
+            {
+              "id": "calc-ab-2.10-secant-slope-at-origin",
+              "kind": "concept",
+              "prompt": "How can $\\sec0=1$ and the slope of $\\sec x$ at zero be $0$?",
+              "answer": "The value $1$ is the graph's height. The slope is $\\sec0\\tan0=(1)(0)=0$."
+            },
+            {
+              "id": "calc-ab-2.10-tangent-never-flat-on-branch",
+              "kind": "concept",
+              "prompt": "Can $\\tan x$ have a horizontal tangent where it is defined?",
+              "answer": "No. Its derivative is $\\sec^2x=1/\\cos^2x$, which is strictly positive wherever $\\cos x\\ne0$."
             }
           ]
         }
@@ -484,6 +796,18 @@
               "kind": "concept",
               "prompt": "How do you identify the outer and inner functions in $\\cos(x^3)$?",
               "answer": "The last operation is cosine, so it is outer. Its input is $x^3$, so the derivative is $-\\sin(x^3)\\cdot3x^2$."
+            },
+            {
+              "id": "calc-ab-3.1-composite-table-input",
+              "kind": "concept",
+              "prompt": "If $g(2)=5$, $g'(2)=-3$, and $f'(5)=4$, what is the derivative of $f(g(x))$ at $x=2$?",
+              "answer": "$-12$. The outer derivative uses $g(2)=5$, so multiply $f'(5)\\cdot g'(2)=4(-3)$."
+            },
+            {
+              "id": "calc-ab-3.1-three-layer-rate-factors",
+              "kind": "formula",
+              "prompt": "Differentiate $e^{\\sin(3x)}$. Which factor comes from the deepest layer?",
+              "answer": "$3e^{\\sin(3x)}\\cos(3x)$. The factor $3$ comes from differentiating the input $3x$."
             }
           ]
         },
@@ -501,6 +825,18 @@
               "kind": "concept",
               "prompt": "Why does differentiating $xy$ in an implicit equation give $y+xy'$?",
               "answer": "Both factors depend on $x$. The product rule gives $1\\cdot y+x\\cdot y'$."
+            },
+            {
+              "id": "calc-ab-3.2-zero-denominator-tangent",
+              "kind": "concept",
+              "prompt": "For $x^2+y^2=16$, what tangent line passes through $(4,0)$?",
+              "answer": "The tangent is vertical, $x=4$. Near the point $x=\\sqrt{16-y^2}$, and $\\frac{dx}{dy}=0$ at $y=0$."
+            },
+            {
+              "id": "calc-ab-3.2-implicit-factor-before-dividing",
+              "kind": "formula",
+              "prompt": "For $x^2+xy=10$, collect all terms containing $y'$ and solve for it.",
+              "answer": "$2x+y+xy'=0$, so $y'=-(2x+y)/x$ where $x\\ne0$. The derivative of $xy$ supplies both $y$ and $xy'$."
             }
           ]
         },
@@ -518,6 +854,18 @@
               "kind": "concept",
               "prompt": "Why do you find the $x$ with $f(x)=7$ before computing $(f^{-1})'(7)$?",
               "answer": "The inverse starts at the original output $7$. Its slope comes from the original slope at the corresponding input, then taking that slope's reciprocal."
+            },
+            {
+              "id": "calc-ab-3.3-negative-branch-inverse",
+              "kind": "concept",
+              "prompt": "If $f(x)=x^2$ on $x\\le0$, which original input gives $9$ and what is $(f^{-1})'(9)$?",
+              "answer": "The input is $-3$. Its original slope is $-6$, so the inverse slope is $-1/6$."
+            },
+            {
+              "id": "calc-ab-3.3-vertical-inverse-tangent",
+              "kind": "concept",
+              "prompt": "What happens to the tangent of the inverse of $f(x)=x^3$ at the origin?",
+              "answer": "It is vertical. Reflecting the original horizontal tangent $y=0$ across $y=x$ gives $x=0$."
             }
           ]
         },
@@ -535,6 +883,18 @@
               "kind": "concept",
               "prompt": "Why should the derivative of $\\arccos x$ have a negative sign for $-1<x<1$?",
               "answer": "As $x$ increases, its principal arccosine angle decreases. The derivative agrees with that decreasing behavior."
+            },
+            {
+              "id": "calc-ab-3.4-inverse-trig-domain-vs-slope",
+              "kind": "concept",
+              "prompt": "Is $\\arcsin(3x)$ defined at $x=1/3$? Does its derivative there have a finite value?",
+              "answer": "The function is defined there and equals $\\pi/2$. Its slope grows without bound as $x$ approaches $1/3$ from the left."
+            },
+            {
+              "id": "calc-ab-3.4-notation-inverse-vs-reciprocal",
+              "kind": "concept",
+              "prompt": "What is the difference between $\\sin^{-1}(1/2)$ and $1/\\sin(\\pi/6)$?",
+              "answer": "$\\sin^{-1}(1/2)=\\arcsin(1/2)=\\pi/6$ is the principal angle. $1/\\sin(\\pi/6)=2$ is the reciprocal of the sine value."
             }
           ]
         },
@@ -552,6 +912,18 @@
               "kind": "concept",
               "prompt": "Which approach is simpler for $(x^3+2x)/x$ where $x\\ne0$?",
               "answer": "Simplify it to $x^2+2$ on its original domain and use the power rule. The derivative is $2x$ at allowed inputs."
+            },
+            {
+              "id": "calc-ab-3.5-cosine-product-vs-composition",
+              "kind": "concept",
+              "prompt": "Which rule starts the derivative of $\\cos^2 x$, and which starts the derivative of $x^2\\cos x$?",
+              "answer": "$\\cos^2x=(\\cos x)^2$ starts with the chain rule. $x^2\\cos x$ starts with the product rule because it multiplies two functions of $x$."
+            },
+            {
+              "id": "calc-ab-3.5-quotient-at-one-input",
+              "kind": "formula",
+              "prompt": "If $h=u/v$ and $u(1)=2$, $u'(1)=0$, $v(1)=3$, $v'(1)=-1$, what is $h'(1)$?",
+              "answer": "Use the quotient rule at the given input: $h'(1)=\\frac{0(3)-2(-1)}{3^2}=\\frac{2}{9}$."
             }
           ]
         },
@@ -569,6 +941,18 @@
               "kind": "concept",
               "prompt": "How do the notations $f''(x)$ and $(f'(x))^2$ differ?",
               "answer": "$f''$ differentiates the first derivative. $(f')^2$ multiplies the first derivative by itself. For $f(x)=x^2$, these give $2$ and $4x^2$."
+            },
+            {
+              "id": "calc-ab-3.6-same-first-different-second",
+              "kind": "concept",
+              "prompt": "For $f(x)=x^3$, the tangent slopes at $x=-1$ and $x=1$ match. How do the second derivatives compare?",
+              "answer": "$f''(-1)=-6$ and $f''(1)=6$. The slope decreases near $-1$ and increases near $1$."
+            },
+            {
+              "id": "calc-ab-3.6-implicit-product-second-derivative",
+              "kind": "formula",
+              "prompt": "When taking a second derivative, how does $\\frac{d}{dx}(yy')$ expand?",
+              "answer": "Apply the product rule: $(y')^2+yy''$. Differentiating the first factor gives $y'$ and differentiating the second gives $y''$."
             }
           ]
         }
@@ -591,6 +975,18 @@
               "kind": "formula",
               "prompt": "Use $f'(a)$ to estimate a small output change. What if $f'(a)=-4$ and the input increases by $0.2$?",
               "answer": "For differentiable $f$ and small $\\Delta x$, $\\Delta f\\approx f'(a)\\Delta x$. Here the estimated change is $-4(0.2)=-0.8$ output units."
+            },
+            {
+              "id": "calc-ab-4.1-read-the-two-slopes",
+              "kind": "concept",
+              "prompt": "On a graph of amount versus time, which slope gives the average rate from time $2$ to $5$ and which gives the rate at time $5$?",
+              "answer": "The secant joining the two points gives the average rate. The tangent at $t=5$ gives the instantaneous rate. Both have units of amount per time."
+            },
+            {
+              "id": "calc-ab-4.1-zero-rate-is-local",
+              "kind": "concept",
+              "prompt": "If $Q'(3)=0$, must $Q$ have been constant for the first three minutes?",
+              "answer": "No. The rate is zero at that instant. For example, $Q(t)=15+(t-3)^2$ varies before $t=3$, but $Q'(3)=0$."
             }
           ]
         },
@@ -608,6 +1004,18 @@
               "kind": "concept",
               "prompt": "A moving particle has $v<0$ and $a<0$. Is its speed increasing or decreasing?",
               "answer": "Increasing. The velocity becomes more negative, so its magnitude grows. With nonzero $v$ and $a$, matching signs mean speeding up and opposite signs mean slowing down."
+            },
+            {
+              "id": "calc-ab-4.2-stop-versus-turn",
+              "kind": "concept",
+              "prompt": "If a particle’s velocity is $v(t)=(t-2)^2$, does it change direction at $t=2$?",
+              "answer": "No. It is at rest at $t=2$, but velocity is positive on both sides. A reversal requires a change in velocity sign."
+            },
+            {
+              "id": "calc-ab-4.2-rate-of-speed-at-negative-velocity",
+              "kind": "formula",
+              "prompt": "A particle has $v=-4$ m/s and $a=2$ m/s². At what rate is its speed changing?",
+              "answer": "When $v<0$, speed is $-v$, so its rate of change is $-a=-2$ m/s². At that instant, its speed is decreasing at $2$ meters per second per second."
             }
           ]
         },
@@ -625,6 +1033,18 @@
               "kind": "concept",
               "prompt": "A graph has temperature on the vertical axis and height on the horizontal axis. What does a slope of $-0.6$ degrees per meter mean?",
               "answer": "Near that height, temperature decreases about $0.6$ degrees for each additional meter upward. The rate is with respect to height."
+            },
+            {
+              "id": "calc-ab-4.3-convert-marginal-cost-to-time-rate",
+              "kind": "formula",
+              "prompt": "If cost is rising by $9$ dollars per poster and production is $6$ posters per hour, how fast is cost rising per hour?",
+              "answer": "Multiply the rates. The poster units cancel, giving $9\\cdot6=54$ dollars per hour. This is the chain rule for cost as a function of time."
+            },
+            {
+              "id": "calc-ab-4.3-marginal-profit-from-two-rates",
+              "kind": "formula",
+              "prompt": "At a production level, revenue rises by $19$ dollars per item and cost rises by $12$ dollars per item. What is the marginal profit?",
+              "answer": "Profit is revenue minus cost, so its rate per item is $19-12=7$ dollars per item at that production level."
             }
           ]
         },
@@ -642,6 +1062,18 @@
               "kind": "formula",
               "prompt": "Why is $\\frac{d}{dt}(r^2)=2r\\frac{dr}{dt}$ when a radius varies with time?",
               "answer": "The square is a function of the changing radius. Apply the chain rule first. At $r=3$ and $dr/dt=2$, the derivative of $r^2$ is $12$ square units per time unit."
+            },
+            {
+              "id": "calc-ab-4.4-product-of-two-changing-lengths",
+              "kind": "formula",
+              "prompt": "If length $L$ and width $W$ both vary with time, what is the time rate of area $A=LW$?",
+              "answer": "$\\dfrac{dA}{dt}=W\\dfrac{dL}{dt}+L\\dfrac{dW}{dt}$. The first term records the effect of changing length, and the second records the effect of changing width."
+            },
+            {
+              "id": "calc-ab-4.4-opposite-area-contributions",
+              "kind": "concept",
+              "prompt": "A changing rectangle has $A=LW$. At one instant $W\\,dL/dt=12$ and $L\\,dW/dt=-12$. What is $dA/dt$?",
+              "answer": "The contributions cancel, so $dA/dt=0$ at that instant. Both sides can be changing, even while the instantaneous area rate is zero."
             }
           ]
         },
@@ -659,6 +1091,18 @@
               "kind": "concept",
               "prompt": "Why should a quantity described as falling appear with a negative rate in a related-rates calculation?",
               "answer": "The sign records direction. Include the negative sign in the equation and interpret the calculated sign of the requested rate after solving."
+            },
+            {
+              "id": "calc-ab-4.5-cone-surface-radius",
+              "kind": "formula",
+              "prompt": "A cone is $15$ cm tall with top radius $5$ cm. If water depth is $h$ cm, what is the radius of its surface?",
+              "answer": "Similar triangles give $r/h=5/15$, so $r=h/3$. This lets you express the water volume using depth alone."
+            },
+            {
+              "id": "calc-ab-4.5-distance-from-relations",
+              "kind": "concept",
+              "prompt": "Two legs of a right triangle are $6$ m and $8$ m at an instant. A related-rates equation needs the current hypotenuse. How do you find it?",
+              "answer": "Use the original geometry relation to find $D=\\sqrt{6^2+8^2}=10$ m. The differentiated relation then connects the rates."
             }
           ]
         },
@@ -676,6 +1120,18 @@
               "kind": "concept",
               "prompt": "Near the base point on a concave-up portion of a graph, does the tangent approximation tend to overestimate or underestimate?",
               "answer": "It underestimates or agrees. On that concave-up interval, the curve lies on or above its tangent line."
+            },
+            {
+              "id": "calc-ab-4.6-negative-input-displacement",
+              "kind": "concept",
+              "prompt": "You linearize at $a=2$ to estimate a value at $x=1.98$. What input change goes into the slope term?",
+              "answer": "$x-a=1.98-2=-0.02$. Keep that negative sign. It records that the target input is to the left of the base point."
+            },
+            {
+              "id": "calc-ab-4.6-value-versus-change",
+              "kind": "concept",
+              "prompt": "A starting value is $50$ and linearization estimates a change of $-4$. What is the estimated new value?",
+              "answer": "$50+(-4)=46$. The slope times the input change estimates the change. Add it to the starting value to estimate the new value."
             }
           ]
         },
@@ -693,6 +1149,18 @@
               "kind": "concept",
               "prompt": "Why do you check the form again after one application of L’Hôpital’s rule?",
               "answer": "If the new quotient has a determinate limit, evaluate it. Apply the rule again only if the new quotient still meets the conditions."
+            },
+            {
+              "id": "calc-ab-4.7-rewrite-zero-times-infinity",
+              "kind": "concept",
+              "prompt": "How can you turn $x\\ln x$ into an eligible quotient as $x\\to0^+$?",
+              "answer": "Write $\\dfrac{\\ln x}{1/x}$. This gives $-\\infty/\\infty$. The ratio of the derivatives simplifies to $-x$, so the limit is $0$."
+            },
+            {
+              "id": "calc-ab-4.7-ordinary-quotient-limit-first",
+              "kind": "concept",
+              "prompt": "If the numerator approaches $0$ and the denominator approaches $7$, what is the quotient limit?",
+              "answer": "It is $0/7=0$ by the ordinary quotient limit law. The denominator approaches a nonzero value, so this quotient is already determinate."
             }
           ]
         }
@@ -715,6 +1183,18 @@
               "kind": "concept",
               "prompt": "If $f(a)=f(b)$, which slope does the Mean Value Theorem guarantee and why does an interior corner matter?",
               "answer": "Under the theorem's conditions, some interior slope is zero. A corner can violate interior differentiability, so those conditions need checking before you claim the guaranteed slope."
+            },
+            {
+              "id": "calc-ab-5.1-mean-slope-sign",
+              "kind": "concept",
+              "prompt": "A function finishes at a lower height than it starts. If the Mean Value Theorem applies, what sign must at least one interior tangent slope have?",
+              "answer": "Negative. The average slope has a negative numerator $f(b)-f(a)$ and a positive denominator $b-a$. At least one interior tangent matches that negative slope."
+            },
+            {
+              "id": "calc-ab-5.1-derivative-bounds-average",
+              "kind": "formula",
+              "prompt": "If $f$ meets the Mean Value Theorem conditions on $[1,4]$ and $2\\le f'(x)\\le 5$ in the interior, what bounds follow for $f(4)-f(1)$?",
+              "answer": "The average slope equals an interior derivative, so it lies between $2$ and $5$. Multiply by the interval width $3$ to get $6\\le f(4)-f(1)\\le15$."
             }
           ]
         },
@@ -732,6 +1212,18 @@
               "kind": "concept",
               "prompt": "Which inputs are critical numbers of $f$, and does a critical number have to be an extremum?",
               "answer": "They are inputs in the domain where $f'(x)=0$ or $f'(x)$ is undefined. A critical number is a candidate. For $f(x)=x^3$, zero is critical and the graph rises through it."
+            },
+            {
+              "id": "calc-ab-5.2-endpoints-absolute-candidates",
+              "kind": "concept",
+              "prompt": "$h(x)=x$ on $[-1,2]$ has derivative $1$. Where does it attain its absolute extrema?",
+              "answer": "The minimum value $-1$ occurs at the left endpoint and the maximum value $2$ at the right endpoint. Absolute extrema can occur at endpoints."
+            },
+            {
+              "id": "calc-ab-5.2-hole-fails-critical-number",
+              "kind": "concept",
+              "prompt": "Is $x=0$ a critical number of $r(x)=1/x$ because the derivative is undefined there?",
+              "answer": "No. The original function must have a value at a critical number, and $r(0)$ is undefined."
             }
           ]
         },
@@ -749,6 +1241,18 @@
               "kind": "concept",
               "prompt": "A graph of $f'$ sits below the horizontal axis and rises toward it. What is $f$ doing on that interval?",
               "answer": "The function $f$ is decreasing because $f'$ is negative. As the graph of $f'$ rises toward zero, the slopes of $f$ become less negative."
+            },
+            {
+              "id": "calc-ab-5.3-double-factor-keeps-sign",
+              "kind": "concept",
+              "prompt": "If $f'(x)=(x-2)^2(x+1)$, does passing through $x=2$ switch $f$ from increasing to decreasing?",
+              "answer": "No. The squared factor is positive on both sides of $2$, and $x+1$ stays positive near $2$. So $f$ increases on both sides of the horizontal tangent."
+            },
+            {
+              "id": "calc-ab-5.3-positive-test-input-between-roots",
+              "kind": "formula",
+              "prompt": "For $g'(x)=(x+2)(3-x)$, what test input could you use on $(-2,3)$, and what does it tell you?",
+              "answer": "Use $x=0$. Then $g'(0)=2\\cdot3=6>0$. Neither factor vanishes inside $(-2,3)$, so $g$ increases throughout that interval."
             }
           ]
         },
@@ -766,6 +1270,18 @@
               "kind": "concept",
               "prompt": "A function has $f'(x)=-3(x-1)^2$. Is there a local maximum or minimum at $x=1$?",
               "answer": "Plug a test input into $f'$ on each side: $f'(0)=-3$ and $f'(2)=-3$. There are no other zeros or breaks in $f'$, so the sign chart is negative on both sides of $1$. The function keeps decreasing through its horizontal tangent, so there is no local extremum there."
+            },
+            {
+              "id": "calc-ab-5.4-local-minimum-sign-change",
+              "kind": "concept",
+              "prompt": "For a function continuous at $c$, what sign change in $f'$ gives a local minimum at $c$?",
+              "answer": "Negative to positive. The function falls toward $c$ from the left and rises away to the right."
+            },
+            {
+              "id": "calc-ab-5.4-corner-first-derivative-check",
+              "kind": "concept",
+              "prompt": "Can $f(x)=|x-3|+1$ have a local minimum at $x=3$ when $f'(3)$ is undefined?",
+              "answer": "Yes. The function is continuous at $3$, with slope $-1$ to the left and $1$ to the right. The First Derivative Test gives a local minimum at $(3,1)$."
             }
           ]
         },
@@ -783,6 +1299,18 @@
               "kind": "concept",
               "prompt": "The largest candidate output is $9$ and occurs at $x=4$. How do you report the absolute maximum value and where it occurs?",
               "answer": "The maximum value is $9$. It occurs at the input $x=4$."
+            },
+            {
+              "id": "calc-ab-5.5-ties-in-a-candidates-list",
+              "kind": "concept",
+              "prompt": "You compare all endpoint and interior candidate values. The largest value, $12$, occurs at both $x=-2$ and $x=5$. What is the result?",
+              "answer": "The absolute maximum value is $12$, attained at both $x=-2$ and $x=5$. Report both inputs if the question asks where it occurs."
+            },
+            {
+              "id": "calc-ab-5.5-absolute-extrema-no-interior-zeros",
+              "kind": "concept",
+              "prompt": "If $f'(x)>0$ on $(a,b)$ and $f$ is continuous on $[a,b]$, where are its absolute extrema?",
+              "answer": "The function increases on the whole interval. The absolute minimum is $f(a)$ and the absolute maximum is $f(b)$."
             }
           ]
         },
@@ -800,6 +1328,18 @@
               "kind": "concept",
               "prompt": "Can a function decrease while being concave up, and what would its slopes look like?",
               "answer": "Yes. Its slopes are negative and increasing, so the graph falls more gently. For $f(x)=e^{-x}$, $f'<0$ and $f''>0$ everywhere."
+            },
+            {
+              "id": "calc-ab-5.6-concavity-without-second-derivative",
+              "kind": "concept",
+              "prompt": "Can an inflection point occur where $f''$ is undefined?",
+              "answer": "Yes. If the point is on a continuous graph and concavity changes across it, it can be an inflection point. For example, $f(x)=x|x|$ is concave down to the left of $0$ and up to the right."
+            },
+            {
+              "id": "calc-ab-5.6-concavity-from-tangent-slopes",
+              "kind": "concept",
+              "prompt": "A graph has positive tangent slopes over an interval, and those slopes get smaller from left to right. What are its direction and concavity?",
+              "answer": "The function increases because the slopes are positive. It is concave down because the slopes decrease."
             }
           ]
         },
@@ -817,6 +1357,18 @@
               "kind": "concept",
               "prompt": "Why does $f''(c)=0$ at a stationary point leave the Second Derivative Test inconclusive?",
               "answer": "Different behaviors can give the same two zero derivatives. At $0$, $x^4$ has a local minimum and $x^3$ keeps increasing. Try checking the sign of $f'$."
+            },
+            {
+              "id": "calc-ab-5.7-check-stationary-before-curvature",
+              "kind": "concept",
+              "prompt": "At $x=1$ a differentiable function has $f'(1)=-4$ and $f''(1)=2$. Can the Second Derivative Test classify $x=1$ as a local minimum?",
+              "answer": "The test starts with $f'(1)=0$. Here the slope is $-4$, so $x=1$ cannot be a local extremum of this differentiable function."
+            },
+            {
+              "id": "calc-ab-5.7-classify-two-cubic-candidates",
+              "kind": "formula",
+              "prompt": "For $f(x)=x^3-3x$, classify the two stationary points using $f''$.",
+              "answer": "$f'(x)=3x^2-3$ vanishes at $x=-1$ and $x=1$. Since $f''(x)=6x$, the point at $-1$ is a local maximum and the point at $1$ is a local minimum."
             }
           ]
         },
@@ -834,6 +1386,18 @@
               "kind": "concept",
               "prompt": "At a smooth peak of a graph of $f$, what should happen on a sketch of $f'$?",
               "answer": "Put $f'(c)=0$ at the peak's input. Show $f'$ above the axis on the rising side of $f$ and below the axis on the falling side if $f$ has those slope signs."
+            },
+            {
+              "id": "calc-ab-5.8-sketch-derivative-of-straight-segment",
+              "kind": "concept",
+              "prompt": "A straight segment of $f$ has slope $-2$. How do you draw $f'$ over the segment’s interior inputs?",
+              "answer": "Draw a horizontal segment at height $-2$ on the graph of $f'$. The tangent slope is constant throughout the straight piece."
+            },
+            {
+              "id": "calc-ab-5.8-anchor-from-derivative",
+              "kind": "concept",
+              "prompt": "Two functions have the same derivative everywhere on an interval. What extra value would fix the vertical position of one of them?",
+              "answer": "One value $f(a)$ at an input in the interval anchors the curve. The difference between any two functions with that same derivative is constant there."
             }
           ]
         },
@@ -851,6 +1415,18 @@
               "kind": "concept",
               "prompt": "The graph of $f''$ touches zero and remains positive on either side. Does this establish a point of inflection of $f$?",
               "answer": "No. The sign shows concavity stays up on both sides. An inflection point requires a change of concavity."
+            },
+            {
+              "id": "calc-ab-5.9-flat-first-derivative-graph",
+              "kind": "concept",
+              "prompt": "The graph of $f'$ is flat at height $3$ on an interval. What does the graph of $f$ look like there?",
+              "answer": "$f$ has constant slope $3$, so its graph is a rising line segment there. The constant derivative also gives $f''=0$ on the interval."
+            },
+            {
+              "id": "calc-ab-5.9-read-the-second-derivative-alone",
+              "kind": "concept",
+              "prompt": "If you know only that $f''>0$ on an interval, can you tell whether $f$ is rising or falling?",
+              "answer": "The slopes of $f$ increase. To tell whether $f$ rises or falls, you also need the sign of $f'$. It could stay negative while getting closer to zero."
             }
           ]
         },
@@ -868,6 +1444,18 @@
               "kind": "formula",
               "prompt": "A rectangle has perimeter $24$. Write the area as a function of its width $w$ and give the feasible widths for a nondegenerate rectangle.",
               "answer": "The length is $12-w$ from $2w+2l=24$. The objective is $A(w)=w(12-w)$ for $0<w<12$."
+            },
+            {
+              "id": "calc-ab-5.10-surface-area-with-volume-constraint",
+              "kind": "formula",
+              "prompt": "An open-top box has a square base of side $x$ and a fixed volume of $32$. Write its surface area in terms of $x$ alone.",
+              "answer": "Volume gives $x^2h=32$, so $h=32/x^2$. The bottom and four sides have total area $A(x)=x^2+4xh=x^2+128/x$ for $x>0$."
+            },
+            {
+              "id": "calc-ab-5.10-feasible-shared-material",
+              "kind": "concept",
+              "prompt": "A single piece of wire of length $30$ is cut into two positive pieces. Why must the first piece have length $0<x<30$?",
+              "answer": "The first length is $x$ and the remaining length is $30-x$. Both must be positive, giving $x>0$ and $x<30$."
             }
           ]
         },
@@ -885,6 +1473,18 @@
               "kind": "concept",
               "prompt": "Why might a critical number from your optimization equation be irrelevant to the answer?",
               "answer": "The model has a feasible domain. A critical number outside it describes an impossible input for the original problem. Check allowed endpoints or limiting behavior too."
+            },
+            {
+              "id": "calc-ab-5.11-open-interval-sign-proof",
+              "kind": "concept",
+              "prompt": "An objective on $(0,\\infty)$ decreases until $x=2$ and increases after $x=2$. What can you conclude about $x=2$?",
+              "answer": "It is the global minimum location. Every smaller input gives a higher value because the objective decreases toward $2$. Every larger input gives a higher value because the objective increases after $2$."
+            },
+            {
+              "id": "calc-ab-5.11-dimensions-after-maximum",
+              "kind": "concept",
+              "prompt": "A rectangle’s largest area of $50$ square meters occurs at width $5$ meters. How should you answer a question asking for the best dimensions?",
+              "answer": "The width is $5$ m. Since area is width times length, the length is $50/5=10$ m. The best dimensions are $5$ m by $10$ m."
             }
           ]
         },
@@ -902,6 +1502,18 @@
               "kind": "concept",
               "prompt": "The ellipse $x^2+4y^2=16$ has points $(2,\\sqrt3)$ and $(2,-\\sqrt3)$. Must their tangent slopes match because the $x$-coordinate matches?",
               "answer": "No. The slope $y'=-x/(4y)$ depends on both coordinates. These two points have opposite $y$-values, so their slopes have opposite signs."
+            },
+            {
+              "id": "calc-ab-5.12-indeterminate-implicit-slope",
+              "kind": "concept",
+              "prompt": "After implicit differentiation, both the numerator and denominator of the slope are zero at a point. What should you try next?",
+              "answer": "Return to the original relation. Factoring or solving for the nearby branches can reveal the tangent directions. For $y^2=x^2$, the branches $y=x$ and $y=-x$ have different slopes at the origin."
+            },
+            {
+              "id": "calc-ab-5.12-parabola-vertical-tangent",
+              "kind": "formula",
+              "prompt": "What kind of tangent does $y^2=4x$ have at $(0,0)$? Explain using $x$ as a function of $y$.",
+              "answer": "Write $x=y^2/4$, so $dx/dy=y/2$. At $y=0$, the horizontal coordinate changes at rate zero while the vertical coordinate is the parameter. The tangent line is vertical, $x=0$."
             }
           ]
         }
@@ -924,6 +1536,18 @@
               "kind": "formula",
               "prompt": "How do you estimate a small accumulated change using a rate and an interval width?",
               "answer": "If the rate is nearly constant, $\\Delta Q\\approx r\\Delta t$. A rate near $7$ liters per minute for $0.2$ minutes adds roughly $1.4$ liters."
+            },
+            {
+              "id": "calc-ab-6.1-end-from-change",
+              "kind": "formula",
+              "prompt": "Given a starting amount $Q(a)$ and net rate $r(t)$, how do you find the ending amount $Q(b)$?",
+              "answer": "$Q(b)=Q(a)+\\int_a^b r(t)\\,dt$. The integral gives the net change, so add the starting amount once."
+            },
+            {
+              "id": "calc-ab-6.1-rate-units-check",
+              "kind": "concept",
+              "prompt": "A rate is measured in milligrams per hour. What units does its integral over time have, and why?",
+              "answer": "Milligrams. Each small product is milligrams per hour times hours."
             }
           ]
         },
@@ -941,6 +1565,18 @@
               "kind": "concept",
               "prompt": "For a positive increasing function, how do left and right rectangle sums compare with the integral?",
               "answer": "Left rectangles use each subinterval's lowest height, so they underestimate. Right rectangles use the highest height, so they overestimate."
+            },
+            {
+              "id": "calc-ab-6.2-unequal-steps-from-table",
+              "kind": "concept",
+              "prompt": "If recorded times are $0$, $2$, and $5$, what widths belong in the two rectangles?",
+              "answer": "Use widths $2$ and $3$. The width comes from each consecutive pair of inputs."
+            },
+            {
+              "id": "calc-ab-6.2-trapezoid-concavity",
+              "kind": "concept",
+              "prompt": "If a graph is concave down on the whole interval, are trapezoids above or below the graph?",
+              "answer": "Below it. The line segment joining two endpoint values lies below the concave-down curve, so the trapezoidal sum underestimates the signed integral."
             }
           ]
         },
@@ -958,6 +1594,18 @@
               "kind": "concept",
               "prompt": "In $\\sum f(x_i)\\Delta x$, what do the two factors represent?",
               "answer": "$f(x_i)$ is the sampled height and $\\Delta x$ is the width of a slice. A negative height contributes a negative amount to the signed total."
+            },
+            {
+              "id": "calc-ab-6.3-midpoint-sample",
+              "kind": "formula",
+              "prompt": "With $\\Delta x=(b-a)/n$, what is the midpoint of subinterval $i$ if counting starts at $i=1$?",
+              "answer": "$a+(i-\\tfrac12)\\Delta x$. Move half a width left from its right endpoint."
+            },
+            {
+              "id": "calc-ab-6.3-limit-width-with-offset",
+              "kind": "concept",
+              "prompt": "In $\\sum_{i=1}^n f(4+2i/n)(2/n)$, what interval is split into rectangles?",
+              "answer": "$[4,6]$. The construction begins at $4$ and the total width is $n(2/n)=2$."
             }
           ]
         },
@@ -975,6 +1623,18 @@
               "kind": "concept",
               "prompt": "Why does a continuous rate $f$ give $A'(x)=f(x)$ when $A(x)=\\int_a^x f(t)\\,dt$?",
               "answer": "A short change in $x$ adds a strip whose average height approaches $f(x)$. The change in accumulated area per unit width approaches that height."
+            },
+            {
+              "id": "calc-ab-6.4-lower-limit-only",
+              "kind": "formula",
+              "prompt": "For continuous $f$, differentiate $\\int_{x^2}^{3} f(t)\\,dt$.",
+              "answer": "$-2x f(x^2)$. A moving lower bound contributes a minus sign and is multiplied by its own derivative."
+            },
+            {
+              "id": "calc-ab-6.4-constant-endpoint-effect",
+              "kind": "concept",
+              "prompt": "How do $\\int_1^x f(t)\\,dt$ and $\\int_2^x f(t)\\,dt$ differ on a common interval?",
+              "answer": "The first is the second plus the constant $\\int_1^2 f(t)\\,dt$. They have the same derivative $f(x)$."
             }
           ]
         },
@@ -992,6 +1652,18 @@
               "kind": "concept",
               "prompt": "Can an accumulation function have a negative value while it is increasing?",
               "answer": "Yes. Earlier negative contributions can leave its total below zero, while a positive integrand at the current endpoint makes the total increase."
+            },
+            {
+              "id": "calc-ab-6.5-rate-bend-versus-sign",
+              "kind": "concept",
+              "prompt": "If $f(x)<0$ and $f$ is increasing, how does $A(x)=\\int_0^x f(t)\\,dt$ behave?",
+              "answer": "$A$ is decreasing because $A'=f<0$, but it is concave up because its slope is increasing."
+            },
+            {
+              "id": "calc-ab-6.5-touching-zero-rate",
+              "kind": "concept",
+              "prompt": "If $f$ is positive on both sides of $c$ and $f(c)=0$, does $A(x)=\\int_0^x f(t)\\,dt$ turn at $c$?",
+              "answer": "No. $A'(c)=0$, but the slope is positive on both sides, so $A$ keeps increasing through $c$."
             }
           ]
         },
@@ -1009,6 +1681,18 @@
               "kind": "concept",
               "prompt": "A region above the axis has area $9$ and one below has area $4$. What are the integral and the total geometric area?",
               "answer": "The integral is $9-4=5$. Geometric area counts both regions positively, so it is $9+4=13$."
+            },
+            {
+              "id": "calc-ab-6.6-use-integrand-bounds",
+              "kind": "formula",
+              "prompt": "If $m\\le f(x)\\le M$ on $[a,b]$ with $a<b$, bound $\\int_a^b f(x)\\,dx$.",
+              "answer": "$m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$. The signed integral lies between the signed areas of the two constant-height rectangles."
+            },
+            {
+              "id": "calc-ab-6.6-odd-integrand-symmetry",
+              "kind": "concept",
+              "prompt": "Why is $\\int_{-2}^{2}x^5\\,dx=0$?",
+              "answer": "The interval is symmetric and $x^5$ is odd, so equal-width pieces at opposite inputs contribute opposite signed areas."
             }
           ]
         },
@@ -1026,6 +1710,18 @@
               "kind": "concept",
               "prompt": "Why does the choice of integration constant make no difference when evaluating a definite integral?",
               "answer": "The same constant is added to both endpoint values. It cancels when you subtract the lower endpoint value from the upper one."
+            },
+            {
+              "id": "calc-ab-6.7-negative-lower-value",
+              "kind": "concept",
+              "prompt": "If $F'=f$, $F(a)=-4$ and $F(b)=-1$, what is $\\int_a^b f(x)\\,dx$?",
+              "answer": "$-1-(-4)=3$. Subtract the entire lower endpoint value."
+            },
+            {
+              "id": "calc-ab-6.7-recover-value-backward",
+              "kind": "formula",
+              "prompt": "Given $F(b)$ and $F'=f$, how do you recover $F(a)$ from the integral on $[a,b]$?",
+              "answer": "$F(a)=F(b)-\\int_a^b f(x)\\,dx$. Subtract the forward change from the ending value."
             }
           ]
         },
@@ -1043,6 +1739,18 @@
               "kind": "concept",
               "prompt": "Why include $+C$ in an indefinite integral, and how can you check a candidate antiderivative?",
               "answer": "Differentiation removes an additive constant, so a family of functions shares the same derivative on an interval. Differentiate your candidate to see whether you recover the integrand."
+            },
+            {
+              "id": "calc-ab-6.8-general-exponential-rule",
+              "kind": "formula",
+              "prompt": "What is $\\int 3^x\\,dx$?",
+              "answer": "$\\frac{3^x}{\\ln 3}+C$. Differentiation multiplies by $\\ln 3$, so the denominator undoes that factor."
+            },
+            {
+              "id": "calc-ab-6.8-find-the-constant",
+              "kind": "concept",
+              "prompt": "If $F'(x)=4x$ and $F(1)=5$, what is $F(x)$?",
+              "answer": "$F(x)=2x^2+3$. Integration gives $2x^2+C$, and the given value makes $2+C=5$."
             }
           ]
         },
@@ -1060,6 +1768,18 @@
               "kind": "concept",
               "prompt": "After changing from $x$ to $u$ in a definite integral, what happens to the bounds?",
               "answer": "If you evaluate in $u$, substitute each original endpoint into $u=g(x)$ to get the new bounds. If you convert the antiderivative back to $x$, evaluate at the original bounds."
+            },
+            {
+              "id": "calc-ab-6.9-reverse-bound-substitution",
+              "kind": "concept",
+              "prompt": "Substituting $u=5-x$ in an integral with bounds $x=1$ to $x=4$ gives which $u$ bounds?",
+              "answer": "Use lower bound $4$ and upper bound $1$. Keep their order, or reverse them and negate the integral."
+            },
+            {
+              "id": "calc-ab-6.9-sub-leftover-x-squared",
+              "kind": "concept",
+              "prompt": "After choosing $u=1+x^2$ in $\\int x^3\\sqrt{1+x^2}\\,dx$, how do you rewrite the whole integrand in $u$?",
+              "answer": "Write $x^3\\,dx=x^2(x\\,dx)$. Then $x^2=u-1$ and $x\\,dx=du/2$, giving $\\frac12\\int(u-1)\\sqrt u\\,du$."
             }
           ]
         },
@@ -1077,6 +1797,18 @@
               "kind": "formula",
               "prompt": "How does completing the square help integrate $\\int dx/(x^2+4x+13)$?",
               "answer": "The denominator is $(x+2)^2+9$. Set $u=(x+2)/3$ to get $\\frac13\\int du/(1+u^2)=\\frac13\\arctan((x+2)/3)+C$."
+            },
+            {
+              "id": "calc-ab-6.10-recognize-arcsine-radicand",
+              "kind": "formula",
+              "prompt": "Complete the square to integrate $\\int \\frac{dx}{\\sqrt{5-x^2-4x}}$.",
+              "answer": "The radicand is $9-(x+2)^2$. With $u=(x+2)/3$, the differential and radical contribute matching factors of $3$. The result is $\\arcsin((x+2)/3)+C$."
+            },
+            {
+              "id": "calc-ab-6.10-linear-remainder-scale",
+              "kind": "concept",
+              "prompt": "After division, a fraction has a remainder term $5/(2x+1)$. What is its antiderivative?",
+              "answer": "$\\frac52\\ln|2x+1|+C$. The factor $1/2$ accounts for the derivative of $2x+1$."
             }
           ]
         },
@@ -1094,6 +1826,18 @@
               "kind": "concept",
               "prompt": "What makes it useful to split an integrand into a sum before choosing an antiderivative method?",
               "answer": "Each part may have a simpler pattern. For example, $\\frac{x+1}{x^2+1}$ splits into a term that uses substitution and one whose antiderivative is $\\arctan x$."
+            },
+            {
+              "id": "calc-ab-6.14-try-algebra-first",
+              "kind": "concept",
+              "prompt": "What is a useful first move for $\\int (x^2+6x+9)/x\\,dx$?",
+              "answer": "Divide each numerator term by $x$ to get $x+6+9/x$, then integrate term by term."
+            },
+            {
+              "id": "calc-ab-6.14-product-choice-check",
+              "kind": "concept",
+              "prompt": "Which method fits $\\int 2x\\cos(x^2)\\,dx$, and what does your answer differentiate to?",
+              "answer": "Substitute $u=x^2$, so $du=2x\\,dx$. The answer $\\sin(x^2)+C$ differentiates to $2x\\cos(x^2)$ by the chain rule."
             }
           ]
         }
@@ -1116,6 +1860,18 @@
               "kind": "formula",
               "prompt": "Write a differential equation for an amount $Q$ that decreases at a rate proportional to its current value.",
               "answer": "Use $dQ/dt=-kQ$ with $k>0$. At $Q=20$ and $k=0.1$ per minute, the instantaneous rate is $-2$ units per minute."
+            },
+            {
+              "id": "calc-ab-7.1-inflow-outflow",
+              "kind": "formula",
+              "prompt": "A tank gains $7$ liters per minute and loses $0.25V$ liters per minute. What is its net rate?",
+              "answer": "Use $\\frac{dV}{dt}=7-0.25V$. The positive term is the inflow and the negative term is the outflow."
+            },
+            {
+              "id": "calc-ab-7.1-initial-amount-vs-rate",
+              "kind": "concept",
+              "prompt": "A model says $V(0)=12$ and $\\frac{dV}{dt}=5$. Which value tells you how much water is in the tank when it starts?",
+              "answer": "$V(0)=12$ gives the initial amount in liters. The derivative gives how fast that amount changes: $5$ liters per minute."
             }
           ]
         },
@@ -1133,6 +1889,18 @@
               "kind": "formula",
               "prompt": "Verify $y=3e^{2t}$ for $y'=2y$ and $y(0)=3$.",
               "answer": "Differentiating gives $y'=6e^{2t}=2(3e^{2t})=2y$. At $t=0$ the proposed solution gives $3e^0=3$."
+            },
+            {
+              "id": "calc-ab-7.2-same-tangent-trap",
+              "kind": "concept",
+              "prompt": "If a proposed function has the right starting height and slope, has it passed the check for a differential equation?",
+              "answer": "Check the derivative and the slope rule throughout an interval. They can agree at the starting point and disagree immediately afterward."
+            },
+            {
+              "id": "calc-ab-7.2-second-order-substitution",
+              "kind": "formula",
+              "prompt": "Does $y=4\\sin(2x)$ solve $y\\prime\\prime=-4y$?",
+              "answer": "Yes. Differentiate twice: $y\\prime=8\\cos(2x)$ and $y\\prime\\prime=-16\\sin(2x)=-4y$."
             }
           ]
         },
@@ -1150,6 +1918,18 @@
               "kind": "concept",
               "prompt": "In the slope field for $y'=y-2$, why do all points in a horizontal row have the same segment slope?",
               "answer": "The slope rule depends only on $y$. Keeping the same vertical coordinate keeps the same slope regardless of $x$."
+            },
+            {
+              "id": "calc-ab-7.3-undefined-mark",
+              "kind": "concept",
+              "prompt": "What would you draw along $y=0$ for the slope field of $y\\prime=1/y$?",
+              "answer": "Leave those grid points blank. The slope is undefined there. Horizontal segments would represent a defined slope of zero."
+            },
+            {
+              "id": "calc-ab-7.3-diagonal-equal-slopes",
+              "kind": "formula",
+              "prompt": "For $y\\prime=2x+y$, compare the segment slopes at $(0,3)$ and $(1,1)$.",
+              "answer": "The slopes are $2(0)+3=3$ and $2(1)+1=3$. Both marks rise with the same tilt."
             }
           ]
         },
@@ -1167,6 +1947,18 @@
               "kind": "concept",
               "prompt": "For $y'=y-4$, how does the slope field show that $y=4$ is an equilibrium solution?",
               "answer": "Every segment on the row $y=4$ has slope zero. The horizontal curve $y=4$ follows them and satisfies the equation everywhere."
+            },
+            {
+              "id": "calc-ab-7.4-horizontal-tangent-sign",
+              "kind": "concept",
+              "prompt": "A traced solution has a horizontal tangent. What further evidence would show a local minimum?",
+              "answer": "Follow the same curve on both sides of that point. A change from negative slope to positive slope shows a local minimum."
+            },
+            {
+              "id": "calc-ab-7.4-steepening-solution",
+              "kind": "concept",
+              "prompt": "For $y\\prime=y-4$, a solution starts at $y=6$. As it moves right and rises, what happens to its slope?",
+              "answer": "Its slope begins at $2$ and grows as $y$ grows. The curve is increasing and concave up."
             }
           ]
         },
@@ -1184,6 +1976,18 @@
               "kind": "concept",
               "prompt": "Why do you check the zeros of $h(y)$ before dividing by it in a separable equation?",
               "answer": "Division excludes those $y$-values. If $h(c)=0$, the constant $y=c$ satisfies $y'=g(x)h(y)$ wherever $g$ is defined, so check it against the original equation."
+            },
+            {
+              "id": "calc-ab-7.6-implicit-shift-separation",
+              "kind": "formula",
+              "prompt": "Separate $y\\prime=\\frac{x}{y+1}$ and write an implicit general solution.",
+              "answer": "Multiply by $y+1$ to get $(y+1)\\,dy=x\\,dx$. Integrating gives $(y+1)^2=x^2+C$, on an interval with $y\\ne-1$."
+            },
+            {
+              "id": "calc-ab-7.6-absolute-value-sign-constant",
+              "kind": "concept",
+              "prompt": "Why can the constant $A$ be negative when you rewrite $\\ln|y-2|=x+C$ as $y=2+Ae^x$?",
+              "answer": "Exponentiating produces $|y-2|=e^C e^x$. Since $y-2$ can be positive or negative, $A$ can be either $e^C$ or $-e^C$."
             }
           ]
         },
@@ -1201,6 +2005,18 @@
               "kind": "concept",
               "prompt": "An implicit solution is $y^2=x^2+9$ and the initial value is $y(0)=-3$. Which branch is compatible near $0$?",
               "answer": "Choose $y=-\\sqrt{x^2+9}$. At $x=0$ it gives $-3$ and stays on the same continuous branch near the initial point."
+            },
+            {
+              "id": "calc-ab-7.7-particular-cubic",
+              "kind": "formula",
+              "prompt": "Find the particular solution of $y\\prime=3x^2$ with $y(2)=5$.",
+              "answer": "Integrate to get $y=x^3+C$. Then $5=8+C$ gives $C=-3$, so $y=x^3-3$."
+            },
+            {
+              "id": "calc-ab-7.7-check-initial-equilibrium",
+              "kind": "concept",
+              "prompt": "For $y\\prime=x(y-4)$ with $y(1)=4$, what is the simplest solution to test?",
+              "answer": "Test the constant $y=4$. Its derivative is zero, the right side is $x(4-4)=0$, and its value at $x=1$ is $4$."
             }
           ]
         },
@@ -1218,6 +2034,18 @@
               "kind": "concept",
               "prompt": "Why does losing $10\\%$ of the current amount per equal time interval suggest exponential decay?",
               "answer": "Each interval leaves the same fraction of what was present at its start. Repeated multiplication by that fraction gives exponential behavior."
+            },
+            {
+              "id": "calc-ab-7.8-fit-relative-rate",
+              "kind": "formula",
+              "prompt": "If $Q\\prime=kQ$ and $Q$ is positive, how do you find $k$ from measurements at $t=a$ and $t=b$?",
+              "answer": "For $a\\ne b$, divide the two measurements to get $Q(b)/Q(a)=e^{k(b-a)}$. Then $k=\\frac{\\ln(Q(b)/Q(a))}{b-a}$."
+            },
+            {
+              "id": "calc-ab-7.8-instantaneous-vs-interval-percent",
+              "kind": "concept",
+              "prompt": "For $Q\\prime=0.05Q$ with time in hours, what is the multiplier over one hour?",
+              "answer": "The multiplier is $e^{0.05}\\approx1.0513$. The instantaneous relative rate is $0.05$ per hour, and the amount increases by about $5.13\\%$ over an hour."
             }
           ]
         }
@@ -1240,6 +2068,18 @@
               "kind": "concept",
               "prompt": "How does average value differ from average rate of change on $[a,b]$?",
               "answer": "Average value spreads the signed integral across the interval and has output units. Average rate divides the endpoint output change by interval width and has output-per-input units."
+            },
+            {
+              "id": "calc-ab-8.1-combine-interval-averages",
+              "kind": "formula",
+              "prompt": "A quantity averages $10$ on the first $2$ hours and $16$ on the next $4$ hours. What is its overall average?",
+              "answer": "Turn each average back into its integral by multiplying by duration. Divide the sum by the total duration: $(2\\cdot10+4\\cdot16)/6=14$."
+            },
+            {
+              "id": "calc-ab-8.1-average-value-bounds",
+              "kind": "concept",
+              "prompt": "Can a continuous function’s average value on $[a,b]$ exceed its maximum there? Explain.",
+              "answer": "No. If $m\\le f(x)\\le M$ throughout, then $m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$. Dividing by the positive width shows the average lies between $m$ and $M$."
             }
           ]
         },
@@ -1257,6 +2097,18 @@
               "kind": "concept",
               "prompt": "If you know acceleration over time and the starting velocity, how do you recover the velocity at a later time?",
               "answer": "Add accumulated acceleration to the starting velocity: $v(t)=v(t_0)+\\int_{t_0}^t a(s)\\,ds$. The integral is a change in velocity."
+            },
+            {
+              "id": "calc-ab-8.2-speed-from-two-signs",
+              "kind": "concept",
+              "prompt": "At one instant, $v(t)<0$ and $a(t)>0$. Which direction does the particle move, and is its speed increasing or decreasing?",
+              "answer": "It moves in the negative direction. Its velocity is increasing toward zero, so the magnitude $|v(t)|$ is decreasing and the particle is slowing down."
+            },
+            {
+              "id": "calc-ab-8.2-velocity-zero-no-turn",
+              "kind": "concept",
+              "prompt": "If $v(t)=(t-2)^2$, does the particle reverse direction at $t=2$?",
+              "answer": "No. Velocity is positive on both sides of $t=2$. The particle is momentarily at rest, then continues in the same direction."
             }
           ]
         },
@@ -1274,6 +2126,18 @@
               "kind": "concept",
               "prompt": "A context gives the rate people enter an exhibit. How do you distinguish the number who entered after noon from the number already inside plus those arrivals?",
               "answer": "Integrate the arrival rate from noon to get arrivals after noon. To compute current occupancy, also include the initial occupancy and subtract any departures."
+            },
+            {
+              "id": "calc-ab-8.3-rate-peak-versus-amount",
+              "kind": "concept",
+              "prompt": "A tank’s net inflow rate reaches its highest value at 1 p.m. and stays positive until 3 p.m. When does the tank stop gaining water?",
+              "answer": "It keeps gaining water while the net rate is positive, even after the rate starts falling. It stops gaining at 3 p.m., when the positive net rate ends."
+            },
+            {
+              "id": "calc-ab-8.3-net-and-final-amount",
+              "kind": "formula",
+              "prompt": "A reservoir starts with $18$ gallons. The area between the net-rate graph and the time axis above zero represents $7$ gallons gained. The area below represents $11$ gallons lost. Give its net change and final amount.",
+              "answer": "The signed net change is $7-11=-4$ gallons. Add that change to the starting amount to get $18-4=14$ gallons."
             }
           ]
         },
@@ -1291,6 +2155,18 @@
               "kind": "concept",
               "prompt": "Why can you use top minus bottom even if both curves lie below the horizontal axis?",
               "answer": "A vertical slice's height is the difference of its endpoint coordinates. The higher endpoint has the larger coordinate, so the difference remains nonnegative."
+            },
+            {
+              "id": "calc-ab-8.4-use-given-x-boundaries",
+              "kind": "concept",
+              "prompt": "Two curves meet at $x=5$, but a question asks for the area between them from $x=1$ to $x=3$. What bounds go in the integral?",
+              "answer": "Use $1$ and $3$. Those vertical lines bound the requested region. Intersections matter when the curves themselves close the region or change order within the requested interval."
+            },
+            {
+              "id": "calc-ab-8.4-subtract-entire-curve",
+              "kind": "formula",
+              "prompt": "At a fixed $x$, the upper curve is $4-x^2$ and the lower curve is $2-x$. What is the slice height?",
+              "answer": "Subtract the whole lower expression: $(4-x^2)-(2-x)=2+x-x^2$. The minus sign applies to both terms in $2-x$."
             }
           ]
         },
@@ -1308,6 +2184,18 @@
               "kind": "concept",
               "prompt": "When might $dy$ give a cleaner area setup than $dx$?",
               "answer": "When a horizontal slice has one consistent left and right boundary across the region while vertical slices would require different formulas or interval splits."
+            },
+            {
+              "id": "calc-ab-8.5-horizontal-branch-choice",
+              "kind": "formula",
+              "prompt": "A horizontal strip crosses the full region inside $y=x^2$ and below $y=9$. At a height $y$ between $0$ and $9$, what is its width?",
+              "answer": "The strip goes from $x=-\\sqrt y$ to $x=\\sqrt y$, so its width is $\\sqrt y-(-\\sqrt y)=2\\sqrt y$."
+            },
+            {
+              "id": "calc-ab-8.5-bounds-match-dy",
+              "kind": "concept",
+              "prompt": "Two curves enclose a region from the point $(1,-2)$ to $(4,3)$ in height. What bounds do you use with $dy$ if those are the lowest and highest points?",
+              "answer": "Use $-2$ and $3$. Horizontal strips sweep upward through the $y$-values of the region. The $x$-coordinates tell you about widths, not the bounds for $dy$."
             }
           ]
         },
@@ -1325,6 +2213,18 @@
               "kind": "formula",
               "prompt": "Write one geometric-area formula valid even when the two vertical boundaries exchange order.",
               "answer": "Use $\\int_a^b\\lvert f(x)-g(x)\\rvert\\,dx$ for the enclosed strips over that interval. To evaluate, split wherever the order changes and subtract the lower curve from the upper one on each piece."
+            },
+            {
+              "id": "calc-ab-8.6-same-order-at-touch",
+              "kind": "concept",
+              "prompt": "If $f(x)-g(x)=(x-1)^2$, do you have to reverse the order at $x=1$ to compute geometric area?",
+              "answer": "No. The difference stays positive on both sides and equals zero at $1$. The curves touch without changing which curve is on top."
+            },
+            {
+              "id": "calc-ab-8.6-area-from-shared-boundary-pieces",
+              "kind": "formula",
+              "prompt": "On $[0,2]$, $f(x)-g(x)=x-1$. Set up and find the geometric area between the curves.",
+              "answer": "The difference is negative before $1$ and positive afterward. The area is $\\int_0^1(1-x)\\,dx+\\int_1^2(x-1)\\,dx=1/2+1/2=1$."
             }
           ]
         },
@@ -1342,6 +2242,18 @@
               "kind": "concept",
               "prompt": "A base region supplies a slice length $w(x)$, and the rectangular cross section is twice as tall as it is wide. Why is the slice area $2w(x)^2$?",
               "answer": "The rectangle has width $w(x)$ and height $2w(x)$. Multiplying gives the cross-sectional area to integrate."
+            },
+            {
+              "id": "calc-ab-8.7-constant-height-versus-width",
+              "kind": "formula",
+              "prompt": "A rectangle’s base segment has length $5-y$, and its height is always $4$. What is its cross-sectional area?",
+              "answer": "$A(y)=4(5-y)$. The height stays at $4$ as the width shrinks."
+            },
+            {
+              "id": "calc-ab-8.7-area-before-thickness",
+              "kind": "concept",
+              "prompt": "Why does $A(y)\\,dy$ represent a small piece of volume?",
+              "answer": "$A(y)$ has square units and $dy$ is a small length along the slicing direction. Their product has cubic units and approximates a thin layer of the solid."
             }
           ]
         },
@@ -1359,6 +2271,18 @@
               "kind": "concept",
               "prompt": "Why must you identify whether the length given by a base region is the leg, hypotenuse or diameter before computing a slice's area?",
               "answer": "Each role gives a different conversion to the dimensions used by the area formula. For a semicircle, a diameter must be halved to find the radius."
+            },
+            {
+              "id": "calc-ab-8.8-equilateral-height",
+              "kind": "formula",
+              "prompt": "An equilateral triangle uses a base segment of length $L$ as one side. What is its altitude?",
+              "answer": "The altitude bisects the base and makes a right triangle with hypotenuse $L$ and shorter leg $L/2$. Its length is $\\sqrt{L^2-(L/2)^2}=\\sqrt3L/2$."
+            },
+            {
+              "id": "calc-ab-8.8-scale-shape-area",
+              "kind": "concept",
+              "prompt": "If the diameter of a semicircular cross section doubles, how does its area change?",
+              "answer": "It quadruples. The radius doubles as well, and the area $\\frac12\\pi r^2$ depends on the square of the radius."
             }
           ]
         },
@@ -1376,6 +2300,18 @@
               "kind": "concept",
               "prompt": "When rotating about the $y$-axis with solid disks, which way do you slice, and which variable do you integrate?",
               "answer": "Use horizontal slices, perpendicular to the vertical axis. The disk thickness is $dy$ and the radius is a horizontal distance."
+            },
+            {
+              "id": "calc-ab-8.9-disc-radius-below-axis",
+              "kind": "formula",
+              "prompt": "A vertical slice extends from $y=-5$ to $y=0$ and rotates about the $x$-axis. What are the radius and area?",
+              "answer": "The radius is the distance $|{-5}-0|=5$. The region reaches the axis and fills the disk, whose area is $25\\pi$."
+            },
+            {
+              "id": "calc-ab-8.9-vertical-axis-horizontal-bounds",
+              "kind": "concept",
+              "prompt": "Disks about the $y$-axis fill a solid whose lowest and highest horizontal slices are at $y=-1$ and $y=4$. Which variable and bounds do you use?",
+              "answer": "Use $dy$ with bounds $-1$ and $4$. The horizontal slices are perpendicular to the $y$-axis and move vertically as $y$ changes."
             }
           ]
         },
@@ -1393,6 +2329,18 @@
               "kind": "concept",
               "prompt": "A strip crosses the axis of rotation. Why does it sweep a disk, and how do you choose the radius?",
               "answer": "The strip contains distance zero and every distance out to its farther endpoint. The radius is the larger of the two endpoint distances from the axis."
+            },
+            {
+              "id": "calc-ab-8.10-offset-vertical-disc-radius",
+              "kind": "formula",
+              "prompt": "A horizontal strip runs from $x=-2$ to $x=y^2+1$ and rotates about $x=-2$. What are the disk radius and slice area?",
+              "answer": "The horizontal radius is $(y^2+1)-(-2)=y^2+3$. The area is $\\pi(y^2+3)^2$, with thickness $dy$."
+            },
+            {
+              "id": "calc-ab-8.10-check-farther-edge-switch",
+              "kind": "concept",
+              "prompt": "A region crosses the shifted rotation axis, and the farther endpoint changes as you move along the solid. What must change in your integral?",
+              "answer": "Split it where the two endpoint distances are equal and the farther edge switches. On each interval use the larger distance as the disk radius."
             }
           ]
         },
@@ -1410,6 +2358,18 @@
               "kind": "concept",
               "prompt": "Why is a washer's area $\\pi(R^2-r^2)$ instead of $\\pi(R-r)^2$?",
               "answer": "It comes from subtracting the inner disk's area from the outer disk's area. Squaring the radial thickness gives the area of a different disk."
+            },
+            {
+              "id": "calc-ab-8.11-inner-zero-at-endpoint",
+              "kind": "concept",
+              "prompt": "A washer has $r=0$ at one boundary point and $r>0$ throughout the interior. Which cross-section formula works across the interval?",
+              "answer": "Use $\\pi(R^2-r^2)$ throughout. At the endpoint the same formula gives a disk because the hole has radius zero."
+            },
+            {
+              "id": "calc-ab-8.11-negative-coordinates-radii",
+              "kind": "formula",
+              "prompt": "A horizontal strip runs from $x=-6$ to $x=-2$ and rotates about the $y$-axis. Identify both radii and the area.",
+              "answer": "The farther edge is six units from $x=0$, and the nearer one is two units away. So $R=6$, $r=2$, and the ring area is $\\pi(36-4)=32\\pi$."
             }
           ]
         },
@@ -1427,6 +2387,18 @@
               "kind": "concept",
               "prompt": "How can shifting the axis above a region make the lower curve determine the outer radius?",
               "answer": "The outer radius is the greater distance to the axis. Above the region, its lower boundary is farther away than its upper boundary."
+            },
+            {
+              "id": "calc-ab-8.12-axis-right-of-region",
+              "kind": "formula",
+              "prompt": "A horizontal strip goes from $x=y$ to $x=y+2$ for $0\\le y\\le1$. It rotates about $x=5$. What are its radii?",
+              "answer": "The left edge is farther away, so $R=5-y$. The right edge is nearer, so $r=5-(y+2)=3-y$. Both are horizontal distances."
+            },
+            {
+              "id": "calc-ab-8.12-find-washer-disc-transition",
+              "kind": "concept",
+              "prompt": "What do you solve to find where a vertical strip first reaches a horizontal axis of rotation $y=k$?",
+              "answer": "Set the boundary that approaches the axis equal to $k$. Check strips on both sides of the solution. If a strip crosses or touches the axis, its inner radius is zero."
             }
           ]
         }

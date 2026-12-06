@@ -55,6 +55,16 @@
               "markdown": "A tank fills at $6$ liters per minute while it leaks at a rate of $0.2V$ liters per minute. Its net rate is $\\frac{dV}{dt}=6-0.2V$. At $V=10$, substitute to get $6-0.2(10)=4$, so the amount is increasing at $4$ liters per minute. At $V=40$, the same rule gives $6-0.2(40)=-2$, so the amount is decreasing at $2$ liters per minute.\n\nAt $V=30$, the rates balance. The equation also allows the **constant solution** $V(t)=30$ because its derivative and the right side both equal zero at that amount."
             }
           ]
+        },
+        {
+          "id": "compare-temperatures",
+          "title": "Decide whether a temperature rises or falls",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A cup sits in a room at $20^\\circ\\mathrm{C}$. Its temperature $T$ changes at $0.2$ times the difference between the room temperature and the cup temperature. Write $\\frac{dT}{dt}=0.2(20-T)$, where $t$ is in minutes. Subtract the current temperature from the target temperature. That order makes the sign match what you would observe.\n\nAt $T=35$, the rate is $0.2(-15)=-3^\\circ\\mathrm{C}$ per minute, so the cup cools. At $T=10$, the rate is $0.2(10)=2^\\circ\\mathrm{C}$ per minute, so it warms. At $T=20$, the rate is zero. If the cup starts at $35^\\circ\\mathrm C$, the starting condition is $T(0)=35$. The same temperature rule works for any starting temperature."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -74,6 +84,18 @@
           "kind": "formula",
           "prompt": "Write a differential equation for an amount $Q$ that decreases at a rate proportional to its current value.",
           "answer": "Use $dQ/dt=-kQ$ with $k>0$. At $Q=20$ and $k=0.1$ per minute, the instantaneous rate is $-2$ units per minute."
+        },
+        {
+          "id": "calc-ab-card-7.1-inflow-outflow",
+          "kind": "formula",
+          "prompt": "A tank gains $7$ liters per minute and loses $0.25V$ liters per minute. What is its net rate?",
+          "answer": "Use $\\frac{dV}{dt}=7-0.25V$. The positive term is the inflow and the negative term is the outflow."
+        },
+        {
+          "id": "calc-ab-card-7.1-initial-amount-vs-rate",
+          "kind": "concept",
+          "prompt": "A model says $V(0)=12$ and $\\frac{dV}{dt}=5$. Which value tells you how much water is in the tank when it starts?",
+          "answer": "$V(0)=12$ gives the initial amount in liters. The derivative gives how fast that amount changes: $5$ liters per minute."
         }
       ]
     },
@@ -95,6 +117,96 @@
           "prompt": "An object starts $4$ feet in the positive direction from a marker at $s=0$. Its signed velocity after $t$ seconds equals $3t-2$ feet per second. Write a differential equation and an initial condition for position $s(t)$. Find its direction of motion at $t=0$.",
           "answer": "$\\frac{ds}{dt}=3t-2$ and $s(0)=4$. The velocity at $t=0$ is $-2$ feet per second, so the object is moving in the negative direction even though its position is positive.",
           "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-01",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $Y$ with respect to $w$ is directly proportional to the square of $x$.",
+          "answer": "The rate of change of $Y$ with respect to $w$ is $\\dfrac{dY}{dw}$. Direct proportionality to $x^2$ gives $\\dfrac{dY}{dw}=kx^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-02",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $S$ with respect to $y$ is proportional to the square root of $u$ and inversely proportional to $v$.",
+          "answer": "The square-root factor is in the numerator and the inverse factor is in the denominator, giving $\\dfrac{dS}{dy}=\\dfrac{k\\sqrt{u}}{v}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-03",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\n$L$ is increasing with respect to $x$ at a rate that is proportional to the cube root of $m$. The rate of change of $L$ is $12$ when $m=5$.",
+          "answer": "Start with $\\dfrac{dL}{dx}=k\\sqrt[3]{m}$. Since $12=k\\sqrt[3]{5}$, the model is $\\dfrac{dL}{dx}=\\dfrac{12}{\\sqrt[3]{5}}\\sqrt[3]{m}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-04",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $U$ with respect to $a$ is inversely proportional to the cube of $v$. The rate of change of $U$ is $-5$ when $v=\\frac12$.",
+          "answer": "Start with $\\dfrac{dU}{da}=\\dfrac{k}{v^3}$. At $v=\\frac12$, we have $-5=8k$, so $\\dfrac{dU}{da}=-\\dfrac{5}{8v^3}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-05",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe height of a rocket is given by the function $h(t)$, where $t$ is measured in seconds since the launch and $h$ is measured in meters. The acceleration is proportional to the cube root of the time since the start of the launch. At $12$ seconds, the acceleration is $3$ meters per second per second.",
+          "answer": "Acceleration is $h^{\\prime\\prime}(t)$, so $h^{\\prime\\prime}(t)=k\\sqrt[3]{t}$. The given value implies $3=k\\sqrt[3]{12}$, hence $h^{\\prime\\prime}(t)=\\dfrac{3}{\\sqrt[3]{12}}\\sqrt[3]{t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-06",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nA scientist is studying the relationship of two quantities $A$ and $B$ in an experiment. The scientist finds that the quantity of $A$ decreases and the quantity of $B$ increases. The scientist determines that the rate of change of the quantity of $A$ with respect to the quantity of $B$ is inversely proportional to the square of the quantity of $B$.",
+          "answer": "Inverse proportionality to $B^2$ gives $\\dfrac{dA}{dB}=\\dfrac{k}{B^2}$. This is a decreasing relationship, so $k$ is negative. Equivalently, write $-\\dfrac{k}{B^2}$ with $k>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-07",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe number of packets, $p$, Mr. Sullivan completes for Pre-Calculus is increasing as he nears the end of the school year. The rate of change of $p$ with respect to time $t$ is inversely proportional to the natural log of $t$.",
+          "answer": "The denominator is $\\ln t$, so $\\dfrac{dp}{dt}=\\dfrac{k}{\\ln t}$. The sign of $k$ must make this rate positive over the modeled time interval.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-3a2fe2468f38-p1-08",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nMr. Brust is running down his street. His position is given by the function $p(t)$, where $t$ is measured in minutes since the start of his run. His acceleration is inversely proportional to the cube of the time since the start of his run.",
+          "answer": "Acceleration is the second derivative of position. Inverse proportionality to $t^3$ gives $\\dfrac{d^2p}{dt^2}=\\dfrac{k}{t^3}$ for $t>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-01",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $A$ with respect to $s$ is inversely proportional to the cube of $x$.",
+          "answer": "Inverse proportionality to $x^3$ gives $\\dfrac{dA}{ds}=\\dfrac{k}{x^3}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-02",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $T$ with respect to $y$ is proportional to the square root of $y$.",
+          "answer": "Multiply $\\sqrt{y}$ by the proportionality constant to get $\\dfrac{dT}{dy}=k\\sqrt{y}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-03",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\n$L$ is increasing with respect to $x$ at a rate that is proportional to the square of $m$. The rate of change of $L$ is $10$ when $m=-3$.",
+          "answer": "Write $\\dfrac{dL}{dx}=km^2$. Since $10=k(-3)^2=9k$, the equation is $\\dfrac{dL}{dx}=\\dfrac{10}{9}m^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-04",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe rate of change of $S$ with respect to $t$ is proportional to the natural log of $u$ and inversely proportional to $v$.",
+          "answer": "Multiply by $\\ln u$ and divide by $v$, giving $\\dfrac{dS}{dt}=\\dfrac{k\\ln u}{v}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-05",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nMr. Bean is slow-walking down his street. His position is given by the function $p(t)$, where $t$ is measured in seconds since the start of his run. His acceleration is inversely proportional to the square root of the time since the start of his run.",
+          "answer": "Acceleration is $\\dfrac{d^2p}{dt^2}$. Put the square root in the denominator to get $\\dfrac{d^2p}{dt^2}=\\dfrac{k}{\\sqrt{t}}$ for $t>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-07",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe height of a rocket is given by the function $h(t)$, where $t$ is measured in seconds since the launch and $h$ is measured in meters. The acceleration is proportional to the cube root of the time since the start of the launch. At $10$ seconds, the acceleration is $7$ meters per second per second. What is a differential equation that models this situation?",
+          "answer": "Use $h^{\\prime\\prime}(t)=k\\sqrt[3]{t}$. Substitution gives $7=k\\sqrt[3]{10}$, so $h^{\\prime\\prime}(t)=\\dfrac{7}{\\sqrt[3]{10}}\\sqrt[3]{t}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.1-f291185840f0-p1-08",
+          "prompt": "Write a differential equation that describes each relationship. If necessary, use $k$ as the constant of proportionality.\n\nThe number of sandwiches, $s$, is increasing with respect to workers, $w$, at a rate proportional to the number of workers in the kitchen. Assuming there are $9$ workers, and the rate of change of the number of sandwiches is $9.5$ sandwiches per worker, what is a differential equation to model this situation?",
+          "answer": "Use $\\dfrac{ds}{dw}=kw$. Since $9.5=9k$, we have $k=\\dfrac{19}{18}$. The model is $\\dfrac{ds}{dw}=\\dfrac{19}{18}w$.",
+          "response": "expression"
         }
       ]
     }
@@ -106,5 +218,5 @@
       ]
     ]
   },
-  "version": "calc-ab-7.1-dd907155e034"
+  "version": "calc-ab-7.1-c490820b79f3"
 }

@@ -33,6 +33,40 @@
               "caption": "The horizontal line is at $13/3$. It meets $y=x^2$ at $x=\\sqrt{13/3}$."
             }
           ]
+        },
+        {
+          "id": "uneven-time-average",
+          "title": "Average measurements taken at uneven times",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A room’s temperature is recorded at hours $0$, $1$, and $3$. The readings are $18$, $20$, and $26$ degrees Celsius. To estimate the average temperature over the three hours, approximate the area first. Each trapezoid has a height equal to the mean of its two readings and a width equal to the time between them."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time interval",
+                "Width in hours",
+                "Estimated integral in degree-hours"
+              ],
+              "rows": [
+                [
+                  "$[0,1]$",
+                  "$1$",
+                  "$1(18+20)/2=19$"
+                ],
+                [
+                  "$[1,3]$",
+                  "$2$",
+                  "$2(20+26)/2=46$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The estimated integral is $19+46=65$ degree-hours. Divide by the full three hours to get an average of about $21.7$ degrees Celsius. The second interval contributes more because it lasts twice as long."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -52,6 +86,18 @@
           "kind": "concept",
           "prompt": "How does average value differ from average rate of change on $[a,b]$?",
           "answer": "Average value spreads the signed integral across the interval and has output units. Average rate divides the endpoint output change by interval width and has output-per-input units."
+        },
+        {
+          "id": "calc-ab-card-8.1-combine-interval-averages",
+          "kind": "formula",
+          "prompt": "A quantity averages $10$ on the first $2$ hours and $16$ on the next $4$ hours. What is its overall average?",
+          "answer": "Turn each average back into its integral by multiplying by duration. Divide the sum by the total duration: $(2\\cdot10+4\\cdot16)/6=14$."
+        },
+        {
+          "id": "calc-ab-card-8.1-average-value-bounds",
+          "kind": "concept",
+          "prompt": "Can a continuous function’s average value on $[a,b]$ exceed its maximum there? Explain.",
+          "answer": "No. If $m\\le f(x)\\le M$ throughout, then $m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$. Dividing by the positive width shows the average lies between $m$ and $M$."
         }
       ]
     },
@@ -78,6 +124,96 @@
               "label": "Average anomaly"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.1-819d187a4ea0-p1-01",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=\\sqrt{x}$ on $[1,9]$.",
+          "answer": "The interval has width $8$. The average is $\\frac18\\left[\\frac23x^{3/2}\\right]_1^9=\\frac{13}{6}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Average value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-819d187a4ea0-p1-02",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=\\frac{1}{x^2}$ on $[1,5]$.",
+          "answer": "Divide the integral by the interval width: $\\frac14\\left[-\\frac1x\\right]_1^5=\\frac15$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Average value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-819d187a4ea0-p1-04",
+          "prompt": "On the given interval, find the $x$-value where the function is equivalent to the average value on that interval.\n\n$f(x)=-2x+1$ on $[0,4]$.",
+          "answer": "The average is $\\frac14[-x^2+x]_0^4=-3$. Solve $-2x+1=-3$ to get $x=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "x-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-819d187a4ea0-p1-05",
+          "prompt": "On the given interval, find the $x$-value where the function is equivalent to the average value on that interval.\n\n$f(x)=2\\sqrt{x}$ on $[0,1]$.",
+          "answer": "The average is $\\left[\\frac43x^{3/2}\\right]_0^1=\\frac43$. Solve $2\\sqrt{x}=\\frac43$ to get $x=\\frac49$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "x-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-e62a0c289db2-p1-01",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=x^2-2x$ on $[0,3]$.",
+          "answer": "The average is $\\frac13\\left[\\frac{x^3}{3}-x^2\\right]_0^3=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Average value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-e62a0c289db2-p1-04",
+          "prompt": "On the given interval, find the $x$-value where the function is equivalent to the average value on that interval.\n\n$f(x)=2x+8$ on $[-5,-2]$.",
+          "answer": "The average is $\\frac13[x^2+8x]_{-5}^{-2}=1$. Solve $2x+8=1$ to get $x=-\\frac72$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "x-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.1-819d187a4ea0-p1-03",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=\\cos(2x)$ on $[\\pi/3,\\pi]$.",
+          "answer": "The interval has width $2\\pi/3$. The average is $\\frac{3}{2\\pi}\\left[\\frac{\\sin(2x)}{2}\\right]_{\\pi/3}^{\\pi}=-\\frac{3\\sqrt3}{8\\pi}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.1-e62a0c289db2-p1-02",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=\\frac1x$ on $[1,5]$.",
+          "answer": "The interval has width $4$. The average is $\\frac14[\\ln x]_1^5=\\frac{\\ln 5}{4}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.1-e62a0c289db2-p1-03",
+          "prompt": "Find the average value of each function on the given interval.\n\n$f(x)=2e^x$ on $[-3,1]$.",
+          "answer": "The average is $\\frac14[2e^x]_{-3}^1=\\frac{e-e^{-3}}{2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.1-e62a0c289db2-p1-05",
+          "prompt": "On the given interval, find the $x$-value where the function is equivalent to the average value on that interval.\n\n$f(x)=5-3x^2$ on $[1,3]$.",
+          "answer": "The average is $\\frac12[5x-x^3]_1^3=-8$. Solve $5-3x^2=-8$. Only $x=\\sqrt{13/3}$ is in the interval.",
+          "response": "expression"
         }
       ]
     }
@@ -92,7 +228,37 @@
       [
         "0"
       ]
+    ],
+    "fm-ab-8.1-819d187a4ea0-p1-01": [
+      [
+        "13/6"
+      ]
+    ],
+    "fm-ab-8.1-819d187a4ea0-p1-02": [
+      [
+        "1/5"
+      ]
+    ],
+    "fm-ab-8.1-819d187a4ea0-p1-04": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-8.1-819d187a4ea0-p1-05": [
+      [
+        "4/9"
+      ]
+    ],
+    "fm-ab-8.1-e62a0c289db2-p1-01": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-8.1-e62a0c289db2-p1-04": [
+      [
+        "-7/2"
+      ]
     ]
   },
-  "version": "calc-ab-8.1-af54ae247b4e"
+  "version": "calc-ab-8.1-41dfeed2ec91"
 }

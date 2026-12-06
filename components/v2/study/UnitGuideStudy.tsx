@@ -81,6 +81,9 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
         {guide.topics.map((topic, index) => {
           const anchor = topicAnchor(topic.id)
           const next = guide.topics[index + 1]
+          const nextTopicLink = next && <a className={'g5-button unit-guide-next' + (calcGuide ? '' : ' g5-button--quiet')} href={'#' + topicAnchor(next.id)}>
+            Next topic <span>{next.id}</span> <ArrowDown size={16} aria-hidden />
+          </a>
           const video = 'video' in topic ? topic.video : undefined
           const videoScope = video?.scope === 'unit-short' ? 'Quick unit review' : video?.scope === 'unit' ? 'Unit review' : 'Topic review'
           return <section className="unit-guide-topic" id={anchor} data-unit-section tabIndex={-1} key={topic.id}>
@@ -103,7 +106,10 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
                 <GuideVideoFrame videoId={topic.content.youtubeId} title={'FlippedMath · ' + topic.id + ' ' + topic.title} />
               </section>}
               <CalcGuideSections content={topic.content} />
-              <a className="g5-button" href={topic.practiceHref}>Practice {topic.id}</a>
+              <div className="g5-cluster unit-guide-topic-actions">
+                <a className="g5-button g5-button--primary" href={topic.practiceHref}>Practice {topic.id}</a>
+                {nextTopicLink}
+              </div>
             </> : <>
             <nav className="unit-guide-topic-nav" aria-label={'On this topic, ' + topic.id}>
               <a href={'#' + anchor + '-reading'}>Read</a>
@@ -130,10 +136,8 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
               <summary>Sources <ChevronDown size={18} aria-hidden /></summary>
               <ReactMarkdown skipHtml>{topic.sources}</ReactMarkdown>
             </details>
+            {nextTopicLink}
             </>}
-            {next && <a className="g5-button g5-button--quiet unit-guide-next" href={'#' + topicAnchor(next.id)}>
-              Next topic <span>{next.id}</span> <ArrowDown size={16} aria-hidden />
-            </a>}
           </section>
         })}
         {calcGuide && <>

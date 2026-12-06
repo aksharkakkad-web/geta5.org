@@ -2,8 +2,8 @@
 
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useStudyDraft, useV2 } from '@/components/v2/V2Provider'
-import type { NumericContent } from '@/lib/v2/study-types'
-import { isNumericAnswer } from '@/lib/v2/numeric-answers'
+import type { NumericContent, StudyPackage } from '@/lib/v2/study-types'
+import { checkNumericAnswer, isNumericAnswer } from '@/lib/v2/numeric-answers'
 import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 import { CalcMathField } from './CalcMathField'
 import { playStudySound, StudyCompletion, StudyLoading, StudyProgress, StudyStatus, type StudyWorkspaceProps } from './StudyShared'
@@ -12,8 +12,11 @@ type Attempt = { id: string; answer: string[]; correct?: boolean }
 type Draft = { sessionId: string | null; index: number; attempts: Record<string, Attempt> }
 const emptyDraft: Draft = { sessionId: null, index: 0, attempts: {} }
 
-export function CalcPractice({ course, topics, activities, version, content }: StudyWorkspaceProps & { content: NumericContent }) {
-  const { submitAttempt } = useV2()
+export function CalcPractice({ course, topics, activities, version, content, localNumericKeys }: StudyWorkspaceProps & {
+  content: NumericContent
+  localNumericKeys?: StudyPackage['numericAnswers']
+}) {
+  const { demo, submitAttempt } = useV2()
   const { draft, setDraft, ready, saveError } = useStudyDraft({ activity: 'numeric', course, topics, version }, emptyDraft)
   const [values, setValues] = useState<Record<string, Record<number, string>>>({})
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
@@ -40,11 +43,11 @@ export function CalcPractice({ course, topics, activities, version, content }: S
   const response = attempt?.answer ?? fields.map((_, i) => values[question.id]?.[i] ?? '')
   const checked = typeof attempt?.correct === 'boolean'
   const showAnswer = checked || Boolean(revealed[question.id])
-  const explanation = showAnswer && <section className="calc-study-feedback" id={answerId} aria-label="Worked answer">
+  const explanation = showAnswer && <section className="calc-study-feedback" id={answerId} aria-label="Worked solution">
     {checked && <p role="status" className="calc-study-result" data-correct={attempt.correct}>
       {attempt.correct ? 'Correct' : 'Incorrect'}
     </p>}
-    <h3 className="g5-heading">Worked answer</h3>
+    <h3 className="g5-heading">Worked solution</h3>
     <CalcMath>{question.answer}</CalcMath>
   </section>
 
@@ -74,8 +77,11 @@ export function CalcPractice({ course, topics, activities, version, content }: S
     setError(null)
     setDraft(previous => ({ ...previous, sessionId, attempts: { ...previous.attempts, [question.id]: submission } }))
     try {
+      const localKeys = demo ? localNumericKeys?.[question.id] : undefined
+      if (demo && !localKeys) throw new Error('Missing local practice answer')
       const receipt = await submitAttempt({
         id: submission.id, itemId: question.id, sessionId, itemVersion: version, answer: submission.answer,
+        ...(localKeys ? { correct: checkNumericAnswer(submission.answer, localKeys) } : {}),
       })
       if (typeof receipt.correct !== 'boolean') throw new Error('Missing result')
       const correct = receipt.correct
@@ -92,12 +98,13 @@ export function CalcPractice({ course, topics, activities, version, content }: S
   const nextLabel = index === questions.length - 1 ? 'View results' : 'Next'
   return <section className="g5-card calc-study-practice g5-stack" aria-label="Calc practice">
     <div className="g5-cluster calc-study-progress">
-      <p className="g5-caption">Question {index + 1} of {questions.length}</p>
+      <h2 className="g5-caption" ref={questionTitle} tabIndex={-1}>Question {index + 1} of {questions.length}</h2>
       {numericCount > 0 && <p className="g5-caption g5-muted">{attempts.length} of {numericCount} submitted</p>}
     </div>
     {numericCount > 0 && <StudyProgress value={attempts.length} total={numericCount} label="Numeric questions submitted" />}
-    <h2 className="g5-heading calc-study-prompt" ref={questionTitle} tabIndex={-1}><CalcMath inline>{question.prompt}</CalcMath></h2>
-    {question.promptBlocks && <CalcBlocks blocks={question.promptBlocks} />}
+    <div className="calc-study-prompt">
+      {question.promptBlocks ? <CalcBlocks blocks={question.promptBlocks} /> : <CalcMath>{question.prompt}</CalcMath>}
+    </div>
     {question.figure && <CalcFigure figure={question.figure} />}
     {numeric ? <form className="g5-stack" key={question.id} onSubmit={check}>
       <div className="calc-study-fields">
@@ -114,9 +121,10 @@ export function CalcPractice({ course, topics, activities, version, content }: S
             aria-busy={pending || undefined}>{pending ? 'Checking…' : error && attempt ? 'Check again' : 'Check answer'}</button>}
       </footer>
     </form> : <div className="g5-stack" key={question.id}>
-      {question.response === 'expression'
-        ? <CalcMathField label="Your expression" value={values[question.id]?.[0] ?? ''} onChange={enterValue} />
-        : <p className="g5-caption g5-muted">Work it out on paper, then check the solution.</p>}
+      {question.response === 'expression' ? <>
+        <CalcMathField label="Your expression" value={values[question.id]?.[0] ?? ''} onChange={enterValue} />
+        <p className="g5-caption g5-muted">Compare your expression with the worked solution.</p>
+      </> : <p className="g5-caption g5-muted">Work it out on paper, then compare with the worked solution.</p>}
       <StudyStatus error={saveError} />
       {explanation}
       <footer className="calc-study-actions">
@@ -125,7 +133,7 @@ export function CalcPractice({ course, topics, activities, version, content }: S
         {showAnswer ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
           : <button type="button" className="g5-button g5-button--primary" onClick={() => {
             setRevealed(previous => ({ ...previous, [question.id]: true }))
-          }}>Show answer</button>}
+          }}>View worked solution</button>}
       </footer>
     </div>}
   </section>

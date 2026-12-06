@@ -26,6 +26,23 @@
               "markdown": "A tank starts with $12$ liters. Over $0\\le t\\le4$, the inflow is $6+t$ and the outflow is $4+2t$, both in liters per minute. The net rate is $(6+t)-(4+2t)=2-t$. Thus $Q(t)=12+[2u-u^2/2]_0^t=12+2t-t^2/2$.\n\nAt $t=4$, $Q(4)=12+8-8=12$. The tank ends where it started even though its amount changes along the way. The net rate is positive before $t=2$ and negative after it, so the greatest amount is $Q(2)=12+4-2=14$ liters. For an absolute maximum or minimum on a closed interval, consider endpoints as well as interior candidate times.\n\n**Read the wording.** Total fluid entering would be $\\int_0^4(6+t)\\,dt$, while total fluid leaving would be $\\int_0^4(4+2t)\\,dt$. Neither is the signed net change."
             }
           ]
+        },
+        {
+          "id": "read-accumulation-from-graph",
+          "title": "Use signed areas and compare amounts",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A battery begins with $8$ watt-hours stored. Its net power $r(t)$ is $2$ watts from hour $0$ to hour $3$, falls along a straight line from $2$ to $-2$ watts over the next two hours, and stays at $-2$ watts from hour $5$ to hour $6$.\n\nThe amount peaks at hour $4$, where the power changes from positive to negative. The positive contributions up to then are a rectangle of area $3\\cdot2=6$ and a triangle of area $1\\cdot2/2=1$. The battery reaches $8+6+1=15$ watt-hours. The next triangle contributes $-1$ and the final rectangle contributes $-2$, leaving $12$ watt-hours at hour $6$.\n\nThe rate is highest early on, when the graph is at height $2$. The amount keeps rising throughout the whole time the rate is positive, so its peak is later."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/54cc359a890131128d5d6b6a4d647f22fdf5921b43ee437ce750a94ae406ff7f.png",
+              "alt": "Net power versus time. The rate is two watts from zero to three hours, decreases linearly through zero at four hours to negative two at five hours, and remains at negative two until hour six.",
+              "caption": "Read the horizontal axis as time and the vertical axis as net power. Positive area before $t=4$ adds energy. Negative area after $t=4$ removes energy."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +62,18 @@
           "kind": "concept",
           "prompt": "A context gives the rate people enter an exhibit. How do you distinguish the number who entered after noon from the number already inside plus those arrivals?",
           "answer": "Integrate the arrival rate from noon to get arrivals after noon. To compute current occupancy, also include the initial occupancy and subtract any departures."
+        },
+        {
+          "id": "calc-ab-card-8.3-rate-peak-versus-amount",
+          "kind": "concept",
+          "prompt": "A tank’s net inflow rate reaches its highest value at 1 p.m. and stays positive until 3 p.m. When does the tank stop gaining water?",
+          "answer": "It keeps gaining water while the net rate is positive, even after the rate starts falling. It stops gaining at 3 p.m., when the positive net rate ends."
+        },
+        {
+          "id": "calc-ab-card-8.3-net-and-final-amount",
+          "kind": "formula",
+          "prompt": "A reservoir starts with $18$ gallons. The area between the net-rate graph and the time axis above zero represents $7$ gallons gained. The area below represents $11$ gallons lost. Give its net change and final amount.",
+          "answer": "The signed net change is $7-11=-4$ gallons. Add that change to the starting amount to get $18-4=14$ gallons."
         }
       ]
     },
@@ -71,6 +100,234 @@
               "label": "Time in minutes"
             }
           ]
+        },
+        {
+          "id": "fm-ab-8.3-c22236b7d9ba-p1-01",
+          "prompt": "Mr. Sullivan can paint his tricycles at a rate of $r(t)=50-\\frac t2$ square inches per minute, where $t$ is the number of minutes since he started painting.\n\n(a) Find $\\int_0^5 r(t)\\,dt$.\n\n(b) Explain what the answer means in context.",
+          "answer": "$\\int_0^5r(t)\\,dt=[50t-t^2/4]_0^5=975/4=243.75$. He paints $243.75$ square inches in the first 5 minutes.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.3-c22236b7d9ba-p1-03",
+          "prompt": "A store is having a 10-hour sale. The rate at which shoppers enter $t$ hours after it begins is $E(t)$ shoppers per hour. There are already 30 shoppers when the sale starts. Assuming no one leaves, write an equation involving an integral for the time $x$ when there are 150 shoppers. Do not solve.",
+          "answer": "The number of arrivals by time $x$ is $\\int_0^x E(t)\\,dt$. Add the initial 30 shoppers, so the equation is $30+\\int_0^x E(t)\\,dt=150$ for $0\\le x\\le10$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.3-c22236b7d9ba-p1-05",
+          "prompt": "The temperature of water in Mr. Brust’s hot tub is modeled by a strictly increasing, twice-differentiable function $W$. Time $t$ is measured in minutes and $W(t)$ in degrees Fahrenheit. The water is heated for 60 minutes starting at $t=0$.\n\n| $t$ (minutes) | $W(t)$ (°F) |\n| --- | --- |\n| 0 | 57 |\n| 10 | 63 |\n| 20 | 72 |\n| 30 | 85 |\n| 40 | 90 |\n| 50 | 98 |\n| 60 | 102 |\n\n(a) Use the table to evaluate $\\int_{10}^{30}W'(t)\\,dt$.\n\n(b) Interpret the integral in context with correct units.",
+          "answer": "The Fundamental Theorem of Calculus gives $W(30)-W(10)=85-63=22$. The water temperature increased by $22^\\circ\\mathrm{F}$ from minute 10 to minute 30.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The temperature of water in Mr. Brust’s hot tub is modeled by a strictly increasing, twice-differentiable function $W$. Time $t$ is measured in minutes and $W(t)$ in degrees Fahrenheit. The water is heated for 60 minutes starting at $t=0$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (minutes)",
+                "$W(t)$ (°F)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "57"
+                ],
+                [
+                  "10",
+                  "63"
+                ],
+                [
+                  "20",
+                  "72"
+                ],
+                [
+                  "30",
+                  "85"
+                ],
+                [
+                  "40",
+                  "90"
+                ],
+                [
+                  "50",
+                  "98"
+                ],
+                [
+                  "60",
+                  "102"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "(a) Use the table to evaluate $\\int_{10}^{30}W'(t)\\,dt$.\n\n(b) Interpret the integral in context with correct units."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.3-c22236b7d9ba-p2-01",
+          "prompt": "On a cold winter morning, hot water is poured into a container for hot chocolate. The rate $W'(t)$ is given at selected times below, and the container had 10 ounces of cold water before the hot water was poured in.\n\n| $t$ (seconds) | $W'(t)$ (ounces per second) |\n| --- | --- |\n| 0 | 0 |\n| 2 | 4.2 |\n| 3 | 8.3 |\n| 7 | 10.7 |\n| 8 | 13.5 |\n| 10 | 14.1 |\n\n(a) Interpret $\\int_0^3 W'(t)\\,dt$ with correct units.\n\n(b) Use a left Riemann sum on the five subintervals to approximate $\\int_0^{10} W'(t)\\,dt$.\n\n(c) Use your approximation to estimate the amount of water in the container after 10 seconds.",
+          "answer": "In (a), the integral is the ounces of hot water added during the first 3 seconds. In (b), the left sum is $2(0)+1(4.2)+4(8.3)+1(10.7)+2(13.5)=75.1$ ounces. In (c), add the 10 initial ounces to get $85.1$ ounces.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "On a cold winter morning, hot water is poured into a container for hot chocolate. The rate $W'(t)$ is given at selected times below, and the container had 10 ounces of cold water before the hot water was poured in."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (seconds)",
+                "$W'(t)$ (ounces per second)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4.2"
+                ],
+                [
+                  "3",
+                  "8.3"
+                ],
+                [
+                  "7",
+                  "10.7"
+                ],
+                [
+                  "8",
+                  "13.5"
+                ],
+                [
+                  "10",
+                  "14.1"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "(a) Interpret $\\int_0^3 W'(t)\\,dt$ with correct units.\n\n(b) Use a left Riemann sum on the five subintervals to approximate $\\int_0^{10} W'(t)\\,dt$.\n\n(c) Use your approximation to estimate the amount of water in the container after 10 seconds."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.3-c22236b7d9ba-p2-02",
+          "prompt": "The rate at which Mr. Kelly eats hot dogs is $h(t)$, measured in hot dogs per minute, where $t$ is minutes since the start of lunch. Using correct units, explain the meaning of $\\int_0^3h(t)\\,dt$.",
+          "answer": "The integral is the number of hot dogs Mr. Kelly eats during the first three minutes of lunch. Multiplying the rate by time gives units of hot dogs.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.3-3ad373588925-p1-01",
+          "prompt": "The rate of temperature change of the water in a lake is $L(t)$, measured in degrees Celsius per day, where $t$ is days since the start of summer. Using correct units, explain the meaning of $\\int_0^{30}L(t)\\,dt$.",
+          "answer": "The integral is the net change in the lake water temperature, in degrees Celsius, during the first 30 days of summer.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.3-3ad373588925-p1-02",
+          "prompt": "**Calculator active.** Javier is excited to see his first snowstorm. Snow accumulates on his driveway starting at midnight at a rate $s(t)=2te^{\\sin t}$ cubic feet per hour, where $t$ is hours since midnight.\n\n(a) Interpret $\\int_3^6s(t)\\,dt$ in context.\n\n(b) Evaluate $\\int_3^6s(t)\\,dt$.",
+          "answer": "The integral is the volume of snow that accumulates on the driveway between 3:00 a.m. and 6:00 a.m. Numerical integration gives $\\int_3^6 2te^{\\sin t}\\,dt\\approx14.3556$ cubic feet.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.3-3ad373588925-p1-03",
+          "prompt": "When a grocery store opens, it has 80 pounds of apples on a table. Customers remove apples at a rate $f(t)=8+(0.7t)\\cos(t^3/50)$ for $0<t\\le10$, where $f(t)$ is in pounds per hour and $t$ is hours after the store opened. Write an equation involving an integral to find the time $x$ when 60 pounds of apples are on the table. Do not solve.",
+          "answer": "Subtract the pounds removed up to time $x$ from the initial 80 pounds: $80-\\int_0^x f(t)\\,dt=60$ for $0<x\\le10$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-8.3-3ad373588925-p1-04",
+          "prompt": "On a cold winter morning, hot water is poured into a cup for hot chocolate. The water amount is a differentiable function $W(t)$, where $t$ is seconds and $W(t)$ is ounces.\n\n| $t$ (seconds) | $W(t)$ (ounces) |\n| --- | --- |\n| 0 | 0 |\n| 1 | 4.2 |\n| 2 | 8.3 |\n| 3 | 10.7 |\n| 4 | 13.5 |\n| 5 | 14.1 |\n\n(a) Use the table to evaluate $\\int_3^5 W'(t)\\,dt$.\n\n(b) Interpret the integral in context with correct units.",
+          "answer": "The Fundamental Theorem of Calculus gives $W(5)-W(3)=14.1-10.7=3.4$. A total of $3.4$ ounces of hot water were poured into the cup from $t=3$ to $t=5$ seconds.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "On a cold winter morning, hot water is poured into a cup for hot chocolate. The water amount is a differentiable function $W(t)$, where $t$ is seconds and $W(t)$ is ounces."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (seconds)",
+                "$W(t)$ (ounces)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "4.2"
+                ],
+                [
+                  "2",
+                  "8.3"
+                ],
+                [
+                  "3",
+                  "10.7"
+                ],
+                [
+                  "4",
+                  "13.5"
+                ],
+                [
+                  "5",
+                  "14.1"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "(a) Use the table to evaluate $\\int_3^5 W'(t)\\,dt$.\n\n(b) Interpret the integral in context with correct units."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.3-3ad373588925-p2-01",
+          "prompt": "The table shows the rate at which the water in Mr. Brust’s hot tub changes temperature over a 30-minute period. Before turning on the hot tub, the water temperature was $52^\\circ\\mathrm{F}$.\n\n| $t$ (minutes) | $W'(t)$ (°F per minute) |\n| --- | --- |\n| 0 | 0.8 |\n| 10 | 1.7 |\n| 20 | 0.9 |\n| 30 | 0.5 |\n\n(a) Interpret $\\int_{10}^{30} W'(t)\\,dt$ with correct units.\n\n(b) Use a right Riemann sum on the three subintervals to approximate $\\int_0^{30}W'(t)\\,dt$.\n\n(c) Use your approximation to estimate the temperature after 30 minutes.",
+          "answer": "In (a), the integral is the change in temperature, in degrees Fahrenheit, from minute 10 to minute 30. In (b), the right sum is $10(1.7+0.9+0.5)=31^\\circ\\mathrm{F}$. In (c), the estimated final temperature is $52+31=83^\\circ\\mathrm{F}$.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The table shows the rate at which the water in Mr. Brust’s hot tub changes temperature over a 30-minute period. Before turning on the hot tub, the water temperature was $52^\\circ\\mathrm{F}$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (minutes)",
+                "$W'(t)$ (°F per minute)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0.8"
+                ],
+                [
+                  "10",
+                  "1.7"
+                ],
+                [
+                  "20",
+                  "0.9"
+                ],
+                [
+                  "30",
+                  "0.5"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "(a) Interpret $\\int_{10}^{30} W'(t)\\,dt$ with correct units.\n\n(b) Use a right Riemann sum on the three subintervals to approximate $\\int_0^{30}W'(t)\\,dt$.\n\n(c) Use your approximation to estimate the temperature after 30 minutes."
+            }
+          ]
         }
       ]
     }
@@ -88,5 +345,5 @@
       ]
     ]
   },
-  "version": "calc-ab-8.3-a77c855c4d46"
+  "version": "calc-ab-8.3-b182fca6e745"
 }

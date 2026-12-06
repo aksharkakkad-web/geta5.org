@@ -56,6 +56,52 @@
               "markdown": "For $f(x)=2\\tan x-\\sec x$, the sum and constant multiple rules give $f'(x)=2\\sec^2x-\\sec x\\tan x$. At $x=0$, $\\sec0=1$ and $\\tan0=0$, so $f'(0)=2(1)^2-(1)(0)=2$. As with sine and cosine, these formulas use radians."
             }
           ]
+        },
+        {
+          "id": "slope-sign-check",
+          "title": "Use the derivative to check the shape of the graph",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Compare tangent and secant on $(-\\pi/2,\\pi/2)$. Tangent has derivative $\\sec^2 x$, which stays positive on this interval. Its graph rises through the origin. Secant has derivative $\\sec x\\tan x$. Here secant is positive, so its slope has the sign of $\\tan x$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Input",
+                "Slope of $\\tan x$",
+                "Slope of $\\sec x$"
+              ],
+              "rows": [
+                [
+                  "$-\\pi/4$",
+                  "$2$",
+                  "$-\\sqrt2$"
+                ],
+                [
+                  "$0$",
+                  "$1$",
+                  "$0$"
+                ],
+                [
+                  "$\\pi/4$",
+                  "$2$",
+                  "$\\sqrt2$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The blue secant graph falls, flattens at $(0,1)$, then rises. The green tangent graph is always rising on this branch. Their formulas also explain where the graph breaks: both original functions are undefined when $\\cos x=0$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/bab8d38d8323af311027272e3fa8be1f345b275d71415af32140b448bf6d4f21.png",
+              "alt": "The green tangent curve rises from negative outputs through (0, 0) to positive outputs. The blue secant curve stays positive, with a minimum at (0, 1). Both curves steepen toward the edges.",
+              "caption": "On this branch, $\\tan x$ rises through zero and $\\sec x$ has a minimum of $1$."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -75,6 +121,18 @@
           "kind": "concept",
           "prompt": "For angles in radians, what limits the domains of the derivative formulas for $\\sec x$ and $\\csc x$?",
           "answer": "Secant is $1/\\cos x$, so $\\sec x\\tan x$ applies where $\\cos x\\ne0$. Cosecant is $1/\\sin x$, so $-\\csc x\\cot x$ applies where $\\sin x\\ne0$. At a zero denominator the original function is undefined."
+        },
+        {
+          "id": "calc-ab-card-2.10-secant-slope-at-origin",
+          "kind": "concept",
+          "prompt": "How can $\\sec0=1$ and the slope of $\\sec x$ at zero be $0$?",
+          "answer": "The value $1$ is the graph's height. The slope is $\\sec0\\tan0=(1)(0)=0$."
+        },
+        {
+          "id": "calc-ab-card-2.10-tangent-never-flat-on-branch",
+          "kind": "concept",
+          "prompt": "Can $\\tan x$ have a horizontal tangent where it is defined?",
+          "answer": "No. Its derivative is $\\sec^2x=1/\\cos^2x$, which is strictly positive wherever $\\cos x\\ne0$."
         }
       ]
     },
@@ -96,6 +154,111 @@
           "prompt": "Start with $\\csc x=1/\\sin x$ and derive its derivative. Explain the negative sign.",
           "answer": "The quotient rule gives $[(\\sin x)(0)-(1)(\\cos x)]/\\sin^2x=-\\cos x/\\sin^2x=-\\csc x\\cot x$. The negative sign comes from subtracting the numerator times the derivative of the denominator.",
           "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q6",
+          "prompt": "Find the derivative at the given $x$-value. Show your work.\n\n$f(x)=2\\cot x$ at $x=\\frac{3\\pi}4$.",
+          "answer": "$f'(x)=-2\\csc^2 x$. Since $\\sin(\\frac{3\\pi}4)=\\frac{\\sqrt2}2$, the result is $-2(2)=-4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q7",
+          "prompt": "Find the derivative at the given $x$-value. Show your work.\n\n$f(x)=\\csc x$ at $x=\\frac\\pi3$.",
+          "answer": "$f'(x)=-\\csc x\\cot x$. At $\\frac\\pi3$, $\\csc x=\\frac2{\\sqrt3}$ and $\\cot x=\\frac1{\\sqrt3}$, so $f'(\\frac\\pi3)=-\\frac23$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q9",
+          "prompt": "Estimate the derivative at the given input using a calculator in radians. Round to four decimal places.\n\n$f(x)=\\tan^2(3x)$ at $x=-2$.",
+          "answer": "In radians, $f'(x)=6\\tan(3x)\\sec^2(3x)$, so $f'(-2)\\approx1.8939$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$y=4x-\\tan x$",
+          "answer": "Use $(\\tan x)'=\\sec^2 x$ to get $\\frac{dy}{dx}=4-\\sec^2 x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=3x\\cot x$",
+          "answer": "With $(\\cot x)'=-\\csc^2 x$, the product rule gives $h'(x)=3\\cot x-3x\\csc^2 x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$r=\\frac{\\theta}{\\tan\\theta}$",
+          "answer": "The quotient rule gives $\\frac{dr}{d\\theta}=\\frac{\\tan\\theta-\\theta\\sec^2\\theta}{\\tan^2\\theta}$. Where the original expression is defined, this equals $\\cot\\theta-\\theta\\csc^2\\theta$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=4\\sec x-\\ln x$",
+          "answer": "Use $(\\sec x)'=\\sec x\\tan x$ and $(\\ln x)'=1/x$. Then $g'(x)=4\\sec x\\tan x-\\frac1x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca1-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$y=-5\\csc x$",
+          "answer": "Since $(\\csc x)'=-\\csc x\\cot x$, $\\frac{dy}{dx}=5\\csc x\\cot x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$r=\\frac{\\sec\\theta}{\\theta}$",
+          "answer": "The quotient rule gives $\\frac{dr}{d\\theta}=\\frac{\\theta\\sec\\theta\\tan\\theta-\\sec\\theta}{\\theta^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\csc x+\\ln x$",
+          "answer": "Differentiate each term: $g'(x)=-\\csc x\\cot x+\\frac1x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$y=5x-\\cot x$",
+          "answer": "Since $(\\cot x)'=-\\csc^2 x$, $\\frac{dy}{dx}=5+\\csc^2 x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=3x\\sec x$",
+          "answer": "The product rule gives $h'(x)=3\\sec x+3x\\sec x\\tan x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$y=\\csc x\\cos x$",
+          "answer": "On its domain, $\\csc x\\cos x=\\cot x$. Thus $\\frac{dy}{dx}=-\\csc^2 x=-\\cot^2 x-1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q6",
+          "prompt": "Find the derivative at the given $x$-value. Show your work.\n\n$f(x)=\\sec x$ at $x=\\frac\\pi4$.",
+          "answer": "$f'(x)=\\sec x\\tan x$. At $\\frac\\pi4$, $\\sec x=\\sqrt2$ and $\\tan x=1$, so the derivative is $\\sqrt2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.10-ca2-p1-q7",
+          "prompt": "Find the derivative at the given $x$-value. Show your work.\n\n$g(x)=3\\csc x$ at $x=-\\frac\\pi6$.",
+          "answer": "$g'(x)=-3\\csc x\\cot x$. At $-\\frac\\pi6$, the factors are $-2$ and $-\\sqrt3$, so the derivative is $-6\\sqrt3$.",
+          "response": "expression"
         }
       ]
     }
@@ -105,7 +268,22 @@
       [
         "3"
       ]
+    ],
+    "fm-ab-2.10-ca1-p1-q6": [
+      [
+        "-4"
+      ]
+    ],
+    "fm-ab-2.10-ca1-p1-q7": [
+      [
+        "-2/3"
+      ]
+    ],
+    "fm-ab-2.10-ca2-p1-q9": [
+      [
+        "1.8939"
+      ]
     ]
   },
-  "version": "calc-ab-2.10-ef9e2766b790"
+  "version": "calc-ab-2.10-9f391c01e019"
 }

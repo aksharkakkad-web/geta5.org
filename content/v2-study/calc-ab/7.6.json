@@ -26,6 +26,23 @@
               "markdown": "The step that divided by $y-2$ omitted $y=2$. In the original equation it has derivative zero and right side $(x+1)(2-2)=0$. Including $A=0$ in the final family restores that case. More generally, before dividing by a factor of $y$, test its zeros as possible constant solutions.\n\nSometimes it is easiest to leave the solution **implicit**. For $\\frac{dy}{dx}=\\frac{x}{y}$, rewrite as $y\\,dy=x\\,dx$ and integrate: $\\frac{y^2}{2}=\\frac{x^2}{2}+C$. The relation $y^2=x^2+C_1$ describes branches where $y\\ne 0$. Verify any explicit branch on an interval where it is defined."
             }
           ]
+        },
+        {
+          "id": "reciprocal-family",
+          "title": "Separate a squared factor and check the intervals",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $y\\prime=xy^2$, first notice that $y=0$ solves the original equation. If $y\\ne0$, divide by $y^2$ and integrate: $\\int y^{-2}\\,dy=\\int x\\,dx$, so $-\\frac1y=\\frac{x^2}{2}+C$. This gives $y=-\\frac{1}{x^2/2+C}$ where the denominator is nonzero.\n\nTry $C=-2$. The resulting formula is $y=\\frac{2}{4-x^2}$. At $x=0$ it equals $\\frac12$. The solution through that point is defined on $(-2,2)$. The same formula has separate pieces to the left of $-2$ and to the right of $2$. A solution through $(0,\\frac12)$ cannot jump over an input where the formula is undefined."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/ffd1ee39e63783866fd0b38c244da2eb7aa98843084c516a31d2ac513921213d.png",
+              "alt": "The rational formula has three pieces separated at x equals negative 2 and x equals 2. The middle piece passes through (0, one half) and climbs beyond the top of the plot near both breakpoints. The outer pieces are below the horizontal equilibrium y equals 0.",
+              "caption": "The branch through $(0,\\frac12)$ stops at $x=-2$ and $x=2$. The horizontal line $y=0$ is another solution."
+            }
+          ]
         }
       ],
       "prompts": [],
@@ -45,6 +62,18 @@
           "kind": "concept",
           "prompt": "Why do you check the zeros of $h(y)$ before dividing by it in a separable equation?",
           "answer": "Division excludes those $y$-values. If $h(c)=0$, the constant $y=c$ satisfies $y'=g(x)h(y)$ wherever $g$ is defined, so check it against the original equation."
+        },
+        {
+          "id": "calc-ab-card-7.6-implicit-shift-separation",
+          "kind": "formula",
+          "prompt": "Separate $y\\prime=\\frac{x}{y+1}$ and write an implicit general solution.",
+          "answer": "Multiply by $y+1$ to get $(y+1)\\,dy=x\\,dx$. Integrating gives $(y+1)^2=x^2+C$, on an interval with $y\\ne-1$."
+        },
+        {
+          "id": "calc-ab-card-7.6-absolute-value-sign-constant",
+          "kind": "concept",
+          "prompt": "Why can the constant $A$ be negative when you rewrite $\\ln|y-2|=x+C$ as $y=2+Ae^x$?",
+          "answer": "Exponentiating produces $|y-2|=e^C e^x$. Since $y-2$ can be positive or negative, $A$ can be either $e^C$ or $-e^C$."
         }
       ]
     },
@@ -66,6 +95,72 @@
           "prompt": "Find the general solution of $y\\prime=x(y+3)$. Include any constant solution.",
           "answer": "For $y\\ne-3$, write $\\frac{1}{y+3}\\,dy=x\\,dx$. Then $\\ln|y+3|=\\frac{x^2}{2}+C$, so $y=-3+A e^{x^2/2}$. The original equation also allows $y=-3$, obtained by letting $A=0$. Thus $A$ can be any real number.",
           "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-01",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=3e^{x-y}$.",
+          "answer": "Multiply by $e^y$ to write $e^y\\,dy=3e^x\\,dx$. Integrating gives $e^y=3e^x+C$, so $y=\\ln(3e^x+C)$ on intervals where the logarithm has a positive argument.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-02",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=\\dfrac{x^2}{2y}$.",
+          "answer": "Multiply by $2y$ and integrate to get $y^2=\\dfrac13x^3+C$. Thus $y=\\pm\\sqrt{\\dfrac13x^3+C}$, with a fixed sign on any solution interval and a positive radicand because the differential equation requires $y\\ne0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-03",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=y\\cos x$.",
+          "answer": "For $y\\ne0$, separate and integrate to get $\\ln|y|=\\sin x+C$. The family is $y=Ce^{\\sin x}$. The case $C=0$ also satisfies the original equation.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-04",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=6x(y-1)$.",
+          "answer": "For $y\\ne1$, integrate $\\dfrac{dy}{y-1}=6x\\,dx$ to obtain $\\ln|y-1|=3x^2+C$. The family is $y=1+Ce^{3x^2}$ and includes the equilibrium $y=1$ when $C=0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-05",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=\\dfrac{2x+1}{10y}$.",
+          "answer": "Rewrite as $2y\\,dy=\\dfrac{2x+1}{5}\\,dx$, so $y^2=\\dfrac15x^2+\\dfrac15x+C$. Thus $y=\\pm\\sqrt{\\dfrac15x^2+\\dfrac15x+C}$ on intervals where the radicand is positive.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-c11f124b5f6f-p1-06",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=4xy^2$.",
+          "answer": "For $y\\ne0$, integrating $y^{-2}\\,dy=4x\\,dx$ gives $-\\dfrac1y=2x^2+C$. Thus $y=-\\dfrac1{2x^2+C}$ wherever the denominator is nonzero. Also include the equilibrium $y=0$, which is lost when dividing by $y^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-3edf8f6a6b54-p1-01",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=-\\dfrac{2x}{y}$.",
+          "answer": "Integrating $2y\\,dy=-4x\\,dx$ gives $y^2=-2x^2+C$. Thus $y=\\pm\\sqrt{-2x^2+C}$ on intervals with positive radicand.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-3edf8f6a6b54-p1-02",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=y^2\\sin x$.",
+          "answer": "For $y\\ne0$, integrating $y^{-2}\\,dy=\\sin x\\,dx$ gives $-\\dfrac1y=-\\cos x+C$. Write $y=\\dfrac1{\\cos x+C}$, absorbing the sign into the arbitrary constant. Also include $y=0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-3edf8f6a6b54-p1-03",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=y(x+2)$.",
+          "answer": "For $y\\ne0$, separate and integrate to get $\\ln|y|=\\dfrac12x^2+2x+C$. The family $y=Ce^{x^2/2+2x}$ includes the equilibrium $y=0$ when $C=0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-3edf8f6a6b54-p1-04",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=2x^2y$.",
+          "answer": "For $y\\ne0$, integrate $\\dfrac{dy}{y}=2x^2\\,dx$ to obtain $\\ln|y|=\\dfrac23x^3+C$. Then $y=Ce^{2x^3/3}$, also valid for $C=0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.6-3edf8f6a6b54-p1-05",
+          "prompt": "Find the general solution of each differential equation.\n\n$\\dfrac{dy}{dx}=\\dfrac{x+2}{y}$.",
+          "answer": "Integrate $2y\\,dy=(2x+4)\\,dx$ to get $y^2=x^2+4x+C$. Thus $y=\\pm\\sqrt{x^2+4x+C}$ on intervals with positive radicand.",
+          "response": "expression"
         }
       ]
     }
@@ -77,5 +172,5 @@
       ]
     ]
   },
-  "version": "calc-ab-7.6-f4bfbb64524e"
+  "version": "calc-ab-7.6-ad1d0fe655ff"
 }

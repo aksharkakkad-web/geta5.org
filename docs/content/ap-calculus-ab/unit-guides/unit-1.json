@@ -35,6 +35,55 @@
           "id": "worked",
           "title": "Find the velocity at one second",
           "markdown": "Let $s(t)=t^2+2t$ metres. At $t=1$, $s(1)=3$. At $t=1+h$, $s(1+h)=3+4h+h^2$. For $h\\ne0$, the average velocity is $\\frac{3+4h+h^2-3}{h}=4+h$.\n\n| Time step $h$ | Average velocity in metres per second |\n| --- | --- |\n| $-0.1$ | $4+(-0.1)=3.9$ |\n| $0.1$ | $4+0.1=4.1$ |\n| $0.01$ | $4+0.01=4.01$ |\n\nBoth sides approach $4$. The velocity at $t=1$ is $4$ metres per second. Canceling $h$ used only nonzero steps, which is exactly what the approaching intervals give us."
+        },
+        {
+          "id": "check-the-two-slopes",
+          "title": "Check whether the two slopes agree",
+          "markdown": "A graph can approach a single height and still have no tangent slope. The height and the rate describe different things.\n\nFor $s(t)=|t-2|$ metres, the position at $t=2$ is $0$. The average velocity from $2$ to $2+h$ is $|h|/h$. When $h<0$, that velocity is $-1$ metre per second. When $h>0$, it is $1$ metre per second. The two sides give different rates, so there is no single instantaneous velocity at $2$ in this model.\n\nWhen the graph has a corner, check what the slopes do from **each side** before reporting an instantaneous rate.",
+          "figure": {
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              -1,
+              3
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ],
+            "description": "A V-shaped position graph from time 0 to time 4. The left segment falls from (0, 2) to (2, 0) with slope minus 1, and the right segment rises from (2, 0) to (4, 2) with slope 1.",
+            "caption": "The horizontal axis gives time $t$ in seconds. The height gives position in metres. At $t=2$ the position is $0$, and the slopes on either side are different."
+          }
         }
       ],
       "practice": [
@@ -72,6 +121,11 @@
           "id": "worked",
           "title": "Compare the left and the right",
           "markdown": "Suppose $f(x)=x+2$ for $x<1$ and $f(x)=4-x$ for $x>1$, and $f(1)=7$. On the left, nearby values from $x+2$ tend to $1+2=3$. On the right, values from $4-x$ tend to $4-1=3$. Because the left and right limits agree, $\\lim_{x\\to1}f(x)=3$.\n\nWrite one-sided limits separately before deciding on the two-sided limit. If one side approached $3$ and the other $5$, no one output would fit both approaches and the two-sided limit would not exist."
+        },
+        {
+          "id": "translate-a-limit-statement",
+          "title": "Translate a limit statement carefully",
+          "markdown": "In $\\lim_{x\\to-2^-}g(x)=-4$, read the minus sign in two places separately. The superscript says to use inputs **less than** $-2$, such as $-2.1$ and $-2.01$. The answer $-4$ is the output those inputs approach.\n\nSuppose $g(x)=2x$ for $x<-2$ and $g(x)=x+1$ for $x>-2$. On the left, $2x$ approaches $-4$. On the right, $x+1$ approaches $-1$. You can report each one-sided limit. Since they disagree, there is no two-sided limit at $-2$. An assigned value at $-2$ would leave both approaches unchanged."
         }
       ],
       "practice": [
@@ -90,7 +144,7 @@
         },
         {
           "id": "calc-ab-1.2-guide-02",
-          "prompt": "For the same $p$, decide whether $\\lim_{x\\to2}p(x)$ exists. Would assigning a value to $p(2)$ change your decision?",
+          "prompt": "Let $p(x)=2x+6$ for $x<2$ and $p(x)=11-x$ for $x>2$. Does $\\lim_{x\\to2}p(x)$ exist? Would assigning a value to $p(2)$ change your decision?",
           "answer": "The left limit is $10$ and the right limit is $11-2=9$. The two-sided limit does not exist. The value at $x=2$ cannot change either side."
         }
       ]
@@ -158,6 +212,11 @@
           "id": "worked",
           "title": "Read the height the graph approaches",
           "markdown": "In the diagram, tracing from either side of $x=1$ takes you toward $y=3$. Thus $\\lim_{x\\to1}f(x)=3$, even though $f(1)=1$. If a graph bends sharply at the target, the same left-and-right reading still works. A corner can have a limit.\n\nWatch the vertical scale. An unlabeled grid or a thick curve may only justify an estimate. If a branch grows without bound or keeps oscillating between separated heights near the input, there is no finite height for that branch to approach."
+        },
+        {
+          "id": "start-with-the-axes",
+          "title": "Use the axes to read the scale",
+          "markdown": "Read the labelled ticks before estimating a height. On a graph with vertical ticks labelled $0,2,4,6$, each step is two units. If both branches approach halfway between the ticks at $4$ and $6$, the limit is about $5$. A filled dot at the tick labelled $2$ would instead give the function value $2$.\n\nAlso check that you actually see points getting close from the side you are tracing. If a graph begins at $x=1$ and only continues to the right, it may tell you $\\lim_{x\\to1^+}f(x)$, but it gives no approach from the left. Read the one-sided limit the question asks for."
         }
       ],
       "practice": [
@@ -194,6 +253,11 @@
           "id": "worked",
           "title": "Estimate a limit from both sides",
           "markdown": "| $x$ | $f(x)$ | Approach |\n| --- | --- | --- |\n| $2.9$ | $4.81$ | Left |\n| $2.99$ | $4.9801$ | Left |\n| $3$ | $8$ | At the point |\n| $3.01$ | $5.0201$ | Right |\n| $3.1$ | $5.21$ | Right |\n\nFrom the left, $4.81$ moves closer to $5$ at $4.9801$. From the right, $5.21$ moves closer to $5$ at $5.0201$. The table suggests $\\lim_{x\\to3}f(x)=5$. The row at $x=3$ says $f(3)=8$. It answers a different question."
+        },
+        {
+          "id": "read-unevenly-spaced-rows",
+          "title": "Compare distances from the target",
+          "markdown": "The rows do not have to be evenly spaced or listed in order. Sort them mentally by **distance from the target**, separately for each side.\n\n| Input $x$ | Output $p(x)$ |\n| --- | --- |\n| $-0.001$ | $2.998$ |\n| $0.4$ | $3.8$ |\n| $-0.1$ | $2.8$ |\n| $0.002$ | $3.004$ |\n\nFrom the left, compare $2.8$ with $2.998$ as the input moves from $-0.1$ to $-0.001$. From the right, compare $3.8$ with $3.004$ as the input moves from $0.4$ to $0.002$. Both sides suggest a limit of $3$ at $0$. The closest rows give the most direct evidence here, and the farther rows help show the trend."
         }
       ],
       "practice": [
@@ -230,6 +294,11 @@
           "id": "worked",
           "title": "Substitute after checking the denominator",
           "markdown": "Find $\\lim_{x\\to2}\\frac{x^2+3x-1}{x+4}$. The numerator tends to $2^2+3(2)-1=9$. The denominator tends to $2+4=6$, which is nonzero. The quotient tends to $9/6=3/2$.\n\n**Decide before dividing.** The quotient law does not settle a limit with a denominator tending to zero. That result tells you to inspect the expression or the one-sided behavior."
+        },
+        {
+          "id": "continuous-outer-function",
+          "title": "Apply a continuous function after taking a limit",
+          "markdown": "If a function inside a larger expression approaches a value, ask whether the **outside function** is continuous at that value. If it is, take the inside limit first, then apply the outside function.\n\nSuppose $u(x)\\to9$ and $v(x)\\to-1$ as $x\\to2$. For $\\sqrt{u(x)}-2v(x)$, the square root is continuous at $9$. The limit is $\\sqrt9-2(-1)=5$. What matters is the nearby trend of $u$ and $v$, even if their values at $2$ are unavailable.\n\nCheck the domain before using this shortcut. For example, if $u(x)\\to0$ through positive values, $\\ln(u(x))$ heads to $-\\infty$ because $\\ln$ is undefined at $0$ and becomes unbounded there."
         }
       ],
       "practice": [
@@ -266,6 +335,11 @@
           "id": "worked",
           "title": "Clear a hidden factor",
           "markdown": "For $\\lim_{x\\to3}\\frac{x^2-9}{x-3}$, factor the numerator as $(x-3)(x+3)$. For $x\\ne3$, the quotient equals $x+3$. Its limit is $3+3=6$.\n\nFor $\\lim_{x\\to0}\\frac{\\sqrt{4+x}-2}{x}$, multiply the top and bottom by the conjugate $\\sqrt{4+x}+2$. The new numerator is $(4+x)-4=x$. For $x\\ne0$ near zero, cancel $x$: the quotient is $1/(\\sqrt{4+x}+2)$. At zero the new denominator approaches $2+2=4$, so the limit is $1/4$."
+        },
+        {
+          "id": "cancel-factors-only",
+          "title": "Factor the whole numerator before canceling",
+          "markdown": "Cancellation removes **common factors**. It cannot remove one term from a sum. For example, in $\\frac{x^2-x-6}{x-3}$, start by writing the entire numerator as $(x-3)(x+2)$. Then for $x\\ne3$, the quotient simplifies to $x+2$. Its limit at $3$ is $5$.\n\nCheck that the canceled factor divides the whole expression. In $\\frac{(x-3)(x+2)+1}{x-3}$, there is a leftover $1$. The quotient equals $x+2+\\frac1{x-3}$, so the extra term gives opposite infinite limits on either side of $3$. These expressions look similar, but the leftover term changes the behavior."
         }
       ],
       "practice": [
@@ -302,6 +376,11 @@
           "id": "worked",
           "title": "Combine fractions before canceling",
           "markdown": "Evaluate $\\lim_{x\\to2}\\frac{1/x-1/2}{x-2}$. The expression begins with a difference of fractions, so use the common denominator $2x$: $1/x-1/2=(2-x)/(2x)$.\n\nFor $x\\ne2$ near $2$, divide by $x-2$ and use $2-x=-(x-2)$. The whole expression becomes $-1/(2x)$ and approaches $-1/(2\\cdot2)=-1/4$. The minus sign survives because the subtraction order in the numerator is reversed."
+        },
+        {
+          "id": "test-sign-before-canceling",
+          "title": "Check what is making the denominator zero",
+          "markdown": "Compare $\\frac{(x-1)(x+2)}{x-1}$ and $\\frac{(x-1)(x+2)}{(x-1)^2}$ near $x=1$. In both cases, the first move is to cancel one factor of $x-1$ for nearby $x\\ne1$.\n\n| After canceling | Next move | Limit at $1$ |\n| --- | --- | --- |\n| $x+2$ | Substitute directly | $3$ |\n| $\\frac{x+2}{x-1}$ | Check the sign from both sides | Left $-\\infty$, right $+\\infty$ |\n\nTry substitution again after simplifying. If a factor still makes the denominator zero and the numerator stays nonzero, the sign of that factor decides what each side does."
         }
       ],
       "practice": [
@@ -2097,6 +2176,11 @@
             ],
             "markers": []
           }
+        },
+        {
+          "id": "bound-the-absolute-error",
+          "title": "Bound how far the output is from the target",
+          "markdown": "Absolute value measures distance. If you can show $|f(x)-L|\\le r(x)$ near the target, and $r(x)\\to0$, then the distance from $f(x)$ to $L$ must shrink to zero. Equivalently, $L-r(x)\\le f(x)\\le L+r(x)$.\n\nFor $f(x)=4+x^3\\sin(2/x)$, use $|\\sin(2/x)|\\le1$ to get $|f(x)-4|\\le|x|^3$. This bound stays nonnegative on both sides of $0$, even though $x^3$ changes sign. Since $|x|^3\\to0$, the limit is $4$."
         }
       ],
       "practice": [
@@ -2178,6 +2262,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "reconcile-evidence-that-disagrees",
+          "title": "Check for a closer input when evidence conflicts",
+          "markdown": "Suppose a rough graph seems to have a single height near $x=2$. A nearby table and the formula can show if the graph hid a small jump.\n\nLet $g(x)=2x$ for $x<2$ and $g(x)=2x+0.08$ for $x\\ge2$. At $1.999$, $g(x)=3.998$. At $2.001$, $g(x)=4.082$. A graph with one-unit tick marks may make these heights appear to match. The two formulas give exact side limits of $4$ and $4.08$. Since they differ, the two-sided limit does not exist.\n\nLine up the same target input and direction in every representation before deciding which evidence is most precise."
         }
       ],
       "practice": [
@@ -2264,6 +2353,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "distinguish-hole-from-infinity",
+          "title": "Check how many factors actually cancel",
+          "markdown": "The same missing input can produce different discontinuities. At $x=3$, the numerator and denominator below both approach zero. Factor before using that information.\n\n| Rule away from $x=3$ | After canceling | What happens at $3$ |\n| --- | --- | --- |\n| $\\frac{x-3}{2(x-3)}$ | $\\frac12$ | Removable hole at height $\\frac12$ |\n| $\\frac{x-3}{(x-3)^2}$ | $\\frac1{x-3}$ | Vertical asymptote |\n\nIn the second case, one factor of $x-3$ remains in the denominator. The quotient grows without bound near the point. In the first case, the nearby height is fixed and can be assigned at $3$."
         }
       ],
       "practice": [
@@ -2292,6 +2386,60 @@
           "id": "worked",
           "title": "Check a piecewise join",
           "markdown": "Let $f(x)=2x+1$ for $x<2$ and $f(x)=x^2+1$ for $x\\ge2$. The second rule gives $f(2)=2^2+1=5$. The left limit uses the first rule and is $2(2)+1=5$. The right limit uses the second and is $2^2+1=5$. Both sides approach the defined value $5$, so $f$ is continuous at $2$.\n\nIf the value at $2$ alone were changed to $6$, both side limits would stay $5$. The third condition would fail."
+        },
+        {
+          "id": "compare-the-point-with-the-limit",
+          "title": "Check the value at the join separately",
+          "markdown": "Suppose $p(x)=x+1$ for $x<0$, $p(0)=3$, and $p(x)=1-x$ for $x>0$. The left and right sides both approach $1$. The point value is $3$, so $\\lim_{x\\to0}p(x)=1$ while $p(0)=3$.\n\nThe function fails the final continuity check. A quick way to show this on paper is to write **left limit, right limit, value** in that order: $1,1,3$. The first two entries must agree to give a limit, and the third must match it for continuity.",
+          "figure": {
+            "x": [
+              -2,
+              2
+            ],
+            "y": [
+              -3,
+              5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    -1
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 1,
+                "open": true
+              },
+              {
+                "x": 0,
+                "y": 3
+              }
+            ],
+            "description": "Two line segments approach the open point at (0, 1) from opposite sides. The filled point at (0, 3) shows the separate value at zero.",
+            "caption": "Both branches head to $1$. The filled point gives $p(0)=3$."
+          }
         }
       ],
       "practice": [
@@ -2329,6 +2477,11 @@
           "id": "worked",
           "title": "Find a bad input before checking endpoints",
           "markdown": "Consider $f(x)=\\frac{\\sqrt{x+1}}{x-2}$ on $[-1,1]$. The root is defined throughout. The denominator stays nonzero. Inside the interval both parts are continuous, so the quotient is continuous there. At the left endpoint, the right-hand limit is $0/(-3)=0=f(-1)$. At the right endpoint, the left-hand limit is $\\sqrt{2}/(-1)=-\\sqrt{2}=f(1)$. Thus $f$ is continuous on $[-1,1]$.\n\nOn $[-1,3]$, the denominator vanishes at the interior input $2$. The function is discontinuous there, so that larger interval fails the test."
+        },
+        {
+          "id": "identify-safe-domain-intervals",
+          "title": "Split the domain at every excluded input",
+          "markdown": "To find where a formula is continuous, make a quick list of inputs where the formula cannot be evaluated. Separate the domain into intervals using those inputs.\n\nConsider $p(x)=\\frac{\\ln(x+2)}{x-1}$. The logarithm requires $x>-2$, and the denominator excludes $x=1$. Both pieces of the formula are continuous where defined, so $p$ is continuous on $(-2,1)$ and $(1,\\infty)$. It is continuous on $[0,\\frac12]$. It is not continuous on $[0,2]$ because that interval crosses the excluded input $1$.\n\nWhen a proposed interval includes an endpoint, check that the endpoint itself is in the domain before examining its one-sided limit."
         }
       ],
       "practice": [
@@ -2358,6 +2511,11 @@
           "id": "worked",
           "title": "Extend a function at a hole",
           "markdown": "Take $f(x)=\\frac{x^2-25}{x-5}$ for $x\\ne5$. Factoring gives $f(x)=x+5$ for those inputs. As $x\\to5$, these outputs approach $10$. Define $f(5)=10$ to fill the hole.\n\nNow suppose $g(x)=kx+2$ for $x<2$ and $g(x)=x^2+4$ for $x\\ge2$. The right side approaches $8$, and $g(2)=8$. Set the left limit equal to $8$: $2k+2=8$, so $k=3$. Substitute back to check both sides and the point value agree."
+        },
+        {
+          "id": "fill-a-parameter-dependent-hole",
+          "title": "Track a parameter that changes the nearby rule",
+          "markdown": "Sometimes the number in the hole also appears in the formula next to it. For $x\\ne1$, let $f(x)=\\frac{x^2-1}{k(x-1)}$. Define $f(1)=k$. To find which $k$ makes $f$ continuous, first require $k\\ne0$ so the nearby formula is defined.\n\nFor $x\\ne1$, cancel $x-1$ to get $(x+1)/k$. Its limit at $1$ is $2/k$. Set this equal to the assigned value $k$. Then $k^2=2$, so both $k=\\sqrt2$ and $k=-\\sqrt2$ work. Substitute each into the original condition to confirm it gives a defined formula and matching point value."
         }
       ],
       "practice": [
@@ -2473,6 +2631,11 @@
             ],
             "markers": []
           }
+        },
+        {
+          "id": "even-and-odd-factors",
+          "title": "Use the remaining power to check the signs",
+          "markdown": "For $f(x)=\\frac{x-1}{(x+2)^3}$, focus on the signs near $x=-2$. The numerator stays close to $-3$. The denominator is negative on the left and positive on the right because its power is odd. Thus the left limit is $+\\infty$ and the right limit is $-\\infty$.\n\nReplace the third power by a fourth power. Now the denominator is positive on both sides, while the numerator still stays negative. Both one-sided limits are $-\\infty$. In both examples, $x=-2$ is a vertical asymptote. The power tells you whether the denominator changes sign."
         }
       ],
       "practice": [
@@ -2889,6 +3052,11 @@
               }
             ]
           }
+        },
+        {
+          "id": "find-two-different-crossings",
+          "title": "Use separate intervals to guarantee multiple solutions",
+          "markdown": "You can apply the Intermediate Value Theorem on more than one interval. Suppose $f$ is continuous on $[0,4]$, with $f(0)=1$, $f(2)=5$, and $f(4)=2$. The target $3$ lies between the values at $0$ and $2$, so it is reached at some input in $(0,2)$. It also lies between the values at $2$ and $4$, so it is reached again in $(2,4)$.\n\nThe two open intervals are disjoint, so these must be **different inputs**. This gives at least two solutions of $f(x)=3$. The theorem allows additional crossings and gives no exact locations."
         }
       ],
       "practice": [
