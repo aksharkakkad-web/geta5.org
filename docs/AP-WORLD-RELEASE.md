@@ -8,6 +8,14 @@ The guide opens with a recap and highlighted terms. It offers a Heimler topic le
 
 Build from the release commit plus the separately managed, reviewed `content/v2-study` catalog, its `content/v2-study-archive` revisions, and the approved `public/study-media` assets. The account-gated catalog and its answer keys belong in the production build input. Stage a production build with Vercel domain assignment skipped, verify it, and then promote it. The release requires no additional database migration on the existing production schema.
 
+### Git-connected production builds
+
+On the Vercel project that serves geta5.app, set the Build Command to `npm run build:production`. Preview builds continue to run the regular Next.js build. The production command requires the launch flags above and downloads the reviewed bundle from the private `geta5-release-catalog` bucket in the existing GetA5 Supabase project. It uses the existing server-only Supabase connection, verifies the pinned SHA-256 digest and checks study packages and image references before Next.js runs. The build fails if required inputs are missing or do not match the digest.
+
+To publish a reviewed catalog version, run `node scripts/production-catalog.mjs pack /absolute/path/to/reviewed-release /private/tmp/catalog.json.gz` from the repository. Upload the output to the private bucket as `<digest>.json.gz` using the printed digest. Set `GETA5_RELEASE_CATALOG_SHA256` to that digest in the production Vercel environment. Leave earlier bundles in place for repeatable builds. Keep the bundle and storage credentials outside the public repository.
+
+Keep automatic promotion off while setting up the build. Verify a staged Git-connected production build includes the current catalog, then enable automatic promotion when the build and release checks are ready. Check the homepage, dashboard, two AP World study topics, an archived revision, a legacy course, and the guest progress endpoint.
+
 ## Teacher import demo
 
 Open `/v2/classroom/question-demo` in development or on a protected Vercel Preview created with `GETA5_V2_TEACHER_DEMO=1` and `GETA5_V2_ENABLED=1`. It exercises question-bank selection, draft edits and removals, worksheet and reading-passage import, and student preview using fixture data. The demo simulates publishing and resets when reloaded. The production classroom uses its existing server-owned assignment builder.
