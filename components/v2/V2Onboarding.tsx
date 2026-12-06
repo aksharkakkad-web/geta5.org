@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usesCleanV2Routes, v2Route } from '@/lib/v2/routes'
+import { usesCleanV2Routes, v2InternalPathname, v2Route } from '@/lib/v2/routes'
 import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -31,6 +31,15 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
   const hasAvailablePick = picks.some(id => !v2CourseComingSoon(id, worldOnly))
   const destination = safeV2Return(returnTo)
   const signInReturn = v2Route('/v2/onboarding?' + new URLSearchParams({ returnTo: destination }))
+  const skipSetup = ready && authenticated && !edit && Boolean(courses?.length)
+
+  useEffect(() => {
+    if (!skipSetup) return
+    const pathname = v2InternalPathname(new URL(destination, window.location.origin).pathname)
+    const next = pathname === '/v2/onboarding' ? v2Route('/v2/dashboard') : destination
+    if (usesCleanV2Routes() && next.includes('#')) window.location.replace(next)
+    else router.replace(next)
+  }, [destination, router, skipSetup])
 
   useEffect(() => {
     const element = dialog.current
@@ -39,7 +48,7 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
     animation.bind(element)
     if (!edit) void animation.enter(element).catch(() => animation.destroy())
     return () => animation.destroy()
-  }, [motionReady, mascotReady, edit])
+  }, [motionReady, mascotReady, ready, skipSetup, edit])
 
   async function continueToDashboard(event: FormEvent) {
     event.preventDefault()
@@ -56,6 +65,11 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
       setPending(false)
     }
   }
+
+  if (!ready || skipSetup) return <>
+    <V2Backdrop />
+    <p className="v2-center g5-skeleton" role="status">Loading your courses…</p>
+  </>
 
   return <>
     <link rel="stylesheet" href="/v2-assets/system/mascot.css" />
