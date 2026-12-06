@@ -24,6 +24,9 @@ it('gathers appended citations while keeping a link used in a sentence', () => {
     element('summary', [text('Sources')]),
     element('ul', [element('li', [citation])]),
   ]))
+  expect(root.children.at(-1)?.children?.[0]).toHaveProperty('properties', {})
+  expect(root.children.at(-1)?.children?.[1]).toHaveProperty('properties', {})
+  expect(root.children.at(-1)?.children?.[1].children?.[0]).toHaveProperty('properties', {})
 })
 
 it('bolds one vocabulary term per unstyled bullet and preserves authored emphasis', () => {
@@ -33,7 +36,7 @@ it('bolds one vocabulary term per unstyled bullet and preserves authored emphasi
   guideTermEmphasis(['gentry', 'scholar gentry', 'service exams'])(element('ul', [plain, authored]))
 
   expect(plain.children).toEqual([
-    text('The '), element('strong', [text('scholar gentry')]), text(' prepared for service exams.'),
+    text('The '), { ...element('strong', [text('scholar gentry')]), properties: {} }, text(' prepared for service exams.'),
   ])
   expect(authored.children).toEqual([
     element('strong', [text('Elite access')]), text(' shaped the scholar gentry.'),
