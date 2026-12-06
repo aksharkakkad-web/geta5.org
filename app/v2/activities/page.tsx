@@ -11,10 +11,10 @@ import { unitWrittenHref } from '../study/written/paths'
 
 const courseAssets = '/v2-assets/screens/course/assets/'
 const activities = [
+  { title: 'Vocab', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
   { title: 'MCQs', slug: 'mcq', art: courseAssets + 'panda-mcq-v1.png' },
   { title: 'FRQs', slug: 'written', art: courseAssets + 'panda-frq-v1.png' },
   { title: 'Study Guide', slug: 'guide', art: v2Art + 'world-history-belly-down-v3-tucked-legs.png' },
-  { title: 'Vocab', slug: 'vocab', art: courseAssets + 'panda-vocab-v1.png' },
 ]
 const visibleTopics = 4
 
@@ -66,6 +66,7 @@ export default async function ActivitiesPage({ searchParams }: {
         <nav className="v2-activity-grid" aria-label={view === 'written' ? 'Free-response formats' : 'Study activities'}>
           {options.map(option => <Link key={option.slug} className="v2-panel v2-activity" href={option.slug === 'written' ? written : v2Route('/v2/study/' + option.slug + '?' + activityScope)}>
             <strong>{option.title}</strong>
+            {option.slug === 'vocab' && <span className="v2-activity-start">Start here</span>}
             <img src={option.art} alt="" />
           </Link>)}
         </nav>
