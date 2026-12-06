@@ -6,12 +6,13 @@ import { V2Welcome } from '@/components/v2/V2Welcome'
 const mockReplace = jest.fn()
 const mockSaveCourses = jest.fn()
 let mockCourses: string[] | null
+let mockReady: boolean
 let reducedMotion: boolean
 
 jest.mock('next/navigation', () => ({ useRouter: () => ({ replace: mockReplace }) }))
 jest.mock('next/script', () => () => null)
 jest.mock('@/components/v2/V2Provider', () => ({
-  useV2: () => ({ ready: true, authenticated: false, courses: mockCourses, saveCourses: mockSaveCourses }),
+  useV2: () => ({ ready: mockReady, authenticated: false, courses: mockCourses, saveCourses: mockSaveCourses }),
 }))
 
 beforeEach(() => {
@@ -23,6 +24,7 @@ beforeEach(() => {
   mockReplace.mockReset()
   mockSaveCourses.mockReset().mockResolvedValue(undefined)
   mockCourses = null
+  mockReady = true
   reducedMotion = false
   sessionStorage.clear()
 })
@@ -52,6 +54,19 @@ test('the homepage shows the course picker immediately without waiting for an in
     expect(entry.style.opacity).toBe('')
     expect(entry.hasAttribute('inert')).toBe(false)
     expect(host.querySelector('h1')?.textContent).toBe('What are you studying?')
+  })
+})
+
+test('a returning student never sees the welcome picker while saved courses load', async () => {
+  mockReady = false
+  await withWelcome(async (host, rerender) => {
+    expect(host.querySelector('.v2-welcome-form')).toBeNull()
+    expect(mockReplace).not.toHaveBeenCalled()
+    mockCourses = ['world']
+    mockReady = true
+    await rerender()
+    expect(host.querySelector('.v2-welcome-form')).toBeNull()
+    expect(mockReplace).toHaveBeenCalledWith('/dashboard')
   })
 })
 

@@ -78,7 +78,10 @@ export function V2Welcome() {
     }
   }
 
-  if (returning) return <V2Backdrop />
+  if (!ready || returning) return <>
+    <V2Backdrop />
+    <p className="v2-center g5-skeleton" role="status">Loading your courses…</p>
+  </>
 
   return <>
     <link rel="stylesheet" href="/v2-assets/teacher-flow-wireframe/onboarding-theme.css" />
