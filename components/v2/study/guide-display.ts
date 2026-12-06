@@ -7,7 +7,7 @@ type MarkdownNode = {
 }
 
 const element = (tagName: string, children: MarkdownNode[], className?: string): MarkdownNode => ({
-  type: 'element', tagName, children, ...(className && { properties: { className: [className] } }),
+  type: 'element', tagName, children, properties: className ? { className: [className] } : {},
 })
 
 const text = (value: string): MarkdownNode => ({ type: 'text', value })
