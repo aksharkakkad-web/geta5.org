@@ -43,7 +43,7 @@ export default async function ActivitiesPage({ searchParams }: {
   const courseName = v2Courses.find(item => item.id === course)?.name
   return <>
     <V2SceneBackdrop variant="material" />
-    <V2Header><Link className="g5-button g5-button--quiet" href={v2Route(view === 'written' ? '/v2/activities?' + activityScope : '/v2/dashboard')}>
+    <V2Header><Link className="g5-button" href={v2Route(view === 'written' ? '/v2/activities?' + activityScope : '/v2/dashboard')}>
       {view === 'written' ? 'Activities' : 'My courses'}</Link></V2Header>
     <main className="v2-main v2-activities">
       <div className="v2-activities-title">
@@ -65,7 +65,10 @@ export default async function ActivitiesPage({ searchParams }: {
         </section>
         <nav className="v2-activity-grid" aria-label={view === 'written' ? 'Free-response formats' : 'Study activities'}>
           {options.map(option => <Link key={option.slug} className="v2-panel v2-activity" href={option.slug === 'written' ? written : v2Route('/v2/study/' + option.slug + '?' + activityScope)}>
-            <div><strong>{option.title}</strong>{option.description && <p>{option.description}</p>}</div>
+            <div className="v2-activity-copy">
+              <strong>{option.title}</strong>
+              {option.description && <p>{option.description}</p>}
+            </div>
             <img src={option.art} alt="" />
           </Link>)}
         </nav>
