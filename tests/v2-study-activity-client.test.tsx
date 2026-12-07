@@ -1,13 +1,13 @@
 /** @jest-environment jsdom */
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { useStudyActivity } from '@/components/v2/useStudyActivity'
+import { useStudyActivity, type StudyClock } from '@/components/v2/useStudyActivity'
 
 let mockPath = '/v2/study/mcq'
 jest.mock('next/navigation', () => ({ usePathname: () => mockPath }))
 
-function Tracker() {
-  useStudyActivity('local-test-account')
+function Tracker({ clock }: { clock?: { current: StudyClock | null } }) {
+  useStudyActivity('local-test-account', clock)
   return null
 }
 
@@ -74,4 +74,24 @@ test('pauses an untouched study tab after the reading window', () => {
   act(() => window.dispatchEvent(new KeyboardEvent('keydown')))
   act(() => jest.advanceTimersByTime(20_000))
   expect(send).toHaveBeenCalledTimes(7)
+})
+
+test('uses the server offset and starts fresh after the browser suspends', () => {
+  jest.useFakeTimers()
+  const clientStart = 1_800_000_000_000
+  const serverTime = clientStart - 60_000
+  jest.setSystemTime(clientStart)
+  const send = jest.fn((_input: string, _options: RequestInit) => Promise.resolve({ status: 200, ok: true }))
+  globalThis.fetch = send as unknown as typeof fetch
+  jest.spyOn(document, 'hasFocus').mockReturnValue(true)
+  jest.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+  const clock = { current: { serverTime, receivedAt: clientStart } }
+  act(() => root.render(<Tracker clock={clock} />))
+
+  act(() => jest.setSystemTime(clientStart + 90_000))
+  act(() => window.dispatchEvent(new KeyboardEvent('keydown')))
+  act(() => jest.advanceTimersByTime(20_000))
+
+  expect(send).toHaveBeenCalledTimes(1)
+  expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({ start: serverTime + 90_000, end: serverTime + 110_000 })
 })

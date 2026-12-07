@@ -15,8 +15,11 @@ export function useStudyActivity(account: string | undefined, clock?: RefObject<
 
   useEffect(() => {
     if (!account || !path?.startsWith('/v2/study/')) return
-    const anchor = clock?.current
-    const nowMs = anchor ? () => Math.round(anchor.serverTime + performance.now() - anchor.receivedAt) : Date.now
+    const nowMs = () => {
+      const current = Date.now()
+      const anchor = clock?.current
+      return anchor ? anchor.serverTime + current - anchor.receivedAt : current
+    }
     let started: number | null = null
     let lastInput = 0
     const canCount = () => !document.hidden && document.hasFocus()
@@ -51,7 +54,7 @@ export function useStudyActivity(account: string | undefined, clock?: RefObject<
     function activity() {
       if (!canCount()) return
       const now = nowMs()
-      if (started === null || now >= lastInput + studyIdleMs) {
+      if (started === null || now - started > studyWindowLimitMs || now >= lastInput + studyIdleMs) {
         flush(true)
         started = now
       }

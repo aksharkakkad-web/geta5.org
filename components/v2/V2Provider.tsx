@@ -105,7 +105,7 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
         const info: Progress = await progressRequest('/api/v2/progress')
         if (!mounted) return
         setAccountContext(info.accountContext)
-        if (typeof info.serverTime === 'number') studyClock.current = { serverTime: info.serverTime, receivedAt: performance.now() }
+        if (typeof info.serverTime === 'number') studyClock.current = { serverTime: info.serverTime, receivedAt: Date.now() }
         setProgress(info)
         if (info.authenticated && info.courses === null && initialCourses?.length) {
           await progressRequest('/api/v2/progress', 'PUT', { courses: initialCourses })
@@ -157,10 +157,13 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
         const current: Progress = await response.json()
         if (!active) return
         if (current.accountContext !== account) window.location.reload()
-        else if (current.authenticated) setProgress(previous => {
-          const next = higherTotal(previous, account, current.questionTotal)
-          return current.studyMetrics && next.accountContext === account ? { ...next, studyMetrics: current.studyMetrics } : next
-        })
+        else if (current.authenticated) {
+          if (typeof current.serverTime === 'number') studyClock.current = { serverTime: current.serverTime, receivedAt: Date.now() }
+          setProgress(previous => {
+            const next = higherTotal(previous, account, current.questionTotal)
+            return current.studyMetrics && next.accountContext === account ? { ...next, studyMetrics: current.studyMetrics } : next
+          })
+        }
       }).catch(() => undefined).finally(() => {
         refresh = false
         if (queued) { queued = false; update() }
