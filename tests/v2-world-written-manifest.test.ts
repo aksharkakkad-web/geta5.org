@@ -1,3 +1,4 @@
+import archivedPdfs from '@/docs/content/ap-world-history/archived-pdf-links.json'
 import { lstat, readFile } from 'node:fs/promises'
 import { loadUnitWrittenPractice } from '@/lib/v2/unit-written'
 
@@ -40,4 +41,10 @@ test('one question keeps one identity and can only appear in the correct list', 
   await expect(load({ saqs: [...saqs, saqs[0]], essays })).resolves.toBeNull()
   await expect(load({ saqs, essays: [...essays, question('different', 'saq')] })).resolves.toBeNull()
   await expect(load({ saqs, essays, essay: essays[0] })).resolves.toBeNull()
+})
+
+test('historical links permit only the specific reviewed archive snapshots', async () => {
+  const historical = { ...essays[0], questionUrl: archivedPdfs[0], rubricUrl: archivedPdfs[1] }
+  await expect(load({ saqs, essays: [historical] })).resolves.not.toBeNull()
+  await expect(load({ saqs, essays: [{ ...historical, questionUrl: archivedPdfs[0] + '?redirect=1' }] })).resolves.toBeNull()
 })

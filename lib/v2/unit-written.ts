@@ -4,6 +4,7 @@ import { getServerStudyPackages, stagingContentRoot } from './study-server'
 import { isHttpsUrl, isOfficialReferenceUrl, topicKey, type StudyPackage, type WrittenActivity } from './study-types'
 import { releasedQuestionPoints } from './released-frq-score'
 import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
+import worldArchivedPdfs from '@/docs/content/ap-world-history/archived-pdf-links.json'
 
 export type ReleasedEntry = {
   kind: 'released'
@@ -32,6 +33,7 @@ const identifier = (value: unknown): value is string => typeof value === 'string
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const isPage = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 999
+const approvedWorldArchivedPdfs = new Set(worldArchivedPdfs)
 const calcPdfHosts = new Set(['apcentral.collegeboard.org', 'apstudents.collegeboard.org', 'secure-media.collegeboard.org'])
 
 function isCalcReleasedPdf(value: unknown): value is string {
@@ -40,9 +42,13 @@ function isCalcReleasedPdf(value: unknown): value is string {
   return calcPdfHosts.has(url.hostname) && !url.port && url.pathname.endsWith('.pdf')
 }
 
+function isWorldReleasedPdf(value: unknown): value is string {
+  return isOfficialReferenceUrl(value) || (typeof value === 'string' && approvedWorldArchivedPdfs.has(value))
+}
+
 function parseReleased(entry: Record<string, unknown>, activity: ReleasedEntry['activity'], id: string): ReleasedEntry | null {
   const { label, formatNote, questionUrl, rubricUrl, questionPage, rubricPage } = entry
-  const validUrl = activity === 'frq' ? isCalcReleasedPdf : isOfficialReferenceUrl
+  const validUrl = activity === 'frq' ? isCalcReleasedPdf : isWorldReleasedPdf
   if (typeof label !== 'string' || !label.trim() || label.length > 240 ||
     (formatNote !== undefined && (typeof formatNote !== 'string' || !formatNote.trim() || formatNote.length > 400)) ||
     !validUrl(questionUrl) || !validUrl(rubricUrl) ||
