@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.9",
+  "title": "The Quotient Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "quotient",
+          "title": "Keep the numerator order and square the denominator",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $q=u/v$ with $v\\ne0$, the **quotient rule** gives\n\n$$\nq'=\\frac{vu'-uv'}{v^2}.\n$$\n\nRead the numerator as bottom times derivative of top, then subtract top times derivative of bottom. This order follows from differentiating $vq=u$ by the product rule. You get $v'q+vq'=u'$ and then solve for $q'$. The equation $q=u/v$ supplies the second factor of $v$ in the denominator."
+            }
+          ]
+        },
+        {
+          "id": "rational",
+          "title": "Watch the sign when you subtract",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $q(x)=(x^2+1)/(x+2)$, with $x\\ne-2$. Its derivative is\n\n$$\nq'(x)=\\frac{(x+2)(2x)-(x^2+1)(1)}{(x+2)^2}\n     =\\frac{x^2+4x-1}{(x+2)^2}.\n$$\n\nAt $x=0$, the numerator is $2(0)-1(1)=-1$ and the denominator is $2^2=4$, giving $q'(0)=-1/4$. Keep the subtraction in view before substituting."
+            }
+          ]
+        },
+        {
+          "id": "keep-the-hole",
+          "title": "Simplify the algebra and preserve the hole",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $q(x)=\\frac{x^2-9}{x-3}$, factor the numerator into $(x-3)(x+3)$. When $x\\ne3$, you can cancel and get $q(x)=x+3$. The simplified formula makes the slope easy: $q'(x)=1$ for $x\\ne3$.\n\nThe original quotient still has a zero in the denominator at $x=3$. The graph is a straight line with a hole at $(3,6)$. There is no value $q(3)$ to use in a difference quotient, so $q'(3)$ is undefined. If someone defines a separate function that fills the hole with $6$, that new function has slope $1$ there."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/383e71dda5a79d2dad4d545c9304e1d16831381aea37db17373a7a6d4e74436c.png",
+              "alt": "A straight ascending line matches y equals x plus three. An open circle marks the missing point at (3, 6).",
+              "caption": "The line has slope $1$ on both sides of the hole at $(3,6)$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "qF96Ayj5mgE"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.9-quotient-rule",
+          "kind": "formula",
+          "prompt": "Write the quotient rule and name its domain requirement.",
+          "answer": "For differentiable $f,g$ with $g\\ne0$, $(f/g)'=(f'g-fg')/g^2$. For $f=x$ and $g=x+2$, this becomes $2/(x+2)^2$ at $x\\ne-2$."
+        },
+        {
+          "id": "calc-ab-card-2.9-simplify-first",
+          "kind": "concept",
+          "prompt": "When can you simplify a quotient before taking its derivative, and what must you preserve?",
+          "answer": "You can differentiate a simpler equivalent expression at points where the original is defined. Keep the original domain so canceling a factor does not fill a hole."
+        },
+        {
+          "id": "calc-ab-card-2.9-zero-numerator-quotient-slope",
+          "kind": "formula",
+          "prompt": "If $u(a)=0$ and $v(a)\\ne0$, what is $(u/v)'(a)$?",
+          "answer": "The term $u(a)v'(a)$ is zero, leaving $v(a)u'(a)/[v(a)]^2=u'(a)/v(a)$. This slope can be nonzero."
+        },
+        {
+          "id": "calc-ab-card-2.9-constant-denominator-quotient",
+          "kind": "concept",
+          "prompt": "Why is $(f(x)/5)'=f'(x)/5$?",
+          "answer": "The denominator is constant, so it has derivative zero. The quotient rule leaves $5f'(x)/25=f'(x)/5$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-29-table",
+          "prompt": "At $x=1$, $u(1)=4$, $u'(1)=3$, $v(1)=2$, and $v'(1)=-1$. Find $(u/v)'(1)$.",
+          "answer": "$\\frac{2(3)-4(-1)}{2^2}=\\frac{6+4}{4}=5/2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-29-hole",
+          "prompt": "Suppose $g(x)=(x^2-1)/(x-1)$. Simplifying gives $x+1$. Can you say that $g'(1)=1$?",
+          "answer": "The simplification applies for $x\\ne1$. The original quotient is undefined at $1$, so its derivative is undefined there too. Its derivative equals $1$ at every other real input.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p2-q8",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $x$ | $j(x)$ | $j'(x)$ | $k(x)$ | $k'(x)$ |\n| --- | --- | --- | --- | --- |\n| $-1$ | $6$ | $-4$ | $5$ | $-6$ |\n\n**(a)** $h(x)=\\frac{2j(x)}{k(x)}$. Find $h'(-1)$.\n\n**(b)** $f(x)=\\frac{1-k(x)}{j(x)/2-4}$. Find $f'(-1)$.",
+          "answer": "**(a)** The quotient rule gives $\\frac{(-8)(5)-(12)(-6)}{5^2}=\\frac{32}{25}$.  **(b)** It gives $\\frac{6(-1)-(-4)(-2)}{(-1)^2}=-14$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$j(x)$",
+                "$j'(x)$",
+                "$k(x)$",
+                "$k'(x)$"
+              ],
+              "rows": [
+                [
+                  "$-1$",
+                  "$6$",
+                  "$-4$",
+                  "$5$",
+                  "$-6$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $h(x)=\\frac{2j(x)}{k(x)}$. Find $h'(-1)$.\n\n**(b)** $f(x)=\\frac{1-k(x)}{j(x)/2-4}$. Find $f'(-1)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p2-q9",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $t$ | $c(t)$ | $c'(t)$ | $l(t)$ | $l'(t)$ |\n| --- | --- | --- | --- | --- |\n| $2$ | $3$ | $-2$ | $-1$ | $2$ |\n\n**(a)** $f(t)=-\\frac{l(t)}{3c(t)}$. Find $f'(2)$.\n\n**(b)** $h(t)=\\frac{5-c(t)}{1+2l(t)}$. Find $h'(2)$.",
+          "answer": "**(a)** $\\frac{(-2)(9)-(1)(-6)}{9^2}=-\\frac4{27}$.  **(b)** $\\frac{2(-1)-2(4)}{(-1)^2}=-10$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$",
+                "$c(t)$",
+                "$c'(t)$",
+                "$l(t)$",
+                "$l'(t)$"
+              ],
+              "rows": [
+                [
+                  "$2$",
+                  "$3$",
+                  "$-2$",
+                  "$-1$",
+                  "$2$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $f(t)=-\\frac{l(t)}{3c(t)}$. Find $f'(2)$.\n\n**(b)** $h(t)=\\frac{5-c(t)}{1+2l(t)}$. Find $h'(2)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p2-q8",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $t$ | $h(t)$ | $h'(t)$ | $f(t)$ | $f'(t)$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $4$ | $2$ | $-3$ | $6$ |\n\n**(a)** $a(t)=\\frac{4h(t)}{f(t)}$. Find $a'(1)$.\n\n**(b)** $b(t)=\\frac{3h(t)-2}{f(t)-1}$. Find $b'(1)$.",
+          "answer": "**(a)** $\\frac{8(-3)-16(6)}{(-3)^2}=-\\frac{40}3$.  **(b)** $\\frac{6(-4)-10(6)}{(-4)^2}=-\\frac{21}4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$",
+                "$h(t)$",
+                "$h'(t)$",
+                "$f(t)$",
+                "$f'(t)$"
+              ],
+              "rows": [
+                [
+                  "$1$",
+                  "$4$",
+                  "$2$",
+                  "$-3$",
+                  "$6$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $a(t)=\\frac{4h(t)}{f(t)}$. Find $a'(1)$.\n\n**(b)** $b(t)=\\frac{3h(t)-2}{f(t)-1}$. Find $b'(1)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p2-q9",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |\n| --- | --- | --- | --- | --- |\n| $-3$ | $-2$ | $2$ | $3$ | $-1$ |\n\n**(a)** $h(x)=\\frac{g(x)}{2f(x)}$. Find $h'(-3)$.\n\n**(b)** $d(x)=\\frac{1-f(x)/2}{3g(x)+2}$. Find $d'(-3)$.",
+          "answer": "**(a)** $\\frac{(-1)(-4)-3(4)}{(-4)^2}=-\\frac12$.  **(b)** $\\frac{(-1)(11)-2(-3)}{11^2}=-\\frac5{121}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$",
+                "$f'(x)$",
+                "$g(x)$",
+                "$g'(x)$"
+              ],
+              "rows": [
+                [
+                  "$-3$",
+                  "$-2$",
+                  "$2$",
+                  "$3$",
+                  "$-1$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $h(x)=\\frac{g(x)}{2f(x)}$. Find $h'(-3)$.\n\n**(b)** $d(x)=\\frac{1-f(x)/2}{3g(x)+2}$. Find $d'(-3)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{x^2+4x-1}{x-3}$",
+          "answer": "The quotient-rule numerator is $(2x+4)(x-3)-(x^2+4x-1)$. Hence $h'(x)=\\frac{x^2-6x-11}{(x-3)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac{5e^x}{2\\sin x}$",
+          "answer": "Apply the quotient rule with denominator $2\\sin x$ and denominator derivative $2\\cos x$. Then $g'(x)=\\frac{10e^x(\\sin x-\\cos x)}{4\\sin^2 x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac{3\\cos x}{2-7x}$",
+          "answer": "The two derivatives are $-3\\sin x$ and $-7$. Thus $f'(x)=\\frac{21\\cos x-3\\sin x(2-7x)}{(2-7x)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac{4x^3-5x^2+5x}{x^2}$",
+          "answer": "For $x\\ne0$, simplify to $4x-5+5x^{-1}$, then differentiate: $g'(x)=4-\\frac5{x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{5x^2}{\\ln x}$",
+          "answer": "The quotient-rule numerator is $(10x)\\ln x-(5x^2)\\frac1x$. So $h'(x)=\\frac{10x\\ln x-5x}{(\\ln x)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q6",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac{x+2}{x^2+2}$",
+          "answer": "The quotient-rule numerator is $1\\cdot(x^2+2)-(x+2)2x=-x^2-4x+2$. Thus $f'(x)=\\frac{-x^2-4x+2}{(x^2+2)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca1-p1-q7",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{8x^3+4x^2-9x}{2x}$",
+          "answer": "For $x\\ne0$, simplify to $4x^2+2x-\\frac92$. Then $h'(x)=8x+2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{3x-x^2}{x+2}$",
+          "answer": "The quotient-rule numerator is $(3-2x)(x+2)-(3x-x^2)=-x^2-4x+6$. Thus $h'(x)=\\frac{-x^2-4x+6}{(x+2)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac{3x^6+4x^4+x^2}x$",
+          "answer": "For $x\\ne0$, simplify to $3x^5+4x^3+x$. Then $g'(x)=15x^4+12x^2+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac{2e^x}{3\\ln x}$",
+          "answer": "The quotient rule gives $f'(x)=\\frac{(2e^x)(3\\ln x)-(2e^x)(3/x)}{(3\\ln x)^2}=\\frac{2e^x(\\ln x-1/x)}{3(\\ln x)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac{2x+1}{x^2+3}$",
+          "answer": "The quotient-rule numerator is $2(x^2+3)-(2x+1)(2x)=-2x^2-2x+6$. Therefore $g'(x)=\\frac{-2x^2-2x+6}{(x^2+3)^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{2x^5+x^3-2x}{x^2}$",
+          "answer": "For $x\\ne0$, simplify to $2x^3+x-2x^{-1}$. Thus $h'(x)=6x^2+1+\\frac2{x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q6",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac{1-2x}{e^x}$",
+          "answer": "Use the quotient rule: $f'(x)=\\frac{-2e^x-(1-2x)e^x}{e^{2x}}=\\frac{2x-3}{e^x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.9-ca2-p1-q7",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=\\frac{9x}{\\cos x}$",
+          "answer": "The derivatives of $9x$ and $\\cos x$ are $9$ and $-\\sin x$. Thus $h'(x)=\\frac{9\\cos x+9x\\sin x}{\\cos^2 x}$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-29-table": [
+      [
+        "5/2",
+        "2.5"
+      ]
+    ],
+    "fm-ab-2.9-ca1-p2-q8": [
+      [
+        "32/25"
+      ],
+      [
+        "-14"
+      ]
+    ],
+    "fm-ab-2.9-ca1-p2-q9": [
+      [
+        "-4/27"
+      ],
+      [
+        "-10"
+      ]
+    ],
+    "fm-ab-2.9-ca2-p2-q8": [
+      [
+        "-40/3"
+      ],
+      [
+        "-21/4"
+      ]
+    ],
+    "fm-ab-2.9-ca2-p2-q9": [
+      [
+        "-1/2"
+      ],
+      [
+        "-5/121"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.9-7ab0140c2750"
+}

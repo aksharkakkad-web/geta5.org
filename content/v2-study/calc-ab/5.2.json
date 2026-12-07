@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.2",
+  "title": "Extreme Value Theorem, Global Versus Local Extrema, and Critical Points",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "scope",
+          "title": "What extrema mean and when they exist",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An **absolute** maximum or minimum compares an output with every output in the stated domain. A **local** extremum compares it with nearby outputs. Distinguish the input where an extremum occurs from the value attained there.\n\nThe Extreme Value Theorem says a function continuous on a closed, bounded interval $[a,b]$ attains an absolute maximum and minimum. It does not tell you where. If a hypothesis fails, inspect the actual range. For example, $f(x)=2-x$ on $[0,2)$ attains its maximum $2$ at $x=0$, but it has no minimum because the output $0$ is never reached."
+            }
+          ]
+        },
+        {
+          "id": "critical",
+          "title": "Find candidates in the function’s domain",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "At a smooth interior extremum, $f'(c)=0$. If the graph has a corner or cusp, $f'(c)$ can be undefined even though $f(c)$ exists. An interior input in either case is a **critical number**. A hole or vertical asymptote is not a critical number because the original function has no value there. List interval endpoints separately for an absolute-extrema problem."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "What you know at an interior input $c$",
+                "What it means"
+              ],
+              "rows": [
+                [
+                  "$f'(c)=0$ and $f(c)$ exists",
+                  "Critical number, check the neighboring behavior"
+                ],
+                [
+                  "$f'(c)$ is undefined and $f(c)$ exists",
+                  "Critical number, check the neighboring behavior"
+                ],
+                [
+                  "$f(c)$ is undefined",
+                  "Not a candidate for an attained extremum"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "For $p(x)=x^3$, $p'(0)=0$, yet $p$ rises on both sides of zero. The critical number did not create a turning point. For $q(x)=\\lvert x-3\\rvert$, the slopes at either side of $3$ disagree, but $q(3)=0$ is the lowest output."
+            }
+          ]
+        },
+        {
+          "id": "compare-local-global",
+          "title": "A local peak can be lower than an endpoint",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose a continuous graph on $[0,5]$ starts at height $0$, rises to height $4$ at $x=1$, falls to height $2$ at $x=3$, then rises to height $6$ at $x=5$. At $x=1$ the graph is higher than its neighbors, so it has a **local maximum** there. The **absolute maximum** is $6$ at $x=5$. The local minimum at $x=3$ has value $2$, while the absolute minimum is $0$ at $x=0$.\n\nFor a local question, compare the heights just to the left and right. For an absolute question, include the endpoints and compare with the whole interval."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ZIqfI2QVLRI"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.2-evt-conditions",
+          "kind": "concept",
+          "prompt": "What hypotheses guarantee both an absolute maximum and an absolute minimum?",
+          "answer": "Continuity on a closed, bounded interval $[a,b]$ guarantees that both are attained. An open endpoint or break in continuity can prevent an extreme value from being reached."
+        },
+        {
+          "id": "calc-ab-card-5.2-critical-number-test",
+          "kind": "concept",
+          "prompt": "Which inputs are critical numbers of $f$, and does a critical number have to be an extremum?",
+          "answer": "They are inputs in the domain where $f'(x)=0$ or $f'(x)$ is undefined. A critical number is a candidate. For $f(x)=x^3$, zero is critical and the graph rises through it."
+        },
+        {
+          "id": "calc-ab-card-5.2-endpoints-absolute-candidates",
+          "kind": "concept",
+          "prompt": "$h(x)=x$ on $[-1,2]$ has derivative $1$. Where does it attain its absolute extrema?",
+          "answer": "The minimum value $-1$ occurs at the left endpoint and the maximum value $2$ at the right endpoint. Absolute extrema can occur at endpoints."
+        },
+        {
+          "id": "calc-ab-card-5.2-hole-fails-critical-number",
+          "kind": "concept",
+          "prompt": "Is $x=0$ a critical number of $r(x)=1/x$ because the derivative is undefined there?",
+          "answer": "No. The original function must have a value at a critical number, and $r(0)$ is undefined."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-2-ev-conditions",
+          "prompt": "Does $g(x)=3x+2$ on $(1,4]$ attain its absolute maximum and minimum? Give any values attained and explain any missing one.",
+          "answer": "It attains a maximum of $g(4)=14$. Its values approach $5$ from above as $x$ approaches $1$ from the right, but $1$ is excluded. There is no absolute minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-2-critical-corner",
+          "prompt": "Find the critical input of $h(x)=\\lvert x+2\\rvert+5$.",
+          "answer": "At $x=-2$ the slope changes from $-1$ to $1$, so the derivative is undefined while $h(-2)=5$ exists. Everywhere else the derivative is nonzero.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Critical input"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-2-ev-applies",
+          "prompt": "A sensor gives a continuous temperature reading $T(t)$ for the entire time interval $0\\le t\\le6$. It records $T(0)=18$, $T(3)=24$, and $T(6)=20$, in degrees Celsius. Explain why the temperature must have a highest and a lowest value on this interval. Do these readings establish that the highest value is 24 degrees?",
+          "answer": "The reading is continuous and the interval $[0,6]$ is closed and bounded, so the Extreme Value Theorem guarantees both values are attained. The maximum is at least 24 degrees Celsius. The reading could be higher at a time between the samples.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-2-local-versus-absolute",
+          "prompt": "Let $f(x)=x^3-3x$ on $[-2,3]$. Find the interior local maximum and the absolute maximum. Give both their inputs and their values. Why can they differ?",
+          "answer": "$f'(x)=3(x-1)(x+1)$. Its sign changes from positive to negative at $-1$, so the local maximum there is $f(-1)=2$. Compare the endpoints and both critical points: $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(3)=18$. Thus the absolute maximum is $18$ at $x=3$. A local maximum only needs to be higher than nearby values.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-2-zero-slope-neither",
+          "prompt": "Let $g(x)=(x-1)^3+4$ on $[0,3]$. Find the interior critical input. Is it a local high, a local low, or neither? Give a reason.",
+          "answer": "$g'(x)=3(x-1)^2$ is zero at $x=1$. The cube function is increasing, so $g$ takes smaller values just left of $1$ and larger values just right of $1$. The point has a horizontal tangent and is neither a local maximum nor a local minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.2-11a0582ddbcc-p1-04",
+          "prompt": "Find the critical number or numbers of the function.\n\n$g(t)=(t+2)^{2/3}$",
+          "answer": "$g^\\prime(t)=\\frac{2}{3(t+2)^{1/3}}$ is never zero. It is undefined at $t=-2$, where $g$ is defined, so $-2$ is critical.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Critical number"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.2-11a0582ddbcc-p1-05",
+          "prompt": "Find the critical number or numbers of the function.\n\n$h(x)=x+\\frac{32}{x^2}$",
+          "answer": "$h^\\prime(x)=1-\\frac{64}{x^3}$. Setting it equal to zero gives $x=4$. The excluded input $x=0$ is not critical.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Critical number"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.2-f3d5bf97dd12-p1-03",
+          "prompt": "Find the critical number or numbers of the function.\n\n$g(x)=x^2e^x$",
+          "answer": "$g^\\prime(x)=e^x x(x+2)$. Because $e^x>0$, the zeros are $x=-2$ and $x=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Smaller critical number"
+            },
+            {
+              "label": "Larger critical number"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.2-f3d5bf97dd12-p1-05",
+          "prompt": "Find the critical number or numbers of the function.\n\n$g(t)=\\frac{3}{t^2-9}$",
+          "answer": "$g^\\prime(t)=-\\frac{6t}{(t^2-9)^2}$ is zero only at $t=0$. The inputs $t=\\pm3$ are outside the domain of $g$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Critical number"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.2-11a0582ddbcc-p1-06",
+          "prompt": "Find the critical number or numbers of the function.\n\n$f(x)=x^2\\ln x$",
+          "answer": "For $x>0$, $f^\\prime(x)=x(2\\ln x+1)$. Thus $2\\ln x+1=0$ and the only critical number is $x=e^{-1/2}$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-2-critical-corner": [
+      [
+        "-2"
+      ]
+    ],
+    "fm-ab-5.2-11a0582ddbcc-p1-04": [
+      [
+        "-2"
+      ]
+    ],
+    "fm-ab-5.2-11a0582ddbcc-p1-05": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-5.2-f3d5bf97dd12-p1-03": [
+      [
+        "-2"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-5.2-f3d5bf97dd12-p1-05": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.2-a4ab294ed5d9"
+}

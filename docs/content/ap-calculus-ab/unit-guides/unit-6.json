@@ -1,0 +1,915 @@
+{
+  "unit": 6,
+  "title": "Integration and Accumulation of Change",
+  "overview": "A derivative measures a rate at one point. In Unit 6 you’ll combine a rate over an interval to find how much a quantity changes. You’ll start with areas of rectangles, take a limit to find exact signed area, then learn how derivatives and antiderivatives make these calculations possible.\n\nPause before choosing a method. A problem might ask for an estimate from a table, an exact integral, the derivative of an accumulation function, or a final amount. Identifying the goal tells you what to calculate.",
+  "synthesis": "1. **Track quantities and signs.** Rate times input width gives change. Add signed changes for net change, or magnitudes for total change without cancellation. Add the starting amount when you need the ending amount.\n2. **Read the representation.** A table can give sample heights for a numerical sum. A graph can give signed area and show how an accumulation function behaves. A formula may need simplifying before you can integrate it.\n3. **Use the appropriate form of the FTC.** A moving endpoint means evaluate the rate at that endpoint and include its derivative. Fixed endpoints mean subtract the values of an antiderivative.\n4. **Check it.** Differentiate your antiderivative, compare a numerical result to plausible bounds, and interpret the result in the original context.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 6",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=112"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Integration",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-introduction"
+    },
+    {
+      "title": "OpenStax Calculus Volume 2, Partial Fractions (algebraic division examples)",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions"
+    },
+    {
+      "title": "FlippedMath Calculus, Unit 6",
+      "url": "https://calculus.flippedmath.com/unit-6.html"
+    }
+  ],
+  "topics": [
+    {
+      "id": "6.1",
+      "title": "6.1 Exploring Accumulation of Change",
+      "sections": [
+        {
+          "id": "change",
+          "title": "Turn a rate into a change",
+          "markdown": "If a rate stays at $r$ for a time interval of width $h$, the change is $rh$. On the rate graph, this is the signed area of a rectangle. A height measured in liters per minute times a width measured in minutes gives a change in liters.\n\nFor a changing rate, split the time interval into small pieces. Approximate the rate on each piece by one representative value and add the resulting products. As the pieces get narrower, they can track the changing rate more closely.\n\n**Interpret the sign in context.** If $r(t)$ is water entering minus water leaving, positive values increase the amount and negative values decrease it. Add both kinds of contributions for net change. Add the magnitudes of the increases and decreases to find the total change in tank amount without cancellation. To get the ending amount, add the net change to the starting amount."
+        },
+        {
+          "id": "worked",
+          "title": "Follow the gains and losses",
+          "markdown": "A tank starts with $11$ L. Its net rate is $4$ L/min for the first $2$ min, then $-3$ L/min for the next $2$ min. The changes are $(4)(2)=8$ L and $(-3)(2)=-6$ L. The net change is $8-6=2$ L, so the tank finishes with $11+2=13$ L. The total increase plus the total decrease in the tank amount is $8+6=14$ L.",
+          "figure": {
+            "caption": "The first rectangle contributes $8$ L and the second contributes $-6$ L.",
+            "description": "The rate is four from time zero to two and negative three from time two to four.",
+            "x": [
+              -0.2,
+              4.2
+            ],
+            "y": [
+              -4,
+              5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    -3
+                  ],
+                  [
+                    4,
+                    -3
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "choose-the-quantity",
+          "title": "Choose what to accumulate",
+          "markdown": "A freezer begins at $-2^\\circ\\mathrm C$. Its temperature changes at a constant rate on each interval below. Multiply the rate by the length of its own interval.\n\n| Time (hours) | Rate (degrees Celsius per hour) | Signed change (degrees Celsius) |\n| --- | --- | --- |\n| $0$ to $1$ | $+3$ | $+3$ |\n| $1$ to $3$ | $-2$ | $-4$ |\n| $3$ to $4$ | $+1$ | $+1$ |\n\nThe **net change** is $3-4+1=0^\\circ\\mathrm C$, so the freezer ends at $-2^\\circ\\mathrm C$. The temperature still changed during all three intervals. Adding the magnitudes gives $3+4+1=8^\\circ\\mathrm C$ of total warming and cooling. Check which of those quantities the question asks for."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-1-water-level",
+          "prompt": "A tank starts with $15$ L. Its net rate is $6$ L/min for $2$ min, then $-4$ L/min for $3$ min. How much water is in the tank at the end?",
+          "answer": "The net change is $(6)(2)+(-4)(3)=0$ L, so the final amount is $15+0=15$ L.",
+          "fields": [
+            {
+              "label": "Final amount (L)",
+              "accepted": [
+                "15"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-1-route-change",
+          "prompt": "A robot moves with signed velocity $3$ m/s for $2$ s, then $-2$ m/s for $4$ s. Find its displacement and total distance. Explain the difference.",
+          "answer": "The position changes by $6$ m and $-8$ m. Displacement adds these to get $-2$ m. Distance counts both pieces positively, giving $6+8=14$ m."
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "6.2 Approximating Areas with Riemann Sums",
+      "sections": [
+        {
+          "id": "samples",
+          "title": "Choose the widths and heights",
+          "markdown": "A Riemann sum replaces the signed area on each small interval with a rectangle. Multiply its width by a sampled function value. A trapezoidal sum uses the mean of the two endpoint heights. If the inputs come from a table, check their gaps before deciding the widths.\n\n| Method | Height on $[a,b]$ |\n| --- | --- |\n| Left rectangle | $f(a)$ |\n| Right rectangle | $f(b)$ |\n| Midpoint rectangle | $f((a+b)/2)$ |\n| Trapezoid | $(f(a)+f(b))/2$ |\n\nFor an increasing function, left rectangles lie below the graph and right rectangles lie above it. For a decreasing function the comparison reverses. If a graph is concave up, the straight segments connecting its endpoints lie above the curve, so trapezoids overestimate. Concave down gives the opposite comparison. These comparisons work for signed area even when some heights are negative."
+        },
+        {
+          "id": "worked",
+          "title": "Compare four estimates on the same interval",
+          "markdown": "For $f(x)=x^2$ on $[0,2]$, use intervals $[0,1]$ and $[1,2]$, both of width $1$. The left sum is $0^2+1^2=1$, the right sum is $1^2+2^2=5$, and the midpoint sum is $(0.5)^2+(1.5)^2=2.5$. The trapezoidal sum is $(0+1)/2+(1+4)/2=3$.\n\nThe exact signed area is $8/3$. The increasing shape explains the left and right comparisons. The curve bends up, so the trapezoid estimate is too large. From a table alone, you need an entry at every required sample point. An average of two endpoint values is the trapezoid height.",
+          "figure": {
+            "caption": "The step shape shows the tops of the two left rectangles.",
+            "description": "The parabola rises from zero to four. Its first left rectangle has height zero and its second has height one.",
+            "x": [
+              -0.2,
+              2.2
+            ],
+            "y": [
+              -0.35,
+              4.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.1,
+                    0.010000000000000002
+                  ],
+                  [
+                    0.2,
+                    0.04000000000000001
+                  ],
+                  [
+                    0.3,
+                    0.09
+                  ],
+                  [
+                    0.4,
+                    0.16000000000000003
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.6,
+                    0.36
+                  ],
+                  [
+                    0.7,
+                    0.48999999999999994
+                  ],
+                  [
+                    0.8,
+                    0.6400000000000001
+                  ],
+                  [
+                    0.9,
+                    0.81
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.1,
+                    1.2100000000000002
+                  ],
+                  [
+                    1.2,
+                    1.44
+                  ],
+                  [
+                    1.3,
+                    1.6900000000000002
+                  ],
+                  [
+                    1.4,
+                    1.9599999999999997
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.6,
+                    2.5600000000000005
+                  ],
+                  [
+                    1.7,
+                    2.8899999999999997
+                  ],
+                  [
+                    1.8,
+                    3.24
+                  ],
+                  [
+                    1.9,
+                    3.61
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "unequal-widths",
+          "title": "Use each interval’s own width",
+          "markdown": "Suppose a stream’s flow rate is measured at the times in the table. Use a **right-endpoint sum** to estimate the number of liters that pass in the first six minutes.\n\n| Time interval (minutes) | Width (minutes) | Rate at the right endpoint (liters per minute) | Estimated flow (liters) |\n| --- | --- | --- | --- |\n| $0$ to $1$ | $1$ | $8$ | $8$ |\n| $1$ to $4$ | $3$ | $11$ | $33$ |\n| $4$ to $6$ | $2$ | $14$ | $28$ |\n\nThe estimate is $8+33+28=69$ liters. The widths add to $6$, but you must multiply each sampled height by its corresponding width. Three intervals do not imply three equal widths. Since the table only gives sampled values, it does not establish that the rate increased between every pair of measurements."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-2-unequal-widths",
+          "prompt": "A table gives $f(1)=5$, $f(3)=3$, and $f(6)=1$. Use the trapezoidal rule on the two indicated intervals to estimate $\\int_1^6 f(x)\\,dx$.",
+          "answer": "The widths are $3-1=2$ and $6-3=3$. The estimate is $2(5+3)/2+3(3+1)/2=8+6=14$.",
+          "fields": [
+            {
+              "label": "Integral estimate",
+              "accepted": [
+                "14"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-2-compare-estimates",
+          "prompt": "A function is positive, increasing, and concave down throughout $[a,b]$. Which estimates are too high or too low: the right-endpoint sum and trapezoidal sum? Explain both.",
+          "answer": "The right-endpoint sum is too high because each right endpoint gives the largest height on its interval. The trapezoidal sum is too low because each segment connecting the endpoints lies below the concave-down curve."
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "6.3 Riemann Sums, Summation Notation, and Definite Integral Notation",
+      "sections": [
+        {
+          "id": "limit",
+          "title": "Let the rectangles get arbitrarily narrow",
+          "markdown": "Split $[a,b]$ into $n$ equal intervals of width $\\Delta x=(b-a)/n$. The right endpoints are $x_i=a+i\\Delta x$ for $i=1,\\ldots,n$. Each product $f(x_i)\\Delta x$ is signed area for one rectangle. For a continuous $f$, the limit gives the definite integral.\n\n$$\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f\\!\\left(a+i\\frac{b-a}{n}\\right)\\frac{b-a}{n}.$$\n\nThe bounds tell you the interval, the integrand tells you the height, and $dx$ identifies the width variable. Regions below the axis subtract from the result. Geometric area treats those regions as positive.\n\nFor left endpoints use $i=0,\\ldots,n-1$ in $a+i\\Delta x$. For midpoints use $a+(i-\\frac12)\\Delta x$ with $i=1,\\ldots,n$. The finite sums can differ, but the limits agree for a continuous function."
+        },
+        {
+          "id": "worked",
+          "title": "Match the width, sample points, and height",
+          "markdown": "In $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n (2+3i/n)^3(3/n)$, the width $3/n$ means the interval has length $3$. The sampling formula starts from $2$ and ends at $2+3=5$. The height is the cube of the sampled input, so the expression represents $\\int_2^5 x^3\\,dx$.\n\nWatch the place of the width factor. It multiplies each height. The sample position determines the bounds, so a shifted input can look like a different integrand if you pick a different interval. Use a consistent interval and integrand pair."
+        },
+        {
+          "id": "read-one-rectangle",
+          "title": "See where the sample points come from",
+          "markdown": "Read the midpoint sum below by separating the height and the width.\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\underbrace{2\\left(1+\\frac{3(i-\\tfrac12)}n\\right)}_{\\text{height}}\\underbrace{\\frac3n}_{\\text{width}}$$\n\nThe width is $3/n$, so $n$ rectangles cover length $3$. The sampling points start half a rectangle to the right of $1$. The right edge of the last rectangle is $4$. The function doubles the sampled input, so the sum represents $\\int_1^4 2x\\,dx$.\n\n| Rectangle when $n=3$ | Midpoint input | Height from $f(x)=2x$ |\n| --- | --- | --- |\n| $[1,2]$ | $1.5$ | $3$ |\n| $[2,3]$ | $2.5$ | $5$ |\n| $[3,4]$ | $3.5$ | $7$ |\n\nEach rectangle in the picture has width $1$, so their signed areas add to $15$. For this straight line, the extra area on one side of each midpoint cancels the missing area on the other side. For a curved graph, the same rectangle setup generally gives an estimate for finite $n$.",
+          "figure": {
+            "caption": "Each rectangle has width $1$. Its height comes from the marked midpoint on the line $y=2x$.",
+            "description": "The line y equals 2x crosses the midpoint of each rectangle top. The first rectangle spans 1 to 2 and has height 3. The second spans 2 to 3 and has height 5. The third spans 3 to 4 and has height 7.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              0,
+              8
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    8
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1.5,
+                "y": 3
+              },
+              {
+                "x": 2.5,
+                "y": 5
+              },
+              {
+                "x": 3.5,
+                "y": 7
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-3-recover-bounds",
+          "response": "expression",
+          "prompt": "Rewrite $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n \\sin(1+2i/n)(2/n)$ as a definite integral. Explain the bounds.",
+          "answer": "The width is $2/n$, so the interval is $2$ units long. The sampling formula starts its partition at $1$ and has last right endpoint $3$. The height function is $\\sin x$, giving $\\int_1^3\\sin x\\,dx$."
+        },
+        {
+          "id": "calc-ab-6-3-write-left-sum",
+          "response": "expression",
+          "prompt": "Write a left-endpoint limit that represents $\\int_{-2}^{2}(x^2-1)\\,dx$.",
+          "answer": "Use width $4/n$ and sample at $-2+4i/n$ for $i=0$ through $n-1$. The result is $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=0}^{n-1}[(-2+4i/n)^2-1](4/n)$."
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "title": "6.4 The Fundamental Theorem of Calculus and",
+      "sections": [
+        {
+          "id": "accumulation",
+          "title": "The Fundamental Theorem of Calculus and Accumulation Functions",
+          "markdown": "The function $A(x)=\\int_a^x f(t)\\,dt$ records signed area from a fixed starting point $a$ to a variable endpoint $x$. At the start, $A(a)=0$. Changing $x$ by a small amount $h$ changes $A$ by the area on the short interval from $x$ to $x+h$.\n\nIf $f$ is continuous at $x$, that strip has width $h$ and height close to $f(x)$. Divide the change by $h$ and let $h$ approach zero to get $A'(x)=f(x)$. The theorem gives the instantaneous change of accumulated area even when the area itself is hard to evaluate. The letter $t$ is an integration variable, so you substitute the endpoint into the formula written in $t$."
+        },
+        {
+          "id": "worked",
+          "title": "Apply the chain rule to moving bounds",
+          "markdown": "If $A(x)=\\int_1^{x^2+2}\\sqrt{1+t}\\,dt$, substitute $x^2+2$ for $t$ to get the height at the moving endpoint. Then multiply by the derivative $2x$ of that endpoint. Thus $A'(x)=2x\\sqrt{x^2+3}$, and $A'(1)=2(1)\\sqrt{1+3}=4$.\n\nIf both endpoints move, split the accumulation into the contribution up to the upper endpoint minus the contribution up to the lower endpoint. For continuous $f$ and differentiable $u,v$,\n$$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt=f(v(x))v'(x)-f(u(x))u'(x).$$\nMoving the lower limit forward removes the area near that endpoint, which explains the subtraction."
+        },
+        {
+          "id": "moving-lower-bound",
+          "title": "Watch what happens when the lower bound moves",
+          "markdown": "For $B(x)=\\int_{x^2}^3 (1+t)\\,dt$, the **upper bound is fixed**. Near $x=1$, raising $x$ pushes the lower bound to the right and cuts off a strip of positive area. So $B$ is decreasing there.\n\nThe height of the strip is $1+x^2$, and its left edge moves at rate $2x$. Multiply and subtract to get $B'(x)=-2x(1+x^2)$, so $B'(1)=-4$.\n\nA moving lower bound contributes a minus sign, but that does not guarantee a negative derivative. For example, at $x=-1$ the lower bound moves left as $x$ increases, so $B'(-1)=4$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-4-moving-upper",
+          "prompt": "Let $B(x)=\\int_2^{3x}(t^2+1)\\,dt$. Find $B'(1)$.",
+          "answer": "The FTC and chain rule give $B'(x)=3((3x)^2+1)$. At $x=1$ this is $3(9+1)=30$.",
+          "fields": [
+            {
+              "label": "Derivative",
+              "accepted": [
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-4-moving-both",
+          "response": "expression",
+          "prompt": "Find the derivative of $C(x)=\\int_{x^2}^{x+1}(2t+1)\\,dt$. Explain the subtraction.",
+          "answer": "The upper term is $(2(x+1)+1)(1)=2x+3$. The lower term is $(2x^2+1)(2x)$. Subtract it because the integral removes accumulation up to the lower endpoint. This gives $C'(x)=2x+3-2x(2x^2+1)=3-4x^3$."
+        }
+      ]
+    },
+    {
+      "id": "6.5",
+      "title": "6.5 Interpreting the Behavior of Accumulation Functions Involving Area",
+      "sections": [
+        {
+          "id": "interpret",
+          "title": "Read value, slope, and bending from one graph",
+          "markdown": "For $A(x)=\\int_a^x f(t)\\,dt$, the relationship $A'=f$ connects the accumulation function to the graph of the rate.\n\n| What you see on the graph of $f$ | What it tells you about $A$ |\n| --- | --- |\n| The signed area from $a$ to $x$ | Its value at $x$ |\n| $f$ above or below the axis | $A$ increases or decreases, respectively |\n| $f$ changes from positive to negative | $A$ has a local maximum |\n| $f$ changes from negative to positive | $A$ has a local minimum |\n| $f$ increases or decreases | $A$ is concave up or down, respectively |\n\nA zero of $f$ becomes an extremum of $A$ when the sign changes. To find an absolute extremum on a closed interval, compare accumulated values at the appropriate interior candidates and at both endpoints."
+        },
+        {
+          "id": "worked",
+          "title": "Find a maximum and a change of concavity",
+          "markdown": "Suppose the rate graph connects $(0,2)$, $(2,0)$, $(4,-2)$, and $(6,0)$ by straight segments. Let $A(x)=\\int_0^x f(t)\\,dt$. The first triangle gives $A(2)=\\frac12(2)(2)=2$. Through $x=6$, the triangle below the axis has base $4$ and height $2$, so $A(6)=2-\\frac12(4)(2)=-2$.\n\nThe rate changes from positive to negative at $2$, so $A$ reaches a maximum there. The rate decreases until $4$ and increases afterward. Thus $A$ bends down before $4$ and up afterward. At $4$ the rate is negative, so $A$ continues to fall while its concavity changes.",
+          "figure": {
+            "caption": "Read the maximum from the rate’s zero at $2$ and the change in concavity from its turn at $4$.",
+            "description": "The rate decreases from two to negative two and then rises to zero. The first zero is at x equals two and the bottom is at x equals four.",
+            "x": [
+              -0.3,
+              6.3
+            ],
+            "y": [
+              -2.6,
+              2.6
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    -2
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "touch-zero",
+          "title": "Read through a zero where the rate keeps its sign",
+          "markdown": "Let $A(x)=\\int_0^x (t-2)^2\\,dt$. The rate graph touches the horizontal axis at $x=2$. That gives $A'(2)=0$. The rate is positive on both sides, so $A$ keeps increasing through $2$ and has **no local extremum** there.\n\nFor concavity, ask whether the rate is rising or falling. The rate falls until $2$ and rises afterward. So $A$ changes from concave down to concave up at $2$, even though it keeps increasing.",
+          "figure": {
+            "caption": "The rate touches zero at $2$ and stays positive on either side. Its slope switches from negative to positive there.",
+            "description": "The rate y equals the square of x minus two. The parabola falls from (0, 4) to (2, 0), then rises to (4, 4). It never goes below the horizontal axis.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              -2,
+              6
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    4.0
+                  ],
+                  [
+                    0.125,
+                    3.515625
+                  ],
+                  [
+                    0.25,
+                    3.0625
+                  ],
+                  [
+                    0.375,
+                    2.640625
+                  ],
+                  [
+                    0.5,
+                    2.25
+                  ],
+                  [
+                    0.625,
+                    1.890625
+                  ],
+                  [
+                    0.75,
+                    1.5625
+                  ],
+                  [
+                    0.875,
+                    1.265625
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.125,
+                    0.765625
+                  ],
+                  [
+                    1.25,
+                    0.5625
+                  ],
+                  [
+                    1.375,
+                    0.390625
+                  ],
+                  [
+                    1.5,
+                    0.25
+                  ],
+                  [
+                    1.625,
+                    0.140625
+                  ],
+                  [
+                    1.75,
+                    0.0625
+                  ],
+                  [
+                    1.875,
+                    0.015625
+                  ],
+                  [
+                    2.0,
+                    0.0
+                  ],
+                  [
+                    2.125,
+                    0.015625
+                  ],
+                  [
+                    2.25,
+                    0.0625
+                  ],
+                  [
+                    2.375,
+                    0.140625
+                  ],
+                  [
+                    2.5,
+                    0.25
+                  ],
+                  [
+                    2.625,
+                    0.390625
+                  ],
+                  [
+                    2.75,
+                    0.5625
+                  ],
+                  [
+                    2.875,
+                    0.765625
+                  ],
+                  [
+                    3.0,
+                    1.0
+                  ],
+                  [
+                    3.125,
+                    1.265625
+                  ],
+                  [
+                    3.25,
+                    1.5625
+                  ],
+                  [
+                    3.375,
+                    1.890625
+                  ],
+                  [
+                    3.5,
+                    2.25
+                  ],
+                  [
+                    3.625,
+                    2.640625
+                  ],
+                  [
+                    3.75,
+                    3.0625
+                  ],
+                  [
+                    3.875,
+                    3.515625
+                  ],
+                  [
+                    4.0,
+                    4.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-5-two-triangles",
+          "prompt": "$f$ is piecewise linear through $(0,0)$, $(2,3)$, $(4,0)$, $(6,-1)$, and $(8,0)$. For $A(x)=\\int_0^x f(t)\\,dt$, find $A(8)$.",
+          "answer": "The triangle above the axis contributes $(1/2)(4)(3)=6$, and the one below contributes $-(1/2)(4)(1)=-2$. Thus $A(8)=4$.",
+          "fields": [
+            {
+              "label": "Accumulated value",
+              "accepted": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-5-decreasing-concave",
+          "prompt": "On $(1,3)$, $f$ is negative and increasing. How does $A(x)=\\int_0^x f(t)\\,dt$ move and bend on that interval?",
+          "answer": "$A'=f$ is negative, so $A$ decreases. Its slope becomes less negative as $f$ increases, so $A$ is concave up."
+        }
+      ]
+    },
+    {
+      "id": "6.6",
+      "title": "6.6 Applying Properties of Definite Integrals",
+      "sections": [
+        {
+          "id": "properties",
+          "title": "Add intervals, respect direction, and compare heights",
+          "markdown": "Splitting an integral at an intermediate point keeps the same overall signed area. Reversing the bounds switches the direction and changes the sign. When the endpoints agree, the width is zero and the integral equals zero.\n\n$$\\int_a^c f(x)\\,dx=\\int_a^b f(x)\\,dx+\\int_b^c f(x)\\,dx,\\qquad \\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx.$$\n\nConstant multiples factor out, and sums of integrands split into sums of integrals over the same interval. These are the same rules you’d apply when adding rectangle heights before or after summing. In particular, $\\int_a^b k\\,dx=k(b-a)$.\n\nFor forward bounds, $f\\le g$ implies the integral of $f$ is at most the integral of $g$. Bounding the integrand by constant heights gives bounds on the integral. On a symmetric interval, the signed areas of an odd integrand cancel and the signed areas of an even integrand match.\n\n Changing a function at one isolated point leaves its integral unchanged. A bounded function that is continuous on each side of a jump can be integrated by splitting at the jump. A single missing point in an otherwise continuous piece can be filled in using its limiting value before calculating the integral.\n"
+        },
+        {
+          "id": "worked",
+          "title": "Recover the unknown piece",
+          "markdown": "Suppose $\\int_1^5 f(x)\\,dx=9$ and $\\int_1^3 f(x)\\,dx=4$. Splitting the first interval at $3$ gives $\\int_3^5 f(x)\\,dx=9-4=5$. Now reverse the bounds and apply linearity.\n\n$$\\int_5^3(2f(x)-1)\\,dx=2(-5)-(3-5)=-8.$$\n\nThe constant term is integrated over directed width $3-5=-2$. Check the subtraction when reversing an interval containing a negative contribution."
+        },
+        {
+          "id": "symmetry-with-a-shift",
+          "title": "Separate the part that cancels",
+          "markdown": "Evaluate $\\int_{-2}^{2}(x^3+3)\\,dx$ by splitting the integrand. The $x^3$ part cancels because the interval is centered at $0$ and opposite inputs give opposite heights. The constant $3$ contributes a rectangle of height $3$ and width $4$.\n\n$$\\int_{-2}^{2} x^3\\,dx + \\int_{-2}^{2}3\\,dx = 0+12=12.$$\n\nThe **whole function** $x^3+3$ is neither even nor odd. Instead of trying to classify the whole expression, separate the pieces whose behavior you can explain."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-6-backward-bounds",
+          "prompt": "Given $\\int_0^4 g(t)\\,dt=11$ and $\\int_2^4 g(t)\\,dt=6$, find $\\int_2^0(3g(t)+2)\\,dt$.",
+          "answer": "First $\\int_0^2 g(t)\\,dt=11-6=5$. The reversed integral of $g$ is $-5$, so the result is $3(-5)+2(0-2)=-19$.",
+          "fields": [
+            {
+              "label": "Integral",
+              "accepted": [
+                "-19"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-6-bound-estimate",
+          "prompt": "For $2\\le x\\le7$, a continuous function satisfies $-1\\le f(x)\\le3$. Give and justify bounds for its integral on that interval.",
+          "answer": "Compare with horizontal lines at heights $-1$ and $3$. Over width $7-2=5$ their signed integrals are $-5$ and $15$. Hence $-5\\le\\int_2^7 f(x)\\,dx\\le15$."
+        }
+      ]
+    },
+    {
+      "id": "6.7",
+      "title": "6.7 The Fundamental Theorem of Calculus and Definite Integrals",
+      "sections": [
+        {
+          "id": "evaluate",
+          "title": "Evaluate the antiderivative at both endpoints",
+          "markdown": "If $f$ is continuous on $[a,b]$ and $F'=f$, then $\\int_a^b f(x)\\,dx=F(b)-F(a)$. The notation $[F(x)]_a^b$ means upper endpoint minus lower endpoint. Use parentheses around the lower value, especially if it is negative. Any constant added to $F$ cancels out.\n\nThe theorem gives the net change in a quantity when you integrate its rate. If the problem asks for a final amount, use initial amount plus net change. If it asks for total distance or geometric area, split at sign changes and add the magnitudes instead."
+        },
+        {
+          "id": "worked",
+          "title": "Evaluate signed and unsigned results",
+          "markdown": "For $\\int_{-1}^2(2x+1)\\,dx$, an antiderivative is $F(x)=x^2+x$. Substituting the endpoints gives $F(2)=4+2=6$ and $F(-1)=1-1=0$, so the signed integral is $6-0=6$.\n\nThe integrand crosses the axis at $x=-\\frac12$. Since $F(-\\frac12)=\\frac14-\\frac12=-\\frac14$, the first piece has signed integral $-\\frac14$ and the second piece has signed integral $6-(-\\frac14)=\\frac{25}{4}$. The geometric area is $\\frac14+\\frac{25}{4}=\\frac{13}{2}$. The two computations answer different questions about the same graph."
+        },
+        {
+          "id": "subtract-a-negative",
+          "title": "Keep the lower endpoint in parentheses",
+          "markdown": "Evaluate $\\int_1^4(x-4)\\,dx$. An antiderivative is $F(x)=x^2/2-4x$. Its endpoint values are $F(4)=-8$ and $F(1)=-7/2$. Write **upper value minus lower value** before simplifying.\n\n$$F(4)-F(1)=-8-\\left(-\\frac72\\right)=-\\frac92.$$\n\nYou can check the sign and size without another antiderivative. The graph lies below the axis on this interval and forms a triangle of base $3$ and height $3$. The geometric area is $9/2$, and the signed integral is $-9/2$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-7-subtract-negative",
+          "prompt": "Evaluate $\\int_{-2}^1 3x^2\\,dx$.",
+          "answer": "An antiderivative is $x^3$, so the integral is $1^3-(-2)^3=1-(-8)=9$.",
+          "fields": [
+            {
+              "label": "Integral",
+              "accepted": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-7-initial-position",
+          "prompt": "A particle starts at position $7$ m at $t=0$ and has velocity $4-2t$ m/s. Find its position at $t=3$ and its total distance over the three seconds.",
+          "answer": "Use the antiderivative $4t-t^2$ to find displacement $12-9=3$ m. Final position is $7+3=10$ m. Velocity changes sign at $t=2$. From $0$ to $2$ the change is $4$ m and from $2$ to $3$ it is $-1$ m, so the total distance is $5$ m."
+        }
+      ]
+    },
+    {
+      "id": "6.8",
+      "title": "6.8 Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+      "sections": [
+        {
+          "id": "rules",
+          "title": "Reverse familiar derivatives",
+          "markdown": "An antiderivative $F$ of $f$ satisfies $F'=f$. On an interval, the indefinite integral represents the whole family $F(x)+C$. Derivatives remove constants, so you need an additional condition to choose a specific member of the family.\n\n| Integrand | One antiderivative |\n| --- | --- |\n| $x^n$ for $n\\ne-1$ | $x^{n+1}/(n+1)$ where defined |\n| $1/x$ | $\\ln\\lvert x\\rvert$ on an interval avoiding zero |\n| $e^x$ | $e^x$ |\n| $\\sin x$ or $\\cos x$ | $-\\cos x$ or $\\sin x$, respectively |\n| $\\sec^2 x$ or $\\csc^2 x$ | $\\tan x$ or $-\\cot x$, respectively |\n| $\\sec x\\tan x$ or $\\csc x\\cot x$ | $\\sec x$ or $-\\csc x$, respectively |\n\nIntegrate sums and constant multiples term by term. Rewrite roots as powers when that makes the rule clear. The power rule for antiderivatives skips $n=-1$, since that formula would divide by zero. When you’re unsure of a sign or exponent, differentiate what you wrote.\n\nA continuous function can have an antiderivative even when familiar formulas do not express it. For example, $\\int_0^x e^{-t^2}\\,dt$ defines an antiderivative of $e^{-x^2}$ by the FTC."
+        },
+        {
+          "id": "worked",
+          "title": "Use an initial value to find the constant",
+          "markdown": "If $F'(x)=6x^2-2\\sin x$ and $F(0)=5$, integrate the two terms to get $F(x)=2x^3+2\\cos x+C$. Substitute $x=0$. Then $5=0+2(1)+C$, so $C=3$ and the particular antiderivative is $2x^3+2\\cos x+3$.\n\nA constant determined on one interval applies throughout that interval. For example, a condition for an antiderivative of $1/x$ at $x=1$ leaves the constant on the negative side of zero undetermined."
+        },
+        {
+          "id": "bases-and-exponents",
+          "title": "Tell an exponential from a power",
+          "markdown": "The position of $x$ determines which rule to use. For $x^3$, the exponent is fixed, so adding one to the exponent gives $x^4/4$. For $3^x$, the **base** is fixed, and its derivative would multiply by $\\ln 3$. Undo that factor instead.\n\n$$\\int (x^3+3^x)\\,dx=\\frac{x^4}{4}+\\frac{3^x}{\\ln 3}+C.$$\n\nDifferentiate each term to confirm it. This also explains why $e^x$ is its own antiderivative up to a constant, since $\\ln e=1$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-8-constant-from-point",
+          "prompt": "$F'(x)=8x^3-2x$ and $F(1)=10$. Find $C$ in $F(x)=2x^4-x^2+C$.",
+          "answer": "Substituting $x=1$ gives $10=2(1)^4-(1)^2+C=1+C$, so $C=9$.",
+          "fields": [
+            {
+              "label": "Constant",
+              "accepted": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-8-mixed-rules",
+          "response": "expression",
+          "prompt": "Find $\\displaystyle\\int(3\\sqrt{x}-2/x+4\\cos x)\\,dx$ for $x>0$. Check your result by differentiating.",
+          "answer": "The antiderivative is $2x^{3/2}-2\\ln x+4\\sin x+C$. Its derivative is $3x^{1/2}-2/x+4\\cos x$, as required."
+        }
+      ]
+    },
+    {
+      "id": "6.9",
+      "title": "6.9 Integrating Using Substitution",
+      "sections": [
+        {
+          "id": "reverse-chain",
+          "title": "Choose the inside expression as the new variable",
+          "markdown": "Substitution reverses the chain rule. Look for an inside expression $g(x)$ and the factor $g'(x)$, perhaps multiplied by a constant. Set $u=g(x)$ and use $du=g'(x)\\,dx$ to rewrite the integral entirely in $u$. For an indefinite integral, substitute the expression for $u$ back in after integrating and add $C$.\n\nIn $\\int x(1+x^2)^4\\,dx$, take $u=1+x^2$. Then $du=2x\\,dx$, so $x\\,dx=du/2$. This gives $\\frac12\\int u^4\\,du=u^5/10+C=(1+x^2)^5/10+C$. To check, differentiating the outer power gives $(1+x^2)^4/2$ and the chain rule multiplies by $2x$, giving the original integrand."
+        },
+        {
+          "id": "worked",
+          "title": "Change both bounds if you evaluate in the new variable",
+          "markdown": "For $\\int_0^1 2x\\cos(1+x^2)\\,dx$, set $u=1+x^2$ and $du=2x\\,dx$. The old endpoints $x=0$ and $x=1$ give $u=1$ and $u=2$. The result is $\\int_1^2 \\cos u\\,du=\\sin2-\\sin1$.\n\nAnother option is to back-substitute into the antiderivative first and then use the original endpoints. Both routes agree when the variable and bounds match. If a substitution reverses the endpoints, keep the new order or reverse it and include a minus sign."
+        },
+        {
+          "id": "leftover-factors",
+          "title": "Rewrite a factor that is left over",
+          "markdown": "Try $\\int x^3\\sqrt{1+x^2}\\,dx$. If $u=1+x^2$, then $du=2x\\,dx$. Split $x^3\\,dx$ into $x^2$ and $x\\,dx$. The second factor becomes $du/2$, and the first becomes $u-1$.\n\n$$\n\\frac12\\int (u-1)\\sqrt u\\,du\n=\\frac{u^{5/2}}5-\\frac{u^{3/2}}3+C.\n$$\n\nReplace $u$ by $1+x^2$ at the end. The key move is **finishing the rewrite**: neither $x$ nor $dx$ should remain in an integral in $u$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-9-definite-substitution",
+          "prompt": "Evaluate $\\int_0^1 6x(1+3x^2)^2\\,dx$ using substitution.",
+          "answer": "Let $u=1+3x^2$, so $du=6x\\,dx$ and the new bounds are $1$ and $4$. The value is $[u^3/3]_1^4=(64-1)/3=21$.",
+          "fields": [
+            {
+              "label": "Integral",
+              "accepted": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-9-chain-check",
+          "response": "expression",
+          "prompt": "A student says $\\int\\cos(5x)\\,dx=\\sin(5x)+C$. Check this by differentiating and correct it.",
+          "answer": "The derivative of $\\sin(5x)$ is $5\\cos(5x)$. With $u=5x$, $dx=du/5$, so the antiderivative is $\\frac15\\sin(5x)+C$."
+        }
+      ]
+    },
+    {
+      "id": "6.10",
+      "title": "6.10 Integrating Functions Using Long Division and",
+      "sections": [
+        {
+          "id": "long-division",
+          "title": "Integrating Functions Using Long Division and Completing the Square",
+          "markdown": "When a rational function has numerator degree at least as large as denominator degree, long division exposes simpler terms. Write the numerator as denominator times quotient plus remainder. For a linear denominator, a leftover constant-over-linear term gives a logarithm.\n\nFor $\\int (x^2+3x+4)/(x+1)\\,dx$, divide to get $x^2+3x+4=(x+1)(x+2)+2$. The integrand becomes $x+2+2/(x+1)$. Integrate to get $\\frac{x^2}{2}+2x+2\\ln\\lvert x+1\\rvert+C$ on intervals avoiding $-1$. Multiplying the quotient by the denominator and adding the remainder checks the rewrite."
+        },
+        {
+          "id": "square",
+          "title": "Look for an inverse trig form",
+          "markdown": "In $\\int dx/(x^2-4x+13)$, complete the square to get $(x-2)^2+9$ in the denominator. An expression with a square plus a positive constant can fit the derivative $1/(1+u^2)$ of $\\arctan u$. Set $u=(x-2)/3$, so $dx=3\\,du$. The denominator becomes $9(1+u^2)$. Thus the integral is\n$$\\frac13\\int\\frac{du}{1+u^2}=\\frac13\\arctan\\!\\left(\\frac{x-2}{3}\\right)+C.$$\n\nWith a square root of a positive constant minus a square in the denominator, look for the arcsine pattern $1/\\sqrt{1-u^2}$. For example, $\\sqrt{4-(x-1)^2}$ suggests $u=(x-1)/2$. Check the scale factor from the substitution and the interval where the integrand is defined."
+        },
+        {
+          "id": "square-root-scale",
+          "title": "Track the scale in an arcsine substitution",
+          "markdown": "Complete the square in $\\int dx/\\sqrt{-x^2-2x+8}$. The radicand becomes $9-(x+1)^2$, which is positive for $-4<x<2$.\n\nSet $u=(x+1)/3$. Then $dx=3\\,du$ and the square root becomes $3\\sqrt{1-u^2}$. The two factors of $3$ cancel, leaving\n\n$$\\int\\frac{du}{\\sqrt{1-u^2}}=\\arcsin\\!\\left(\\frac{x+1}{3}\\right)+C.$$\n\nCheck both scale factors before adding a coefficient. For this integrand there is no $1/3$ out front, because the differential and the square root contribute equal factors."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-10-division",
+          "response": "expression",
+          "prompt": "Find $\\int (2x^2+x+1)/(x+1)\\,dx$ on an interval where $x\\ne-1$.",
+          "answer": "Since $(x+1)(2x-1)+2=2x^2+x+1$, integrate $2x-1+2/(x+1)$. The result is $x^2-x+2\\ln\\lvert x+1\\rvert+C$."
+        },
+        {
+          "id": "calc-ab-6-10-complete-square",
+          "response": "expression",
+          "prompt": "Find $\\int dx/(x^2+2x+5)$ by completing the square.",
+          "answer": "The denominator is $(x+1)^2+4$. With $u=(x+1)/2$, $dx=2\\,du$, so the integral is $\\frac12\\int du/(1+u^2)=\\frac12\\arctan((x+1)/2)+C$."
+        }
+      ]
+    },
+    {
+      "id": "6.14",
+      "title": "6.14 Selecting Techniques for Antidifferentiation",
+      "sections": [
+        {
+          "id": "choose",
+          "title": "Choose a method from the form of the integrand",
+          "markdown": "First consider whether you can answer from signed areas, a given integral value, or an accumulation graph. If you need an antiderivative, simplify the algebra and look for a familiar form.\n\n| What you notice | A useful first move |\n| --- | --- |\n| A sum of powers, exponentials or familiar trig terms | Apply the basic rules term by term |\n| An inside expression together with its derivative | Substitute the inside expression |\n| A numerator proportional to the derivative of its denominator | Substitute the denominator and look for a logarithm |\n| A rational fraction with numerator degree at least denominator degree | Divide, then integrate the simpler terms |\n| A reciprocal quadratic that can become a square plus a positive constant | Complete the square and look for arctangent |\n\nA product can hide an inside-derivative pair or simplify after expansion. Multiply out or substitute as appropriate before applying a basic rule. Differentiate an antiderivative to check it, and check the sign and size of a definite result against the problem’s interval."
+        },
+        {
+          "id": "worked",
+          "title": "Compare two valid approaches",
+          "markdown": "For $\\int x^3/(1+x^2)\\,dx$, choose $u=1+x^2$. The factor $x\\,dx$ equals $du/2$ and the remaining $x^2$ equals $u-1$. Then\n$$\\frac12\\int\\frac{u-1}{u}\\,du=\\frac12(u-\\ln u)+C=\\frac12\\left(1+x^2-\\ln(1+x^2)\\right)+C.$$\n\nDivision also gives the simpler integrand $x-x/(1+x^2)$. It leads to $x^2/2-\\ln(1+x^2)/2+C$. The two forms differ only by an additive constant and differentiate to the same function."
+        },
+        {
+          "id": "combine-two-techniques",
+          "title": "Split a numerator to use two techniques",
+          "markdown": "Consider $\\int (x+3)/(x^2+2x+5)\\,dx$. The denominator’s derivative is $2x+2$. Rewrite the numerator as $(x+1)+2$ so you can use that derivative in one part.\n\n| Part of the integrand | Method |\n| --- | --- |\n| $(x+1)/(x^2+2x+5)$ | Substitute the denominator. The numerator is half its derivative. |\n| $2/(x^2+2x+5)$ | Complete the square to get $(x+1)^2+4$ and use arctangent. |\n\nThe result is $\\tfrac12\\ln(x^2+2x+5)+\\arctan((x+1)/2)+C$. Differentiating the logarithm gives $(x+1)/(x^2+2x+5)$, and differentiating the arctangent gives $2/(x^2+2x+5)$. Adding recovers the original integrand."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-6-14-recognize-proportion",
+          "prompt": "Choose a method to evaluate $\\int_0^1 6x/(3x^2+4)\\,dx$. Explain what suggests that approach.",
+          "answer": "$6x$ is the derivative of $3x^2+4$. Set $u=3x^2+4$, so the bounds become $4$ and $7$. The value is $[\\ln u]_4^7=\\ln(7/4)$."
+        },
+        {
+          "id": "calc-ab-6-14-compare-methods",
+          "response": "expression",
+          "prompt": "Explain why $u=x^2+4$ is awkward for $\\int (x^2+8)/(x^2+4)\\,dx$, then find an antiderivative.",
+          "answer": "There is no $x\\,dx$ factor for $du=2x\\,dx$. Rewrite the fraction as $1+4/(x^2+4)$. Using $u=x/2$ in the second term gives $x+2\\arctan(x/2)+C$."
+        }
+      ]
+    }
+  ]
+}

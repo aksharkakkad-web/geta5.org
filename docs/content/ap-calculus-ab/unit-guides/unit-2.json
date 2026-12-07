@@ -1,0 +1,2206 @@
+{
+  "unit": 2,
+  "title": "Differentiation: Definition and Fundamental Properties",
+  "overview": "A derivative measures how fast an output is changing right now. Begin with familiar slope between two points, move the second point closer, and see what slope the quotient approaches. The same idea works for position, temperature, population, and any quantity modeled by a differentiable function.\n\nBy the end of this unit, you can read a derivative in a graph, estimate it from samples, compute it with a limit or a rule, and use its value to write a tangent line. Keep three things separate as you work. The original function gives the height, its derivative gives the slope, and the tangent line combines both at a particular point.",
+  "synthesis": "### Pick a method from the information given\n\n| What you have | What to do |\n|---|---|\n| Two points on the original curve | Divide the change in output by the change in input for an average rate. |\n| A limit of secant slopes | Identify the function and base input, then simplify the quotient or use a known derivative. |\n| A table or graph near one input | Estimate the tangent slope, and indicate that the result is approximate. |\n| A formula for the curve | Identify its outer structure: sum, constant multiple, product, or quotient. |\n| A request for a tangent line at $x=a$ | Find $f(a)$ and $f'(a)$, then write $y-f(a)=f'(a)(x-a)$. |\n\nBefore you finish, check the original domain. Ask whether the point is continuous before comparing left and right slopes. Once you have a derivative value, check whether its sign makes sense in the graph or context, and include units when the question describes quantities. This routine connects a computed answer to what the derivative means.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 2",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=56"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Chapter 3: Derivatives",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction"
+    },
+    {
+      "title": "FlippedMath Calculus Version 1, Unit 2 lessons",
+      "url": "https://calculus.flippedmath.com/version-1.html"
+    }
+  ],
+  "topics": [
+    {
+      "id": "2.1",
+      "title": "Defining Average and Instantaneous Rate of Change at a Point",
+      "sections": [
+        {
+          "id": "two-rates",
+          "title": "Two points or one instant?",
+          "markdown": "An **average rate of change** tells you how much the output changes per unit of input across an interval. Use the original outputs at the endpoints, subtract in the same order on top and bottom, and divide. On the graph, this is the slope of the **secant line** through those two points.\n\nFor distinct inputs $a$ and $b$, the average rate is $(f(b)-f(a))/(b-a)$. When $b=a+h$, the same expression is $(f(a+h)-f(a))/h$. Here $h$ is the change in input, so it must be nonzero.\n\nAn **instantaneous rate of change** gives the slope at a single input. Move the second point toward the first one and find the limit of the secant slopes. The limit gives the tangent slope when it is finite and both sides agree."
+        },
+        {
+          "id": "motion-example",
+          "title": "Follow a skateboard over time",
+          "markdown": "A skateboard's position is $s(t)=t^2$ meters after $t$ seconds. On $[1,3]$, it moves from $1$ meter to $9$ meters. Its average velocity is $(9-1)/(3-1)=4$ m/s.\n\nTo find the velocity at $t=1$, use $t=1+h$ as the second input. The secant slope is $((1+h)^2-1)/h=(2h+h^2)/h=2+h$ for $h\\ne0$.\n\n| Second time | Change in time $h$ | Secant slope in m/s |\n|---|---|---|\n| $0.9$ | $-0.1$ | $1.9$ |\n| $1.1$ | $0.1$ | $2.1$ |\n| $1.01$ | $0.01$ | $2.01$ |\n\nAs $h\\to0$, the slope $2+h$ tends to $2$. The instantaneous velocity at $t=1$ is $2$ m/s. The secant used for the interval $[1,3]$ tells you about the entire two-second span.",
+          "figure": {
+            "caption": "The secant through $(1,1)$ and $(3,9)$ has slope $4$. The tangent at $(1,1)$ has slope $2$.",
+            "description": "An upward parabola. A steep line meets it at the points one comma one and three comma nine. A less steep line follows its direction at one comma one.",
+            "x": [
+              0,
+              3.5
+            ],
+            "y": [
+              -3.5,
+              12.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.125,
+                    0.015625
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.375,
+                    0.140625
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.625,
+                    0.390625
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    0.875,
+                    0.765625
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.125,
+                    1.265625
+                  ],
+                  [
+                    1.25,
+                    1.5625
+                  ],
+                  [
+                    1.375,
+                    1.890625
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.625,
+                    2.640625
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    1.875,
+                    3.515625
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.125,
+                    4.515625
+                  ],
+                  [
+                    2.25,
+                    5.0625
+                  ],
+                  [
+                    2.375,
+                    5.640625
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    2.625,
+                    6.890625
+                  ],
+                  [
+                    2.75,
+                    7.5625
+                  ],
+                  [
+                    2.875,
+                    8.265625
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ],
+                  [
+                    3.125,
+                    9.765625
+                  ],
+                  [
+                    3.25,
+                    10.5625
+                  ],
+                  [
+                    3.375,
+                    11.390625
+                  ],
+                  [
+                    3.5,
+                    12.25
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    3.5,
+                    11
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    3.5,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "rates-can-disagree",
+          "title": "The average can hide what happens at the end",
+          "markdown": "Imagine the temperature is $T(t)=20+6t-t^2$ degrees Celsius, where $t$ is in minutes. From $t=1$ to $t=4$, it goes from $25$ to $28$. Its average rate of change over those three minutes is $(28-25)/(4-1)=1$ degree Celsius per minute.\n\nNow zoom in on minute $4$. The difference quotient there is\n\n$$\n\\frac{T(4+h)-T(4)}h=\\frac{-2h-h^2}h=-2-h\\quad(h\\ne0).\n$$\n\nAs $h$ approaches zero, the slope approaches $-2$ degrees Celsius per minute. The temperature was **higher at the end** than at the start, and it was **falling at the end**. The positive average rate describes the whole interval. The negative instantaneous rate describes minute $4$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-21-average",
+          "prompt": "A water tank contains $18$ liters at minute $2$ and $9$ liters at minute $5$. Find the average rate of change of its water volume in liters per minute.",
+          "answer": "$\\frac{9-18}{5-2}=\\frac{-9}{3}=-3$ liters per minute. The negative rate records a loss of water.",
+          "fields": [
+            {
+              "label": "Rate in liters per minute",
+              "accepted": [
+                "-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-21-same-average",
+          "prompt": "Two runners each move $12$ meters forward on a straight track in $4$ seconds. Must their velocities at the two-second mark agree? Explain.",
+          "answer": "No. Each has average velocity $12/4=3$ m/s over the four seconds. One could run steadily while the other speeds up or slows down. The endpoints alone give no tangent slope at the two-second mark."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Defining the Derivative of a Function and Using Derivative Notation",
+      "sections": [
+        {
+          "id": "notation",
+          "title": "Turn a limiting slope into a function",
+          "markdown": "The **derivative at an input** $a$ is $f'(a)=\\lim_{h\\to0}(f(a+h)-f(a))/h$, when that limit exists. The equivalent form $\\lim_{x\\to a}(f(x)-f(a))/(x-a)$ is handy when the expression already uses a moving input $x$.\n\nKeep $x$ free to get a slope formula. For $y=f(x)$, the same derivative function can be written $f'(x)$, $y'$, or $\\frac{dy}{dx}$. A value such as $f'(2)$ is one slope. The point on the original curve used to draw that tangent is $(2,f(2))$.\n\nFor $f(x)=x^2+1$, expand $f(x+h)=(x+h)^2+1$ to get\n$$\nf'(x)=\\lim_{h\\to0}\\frac{(x+h)^2+1-(x^2+1)}{h}\n     =\\lim_{h\\to0}(2x+h)=2x.\n$$\n\nThe cancellation is legal for $h\\ne0$. Substitute $h=0$ into the simplified expression only after canceling."
+        },
+        {
+          "id": "tangent",
+          "title": "Build the tangent line from the point and slope",
+          "markdown": "At $x=2$, the curve $f(x)=x^2+1$ has height $f(2)=2^2+1=5$ and slope $f'(2)=2(2)=4$. Put those into point-slope form to get $y-5=4(x-2)$.\n\nThe derivative can also appear as a sentence or a table entry. Saying “the depth is increasing at $4$ cm per minute at time $2$” supplies the derivative at that time. It still takes a separate depth value to locate the point on the depth graph."
+        },
+        {
+          "id": "common-denominator",
+          "title": "Cancel the input change in a reciprocal example",
+          "markdown": "For $f(x)=\\frac1{x+2}$, the two fractions in the numerator need a common denominator. Keep $x$ fixed while $h$ gets smaller.\n\n$$\n\\frac{f(x+h)-f(x)}h\n=\\frac{\\frac1{x+h+2}-\\frac1{x+2}}h\n=\\frac{-h}{h(x+h+2)(x+2)}\n=-\\frac1{(x+h+2)(x+2)}.\n$$\n\nThis algebra uses $h\\ne0$, $x\\ne-2$, and nearby values of $h$ for which $x+h\\ne-2$. Let $h\\to0$ to get $f'(x)=-1/(x+2)^2$. At $x=0$, $f'(0)=-1/4$ is a slope and $f(0)=1/2$ gives the height."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-22-limit",
+          "prompt": "Identify the function and input encoded by $\\lim_{x\\to4}\\frac{\\sqrt{x}-2}{x-4}$. Find the limit by rationalizing.",
+          "answer": "It is $f'(4)$ for $f(x)=\\sqrt{x}$. Multiply by $(\\sqrt{x}+2)/(\\sqrt{x}+2)$ and cancel $x-4$ for $x\\ne4$. The remaining expression tends to $1/(2+2)=1/4$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1/4",
+                "0.25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-22-tangent",
+          "response": "expression",
+          "prompt": "Suppose $f(3)=-2$ and $f'(3)=5$. Write the tangent line at $x=3$ and explain the role of each number.",
+          "answer": "$y+2=5(x-3)$. The point is $(3,-2)$ and the slope is $5$. The derivative describes how quickly the output changes at that point."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Estimating Derivatives of a Function at a Point",
+      "sections": [
+        {
+          "id": "table",
+          "title": "Estimate a nearby slope from a table",
+          "markdown": "If a smooth function is given only at sampled inputs, use a nearby **secant slope** to estimate its derivative. When both sides are available, a useful estimate uses the nearest convenient points that straddle the target. Equal spacing keeps the estimate centered on the target. With data on only one side, use the best nearby one-sided interval.\n\n| $t$ in minutes | $1$ | $1.5$ | $2$ | $2.5$ | $3$ |\n|---|---|---|---|---|---|\n| $W(t)$ in liters | $10$ | $11.25$ | $13$ | $15.25$ | $18$ |\n\nTo estimate the rate at $t=2$, take the nearby points $1.5$ and $2.5$. Then $W'(2)\\approx(15.25-11.25)/(2.5-1.5)=4$ liters per minute. The left and right secants from the middle give $3.5$ and $4.5$ liters per minute, which is consistent with using $4$ as a centered estimate."
+        },
+        {
+          "id": "graph",
+          "title": "Estimate the slope of the tangent from a graph",
+          "markdown": "If the tangent is drawn, use two clearly readable points **on the tangent line**. For example, a tangent passing through $(1,5)$ and $(3,1)$ has slope $(1-5)/(3-1)=-2$. If the tangent is only implied, sketch its direction at the target first and then estimate its rise over run.\n\nWhen technology is allowed, a graphing calculator's numerical derivative feature can estimate $f'(a)$ from a formula at a chosen input. Check the input, the sign, and the magnitude against the graph. Near a corner or break, compare slopes from each side before treating a calculator output as evidence. A finite numerical estimate by itself does not establish that the derivative exists."
+        },
+        {
+          "id": "centered-estimates",
+          "title": "Check whether the table is centered",
+          "markdown": "Suppose you want a slope estimate at $x=3$ from the row below.\n\n| $x$ | $2$ | $3$ | $4$ | $5$ |\n|---|---|---|---|---|\n| $y$ | $4$ | $9$ | $16$ | $25$ |\n\nThe centered estimate uses $x=2$ and $x=4$. Its slope is $(16-4)/(4-2)=6$. Using $x=2$ and $x=5$ instead gives $7$. Those input values are farther apart and their midpoint is $3.5$, so they need not give as good an estimate of the slope at $3$.\n\nThe chart uses $y=x^2$ to show what happened in this example. The blue secant gives a slope of $6$. The brown tangent at $x=3$ happens to have exactly the same slope, even though the two lines have different heights. With only a table, report the result as an **estimate**.",
+          "figure": {
+            "x": [
+              1,
+              5
+            ],
+            "y": [
+              0,
+              28
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    1.1,
+                    1.2100000000000002
+                  ],
+                  [
+                    1.2,
+                    1.44
+                  ],
+                  [
+                    1.3,
+                    1.6900000000000002
+                  ],
+                  [
+                    1.4,
+                    1.9599999999999997
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.6,
+                    2.5600000000000005
+                  ],
+                  [
+                    1.7,
+                    2.8899999999999997
+                  ],
+                  [
+                    1.8,
+                    3.24
+                  ],
+                  [
+                    1.9,
+                    3.61
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.1,
+                    4.41
+                  ],
+                  [
+                    2.2,
+                    4.840000000000001
+                  ],
+                  [
+                    2.3,
+                    5.289999999999999
+                  ],
+                  [
+                    2.4,
+                    5.76
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    2.6,
+                    6.760000000000001
+                  ],
+                  [
+                    2.7,
+                    7.290000000000001
+                  ],
+                  [
+                    2.8,
+                    7.839999999999999
+                  ],
+                  [
+                    2.9,
+                    8.41
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ],
+                  [
+                    3.1,
+                    9.610000000000001
+                  ],
+                  [
+                    3.2,
+                    10.240000000000002
+                  ],
+                  [
+                    3.3,
+                    10.889999999999999
+                  ],
+                  [
+                    3.4,
+                    11.559999999999999
+                  ],
+                  [
+                    3.5,
+                    12.25
+                  ],
+                  [
+                    3.6,
+                    12.96
+                  ],
+                  [
+                    3.7,
+                    13.690000000000001
+                  ],
+                  [
+                    3.8,
+                    14.44
+                  ],
+                  [
+                    3.9,
+                    15.209999999999999
+                  ],
+                  [
+                    4.0,
+                    16.0
+                  ],
+                  [
+                    4.1,
+                    16.81
+                  ],
+                  [
+                    4.2,
+                    17.64
+                  ],
+                  [
+                    4.3,
+                    18.49
+                  ],
+                  [
+                    4.4,
+                    19.360000000000003
+                  ],
+                  [
+                    4.5,
+                    20.25
+                  ],
+                  [
+                    4.6,
+                    21.159999999999997
+                  ],
+                  [
+                    4.7,
+                    22.090000000000003
+                  ],
+                  [
+                    4.8,
+                    23.04
+                  ],
+                  [
+                    4.9,
+                    24.010000000000005
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    16
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.5,
+                    0
+                  ],
+                  [
+                    4.8,
+                    19.8
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 4,
+                "open": false
+              },
+              {
+                "x": 3,
+                "y": 9,
+                "open": false
+              },
+              {
+                "x": 4,
+                "y": 16,
+                "open": false
+              }
+            ],
+            "caption": "The centered secant and the tangent both have slope $6$ for this parabola.",
+            "description": "An upward-opening parabola goes through the points (2, 4), (3, 9), and (4, 16). A blue secant links the first and third points. The brown line parallel to it is tangent at (3, 9)."
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-23-tangent",
+          "prompt": "An estimated tangent line to $g$ at $x=4$ passes through $(2,-1)$ and $(6,9)$. Estimate $g'(4)$.",
+          "answer": "Use the tangent's rise over run, $(9-(-1))/(6-2)=10/4=5/2$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "5/2",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-23-exact",
+          "prompt": "A centered secant from a table gives an estimate of $-3$ for $h'(5)$. Do the table entries guarantee that $h'(5)=-3$? Explain.",
+          "answer": "The table gives a slope between sampled inputs. The derivative depends on the limiting slope for points arbitrarily close to $5$. Another smooth curve could pass through the same sampled points and still have a different tangent slope at $5$."
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Connecting Differentiability and Continuity",
+      "sections": [
+        {
+          "id": "connection",
+          "title": "Continuity is the first check",
+          "markdown": "If $f$ is **differentiable** at an interior input $a$, it is continuous there. To see why, write\n$$\nf(a+h)-f(a)=h\\frac{f(a+h)-f(a)}h.\n$$\nAs $h\\to0$, the quotient tends to the finite number $f'(a)$, so the product tends to $0$. The output therefore tends to $f(a)$.\n\nA discontinuity rules out differentiability. For a continuous function, compare the left-hand and right-hand limits of the difference quotient. A finite match gives the slope. Unequal slopes or infinite slope behavior leave no finite derivative."
+        },
+        {
+          "id": "diagnose",
+          "title": "Inspect the behavior on both sides",
+          "markdown": "| Feature | What to check | Result at the feature |\n|---|---|---|\n| Jump or hole | Whether nearby outputs tend to the function value | A discontinuity makes the derivative undefined. |\n| Corner | Whether the one-sided slopes match | Finite, unequal slopes make the derivative undefined. |\n| Cusp or vertical tangent | Whether the secant slopes approach a finite number | Infinite slope behavior makes the derivative undefined. |\n\nLet $g(x)=\\lvert x-1\\rvert+2$. It is continuous at $x=1$ with $g(1)=2$. Its slope to the left is $-1$ and to the right is $1$. The slopes disagree, so $g'(1)$ is undefined. For a vertical tangent example, the difference quotient for $x^{1/3}$ at $0$ is $1/h^{2/3}$, which grows without bound from both sides.",
+          "figure": {
+            "caption": "The graph of $g(x)=\\lvert x-1\\rvert+2$ has a corner at $(1,2)$.",
+            "description": "A V-shaped graph is unbroken at its lowest point, one comma two. The segment to the left falls with slope negative one. The segment to the right rises with slope one.",
+            "x": [
+              -2,
+              4
+            ],
+            "y": [
+              -0.5,
+              5.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2,
+                    5
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "piecewise-join",
+          "title": "Check the height, then check the slope",
+          "markdown": "Suppose the graph follows $x^2$ for $x\\le2$ and a line for $x>2$. At $x=2$, the left branch has height $4$ and slope $4$.\n\n| Proposed right branch | Height it approaches at $2$ | Right-hand slope | What happens at $2$? |\n|---|---|---|---|\n| $4x-4$ | $4$ | $4$ | Continuous and differentiable |\n| $3x-2$ | $4$ | $3$ | Continuous with a corner |\n| $4x-3$ | $5$ | $4$ | Discontinuous |\n\nEven when the formulas on both sides give the same slope, the branches still have to meet. In the third row there is a jump, so the derivative at the join does not exist."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-24-join",
+          "prompt": "Let $g(x)=kx+1$ for $x<1$ and $g(x)=x^2+2$ for $x\\ge1$. Find the value of $k$ that makes $g$ differentiable at $x=1$.",
+          "answer": "Continuity requires $k+1=g(1)=3$, so $k=2$. With that value, both one-sided slopes equal $2$: the line's slope is $2$ and the quadratic's slope at $1$ is $2(1)=2$.",
+          "fields": [
+            {
+              "label": "Value of k",
+              "accepted": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-24-mismatch",
+          "prompt": "At $x=0$, can a continuous piecewise-linear graph have a left-hand slope of $4$ and a right-hand slope of $7$? Is it differentiable there?",
+          "answer": "Yes, the two line pieces can meet at the same point and make the graph continuous. The slopes approach different numbers, so the derivative does not exist."
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "Applying the Power Rule",
+      "sections": [
+        {
+          "id": "power",
+          "title": "Multiply by the exponent, then reduce it by one",
+          "markdown": "The **power rule** is $\\frac{d}{dx}x^r=rx^{r-1}$ where the derivative is defined. For instance, $\\frac{d}{dx}x^5=5x^{5-1}=5x^4$. The coefficient comes from the old exponent. The new exponent is one less.\n\nRewrite roots and reciprocals as powers first.\n\n| Original function | Rewritten | Derivative on the stated inputs |\n|---|---|---|\n| $x^6$ | $x^6$ | $6x^5$ for all real $x$ |\n| $1/x^3$ | $x^{-3}$ | $-3x^{-4}=-3/x^4$ for $x\\ne0$ |\n| $\\sqrt{x}$ | $x^{1/2}$ | $\\tfrac12x^{-1/2}=1/(2\\sqrt{x})$ for $x>0$ |\n\nA constant such as $x^0=1$ on $x\\ne0$ has derivative zero wherever it is locally constant. Apply the constant rule directly to $f(x)=1$ on all real numbers, including $0$."
+        },
+        {
+          "id": "domain",
+          "title": "Keep track of the original domain",
+          "markdown": "A derivative can have a smaller domain than its original function. For $f(x)=\\sqrt{x}$, the original function is defined at $0$, but the right-hand difference quotient there is $\\sqrt h/h=1/\\sqrt h$, which grows without bound as $h\\to0^+$. There is no finite derivative at $0$.\n\nFor a quick check with the limit definition, use $f(x)=x^3$. Its difference quotient simplifies to $3x^2+3xh+h^2$. The terms containing $h$ tend to zero, leaving $3x^2$, which is exactly what the power rule predicts."
+        },
+        {
+          "id": "odd-root-domain",
+          "title": "An odd root can take negative inputs",
+          "markdown": "The cube root $f(x)=\\sqrt[3]x$ is real on both sides of zero. To work with a negative input, read $x^{-2/3}$ as the reciprocal of the square of the real cube root. Use the power rule for $x\\ne0$:\n\n$$\nf'(x)=\\frac13x^{-2/3}=\\frac1{3(\\sqrt[3]x)^2}.\n$$\n\nAt $x=-8$, the cube root is $-2$. Squaring gives $4$, so the slope is $1/12$. The slope is positive even though the original output is negative. At zero the reciprocal formula is undefined, and the difference quotient grows without bound."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-25-evaluate",
+          "prompt": "If $f(x)=x^{-2}$, find $f'(2)$.",
+          "answer": "$f'(x)=-2x^{-3}$, so $f'(2)=-2/2^3=-1/4$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "-1/4",
+                "-0.25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-25-domain",
+          "response": "expression",
+          "prompt": "What is the derivative of $g(x)=x^{1/3}$ and what happens at $x=0$?",
+          "answer": "For $x\\ne0$, $g'(x)=\\tfrac13 x^{-2/3}$. The difference quotient at $0$ is $h^{1/3}/h=1/h^{2/3}$ for $h\\ne0$. It tends to positive infinity, so $g$ has no finite derivative at $0$."
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "title": "Derivative Rules: Constant, Sum, Difference, and Constant Multiple",
+      "sections": [
+        {
+          "id": "rules",
+          "title": "Differentiate a polynomial one term at a time",
+          "markdown": "The derivative is **linear**. Add or subtract term derivatives in order and keep each constant multiplier on its term. A constant by itself has derivative zero because a horizontal line has slope zero.\n\n| Original expression | Its derivative |\n|---|---|\n| $c$ for constant $c$ | $0$ |\n| $cf(x)$ for constant $c$ | $cf'(x)$ |\n| $f(x)+g(x)$ | $f'(x)+g'(x)$ |\n| $f(x)-g(x)$ | $f'(x)-g'(x)$ |\n\nIf $p(x)=4x^3-5x^2+7x-9$, differentiate each term to get $4(3x^2)-5(2x)+7(1)-0=12x^2-10x+7$. At $x=1$, the tangent slope is $12-10+7=9$. The curve's height there is $p(1)=4-5+7-9=-3$, so the tangent is $y+3=9(x-1)$."
+        },
+        {
+          "id": "shift",
+          "title": "Use the effect on the graph to check your result",
+          "markdown": "Adding $9$ shifts every point up by $9$. The rise between any two points stays the same, so every secant and tangent keeps its slope. Multiplying the function by $4$ multiplies every rise by $4$ and leaves the horizontal distances fixed. Every tangent slope is therefore multiplied by $4$."
+        },
+        {
+          "id": "keep-parentheses",
+          "title": "Keep the subtraction around the whole group",
+          "markdown": "When a polynomial has parentheses, differentiate each group first. For example, let\n\n$$\np(x)=5(2x^2-x)-(4x^2+x+3).\n$$\n\nThe derivative of the first group is $4x-1$, and the derivative of the second group is $8x+1$. Keep the outer operations to get $p'(x)=5(4x-1)-(8x+1)=12x-6$.\n\nYou can check the signs by simplifying the original expression to $6x^2-6x-3$. It has the same derivative. The $+x$ in the subtracted group contributes $-1$ to the slope."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-26-polynomial",
+          "prompt": "For $q(x)=2x^4-3x^2+x+8$, find $q'(-1)$.",
+          "answer": "$q'(x)=8x^3-6x+1$. At $x=-1$, this is $8(-1)^3-6(-1)+1=-8+6+1=-1$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-26-transform",
+          "prompt": "Suppose $f'(a)=-2$. If $g(x)=5-3f(x)$, what is $g'(a)$? Explain why the $5$ disappears.",
+          "answer": "$g'(a)=0-3f'(a)=-3(-2)=6$. The fixed $5$ shifts all outputs by the same amount, so it adds no rise between two points.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "title": "Derivatives of cos(x), sin(x), e^x, and ln(x)",
+      "sections": [
+        {
+          "id": "familiar",
+          "title": "Know four core derivatives",
+          "markdown": "Trigonometric derivatives use angles in **radians**. Sine differentiates to cosine, and cosine adds a negative sign when it differentiates to sine. The natural exponential reproduces itself. The natural logarithm's slope is reciprocal on its domain.\n\n| Function | Derivative | Original domain |\n|---|---|---|\n| $\\sin x$ | $\\cos x$ | All real $x$ |\n| $\\cos x$ | $-\\sin x$ | All real $x$ |\n| $e^x$ | $e^x$ | All real $x$ |\n| $\\ln x$ | $1/x$ | $x>0$ |\n\nTake $g(x)=2\\cos x+e^x-3\\ln x$. Term by term, $g'(x)=-2\\sin x+e^x-3/x$. At $x=1$ the slope is $-2\\sin1+e-3$. Every term agrees with the original domain restriction $x>0$."
+        },
+        {
+          "id": "recognize-limit",
+          "title": "Read a difference quotient backward",
+          "markdown": "If direct substitution gives $0/0$, look for a difference quotient. In $\\lim_{h\\to0}(\\cos(\\pi/2+h)-\\cos(\\pi/2))/h$, the function is $\\cos x$ and the base input is $\\pi/2$. The limit equals $-\\sin(\\pi/2)=-1$.\n\nOn the cosine graph this sign makes sense. The curve goes downward as it crosses the horizontal axis at $\\pi/2$.",
+          "figure": {
+            "caption": "The cosine curve falls through $(\\pi/2,0)$ with tangent slope $-1$.",
+            "description": "The cosine curve starts at height one, passes through zero at pi over two, and reaches height minus one at pi.",
+            "x": [
+              -0.3,
+              3.5
+            ],
+            "y": [
+              -1.5,
+              1.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    0.1963495,
+                    0.9807853
+                  ],
+                  [
+                    0.3926991,
+                    0.9238795
+                  ],
+                  [
+                    0.5890486,
+                    0.8314696
+                  ],
+                  [
+                    0.7853982,
+                    0.7071068
+                  ],
+                  [
+                    0.9817477,
+                    0.5555702
+                  ],
+                  [
+                    1.1780972,
+                    0.3826834
+                  ],
+                  [
+                    1.3744468,
+                    0.1950903
+                  ],
+                  [
+                    1.5707963,
+                    0.0
+                  ],
+                  [
+                    1.7671459,
+                    -0.1950903
+                  ],
+                  [
+                    1.9634954,
+                    -0.3826834
+                  ],
+                  [
+                    2.1598449,
+                    -0.5555702
+                  ],
+                  [
+                    2.3561945,
+                    -0.7071068
+                  ],
+                  [
+                    2.552544,
+                    -0.8314696
+                  ],
+                  [
+                    2.7488936,
+                    -0.9238795
+                  ],
+                  [
+                    2.9452431,
+                    -0.9807853
+                  ],
+                  [
+                    3.1415927,
+                    -1.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.55,
+                    1.0207963
+                  ],
+                  [
+                    2.6,
+                    -1.0292037
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1.5707963,
+                "y": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "variable-base-or-exponent",
+          "title": "Look for where the variable lives",
+          "markdown": "In $e^x$, the exponent changes. Its derivative is $e^x$. In $x^e$, the exponent is the fixed number $e$. Apply the power rule on $x>0$ to get $ex^{e-1}$.\n\nFor $h(x)=e^x-x^e$ on $x>0$, the two terms give\n\n$$\nh'(x)=e^x-ex^{e-1}.\n$$\n\nAt $x=1$, the two derivative terms are $e$ and $e\\cdot1^{e-1}=e$, so $h'(1)=0$. The first and second terms have the same slope there. Their heights are different: $e^1=e$ and $1^e=1$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-27-slope",
+          "prompt": "Let $f(x)=4\\cos x+3e^x-2\\sin x$. Find $f'(0)$.",
+          "answer": "$f'(x)=-4\\sin x+3e^x-2\\cos x$. Substitute $0$ to get $-4(0)+3(1)-2(1)=1$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-27-log-limit",
+          "prompt": "Evaluate $\\lim_{x\\to5}\\frac{\\ln x-\\ln5}{x-5}$ and explain the shortcut.",
+          "answer": "This is the derivative of $\\ln x$ at $x=5$. That derivative is $1/x$, so the limit is $1/5$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "1/5",
+                "0.2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2.8",
+      "title": "The Product Rule",
+      "sections": [
+        {
+          "id": "product",
+          "title": "Give each factor a turn changing",
+          "markdown": "When both factors can change with $x$, use the **product rule**.\n\n$$\n(uv)'=u'v+uv'.\n$$\n\nThink about a rectangle with changing side lengths $u$ and $v$. One side's change adds a thin strip of area near $v\\,\\Delta u$. The other adds a strip near $u\\,\\Delta v$. The little corner area $\\Delta u\\,\\Delta v$ does not contribute to the instantaneous rate because it shrinks faster than the time increment. This explains why two terms survive."
+        },
+        {
+          "id": "substitute",
+          "title": "Apply the formula before evaluating",
+          "markdown": "Let $f(x)=(x^2+1)e^x$. Set $u=x^2+1$ and $v=e^x$. Then $u'=2x$ and $v'=e^x$, so\n\n$$\nf'(x)=(2x)e^x+(x^2+1)e^x.\n$$\n\nAt $x=0$, the first term is $0(1)=0$ and the second is $(0^2+1)(1)=1$. The product is changing at rate $1$ there even though the first factor has zero slope at that instant. Multiplying the two derivatives would wrongly give zero."
+        },
+        {
+          "id": "use-a-derivative-table",
+          "title": "Pair each slope with the other function's value",
+          "markdown": "The product rule also works when a table gives values and slopes. Suppose $P(x)=u(x)v(x)$ and the measurements at $x=2$ are:\n\n| $u(2)$ | $u'(2)$ | $v(2)$ | $v'(2)$ |\n|---|---|---|---|\n| $2$ | $-1$ | $5$ | $3$ |\n\nThe first factor is falling at rate $1$, so its change contributes $(-1)(5)=-5$ to the product's rate. The second is rising at rate $3$, giving $(2)(3)=6$. The total slope is $P'(2)=-5+6=1$. The number $P(2)=2(5)=10$ is the product's height."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-28-table",
+          "prompt": "At $x=2$, $u(2)=3$, $u'(2)=-1$, $v(2)=4$, and $v'(2)=5$. Find $(uv)'(2)$.",
+          "answer": "$u'(2)v(2)+u(2)v'(2)=(-1)(4)+(3)(5)=11$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-28-zero-factor",
+          "prompt": "Suppose $u$ and $v$ are differentiable at $a$, with $u(a)=0$, $u'(a)=4$, and $v(a)=3$. A student claims $(uv)'(a)=0$. Explain the mistake.",
+          "answer": "Only the term $u(a)v'(a)$ vanishes. The term $u'(a)v(a)=4(3)=12$ survives because $u$ changes near $a$ while $v(a)$ is nonzero."
+        }
+      ]
+    },
+    {
+      "id": "2.9",
+      "title": "The Quotient Rule",
+      "sections": [
+        {
+          "id": "quotient",
+          "title": "Keep the numerator order and square the denominator",
+          "markdown": "For $q=u/v$ with $v\\ne0$, the **quotient rule** gives\n\n$$\nq'=\\frac{vu'-uv'}{v^2}.\n$$\n\nRead the numerator as bottom times derivative of top, then subtract top times derivative of bottom. This order follows from differentiating $vq=u$ by the product rule. You get $v'q+vq'=u'$ and then solve for $q'$. The equation $q=u/v$ supplies the second factor of $v$ in the denominator."
+        },
+        {
+          "id": "rational",
+          "title": "Watch the sign when you subtract",
+          "markdown": "Let $q(x)=(x^2+1)/(x+2)$, with $x\\ne-2$. Its derivative is\n\n$$\nq'(x)=\\frac{(x+2)(2x)-(x^2+1)(1)}{(x+2)^2}\n     =\\frac{x^2+4x-1}{(x+2)^2}.\n$$\n\nAt $x=0$, the numerator is $2(0)-1(1)=-1$ and the denominator is $2^2=4$, giving $q'(0)=-1/4$. Keep the subtraction in view before substituting."
+        },
+        {
+          "id": "keep-the-hole",
+          "title": "Simplify the algebra and preserve the hole",
+          "markdown": "For $q(x)=\\frac{x^2-9}{x-3}$, factor the numerator into $(x-3)(x+3)$. When $x\\ne3$, you can cancel and get $q(x)=x+3$. The simplified formula makes the slope easy: $q'(x)=1$ for $x\\ne3$.\n\nThe original quotient still has a zero in the denominator at $x=3$. The graph is a straight line with a hole at $(3,6)$. There is no value $q(3)$ to use in a difference quotient, so $q'(3)$ is undefined. If someone defines a separate function that fills the hole with $6$, that new function has slope $1$ there.",
+          "figure": {
+            "x": [
+              -1,
+              7
+            ],
+            "y": [
+              -1,
+              11
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    7,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 3,
+                "y": 6,
+                "open": true
+              }
+            ],
+            "caption": "The line has slope $1$ on both sides of the hole at $(3,6)$.",
+            "description": "A straight ascending line matches y equals x plus three. An open circle marks the missing point at (3, 6)."
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-29-table",
+          "prompt": "At $x=1$, $u(1)=4$, $u'(1)=3$, $v(1)=2$, and $v'(1)=-1$. Find $(u/v)'(1)$.",
+          "answer": "$\\frac{2(3)-4(-1)}{2^2}=\\frac{6+4}{4}=5/2$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "5/2",
+                "2.5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-29-hole",
+          "prompt": "Suppose $g(x)=(x^2-1)/(x-1)$. Simplifying gives $x+1$. Can you say that $g'(1)=1$?",
+          "answer": "The simplification applies for $x\\ne1$. The original quotient is undefined at $1$, so its derivative is undefined there too. Its derivative equals $1$ at every other real input."
+        }
+      ]
+    },
+    {
+      "id": "2.10",
+      "title": "Derivatives of tan(x), cot(x), sec(x), and csc(x)",
+      "sections": [
+        {
+          "id": "identity",
+          "title": "Use sine and cosine to derive the other trig rules",
+          "markdown": "Start with $\\tan x=\\sin x/\\cos x$. The quotient rule gives\n$$\n\\frac{(\\cos x)(\\cos x)-(\\sin x)(-\\sin x)}{\\cos^2 x}\n=\\frac{\\cos^2 x+\\sin^2 x}{\\cos^2 x}=\\sec^2 x.\n$$\n\nWith the numerator and denominator swapped for cotangent, the numerator becomes $-\\sin^2 x-\\cos^2 x=-1$. For secant and cosecant, use $1/\\cos x$ and $1/\\sin x$. The numerator is constant, so its derivative contributes zero."
+        },
+        {
+          "id": "rules",
+          "title": "Use the four results with their domains",
+          "markdown": "| Function | Derivative | Original function requires |\n|---|---|---|\n| $\\tan x$ | $\\sec^2 x$ | $\\cos x\\ne0$ |\n| $\\cot x$ | $-\\csc^2 x$ | $\\sin x\\ne0$ |\n| $\\sec x$ | $\\sec x\\tan x$ | $\\cos x\\ne0$ |\n| $\\csc x$ | $-\\csc x\\cot x$ | $\\sin x\\ne0$ |\n\nFor $f(x)=2\\tan x-\\sec x$, the sum and constant multiple rules give $f'(x)=2\\sec^2x-\\sec x\\tan x$. At $x=0$, $\\sec0=1$ and $\\tan0=0$, so $f'(0)=2(1)^2-(1)(0)=2$. As with sine and cosine, these formulas use radians."
+        },
+        {
+          "id": "slope-sign-check",
+          "title": "Use the derivative to check the shape of the graph",
+          "markdown": "Compare tangent and secant on $(-\\pi/2,\\pi/2)$. Tangent has derivative $\\sec^2 x$, which stays positive on this interval. Its graph rises through the origin. Secant has derivative $\\sec x\\tan x$. Here secant is positive, so its slope has the sign of $\\tan x$.\n\n| Input | Slope of $\\tan x$ | Slope of $\\sec x$ |\n|---|---|---|\n| $-\\pi/4$ | $2$ | $-\\sqrt2$ |\n| $0$ | $1$ | $0$ |\n| $\\pi/4$ | $2$ | $\\sqrt2$ |\n\nThe blue secant graph falls, flattens at $(0,1)$, then rises. The green tangent graph is always rising on this branch. Their formulas also explain where the graph breaks: both original functions are undefined when $\\cos x=0$.",
+          "figure": {
+            "x": [
+              -1.5,
+              1.5
+            ],
+            "y": [
+              -4,
+              4
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -1.44,
+                    -7.60182606
+                  ],
+                  [
+                    -1.42,
+                    -6.58111946
+                  ],
+                  [
+                    -1.4,
+                    -5.79788372
+                  ],
+                  [
+                    -1.38,
+                    -5.17743739
+                  ],
+                  [
+                    -1.36,
+                    -4.6734412
+                  ],
+                  [
+                    -1.34,
+                    -4.25561789
+                  ],
+                  [
+                    -1.32,
+                    -3.90334779
+                  ],
+                  [
+                    -1.3,
+                    -3.60210245
+                  ],
+                  [
+                    -1.28,
+                    -3.34134998
+                  ],
+                  [
+                    -1.26,
+                    -3.11326913
+                  ],
+                  [
+                    -1.24,
+                    -2.91192986
+                  ],
+                  [
+                    -1.22,
+                    -2.7327542
+                  ],
+                  [
+                    -1.2,
+                    -2.57215162
+                  ],
+                  [
+                    -1.18,
+                    -2.42726636
+                  ],
+                  [
+                    -1.16,
+                    -2.29579854
+                  ],
+                  [
+                    -1.14,
+                    -2.17587513
+                  ],
+                  [
+                    -1.12,
+                    -2.06595526
+                  ],
+                  [
+                    -1.1,
+                    -1.96475966
+                  ],
+                  [
+                    -1.08,
+                    -1.87121734
+                  ],
+                  [
+                    -1.06,
+                    -1.78442483
+                  ],
+                  [
+                    -1.04,
+                    -1.70361461
+                  ],
+                  [
+                    -1.02,
+                    -1.62813041
+                  ],
+                  [
+                    -1.0,
+                    -1.55740772
+                  ],
+                  [
+                    -0.98,
+                    -1.49095827
+                  ],
+                  [
+                    -0.96,
+                    -1.42835749
+                  ],
+                  [
+                    -0.94,
+                    -1.36923448
+                  ],
+                  [
+                    -0.92,
+                    -1.3132637
+                  ],
+                  [
+                    -0.9,
+                    -1.26015822
+                  ],
+                  [
+                    -0.88,
+                    -1.20966412
+                  ],
+                  [
+                    -0.86,
+                    -1.16155586
+                  ],
+                  [
+                    -0.84,
+                    -1.11563235
+                  ],
+                  [
+                    -0.82,
+                    -1.07171372
+                  ],
+                  [
+                    -0.8,
+                    -1.02963856
+                  ],
+                  [
+                    -0.78,
+                    -0.98926154
+                  ],
+                  [
+                    -0.76,
+                    -0.95045146
+                  ],
+                  [
+                    -0.74,
+                    -0.91308953
+                  ],
+                  [
+                    -0.72,
+                    -0.8770679
+                  ],
+                  [
+                    -0.7,
+                    -0.84228838
+                  ],
+                  [
+                    -0.68,
+                    -0.80866138
+                  ],
+                  [
+                    -0.66,
+                    -0.77610491
+                  ],
+                  [
+                    -0.64,
+                    -0.74454382
+                  ],
+                  [
+                    -0.62,
+                    -0.71390901
+                  ],
+                  [
+                    -0.6,
+                    -0.68413681
+                  ],
+                  [
+                    -0.58,
+                    -0.65516845
+                  ],
+                  [
+                    -0.56,
+                    -0.62694954
+                  ],
+                  [
+                    -0.54,
+                    -0.59942962
+                  ],
+                  [
+                    -0.52,
+                    -0.57256183
+                  ],
+                  [
+                    -0.5,
+                    -0.54630249
+                  ],
+                  [
+                    -0.48,
+                    -0.52061084
+                  ],
+                  [
+                    -0.46,
+                    -0.49544877
+                  ],
+                  [
+                    -0.44,
+                    -0.47078053
+                  ],
+                  [
+                    -0.42,
+                    -0.44657255
+                  ],
+                  [
+                    -0.4,
+                    -0.42279322
+                  ],
+                  [
+                    -0.38,
+                    -0.39941272
+                  ],
+                  [
+                    -0.36,
+                    -0.37640285
+                  ],
+                  [
+                    -0.34,
+                    -0.35373688
+                  ],
+                  [
+                    -0.32,
+                    -0.33138941
+                  ],
+                  [
+                    -0.3,
+                    -0.30933625
+                  ],
+                  [
+                    -0.28,
+                    -0.28755433
+                  ],
+                  [
+                    -0.26,
+                    -0.26602154
+                  ],
+                  [
+                    -0.24,
+                    -0.2447167
+                  ],
+                  [
+                    -0.22,
+                    -0.22361942
+                  ],
+                  [
+                    -0.2,
+                    -0.20271004
+                  ],
+                  [
+                    -0.18,
+                    -0.18196953
+                  ],
+                  [
+                    -0.16,
+                    -0.16137946
+                  ],
+                  [
+                    -0.14,
+                    -0.14092189
+                  ],
+                  [
+                    -0.12,
+                    -0.12057934
+                  ],
+                  [
+                    -0.1,
+                    -0.10033467
+                  ],
+                  [
+                    -0.08,
+                    -0.0801711
+                  ],
+                  [
+                    -0.06,
+                    -0.0600721
+                  ],
+                  [
+                    -0.04,
+                    -0.04002135
+                  ],
+                  [
+                    -0.02,
+                    -0.02000267
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.02,
+                    0.02000267
+                  ],
+                  [
+                    0.04,
+                    0.04002135
+                  ],
+                  [
+                    0.06,
+                    0.0600721
+                  ],
+                  [
+                    0.08,
+                    0.0801711
+                  ],
+                  [
+                    0.1,
+                    0.10033467
+                  ],
+                  [
+                    0.12,
+                    0.12057934
+                  ],
+                  [
+                    0.14,
+                    0.14092189
+                  ],
+                  [
+                    0.16,
+                    0.16137946
+                  ],
+                  [
+                    0.18,
+                    0.18196953
+                  ],
+                  [
+                    0.2,
+                    0.20271004
+                  ],
+                  [
+                    0.22,
+                    0.22361942
+                  ],
+                  [
+                    0.24,
+                    0.2447167
+                  ],
+                  [
+                    0.26,
+                    0.26602154
+                  ],
+                  [
+                    0.28,
+                    0.28755433
+                  ],
+                  [
+                    0.3,
+                    0.30933625
+                  ],
+                  [
+                    0.32,
+                    0.33138941
+                  ],
+                  [
+                    0.34,
+                    0.35373688
+                  ],
+                  [
+                    0.36,
+                    0.37640285
+                  ],
+                  [
+                    0.38,
+                    0.39941272
+                  ],
+                  [
+                    0.4,
+                    0.42279322
+                  ],
+                  [
+                    0.42,
+                    0.44657255
+                  ],
+                  [
+                    0.44,
+                    0.47078053
+                  ],
+                  [
+                    0.46,
+                    0.49544877
+                  ],
+                  [
+                    0.48,
+                    0.52061084
+                  ],
+                  [
+                    0.5,
+                    0.54630249
+                  ],
+                  [
+                    0.52,
+                    0.57256183
+                  ],
+                  [
+                    0.54,
+                    0.59942962
+                  ],
+                  [
+                    0.56,
+                    0.62694954
+                  ],
+                  [
+                    0.58,
+                    0.65516845
+                  ],
+                  [
+                    0.6,
+                    0.68413681
+                  ],
+                  [
+                    0.62,
+                    0.71390901
+                  ],
+                  [
+                    0.64,
+                    0.74454382
+                  ],
+                  [
+                    0.66,
+                    0.77610491
+                  ],
+                  [
+                    0.68,
+                    0.80866138
+                  ],
+                  [
+                    0.7,
+                    0.84228838
+                  ],
+                  [
+                    0.72,
+                    0.8770679
+                  ],
+                  [
+                    0.74,
+                    0.91308953
+                  ],
+                  [
+                    0.76,
+                    0.95045146
+                  ],
+                  [
+                    0.78,
+                    0.98926154
+                  ],
+                  [
+                    0.8,
+                    1.02963856
+                  ],
+                  [
+                    0.82,
+                    1.07171372
+                  ],
+                  [
+                    0.84,
+                    1.11563235
+                  ],
+                  [
+                    0.86,
+                    1.16155586
+                  ],
+                  [
+                    0.88,
+                    1.20966412
+                  ],
+                  [
+                    0.9,
+                    1.26015822
+                  ],
+                  [
+                    0.92,
+                    1.3132637
+                  ],
+                  [
+                    0.94,
+                    1.36923448
+                  ],
+                  [
+                    0.96,
+                    1.42835749
+                  ],
+                  [
+                    0.98,
+                    1.49095827
+                  ],
+                  [
+                    1.0,
+                    1.55740772
+                  ],
+                  [
+                    1.02,
+                    1.62813041
+                  ],
+                  [
+                    1.04,
+                    1.70361461
+                  ],
+                  [
+                    1.06,
+                    1.78442483
+                  ],
+                  [
+                    1.08,
+                    1.87121734
+                  ],
+                  [
+                    1.1,
+                    1.96475966
+                  ],
+                  [
+                    1.12,
+                    2.06595526
+                  ],
+                  [
+                    1.14,
+                    2.17587513
+                  ],
+                  [
+                    1.16,
+                    2.29579854
+                  ],
+                  [
+                    1.18,
+                    2.42726636
+                  ],
+                  [
+                    1.2,
+                    2.57215162
+                  ],
+                  [
+                    1.22,
+                    2.7327542
+                  ],
+                  [
+                    1.24,
+                    2.91192986
+                  ],
+                  [
+                    1.26,
+                    3.11326913
+                  ],
+                  [
+                    1.28,
+                    3.34134998
+                  ],
+                  [
+                    1.3,
+                    3.60210245
+                  ],
+                  [
+                    1.32,
+                    3.90334779
+                  ],
+                  [
+                    1.34,
+                    4.25561789
+                  ],
+                  [
+                    1.36,
+                    4.6734412
+                  ],
+                  [
+                    1.38,
+                    5.17743739
+                  ],
+                  [
+                    1.4,
+                    5.79788372
+                  ],
+                  [
+                    1.42,
+                    6.58111946
+                  ],
+                  [
+                    1.44,
+                    7.60182606
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -1.44,
+                    7.66731762
+                  ],
+                  [
+                    -1.42,
+                    6.65666082
+                  ],
+                  [
+                    -1.4,
+                    5.88349008
+                  ],
+                  [
+                    -1.38,
+                    5.27312601
+                  ],
+                  [
+                    -1.36,
+                    4.77923139
+                  ],
+                  [
+                    -1.34,
+                    4.37153104
+                  ],
+                  [
+                    -1.32,
+                    4.02940739
+                  ],
+                  [
+                    -1.3,
+                    3.73833413
+                  ],
+                  [
+                    -1.28,
+                    3.48778149
+                  ],
+                  [
+                    -1.26,
+                    3.26993038
+                  ],
+                  [
+                    -1.24,
+                    3.07885295
+                  ],
+                  [
+                    -1.22,
+                    2.90997346
+                  ],
+                  [
+                    -1.2,
+                    2.7597036
+                  ],
+                  [
+                    -1.18,
+                    2.6251899
+                  ],
+                  [
+                    -1.16,
+                    2.50413477
+                  ],
+                  [
+                    -1.14,
+                    2.39466753
+                  ],
+                  [
+                    -1.12,
+                    2.29524969
+                  ],
+                  [
+                    -1.1,
+                    2.20460439
+                  ],
+                  [
+                    -1.08,
+                    2.1216631
+                  ],
+                  [
+                    -1.06,
+                    2.04552487
+                  ],
+                  [
+                    -1.04,
+                    1.9754247
+                  ],
+                  [
+                    -1.02,
+                    1.91070894
+                  ],
+                  [
+                    -1.0,
+                    1.85081572
+                  ],
+                  [
+                    -0.98,
+                    1.79525947
+                  ],
+                  [
+                    -0.96,
+                    1.7436184
+                  ],
+                  [
+                    -0.94,
+                    1.69552442
+                  ],
+                  [
+                    -0.92,
+                    1.65065488
+                  ],
+                  [
+                    -0.9,
+                    1.60872581
+                  ],
+                  [
+                    -0.88,
+                    1.56948631
+                  ],
+                  [
+                    -0.86,
+                    1.53271394
+                  ],
+                  [
+                    -0.84,
+                    1.49821078
+                  ],
+                  [
+                    -0.82,
+                    1.46580023
+                  ],
+                  [
+                    -0.8,
+                    1.4353242
+                  ],
+                  [
+                    -0.78,
+                    1.40664082
+                  ],
+                  [
+                    -0.76,
+                    1.3796224
+                  ],
+                  [
+                    -0.74,
+                    1.35415379
+                  ],
+                  [
+                    -0.72,
+                    1.33013086
+                  ],
+                  [
+                    -0.7,
+                    1.30745926
+                  ],
+                  [
+                    -0.68,
+                    1.28605335
+                  ],
+                  [
+                    -0.66,
+                    1.26583523
+                  ],
+                  [
+                    -0.64,
+                    1.24673393
+                  ],
+                  [
+                    -0.62,
+                    1.22868469
+                  ],
+                  [
+                    -0.6,
+                    1.21162831
+                  ],
+                  [
+                    -0.58,
+                    1.19551064
+                  ],
+                  [
+                    -0.56,
+                    1.18028205
+                  ],
+                  [
+                    -0.54,
+                    1.16589703
+                  ],
+                  [
+                    -0.52,
+                    1.15231378
+                  ],
+                  [
+                    -0.5,
+                    1.13949393
+                  ],
+                  [
+                    -0.48,
+                    1.12740217
+                  ],
+                  [
+                    -0.46,
+                    1.11600604
+                  ],
+                  [
+                    -0.44,
+                    1.10527567
+                  ],
+                  [
+                    -0.42,
+                    1.09518356
+                  ],
+                  [
+                    -0.4,
+                    1.08570443
+                  ],
+                  [
+                    -0.38,
+                    1.07681499
+                  ],
+                  [
+                    -0.36,
+                    1.06849385
+                  ],
+                  [
+                    -0.34,
+                    1.06072135
+                  ],
+                  [
+                    -0.32,
+                    1.05347944
+                  ],
+                  [
+                    -0.3,
+                    1.0467516
+                  ],
+                  [
+                    -0.28,
+                    1.0405227
+                  ],
+                  [
+                    -0.26,
+                    1.03477894
+                  ],
+                  [
+                    -0.24,
+                    1.02950778
+                  ],
+                  [
+                    -0.22,
+                    1.02469783
+                  ],
+                  [
+                    -0.2,
+                    1.02033884
+                  ],
+                  [
+                    -0.18,
+                    1.01642162
+                  ],
+                  [
+                    -0.16,
+                    1.01293797
+                  ],
+                  [
+                    -0.14,
+                    1.00988068
+                  ],
+                  [
+                    -0.12,
+                    1.00724345
+                  ],
+                  [
+                    -0.1,
+                    1.00502092
+                  ],
+                  [
+                    -0.08,
+                    1.00320856
+                  ],
+                  [
+                    -0.06,
+                    1.0018027
+                  ],
+                  [
+                    -0.04,
+                    1.00080053
+                  ],
+                  [
+                    -0.02,
+                    1.00020003
+                  ],
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    0.02,
+                    1.00020003
+                  ],
+                  [
+                    0.04,
+                    1.00080053
+                  ],
+                  [
+                    0.06,
+                    1.0018027
+                  ],
+                  [
+                    0.08,
+                    1.00320856
+                  ],
+                  [
+                    0.1,
+                    1.00502092
+                  ],
+                  [
+                    0.12,
+                    1.00724345
+                  ],
+                  [
+                    0.14,
+                    1.00988068
+                  ],
+                  [
+                    0.16,
+                    1.01293797
+                  ],
+                  [
+                    0.18,
+                    1.01642162
+                  ],
+                  [
+                    0.2,
+                    1.02033884
+                  ],
+                  [
+                    0.22,
+                    1.02469783
+                  ],
+                  [
+                    0.24,
+                    1.02950778
+                  ],
+                  [
+                    0.26,
+                    1.03477894
+                  ],
+                  [
+                    0.28,
+                    1.0405227
+                  ],
+                  [
+                    0.3,
+                    1.0467516
+                  ],
+                  [
+                    0.32,
+                    1.05347944
+                  ],
+                  [
+                    0.34,
+                    1.06072135
+                  ],
+                  [
+                    0.36,
+                    1.06849385
+                  ],
+                  [
+                    0.38,
+                    1.07681499
+                  ],
+                  [
+                    0.4,
+                    1.08570443
+                  ],
+                  [
+                    0.42,
+                    1.09518356
+                  ],
+                  [
+                    0.44,
+                    1.10527567
+                  ],
+                  [
+                    0.46,
+                    1.11600604
+                  ],
+                  [
+                    0.48,
+                    1.12740217
+                  ],
+                  [
+                    0.5,
+                    1.13949393
+                  ],
+                  [
+                    0.52,
+                    1.15231378
+                  ],
+                  [
+                    0.54,
+                    1.16589703
+                  ],
+                  [
+                    0.56,
+                    1.18028205
+                  ],
+                  [
+                    0.58,
+                    1.19551064
+                  ],
+                  [
+                    0.6,
+                    1.21162831
+                  ],
+                  [
+                    0.62,
+                    1.22868469
+                  ],
+                  [
+                    0.64,
+                    1.24673393
+                  ],
+                  [
+                    0.66,
+                    1.26583523
+                  ],
+                  [
+                    0.68,
+                    1.28605335
+                  ],
+                  [
+                    0.7,
+                    1.30745926
+                  ],
+                  [
+                    0.72,
+                    1.33013086
+                  ],
+                  [
+                    0.74,
+                    1.35415379
+                  ],
+                  [
+                    0.76,
+                    1.3796224
+                  ],
+                  [
+                    0.78,
+                    1.40664082
+                  ],
+                  [
+                    0.8,
+                    1.4353242
+                  ],
+                  [
+                    0.82,
+                    1.46580023
+                  ],
+                  [
+                    0.84,
+                    1.49821078
+                  ],
+                  [
+                    0.86,
+                    1.53271394
+                  ],
+                  [
+                    0.88,
+                    1.56948631
+                  ],
+                  [
+                    0.9,
+                    1.60872581
+                  ],
+                  [
+                    0.92,
+                    1.65065488
+                  ],
+                  [
+                    0.94,
+                    1.69552442
+                  ],
+                  [
+                    0.96,
+                    1.7436184
+                  ],
+                  [
+                    0.98,
+                    1.79525947
+                  ],
+                  [
+                    1.0,
+                    1.85081572
+                  ],
+                  [
+                    1.02,
+                    1.91070894
+                  ],
+                  [
+                    1.04,
+                    1.9754247
+                  ],
+                  [
+                    1.06,
+                    2.04552487
+                  ],
+                  [
+                    1.08,
+                    2.1216631
+                  ],
+                  [
+                    1.1,
+                    2.20460439
+                  ],
+                  [
+                    1.12,
+                    2.29524969
+                  ],
+                  [
+                    1.14,
+                    2.39466753
+                  ],
+                  [
+                    1.16,
+                    2.50413477
+                  ],
+                  [
+                    1.18,
+                    2.6251899
+                  ],
+                  [
+                    1.2,
+                    2.7597036
+                  ],
+                  [
+                    1.22,
+                    2.90997346
+                  ],
+                  [
+                    1.24,
+                    3.07885295
+                  ],
+                  [
+                    1.26,
+                    3.26993038
+                  ],
+                  [
+                    1.28,
+                    3.48778149
+                  ],
+                  [
+                    1.3,
+                    3.73833413
+                  ],
+                  [
+                    1.32,
+                    4.02940739
+                  ],
+                  [
+                    1.34,
+                    4.37153104
+                  ],
+                  [
+                    1.36,
+                    4.77923139
+                  ],
+                  [
+                    1.38,
+                    5.27312601
+                  ],
+                  [
+                    1.4,
+                    5.88349008
+                  ],
+                  [
+                    1.42,
+                    6.65666082
+                  ],
+                  [
+                    1.44,
+                    7.66731762
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 0,
+                "open": false
+              },
+              {
+                "x": 0,
+                "y": 1,
+                "open": false
+              }
+            ],
+            "caption": "On this branch, $\\tan x$ rises through zero and $\\sec x$ has a minimum of $1$.",
+            "description": "The green tangent curve rises from negative outputs through (0, 0) to positive outputs. The blue secant curve stays positive, with a minimum at (0, 1). Both curves steepen toward the edges."
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-2-210-evaluate",
+          "prompt": "If $f(x)=3\\tan x+4\\sec x$, find $f'(0)$.",
+          "answer": "$f'(x)=3\\sec^2x+4\\sec x\\tan x$, so $f'(0)=3(1)^2+4(1)(0)=3$.",
+          "fields": [
+            {
+              "label": "Answer",
+              "accepted": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-210-derive",
+          "response": "expression",
+          "prompt": "Start with $\\csc x=1/\\sin x$ and derive its derivative. Explain the negative sign.",
+          "answer": "The quotient rule gives $[(\\sin x)(0)-(1)(\\cos x)]/\\sin^2x=-\\cos x/\\sin^2x=-\\csc x\\cot x$. The negative sign comes from subtracting the numerator times the derivative of the denominator."
+        }
+      ]
+    }
+  ]
+}

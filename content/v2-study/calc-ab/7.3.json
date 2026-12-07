@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.3",
+  "title": "Sketching Slope Fields",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "segments",
+          "title": "Use each grid point to find one slope",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **slope field** draws one short segment at each chosen point $(x,y)$. Its tilt gives the slope a solution would have if it passed through that point. Read the coordinates, substitute them into $F(x,y)$ in $y\\prime=F(x,y)$, then center a short segment of that slope on the point.\n\nFor $y\\prime=x-y$, the point $(2,1)$ has slope $2-1=1$, and $(1,2)$ has slope $1-2=-1$. At $(1,1)$ the slope is zero, so the mark is horizontal. Steeper marks can still be about the same length as flatter ones."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Position",
+                "Sign of $x-y$",
+                "Segment"
+              ],
+              "rows": [
+                [
+                  "$y<x$",
+                  "Positive",
+                  "Tilts up to the right"
+                ],
+                [
+                  "$y=x$",
+                  "Zero",
+                  "Horizontal"
+                ],
+                [
+                  "$y>x$",
+                  "Negative",
+                  "Tilts down to the right"
+                ]
+              ]
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/906d782368261e08131dc20f6f81823e74daff4b60d5ff2f6881b8f625b7b7e2.png",
+              "alt": "A five-by-five grid of short line segments. The marks are flat at points where x and y are equal, tilt up where x exceeds y, and tilt down where y exceeds x.",
+              "caption": "Slope field for $y\\prime=x-y$. The horizontal marks trace $y=x$."
+            }
+          ]
+        },
+        {
+          "id": "patterns",
+          "title": "Use repeated slopes to work faster",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If the rule uses only $x$, all marks in a vertical column share one slope. In $y\\prime=2x$, the column $x=-1$ always gets slope $-2$. If the rule uses only $y$, all marks in a horizontal row share one slope. In $y\\prime=2-y$, the row $y=2$ is flat at every $x$.\n\nLeave a grid point blank if the slope rule is undefined there. For $y\\prime=1/y$, draw no segments on $y=0$. A horizontal segment is for a slope of zero."
+            }
+          ]
+        },
+        {
+          "id": "diagonal-slopes",
+          "title": "Find equal slopes along a diagonal",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A slope rule can depend on both coordinates and still repeat. For $y\\prime=x+2y$, look at $(-2,2)$, $(0,1)$, and $(2,0)$. Their slopes are $-2+2(2)=2$, $0+2(1)=2$, and $2+2(0)=2$. Draw the same short mark at all three points.\n\nThese points lie on the line $x+2y=2$. Moving two units to the right and one unit down keeps $x+2y$ fixed. The line containing the equal-slope marks tilts down, but each mark tilts up. This makes it easier to fill several grid points without mixing up where a mark sits and how it tilts."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ijA_c48-AxQ"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.3-slope-at-a-grid-point",
+          "kind": "formula",
+          "prompt": "For $dy/dx=x-y$, what slope do you draw at $(2,5)$ and $(4,4)$?",
+          "answer": "Substitute each point: at $(2,5)$ the slope is $2-5=-3$; at $(4,4)$ it is $0$, so the segment is horizontal."
+        },
+        {
+          "id": "calc-ab-card-7.3-read-repeated-slopes",
+          "kind": "concept",
+          "prompt": "In the slope field for $y'=y-2$, why do all points in a horizontal row have the same segment slope?",
+          "answer": "The slope rule depends only on $y$. Keeping the same vertical coordinate keeps the same slope regardless of $x$."
+        },
+        {
+          "id": "calc-ab-card-7.3-undefined-mark",
+          "kind": "concept",
+          "prompt": "What would you draw along $y=0$ for the slope field of $y\\prime=1/y$?",
+          "answer": "Leave those grid points blank. The slope is undefined there. Horizontal segments would represent a defined slope of zero."
+        },
+        {
+          "id": "calc-ab-card-7.3-diagonal-equal-slopes",
+          "kind": "formula",
+          "prompt": "For $y\\prime=2x+y$, compare the segment slopes at $(0,3)$ and $(1,1)$.",
+          "answer": "The slopes are $2(0)+3=3$ and $2(1)+1=3$. Both marks rise with the same tilt."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-3-slopes",
+          "prompt": "For $y\\prime=2x-y$, find the slopes at $(2,1)$ and $(-1,1)$, respectively.",
+          "answer": "At $(2,1)$, $2(2)-1=3$. At $(-1,1)$, $2(-1)-1=-3$. The segments tilt upward and downward, respectively.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Slope at (2, 1)"
+            },
+            {
+              "label": "Slope at (-1, 1)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-3-row-pattern",
+          "prompt": "Describe the marks in the rows $y=-1$, $y=0$, and $y=1$ for $y\\prime=2/y$. Explain why the marks repeat across each defined row.",
+          "answer": "At $y=-1$ each segment has slope $-2$, and at $y=1$ each has slope $2$. Leave $y=0$ blank because division by zero is undefined. Within a row, $y$ stays fixed and the slope rule has no $x$ in it.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-7.3-e41eac078ce4-p1-01",
+          "prompt": "Draw a slope field for each of the following differential equations. Use each of the coordinate points shown in the graph.\n\n$\\dfrac{dy}{dx}=x-2y$.",
+          "answer": "Substitute each point into $x-2y$ and draw a short segment with that slope. For example, $(2,1)$ and $(-2,-1)$ have slope zero, $(1,1)$ has slope $-1$, and $(0,-2)$ has slope $4$. The entire line $x=2y$ has horizontal segments. For any fixed $y$, each one-unit step right increases the slope by $1$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/6111b0b3622e5594d702e7051906e6981e6c498ec3f53edd6dbbe38b9ae42225.png",
+            "alt": "A coordinate grid showing all 25 integer points with both x and y from −2 through 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.3-cdf9d53fea2a-p1-01",
+          "prompt": "Draw a slope field for each of the following differential equations. Use each of the coordinate points shown in the graph.\n\n$\\dfrac{dy}{dx}=x^2+y$.",
+          "answer": "At every marked point substitute into $x^2+y$. In row $y=-1$, the slopes from left to right are $3,0,-1,0,3$. In row $y=-2$, they are $2,-1,-2,-1,2$. The slopes at $(x,y)$ and $(-x,y)$ agree because $x$ appears squared. The segment at the origin is horizontal.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/6111b0b3622e5594d702e7051906e6981e6c498ec3f53edd6dbbe38b9ae42225.png",
+            "alt": "A coordinate grid showing all 25 integer points with both x and y from −2 through 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.3-e41eac078ce4-p2-01",
+          "prompt": "The figure below shows the slope field for the differential equation $\\dfrac{dy}{dx}=2xy$. Let $f$ be the function that satisfies the given differential equation. Write an equation for the tangent line to the curve $y=f(x)$ through the point $(-2,3)$.",
+          "answer": "At $(-2,3)$, the differential equation gives slope $2(-2)(3)=-12$. Using the given point in point-slope form gives $y-3=-12(x+2)$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/52a80bdbaf079fdcf08ecaaa8165ab9a3327cdfb35559ffb8832035d5942fa46.png",
+            "alt": "Slope field for 2xy with horizontal marks on the axes. In the upper-left quadrant, the marks tilt downward from left to right.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.3-e41eac078ce4-p2-03",
+          "prompt": "The figure below shows the slope field for the differential equation $\\dfrac{dy}{dx}=e^xy$. Let $f$ be the function that satisfies the given differential equation. Write an equation for the tangent line to the curve $y=f(x)$ through the point $(0,-3)$.",
+          "answer": "At $(0,-3)$, the differential equation gives slope $e^0(-3)=-3$. Using the given point in point-slope form gives $y+3=-3x$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/e067329049a4dc9f09930f47ffe74e0b729f9b7dd4f1856fa2b9362f8a44717c.png",
+            "alt": "Slope field for e to the x times y. Marks below the x-axis tilt downward, with steeper marks toward the right.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.3-cdf9d53fea2a-p2-01",
+          "prompt": "The figure below shows the slope field for the differential equation $\\dfrac{dy}{dx}=x^2+y$. Let $f$ be the function that satisfies the given differential equation. Write an equation for the tangent line to the curve $y=f(x)$ through the point $(-1,-2)$.",
+          "answer": "At $(-1,-2)$, the differential equation gives slope $(-1)^2+(-2)=-1$. Using the given point in point-slope form gives $y+2=-(x+1)$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/435d0fdd40ff838eccb59d4a657843178c5ef8813a231a4ab3fc5af6c4f8fbdf.png",
+            "alt": "Slope field for x squared plus y. The marks above the x-axis tilt upward and some marks below the x-axis tilt downward.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.3-cdf9d53fea2a-p2-02",
+          "prompt": "The figure below shows the slope field for the differential equation $\\dfrac{dy}{dx}=\\dfrac{y^2}{x}$. Let $f$ be the function that satisfies the given differential equation. Write an equation for the tangent line to the curve $y=f(x)$ through the point $(2,-1)$.",
+          "answer": "At $(2,-1)$, the differential equation gives slope $\\dfrac{(-1)^2}{2}=\\dfrac12$. Using the given point in point-slope form gives $y+1=\\dfrac12(x-2)$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/9f4db3f238fe635c654ab053d8f13b6fcf76458af36227cb18da74d9fa6eb235.png",
+            "alt": "Slope field for y squared divided by x. The marks left of the y-axis tilt downward, and the marks right of it tilt upward.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca2.pdf"
+          }
+        }
+      ]
+    },
+    "mcq": {
+      "questions": [
+        {
+          "id": "fm-ab-7.3-ca1-003",
+          "question": "Match the differential equation with its slope field.\n\n$\\frac{dy}{dx}=xy$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The product xy is zero on both axes, positive when x and y have the same sign, and negative when their signs differ.",
+              "image": {
+                "src": "/study-media/b5e2a62581df26866391aa03e2ee51240e912acc14e906dc041a8c3867994ccc.png",
+                "alt": "Blue slope field with zero slopes along the rising diagonal y=x. The segments rise below that diagonal and fall above it.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "B",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The product xy is zero on both axes, positive when x and y have the same sign, and negative when their signs differ.",
+              "image": {
+                "src": "/study-media/1ed2cb182a5fcf112ef3c01f249eed7bfae0daedd35514172c98f70c98be7b4b.png",
+                "alt": "Blue slope field with horizontal segments on both axes. The segments rise in the upper-left and lower-right quadrants, and they steepen moving away from the horizontal axis.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "C",
+              "text": "",
+              "is_correct": false,
+              "explanation": "The product xy is zero on both axes, positive when x and y have the same sign, and negative when their signs differ.",
+              "image": {
+                "src": "/study-media/78ea81a42ce70a69e78662f0fbf374a9a3a324355426993c8984efb155a010c9.png",
+                "alt": "Blue slope field with horizontal segments along the horizontal axis and no segments centered on the vertical axis. Segments rise in the upper-left and lower-right quadrants and are steeper near the vertical axis.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "D",
+              "text": "",
+              "is_correct": true,
+              "explanation": "The product xy is zero on both axes, positive when x and y have the same sign, and negative when their signs differ.",
+              "image": {
+                "src": "/study-media/6f65b14dc14ca89d4b7fe17a45d7058e1e461334384ab732ef90da9b4058b03e.png",
+                "alt": "Blue slope field with horizontal segments on both axes. The segments rise in the upper-right and lower-left quadrants and fall in the other two quadrants.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            }
+          ],
+          "reviewedExplanation": "The product xy is zero on both axes, positive when x and y have the same sign, and negative when their signs differ."
+        },
+        {
+          "id": "fm-ab-7.3-ca1-004",
+          "question": "Match the differential equation with its slope field.\n\n$\\frac{dy}{dx}=x-y$",
+          "choices": [
+            {
+              "id": "A",
+              "text": "",
+              "is_correct": false,
+              "explanation": "x−y vanishes on y=x, is positive below that diagonal, and is negative above it.",
+              "image": {
+                "src": "/study-media/beb9a9f0aa8c48721739fac46dddd8bc13121ccd3be1f37d152be0f75d081ab8.png",
+                "alt": "Blue slope field with horizontal segments on both axes. The segments rise in the upper-right and lower-left quadrants and fall in the other two quadrants.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "B",
+              "text": "",
+              "is_correct": false,
+              "explanation": "x−y vanishes on y=x, is positive below that diagonal, and is negative above it.",
+              "image": {
+                "src": "/study-media/4dfe5904a4656845007a9912a6b7417cb9b1a9570d862484ca97aee164956b85.png",
+                "alt": "Blue slope field with horizontal segments along y=x. Segments rise above that diagonal and fall below it.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "C",
+              "text": "",
+              "is_correct": true,
+              "explanation": "x−y vanishes on y=x, is positive below that diagonal, and is negative above it.",
+              "image": {
+                "src": "/study-media/426f28e60cf64a44043d9a9422bbbbaf2ae7b656ec9c905f995b0e1bbab2344a.png",
+                "alt": "Blue slope field with horizontal segments along y=x. Segments fall above that diagonal and rise below it.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            },
+            {
+              "id": "D",
+              "text": "",
+              "is_correct": false,
+              "explanation": "x−y vanishes on y=x, is positive below that diagonal, and is negative above it.",
+              "image": {
+                "src": "/study-media/71b4e329f679589313c2d5ac2ab3573f353042472d019c51fe302423fb3067aa.png",
+                "alt": "Blue slope field with horizontal segments along the horizontal axis and no segments centered on the vertical axis. Segments rise in the upper-left and lower-right quadrants and fall in the other two quadrants.",
+                "credit": "FlippedMath",
+                "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca1.pdf"
+              }
+            }
+          ],
+          "reviewedExplanation": "x−y vanishes on y=x, is positive below that diagonal, and is negative above it."
+        },
+        {
+          "id": "fm-ab-7.3-ca2-003",
+          "question": "Match the differential equation with its slope field.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=x+y$",
+              "is_correct": false,
+              "explanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=\\frac{x}{y}$",
+              "is_correct": true,
+              "explanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=\\frac{y}{x}$",
+              "is_correct": false,
+              "explanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=(x-1)y$",
+              "is_correct": false,
+              "explanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=x(y-1)$",
+              "is_correct": false,
+              "explanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant."
+            }
+          ],
+          "reviewedExplanation": "The field is horizontal on x=0 wherever y is nonzero. The field has no segments centered where y=0. The signs agree with x/y on each quadrant.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/c2941ba7261bded95fdb3de688b20ef7716ab10d5a877e83cf4d41c6135dd581.png",
+              "alt": "Blue slope field with horizontal segments on the vertical axis and no segments centered on the horizontal axis. Segments rise in the upper-right and lower-left quadrants and fall in the other two.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca2.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        },
+        {
+          "id": "fm-ab-7.3-ca2-004",
+          "question": "Match the differential equation with its slope field.",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\frac{dy}{dx}=y-x$",
+              "is_correct": true,
+              "explanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{dy}{dx}=-\\frac{x}{y}$",
+              "is_correct": false,
+              "explanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{dy}{dx}=-\\frac{y}{x}$",
+              "is_correct": false,
+              "explanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{dy}{dx}=y(x-1)$",
+              "is_correct": false,
+              "explanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{dy}{dx}=x(y-1)$",
+              "is_correct": false,
+              "explanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal."
+            }
+          ],
+          "reviewedExplanation": "y−x vanishes on y=x and has positive sign above and negative sign below the diagonal.",
+          "stimulus": {
+            "content": "",
+            "image": {
+              "src": "/study-media/816f530fd5eb87be90f4c3a0d1492bedb2b7e1c109f8aa940fd49b29b077330e.png",
+              "alt": "Blue slope field with horizontal segments along y=x. Above that diagonal the segments rise, and below it the segments fall.",
+              "credit": "FlippedMath",
+              "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.3_ca2.pdf"
+            }
+          },
+          "stimulusAfterPrompt": true
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-3-slopes": [
+      [
+        "3"
+      ],
+      [
+        "-3"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.3-84c7f7f4cf89"
+}

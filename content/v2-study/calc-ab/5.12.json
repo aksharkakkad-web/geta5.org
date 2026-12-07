@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.12",
+  "title": "Exploring Behaviors of Implicit Relations",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "implicit",
+          "title": "Use the original relation to find the actual points",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An implicit equation may describe multiple branches. Differentiate with respect to $x$, remembering that $y$ depends on $x$. Solve for $y'$. For a quotient expression for $y'$, a zero numerator and nonzero denominator give a horizontal tangent. A zero denominator and nonzero numerator can indicate a vertical tangent at a point on the original curve. If both are zero, inspect the equation or branch directly. Check all proposed points in the original equation.\n\nFor $x^2+y^2=25$, differentiate to get $2x+2yy'=0$, hence $y'=-x/y$ when $y\\ne 0$. At $x=0$, the original circle gives $y=5$ or $y=-5$, so both points have horizontal tangents. At $y=0$, the curve passes through $(5,0)$ and $(-5,0)$, where it has vertical tangents. The circle is not one function of $x$ over its whole graph."
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Substitute the first derivative into the second",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Differentiate $y'=-x/y$ using the quotient rule, then substitute the formula for $y'$:\n\n$$y''=\\frac{-y+xy'}{y^2}=\\frac{-y-x^2/y}{y^2}=-\\frac{x^2+y^2}{y^3}=-\\frac{25}{y^3}.$$\n\nAt $(0,5)$, $y'=0$ and $y''=-25/125=-1/5<0$, so the upper branch has a local maximum. At $(0,-5)$, $y''=-25/(-125)=1/5>0$, so the lower branch has a local minimum. Where $y=0$, this second-derivative expression cannot be used."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/7af2535e3c756e2a4d05d42fafc88527719562e24bb61bc3601b5f4274c607f0.png",
+              "alt": "A circle of radius five centered at the origin has marked points at the left, right, top and bottom, with upper and lower branches.",
+              "caption": "The top and bottom of the circle have horizontal tangents. The left and right sides have vertical tangents."
+            }
+          ]
+        },
+        {
+          "id": "zero-over-zero",
+          "title": "Check the branches when both parts vanish",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The relation $y^2=x^2$ is the pair of lines $y=x$ and $y=-x$. Implicit differentiation gives $2yy'=2x$, so $y'=x/y$ wherever $y\\ne0$ on the relation. At $(0,0)$ both parts of this quotient are zero.\n\nGo back to the two lines. One passes through the origin with slope $1$ and the other with slope $-1$. The whole relation has **two tangent lines** at that point. Checking the branches shows what the derivative formula alone leaves unresolved."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "vw5AOn6FDzw"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.12-implicit-tangent-candidates",
+          "kind": "formula",
+          "prompt": "Where does the ellipse $x^2+4y^2=16$ have horizontal and vertical tangents?",
+          "answer": "Implicit differentiation gives $y'=-x/(4y)$ where $y\\ne0$. At $(0,\\pm2)$, the slope is zero. At $(\\pm4,0)$, differentiating instead with respect to $y$ gives $dx/dy=-4y/x=0$, so the tangents are vertical."
+        },
+        {
+          "id": "calc-ab-card-5.12-check-the-original-curve",
+          "kind": "concept",
+          "prompt": "The ellipse $x^2+4y^2=16$ has points $(2,\\sqrt3)$ and $(2,-\\sqrt3)$. Must their tangent slopes match because the $x$-coordinate matches?",
+          "answer": "No. The slope $y'=-x/(4y)$ depends on both coordinates. These two points have opposite $y$-values, so their slopes have opposite signs."
+        },
+        {
+          "id": "calc-ab-card-5.12-indeterminate-implicit-slope",
+          "kind": "concept",
+          "prompt": "After implicit differentiation, both the numerator and denominator of the slope are zero at a point. What should you try next?",
+          "answer": "Return to the original relation. Factoring or solving for the nearby branches can reveal the tangent directions. For $y^2=x^2$, the branches $y=x$ and $y=-x$ have different slopes at the origin."
+        },
+        {
+          "id": "calc-ab-card-5.12-parabola-vertical-tangent",
+          "kind": "formula",
+          "prompt": "What kind of tangent does $y^2=4x$ have at $(0,0)$? Explain using $x$ as a function of $y$.",
+          "answer": "Write $x=y^2/4$, so $dx/dy=y/2$. At $y=0$, the horizontal coordinate changes at rate zero while the vertical coordinate is the parameter. The tangent line is vertical, $x=0$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-12-ellipse-tangents",
+          "prompt": "Find every point where $4x^2+y^2=16$ has a horizontal tangent and every point where it has a vertical tangent.",
+          "answer": "Implicit differentiation gives $8x+2yy\\prime=0$, so $y\\prime=-4x/y$ when $y\\ne0$. Setting $x=0$ gives horizontal tangents at $(0,4)$ and $(0,-4)$. Setting $y=0$ gives vertical tangents at $(2,0)$ and $(-2,0)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-12-parabola-second",
+          "prompt": "For $y^2=4x$, find the value of $y\\prime\\prime$ at $(4,4)$.",
+          "answer": "From $2yy\\prime=4$, $y\\prime=2/y$ when $y\\ne0$. Differentiate again to get $y\\prime\\prime=-2y\\prime/y^2=-4/y^3$. At $y=4$, this is $-4/64=-1/16$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Second derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.12-62aaa2ceab17-p1-q01",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=\\cos x-2y$, where $f(\\frac\\pi2)=3$.",
+          "answer": "At the given point $y^\\prime=0-2(3)=-6$. A differentiable function with nonzero slope at an interior point has no relative extremum there.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-62aaa2ceab17-p1-02",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=x^3-y^2$, where $f(1)=1$.",
+          "answer": "At $(1,1)$, $y^\\prime=0$. Differentiate to get $y^{\\prime\\prime}=3x^2-2yy^\\prime$. It equals $3>0$ at the point, so $f$ has a relative minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-62aaa2ceab17-p1-q03",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=\\frac{y}{1-x}+x$, where $f(3)=6$.",
+          "answer": "At $(3,6)$, $y^\\prime=\\frac{6}{-2}+3=0$. Then $y^{\\prime\\prime}=\\frac{y^\\prime}{1-x}+\\frac{y}{(1-x)^2}+1$ equals $\\frac52>0$, giving a relative minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-62aaa2ceab17-p1-07",
+          "prompt": "At the given point on the curve, is $y$ increasing or decreasing as $x$ increases? Justify your answer.\n\n$x^2+y^2-3xy=11$ at $(2,-1)$.",
+          "answer": "Implicit differentiation gives $(2y-3x)y^\\prime=3y-2x$. At $(2,-1)$ this gives $y^\\prime=\\frac{-7}{-8}=\\frac78>0$, so the curve is increasing locally.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-d896aec7651a-p1-q01",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=\\ln x+xy$, where $f(1)=-2$.",
+          "answer": "Here $y^\\prime=\\ln1+1(-2)=-2$. The nonzero slope means there is neither a relative maximum nor a relative minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-d896aec7651a-p1-q02",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=e^x-y^2$, where $f(0)=1$.",
+          "answer": "At $(0,1)$, $y^\\prime=1-1=0$. The second derivative $y^{\\prime\\prime}=e^x-2yy^\\prime$ equals $1>0$ there, so $f$ has a relative minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-d896aec7651a-p1-q03",
+          "prompt": "For the given differential equation and point on a solution $y=f(x)$, determine whether $f$ has a relative minimum, a relative maximum, or neither. Justify your answer.\n\n$\\frac{dy}{dx}=\\sin x+y^2-9$, where $f(\\pi)=3$.",
+          "answer": "At $(\\pi,3)$, $y^\\prime=0+9-9=0$. The second derivative $y^{\\prime\\prime}=\\cos x+2yy^\\prime$ equals $-1<0$ there, so $f$ has a relative maximum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-d896aec7651a-p1-07",
+          "prompt": "At the given point on the curve, is $y$ increasing or decreasing as $x$ increases? Justify your answer.\n\n$xy=-12$ at $(-4,3)$.",
+          "answer": "From $xy^\\prime+y=0$, get $y^\\prime=-y/x$. At $(-4,3)$ the derivative is $\\frac34>0$, so the curve is increasing locally.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.12-d896aec7651a-p1-08",
+          "prompt": "At the given point on the curve, is $y$ increasing or decreasing as $x$ increases? Justify your answer.\n\n$x=y\\sqrt{y^3+1}$ at $(6,2)$.",
+          "answer": "Differentiate $x$ with respect to $y$. At $y=2$, $\\frac{dx}{dy}=\\sqrt{y^3+1}+\\frac{3y^3}{2\\sqrt{y^3+1}}=3+4=7$. Thus $\\frac{dy}{dx}=\\frac17>0$, so the curve is increasing locally.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-12-parabola-second": [
+      [
+        "-1/16"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.12-e4cc60571241"
+}

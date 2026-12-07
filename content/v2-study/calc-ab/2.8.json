@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.8",
+  "title": "The Product Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "product",
+          "title": "Give each factor a turn changing",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When both factors can change with $x$, use the **product rule**.\n\n$$\n(uv)'=u'v+uv'.\n$$\n\nThink about a rectangle with changing side lengths $u$ and $v$. One side's change adds a thin strip of area near $v\\,\\Delta u$. The other adds a strip near $u\\,\\Delta v$. The little corner area $\\Delta u\\,\\Delta v$ does not contribute to the instantaneous rate because it shrinks faster than the time increment. This explains why two terms survive."
+            }
+          ]
+        },
+        {
+          "id": "substitute",
+          "title": "Apply the formula before evaluating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $f(x)=(x^2+1)e^x$. Set $u=x^2+1$ and $v=e^x$. Then $u'=2x$ and $v'=e^x$, so\n\n$$\nf'(x)=(2x)e^x+(x^2+1)e^x.\n$$\n\nAt $x=0$, the first term is $0(1)=0$ and the second is $(0^2+1)(1)=1$. The product is changing at rate $1$ there even though the first factor has zero slope at that instant. Multiplying the two derivatives would wrongly give zero."
+            }
+          ]
+        },
+        {
+          "id": "use-a-derivative-table",
+          "title": "Pair each slope with the other function's value",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The product rule also works when a table gives values and slopes. Suppose $P(x)=u(x)v(x)$ and the measurements at $x=2$ are:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$u(2)$",
+                "$u'(2)$",
+                "$v(2)$",
+                "$v'(2)$"
+              ],
+              "rows": [
+                [
+                  "$2$",
+                  "$-1$",
+                  "$5$",
+                  "$3$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The first factor is falling at rate $1$, so its change contributes $(-1)(5)=-5$ to the product's rate. The second is rising at rate $3$, giving $(2)(3)=6$. The total slope is $P'(2)=-5+6=1$. The number $P(2)=2(5)=10$ is the product's height."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Qgdm04QqyDs"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.8-product-rule",
+          "kind": "formula",
+          "prompt": "Write the product rule and apply it to $x^2e^x$.",
+          "answer": "For differentiable factors, $(fg)'=f'g+fg'$. Here the terms are $2xe^x+x^2e^x$."
+        },
+        {
+          "id": "calc-ab-card-2.8-product-versus-constant",
+          "kind": "concept",
+          "prompt": "Why does multiplying two changing functions produce two derivative terms?",
+          "answer": "Each factor can change while multiplying the other factor's current value. If one factor is constant, its derivative term drops out and only the constant multiple remains."
+        },
+        {
+          "id": "calc-ab-card-2.8-zero-factor-nonzero-rate",
+          "kind": "concept",
+          "prompt": "If $u(1)=0$ and $v(1)\\ne0$, must $(uv)'(1)=0$?",
+          "answer": "The product rule gives $(uv)'(1)=u'(1)v(1)$ because the other term vanishes. If $u'(1)\\ne0$, the product crosses through zero with a nonzero slope."
+        },
+        {
+          "id": "calc-ab-card-2.8-rate-of-product-from-data",
+          "kind": "formula",
+          "prompt": "At $x=3$, suppose $u=4$, $u'=2$, $v=-1$ and $v'=3$. Find $(uv)'(3)$.",
+          "answer": "Pair each slope with the other factor's value: $2(-1)+4(3)=10$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-28-table",
+          "prompt": "At $x=2$, $u(2)=3$, $u'(2)=-1$, $v(2)=4$, and $v'(2)=5$. Find $(uv)'(2)$.",
+          "answer": "$u'(2)v(2)+u(2)v'(2)=(-1)(4)+(3)(5)=11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-28-zero-factor",
+          "prompt": "Suppose $u$ and $v$ are differentiable at $a$, with $u(a)=0$, $u'(a)=4$, and $v(a)=3$. A student claims $(uv)'(a)=0$. Explain the mistake.",
+          "answer": "Only the term $u(a)v'(a)$ vanishes. The term $u'(a)v(a)=4(3)=12$ survives because $u$ changes near $a$ while $v(a)$ is nonzero.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q6",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $x$ | $j(x)$ | $j'(x)$ | $k(x)$ | $k'(x)$ |\n| --- | --- | --- | --- | --- |\n| $-1$ | $3$ | $-4$ | $5$ | $-6$ |\n\n**(a)** $h(x)=2j(x)k(x)$. Find $h'(-1)$.\n\n**(b)** $f(x)=(\\frac{j(x)}2-4)(1-k(x))$. Find $f'(-1)$.",
+          "answer": "**(a)** $2[(-4)(5)+3(-6)]=-76$.  **(b)** $(-2)(1-5)+(\\frac32-4)(6)=-7$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$j(x)$",
+                "$j'(x)$",
+                "$k(x)$",
+                "$k'(x)$"
+              ],
+              "rows": [
+                [
+                  "$-1$",
+                  "$3$",
+                  "$-4$",
+                  "$5$",
+                  "$-6$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $h(x)=2j(x)k(x)$. Find $h'(-1)$.\n\n**(b)** $f(x)=(\\frac{j(x)}2-4)(1-k(x))$. Find $f'(-1)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q7",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $t$ | $c(t)$ | $c'(t)$ | $l(t)$ | $l'(t)$ |\n| --- | --- | --- | --- | --- |\n| $2$ | $4$ | $-2$ | $-1$ | $2$ |\n\n**(a)** $f(t)=-3c(t)l(t)$. Find $f'(2)$.\n\n**(b)** $h(t)=(5-c(t))(1+2l(t))$. Find $h'(2)$.",
+          "answer": "**(a)** $-3[(-2)(-1)+4(2)]=-30$.  **(b)** $2(1-2)+(5-4)(4)=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$",
+                "$c(t)$",
+                "$c'(t)$",
+                "$l(t)$",
+                "$l'(t)$"
+              ],
+              "rows": [
+                [
+                  "$2$",
+                  "$4$",
+                  "$-2$",
+                  "$-1$",
+                  "$2$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $f(t)=-3c(t)l(t)$. Find $f'(2)$.\n\n**(b)** $h(t)=(5-c(t))(1+2l(t))$. Find $h'(2)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q6",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |\n| --- | --- | --- | --- | --- |\n| $-3$ | $-6$ | $2$ | $3$ | $-1$ |\n\n**(a)** $h(x)=-f(x)g(x)$. Find $h'(-3)$.\n\n**(b)** $d(x)=(1-\\frac{f(x)}2)(3g(x)+2)$. Find $d'(-3)$.",
+          "answer": "**(a)** $-[2(3)+(-6)(-1)]=-12$.  **(b)** $(-1)(11)+(4)(-3)=-23$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$",
+                "$f'(x)$",
+                "$g(x)$",
+                "$g'(x)$"
+              ],
+              "rows": [
+                [
+                  "$-3$",
+                  "$-6$",
+                  "$2$",
+                  "$3$",
+                  "$-1$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $h(x)=-f(x)g(x)$. Find $h'(-3)$.\n\n**(b)** $d(x)=(1-\\frac{f(x)}2)(3g(x)+2)$. Find $d'(-3)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q7",
+          "prompt": "Use the table to find the value of the derivative of each function.\n\n| $t$ | $h(t)$ | $h'(t)$ | $f(t)$ | $f'(t)$ |\n| --- | --- | --- | --- | --- |\n| $1$ | $4$ | $2$ | $-3$ | $6$ |\n\n**(a)** $a(t)=4h(t)f(t)$. Find $a'(1)$.\n\n**(b)** $b(t)=(3h(t)-2)(f(t)-1)$. Find $b'(1)$.",
+          "answer": "**(a)** $4[2(-3)+4(6)]=72$.  **(b)** $6(-4)+10(6)=36$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Part a"
+            },
+            {
+              "label": "Part b"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table to find the value of the derivative of each function."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$",
+                "$h(t)$",
+                "$h'(t)$",
+                "$f(t)$",
+                "$f'(t)$"
+              ],
+              "rows": [
+                [
+                  "$1$",
+                  "$4$",
+                  "$2$",
+                  "$-3$",
+                  "$6$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "**(a)** $a(t)=4h(t)f(t)$. Find $a'(1)$.\n\n**(b)** $b(t)=(3h(t)-2)(f(t)-1)$. Find $b'(1)$."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=5x^2\\ln x$",
+          "answer": "Differentiate each factor in turn: $h'(x)=10x\\ln x+5x^2\\cdot\\frac1x=10x\\ln x+5x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=3e^x(2-7x)$",
+          "answer": "The two product-rule terms give $3e^x(2-7x)+3e^x(-7)=-3e^x(5+7x)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=6\\sin x\\cos x+x$",
+          "answer": "Differentiate the two factors in the product, and add the derivative of $x$. The result is $f'(x)=6\\cos^2 x-6\\sin^2 x+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac5x\\cos x$",
+          "answer": "The factor derivatives are $-\\frac5{x^2}$ and $-\\sin x$. Thus $g'(x)=-\\frac{5\\cos x}{x^2}-\\frac{5\\sin x}x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca1-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=\\frac{e^x}2\\ln x$",
+          "answer": "Both terms contain $\\frac{e^x}2$. Then $f'(x)=\\frac{e^x}2\\ln x+\\frac{e^x}{2x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q1",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=9x\\cos x$",
+          "answer": "The derivatives of the two factors are $9$ and $-\\sin x$. Then $f'(x)=9\\cos x-9x\\sin x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q2",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=\\frac1x(6x-\\ln x)$",
+          "answer": "Apply the product rule: $g'(x)=-\\frac{6x-\\ln x}{x^2}+\\frac{6-1/x}{x}=\\frac{\\ln x-1}{x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q3",
+          "prompt": "Find the derivative of each function.\n\n$f(x)=(4-6x)e^x$",
+          "answer": "The product rule gives $-6e^x+(4-6x)e^x=-2e^x(1+3x)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q4",
+          "prompt": "Find the derivative of each function.\n\n$g(x)=3\\ln x\\sin x$",
+          "answer": "The product rule gives $g'(x)=\\frac{3\\sin x}x+3\\ln x\\cos x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.8-ca2-p1-q5",
+          "prompt": "Find the derivative of each function.\n\n$h(x)=4e^x(x^2+2)$",
+          "answer": "The two terms are $4e^x(x^2+2)$ and $4e^x(2x)$, so $h'(x)=4e^x(x^2+2x+2)$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-28-table": [
+      [
+        "11"
+      ]
+    ],
+    "fm-ab-2.8-ca1-p1-q6": [
+      [
+        "-76"
+      ],
+      [
+        "-7"
+      ]
+    ],
+    "fm-ab-2.8-ca1-p1-q7": [
+      [
+        "-30"
+      ],
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-2.8-ca2-p1-q6": [
+      [
+        "-12"
+      ],
+      [
+        "-23"
+      ]
+    ],
+    "fm-ab-2.8-ca2-p1-q7": [
+      [
+        "72"
+      ],
+      [
+        "36"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.8-f83314ed12c9"
+}

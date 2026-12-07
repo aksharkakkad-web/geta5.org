@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.10",
+  "title": "Exploring Types of Discontinuities",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Classify what breaks continuity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "First compare the left and right behavior at the target. If there is a common finite limit, compare it with the function value."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Behavior near the target"
+              ],
+              "rows": [
+                [
+                  "Removable",
+                  "A common finite limit exists, but the value is missing or different"
+                ],
+                [
+                  "Jump",
+                  "The one-sided limits are finite and different"
+                ],
+                [
+                  "Infinite",
+                  "At least one side grows without bound"
+                ],
+                [
+                  "Oscillatory",
+                  "The values keep varying without approaching one height"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A removable discontinuity can be fixed by changing a single function value. A jump, vertical asymptote, or persistent oscillation requires a change to the nearby behavior itself."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Spot a jump even with a filled point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $h(x)=1$ for $x<0$ and $h(x)=3$ for $x\\ge0$. The left limit is $1$ and the right limit is $3$. There is a jump at $x=0$. The assignment $h(0)=3$ makes the function match the right side there. No assignment makes it match both sides.\n\nCompare with $r(x)=(x^2-1)/(x-1)$ at $x=1$. Near $1$ the quotient is $x+1$, so both sides approach $2$. Assigning $r(1)=2$ fills the hole."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/85b050f4dd6bb98b734d83c650d25fe9d9b8fd856d1f20a1bbfccd6690d30828.png",
+              "alt": "The left branch is horizontal at height 1 and ends in an open circle at zero. The right branch is horizontal at height 3 and starts in a filled point at zero.",
+              "caption": "At a jump, the left branch and right branch approach different heights."
+            }
+          ]
+        },
+        {
+          "id": "distinguish-hole-from-infinity",
+          "title": "Check how many factors actually cancel",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The same missing input can produce different discontinuities. At $x=3$, the numerator and denominator below both approach zero. Factor before using that information."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Rule away from $x=3$",
+                "After canceling",
+                "What happens at $3$"
+              ],
+              "rows": [
+                [
+                  "$\\frac{x-3}{2(x-3)}$",
+                  "$\\frac12$",
+                  "Removable hole at height $\\frac12$"
+                ],
+                [
+                  "$\\frac{x-3}{(x-3)^2}$",
+                  "$\\frac1{x-3}$",
+                  "Vertical asymptote"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "In the second case, one factor of $x-3$ remains in the denominator. The quotient grows without bound near the point. In the first case, the nearby height is fixed and can be assigned at $3$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "F6ydE70SeeU"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.10-removable-or-jump",
+          "kind": "concept",
+          "prompt": "One graph has matching finite side limits and a hole. Another has left and right limits $2$ and $5$. Name the discontinuities and the difference.",
+          "answer": "The hole is removable by filling in the common limit. The second graph has a jump. A single new point cannot make different side limits agree."
+        },
+        {
+          "id": "calc-ab-card-1.10-infinite-discontinuity",
+          "kind": "concept",
+          "prompt": "How does a vertical asymptote differ from a jump discontinuity?",
+          "answer": "At a vertical asymptote, at least one one-sided limit is infinite. At a jump, both one-sided limits are finite and different."
+        },
+        {
+          "id": "calc-ab-card-1.10-recognize-oscillation",
+          "kind": "concept",
+          "prompt": "Why is the discontinuity of $\\sin(1/x)$ at $0$ different from a jump?",
+          "answer": "Each side keeps oscillating among different outputs. A jump has two different finite one-sided limits. Here neither side settles on one height."
+        },
+        {
+          "id": "calc-ab-card-1.10-remaining-denominator-after-canceling",
+          "kind": "concept",
+          "prompt": "Classify the discontinuity at $x=2$ of $\\frac{x-2}{(x-2)^2}$.",
+          "answer": "For $x\\ne2$, the quotient simplifies to $1/(x-2)$. A denominator factor remains, so the function has an infinite discontinuity at $2$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.10-guide-01",
+          "prompt": "Classify the discontinuity at $x=2$ for $f(x)=(x^2-4)/(x-2)$.",
+          "answer": "It is removable. The expression is $x+2$ for $x\\ne2$, so the limit is $4$, but the original expression has no value at $2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-1.10-guide-02",
+          "prompt": "One side of a graph approaches $-\\infty$ at $x=1$. The other side approaches $2$. Can defining $f(1)=2$ make the function continuous there?",
+          "answer": "No. The left and right behavior already prevents a finite two-sided limit. A single point value cannot stop a branch from becoming unbounded.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-01",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x}{x^2+14x+49}$.",
+          "answer": "The denominator factors as $(x+7)^2$, with no cancellation. The function diverges near $x=-7$, an infinite discontinuity (vertical asymptote).",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-02",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x-7}{x^2-10x+21}$.",
+          "answer": "The denominator factors as $(x-7)(x-3)$. Canceling $x-7$ leaves a removable hole at $x=7$. The remaining denominator vanishes at $x=3$, giving a vertical asymptote.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-03",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\tan(3x)\\text{ for }0\\le x\\le2\\pi$.",
+          "answer": "Vertical asymptotes occur where $\\cos(3x)=0$. In this interval they are at $x=\\frac\\pi6,\\frac\\pi2,\\frac{5\\pi}6,\\frac{7\\pi}6,\\frac{3\\pi}2,\\frac{11\\pi}6$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-04",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=-x^4+2x^2-4$.",
+          "answer": "This is a polynomial, so it is continuous at every real number. It has no discontinuities.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-05",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x}{6x^2-36}$.",
+          "answer": "The denominator is zero when $x^2=6$. The numerator is nonzero at both roots, so there are vertical asymptotes at $x=-\\sqrt6$ and $x=\\sqrt6$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-a8f037f8235d-p1-06",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x^2-7x+12}{x-4}$.",
+          "answer": "The numerator equals $(x-3)(x-4)$. After cancellation the limit at $x=4$ is $1$, but $f(4)$ is undefined. There is a removable hole there.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-01",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x+3}{x^2+4x+3}$.",
+          "answer": "The denominator is $(x+3)(x+1)$. Canceling $x+3$ leaves a removable hole at $-3$. The remaining denominator gives a vertical asymptote at $-1$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-02",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x^2}{7x-49}$.",
+          "answer": "The denominator is $7(x-7)$, and the numerator is nonzero at $7$. Thus $x=7$ is a vertical asymptote.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-03",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\sin x\\text{ for }0\\le x\\le2\\pi$.",
+          "answer": "Sine is continuous on this interval, including the one-sided limits at its endpoints. There are no discontinuities.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-04",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x-2}{x^2-7x+10}$.",
+          "answer": "The denominator is $(x-2)(x-5)$. The canceled factor gives a removable hole at $x=2$. The remaining denominator gives a vertical asymptote at $x=5$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-05",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\frac{x^2-8x+7}{x-7}$.",
+          "answer": "Cancel $x-7$ from $(x-7)(x-1)$ near $7$. The limit is $6$, but $f(7)$ is undefined, so there is a removable hole at $x=7$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.10-7ad8a6fea6ee-p1-06",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\sec\\left(\\frac x2\\right)\\text{ for }0\\le x\\le2\\pi$.",
+          "answer": "Secant is the reciprocal of cosine. The only zero of $\\cos(x/2)$ in this interval occurs at $x=\\pi$, giving a vertical asymptote.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-1.10-9421e3b8a5f8"
+}

@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.3",
+  "title": "Estimating Derivatives of a Function at a Point",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "table",
+          "title": "Estimate a nearby slope from a table",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If a smooth function is given only at sampled inputs, use a nearby **secant slope** to estimate its derivative. When both sides are available, a useful estimate uses the nearest convenient points that straddle the target. Equal spacing keeps the estimate centered on the target. With data on only one side, use the best nearby one-sided interval."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ in minutes",
+                "$1$",
+                "$1.5$",
+                "$2$",
+                "$2.5$",
+                "$3$"
+              ],
+              "rows": [
+                [
+                  "$W(t)$ in liters",
+                  "$10$",
+                  "$11.25$",
+                  "$13$",
+                  "$15.25$",
+                  "$18$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "To estimate the rate at $t=2$, take the nearby points $1.5$ and $2.5$. Then $W'(2)\\approx(15.25-11.25)/(2.5-1.5)=4$ liters per minute. The left and right secants from the middle give $3.5$ and $4.5$ liters per minute, which is consistent with using $4$ as a centered estimate."
+            }
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Estimate the slope of the tangent from a graph",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If the tangent is drawn, use two clearly readable points **on the tangent line**. For example, a tangent passing through $(1,5)$ and $(3,1)$ has slope $(1-5)/(3-1)=-2$. If the tangent is only implied, sketch its direction at the target first and then estimate its rise over run.\n\nWhen technology is allowed, a graphing calculator's numerical derivative feature can estimate $f'(a)$ from a formula at a chosen input. Check the input, the sign, and the magnitude against the graph. Near a corner or break, compare slopes from each side before treating a calculator output as evidence. A finite numerical estimate by itself does not establish that the derivative exists."
+            }
+          ]
+        },
+        {
+          "id": "centered-estimates",
+          "title": "Check whether the table is centered",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose you want a slope estimate at $x=3$ from the row below."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$2$",
+                "$3$",
+                "$4$",
+                "$5$"
+              ],
+              "rows": [
+                [
+                  "$y$",
+                  "$4$",
+                  "$9$",
+                  "$16$",
+                  "$25$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The centered estimate uses $x=2$ and $x=4$. Its slope is $(16-4)/(4-2)=6$. Using $x=2$ and $x=5$ instead gives $7$. Those input values are farther apart and their midpoint is $3.5$, so they need not give as good an estimate of the slope at $3$.\n\nThe chart uses $y=x^2$ to show what happened in this example. The blue secant gives a slope of $6$. The brown tangent at $x=3$ happens to have exactly the same slope, even though the two lines have different heights. With only a table, report the result as an **estimate**."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/134b0f4fb4deec4169909278ce49dabeb2bf7bdc6b4979b6ed4291d14974a294.png",
+              "alt": "An upward-opening parabola goes through the points (2, 4), (3, 9), and (4, 16). A blue secant links the first and third points. The brown line parallel to it is tangent at (3, 9).",
+              "caption": "The centered secant and the tangent both have slope $6$ for this parabola."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "NZb2Dk7aoh0"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.3-estimate-with-secants",
+          "kind": "formula",
+          "prompt": "How would you estimate $f'(3)$ from $f(2.9)=4.6$ and $f(3.1)=5.2$?",
+          "answer": "Use the nearby secant slope $\\frac{5.2-4.6}{3.1-2.9}=3$. Since the data are around $3$, this is an estimate of the tangent slope there."
+        },
+        {
+          "id": "calc-ab-card-2.3-slope-scale",
+          "kind": "concept",
+          "prompt": "How can axis scales affect your estimate of a derivative from a graph?",
+          "answer": "Count actual units on each axis before dividing rise by run. A grid square might represent different units horizontally and vertically."
+        },
+        {
+          "id": "calc-ab-card-2.3-one-sided-table-estimate",
+          "kind": "formula",
+          "prompt": "Estimate $f'(4)$ if your only nearby samples are $f(4)=7$ and $f(4.2)=6.4$.",
+          "answer": "A right-hand secant gives $(6.4-7)/(4.2-4)=-3$. This is approximate because both samples come from the target or its right side."
+        },
+        {
+          "id": "calc-ab-card-2.3-same-samples-different-curves",
+          "kind": "concept",
+          "prompt": "Does knowing three sampled points fix the exact derivative at the middle one?",
+          "answer": "A table gives heights at those inputs. Different smooth curves can pass through all the same points and have different tangent slopes at the middle point."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-23-tangent",
+          "prompt": "An estimated tangent line to $g$ at $x=4$ passes through $(2,-1)$ and $(6,9)$. Estimate $g'(4)$.",
+          "answer": "Use the tangent's rise over run, $(9-(-1))/(6-2)=10/4=5/2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-23-exact",
+          "prompt": "A centered secant from a table gives an estimate of $-3$ for $h'(5)$. Do the table entries guarantee that $h'(5)=-3$? Explain.",
+          "answer": "The table gives a slope between sampled inputs. The derivative depends on the limiting slope for points arbitrarily close to $5$. Another smooth curve could pass through the same sampled points and still have a different tangent slope at $5$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-2.3-packet-blank-003",
+          "prompt": "Use a calculator to estimate the derivative. Round your answer to three decimal places.\n\n$f(x)=\\ln\\left(\\sqrt{x}\\right)$; find $f^{\\prime}(1)$.",
+          "answer": "Use points just to the left and right of $1$. The secant slope $\\frac{f(1.001)-f(0.999)}{0.002}$ is approximately $0.50000017$, which rounds to $0.500$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "f′(1)"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-packet-blank-014",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $x$ Hours | 1 | 3 | 4 | 7 | 9 |\n| --- | --- | --- | --- | --- | --- |\n| $v(x)$ visitors | 120 | 476 | 595 | 807 | 902 |",
+          "answer": "In part (a), use the two nearest inputs, 7 and 9. The slope is $\\frac{902-807}{9-7}=\\frac{95}{2}$ visitors per hour.\n\nIn part (b), use the two nearest inputs, 3 and 4. The slope is $\\frac{595-476}{4-3}=119$ visitors per hour.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. v′(8) (visitors per hour)"
+            },
+            {
+              "label": "b. v′(3.5) (visitors per hour)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$ Hours",
+                "1",
+                "3",
+                "4",
+                "7",
+                "9"
+              ],
+              "rows": [
+                [
+                  "$v(x)$ visitors",
+                  "120",
+                  "476",
+                  "595",
+                  "807",
+                  "902"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-packet-blank-015",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $x$ cm | 11 | 23 | 26 | 32 | 45 |\n| --- | --- | --- | --- | --- | --- |\n| $T(x)$ $^\\circ\\mathrm{C}$ | 71 | 51 | 40 | 36 | 10 |",
+          "answer": "In part (a), use the two nearest inputs, 11 and 23. The slope is $\\frac{51-71}{23-11}=-\\frac{5}{3}$ °C per cm.\n\nIn part (b), use the two nearest inputs, 23 and 26. The slope is $\\frac{40-51}{26-23}=-\\frac{11}{3}$ °C per cm.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. T′(17) (°C per cm)"
+            },
+            {
+              "label": "b. T′(24.5) (°C per cm)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$ cm",
+                "11",
+                "23",
+                "26",
+                "32",
+                "45"
+              ],
+              "rows": [
+                [
+                  "$T(x)$ $^\\circ\\mathrm{C}$",
+                  "71",
+                  "51",
+                  "40",
+                  "36",
+                  "10"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-packet-blank-016",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $t$ years | 0 | 3 | 7 | 15 | 20 |\n| --- | --- | --- | --- | --- | --- |\n| $s(t)$ Students per year | 5 | 20 | 7 | -2 | -4 |",
+          "answer": "In part (a), use the two nearest inputs, 0 and 3. The slope is $\\frac{20-5}{3-0}=5$ students per year².\n\nIn part (b), use the two nearest inputs, 7 and 15. The slope is $\\frac{-2-7}{15-7}=-\\frac{9}{8}$ students per year².",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. s′(1.5) (students per year²)"
+            },
+            {
+              "label": "b. s′(11) (students per year²)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ years",
+                "0",
+                "3",
+                "7",
+                "15",
+                "20"
+              ],
+              "rows": [
+                [
+                  "$s(t)$ Students per year",
+                  "5",
+                  "20",
+                  "7",
+                  "-2",
+                  "-4"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-packet-blank-017",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $t$ Days | 5 | 13 | 45 | 50 | 70 |\n| --- | --- | --- | --- | --- | --- |\n| $p(t)$ Pages per day | 51 | 20 | 21 | 36 | 58 |",
+          "answer": "In part (a), use the two nearest inputs, 45 and 50. The slope is $\\frac{36-21}{50-45}=3$ pages per day².\n\nIn part (b), use the two nearest inputs, 5 and 13. The slope is $\\frac{20-51}{13-5}=-\\frac{31}{8}$ pages per day².",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. p′(47.5) (pages per day²)"
+            },
+            {
+              "label": "b. p′(9) (pages per day²)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ Days",
+                "5",
+                "13",
+                "45",
+                "50",
+                "70"
+              ],
+              "rows": [
+                [
+                  "$p(t)$ Pages per day",
+                  "51",
+                  "20",
+                  "21",
+                  "36",
+                  "58"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-ca1-blank-006",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $t$ hours | 0 | 1 | 4 | 6 | 10 |\n| --- | --- | --- | --- | --- | --- |\n| $s(t)$ skiers | 0 | 320 | 2018 | 2305 | 260 |",
+          "answer": "In part (a), use the two nearest inputs, 1 and 4. The slope is $\\frac{2018-320}{4-1}=566$ skiers per hour.\n\nIn part (b), use the two nearest inputs, 4 and 6. The slope is $\\frac{2305-2018}{6-4}=\\frac{287}{2}$ skiers per hour.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. s′(2.5) (skiers per hour)"
+            },
+            {
+              "label": "b. s′(5) (skiers per hour)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ hours",
+                "0",
+                "1",
+                "4",
+                "6",
+                "10"
+              ],
+              "rows": [
+                [
+                  "$s(t)$ skiers",
+                  "0",
+                  "320",
+                  "2018",
+                  "2305",
+                  "260"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-ca1-blank-007",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $s$ Attempts | 3 | 8 | 16 | 20 | 25 |\n| --- | --- | --- | --- | --- | --- |\n| $f(s)$ Made shots | 1 | 7 | 10 | 13 | 15 |",
+          "answer": "In part (a), use the two nearest inputs, 8 and 16. The slope is $\\frac{10-7}{16-8}=\\frac{3}{8}$ made shots per attempt.\n\nIn part (b), use the two nearest inputs, 16 and 20. The slope is $\\frac{13-10}{20-16}=\\frac{3}{4}$ made shots per attempt.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. f′(12) (made shots per attempt)"
+            },
+            {
+              "label": "b. f′(18) (made shots per attempt)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$s$ Attempts",
+                "3",
+                "8",
+                "16",
+                "20",
+                "25"
+              ],
+              "rows": [
+                [
+                  "$f(s)$ Made shots",
+                  "1",
+                  "7",
+                  "10",
+                  "13",
+                  "15"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-ca1-blank-008",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $t$ hours | 1 | 3 | 9 | 12 | 18 |\n| --- | --- | --- | --- | --- | --- |\n| $v(t)$ miles per hour | 184 | 160 | 194 | 201 | 186 |",
+          "answer": "In part (a), use the two nearest inputs, 12 and 18. The slope is $\\frac{186-201}{18-12}=-\\frac{5}{2}$ miles per hour².\n\nIn part (b), use the two nearest inputs, 9 and 12. The slope is $\\frac{201-194}{12-9}=\\frac{7}{3}$ miles per hour².",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. v′(15) (miles per hour²)"
+            },
+            {
+              "label": "b. v′(10.5) (miles per hour²)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ hours",
+                "1",
+                "3",
+                "9",
+                "12",
+                "18"
+              ],
+              "rows": [
+                [
+                  "$v(t)$ miles per hour",
+                  "184",
+                  "160",
+                  "194",
+                  "201",
+                  "186"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-ca2-blank-006",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $y$ yards | 3 | 6 | 10 | 11 | 20 |\n| --- | --- | --- | --- | --- | --- |\n| $h(y)$ feet per yard | 13 | 21 | 43 | 50 | 84 |",
+          "answer": "In part (a), use the two nearest inputs, 3 and 6. The slope is $\\frac{21-13}{6-3}=\\frac{8}{3}$ feet per yard².\n\nIn part (b), use the two nearest inputs, 10 and 11. The slope is $\\frac{50-43}{11-10}=7$ feet per yard².",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. h′(4.5) (feet per yard²)"
+            },
+            {
+              "label": "b. h′(10.5) (feet per yard²)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$y$ yards",
+                "3",
+                "6",
+                "10",
+                "11",
+                "20"
+              ],
+              "rows": [
+                [
+                  "$h(y)$ feet per yard",
+                  "13",
+                  "21",
+                  "43",
+                  "50",
+                  "84"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.3-ca2-blank-008",
+          "prompt": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures.\n\n| $t$ minute | 1 | 4 | 7 | 9 | 15 |\n| --- | --- | --- | --- | --- | --- |\n| $v(t)$ ounces per minute | 3 | 20 | 18 | 10 | 6 |",
+          "answer": "In part (a), use the two nearest inputs, 1 and 4. The slope is $\\frac{20-3}{4-1}=\\frac{17}{3}$ ounces per minute².\n\nIn part (b), use the two nearest inputs, 7 and 9. The slope is $\\frac{10-18}{9-7}=-4$ ounces per minute².",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "a. v′(2.5) (ounces per minute²)"
+            },
+            {
+              "label": "b. v′(8) (ounces per minute²)"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the tables to estimate the value of the derivative at the given point. Indicate units of measures."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ minute",
+                "1",
+                "4",
+                "7",
+                "9",
+                "15"
+              ],
+              "rows": [
+                [
+                  "$v(t)$ ounces per minute",
+                  "3",
+                  "20",
+                  "18",
+                  "10",
+                  "6"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-23-tangent": [
+      [
+        "5/2",
+        "2.5"
+      ]
+    ],
+    "fm-ab-2.3-packet-blank-003": [
+      [
+        "0.5",
+        "1/2"
+      ]
+    ],
+    "fm-ab-2.3-packet-blank-014": [
+      [
+        "47.5",
+        "95/2"
+      ],
+      [
+        "119"
+      ]
+    ],
+    "fm-ab-2.3-packet-blank-015": [
+      [
+        "-5/3",
+        "-1.667"
+      ],
+      [
+        "-11/3",
+        "-3.667"
+      ]
+    ],
+    "fm-ab-2.3-packet-blank-016": [
+      [
+        "5"
+      ],
+      [
+        "-1.125",
+        "-9/8"
+      ]
+    ],
+    "fm-ab-2.3-packet-blank-017": [
+      [
+        "3"
+      ],
+      [
+        "-3.875",
+        "-31/8"
+      ]
+    ],
+    "fm-ab-2.3-ca1-blank-006": [
+      [
+        "566"
+      ],
+      [
+        "143.5",
+        "287/2"
+      ]
+    ],
+    "fm-ab-2.3-ca1-blank-007": [
+      [
+        "0.375",
+        "3/8"
+      ],
+      [
+        "0.75",
+        "3/4"
+      ]
+    ],
+    "fm-ab-2.3-ca1-blank-008": [
+      [
+        "-2.5",
+        "-5/2"
+      ],
+      [
+        "7/3",
+        "2.333"
+      ]
+    ],
+    "fm-ab-2.3-ca2-blank-006": [
+      [
+        "8/3",
+        "2.667"
+      ],
+      [
+        "7"
+      ]
+    ],
+    "fm-ab-2.3-ca2-blank-008": [
+      [
+        "17/3",
+        "5.667"
+      ],
+      [
+        "-4"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.3-0c3726482b93"
+}

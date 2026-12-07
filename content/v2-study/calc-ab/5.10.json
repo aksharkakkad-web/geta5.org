@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.10",
+  "title": "Introduction to Optimization Problems",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "model",
+          "title": "Name what you are optimizing and what limits it",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **objective** is the quantity you want to make largest or smallest. The **constraint** is a relationship the problem fixes. Name variables with units, write both equations, then use the constraint to express the objective with just one variable. Finish the setup by writing the feasible interval. The interval comes from the situation, such as available material or a requirement that lengths are positive."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Part of the setup",
+                "Question to ask"
+              ],
+              "rows": [
+                [
+                  "Variables",
+                  "Which quantities can I choose?"
+                ],
+                [
+                  "Objective",
+                  "Which output must be a maximum or minimum?"
+                ],
+                [
+                  "Constraint",
+                  "Which equation connects my choices?"
+                ],
+                [
+                  "Domain",
+                  "Which choices are possible in the actual situation?"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Set up the model before differentiating",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A school garden uses a wall as one side. You have $28$ meters of fencing for the other three sides. Let $x$ be each side perpendicular to the wall and $y$ the side parallel to it. The objective is area, $A=xy$. The constraint is $2x+y=28$. Substitute $y=28-2x$ into the objective to get $A(x)=x(28-2x)$ square meters.\n\nPositive side lengths require $0<x<14$. You can include $x=0$ and $x=14$ as degenerate cases while comparing values on the closed extension $[0,14]$. Both have zero area, so a maximum with positive area must come from an interior input."
+            }
+          ]
+        },
+        {
+          "id": "box-setup",
+          "title": "Let the physical dimensions set the domain",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Cut squares of side $x$ from the corners of a $12$ cm by $8$ cm sheet. Fold the edges up to make an open box. The height is $x$, the length is $12-2x$, and the width is $8-2x$. Multiply to get the objective $V(x)=x(12-2x)(8-2x)$ cubic centimeters.\n\nEach dimension has to stay positive, so $x>0$, $x<6$, and $x<4$. The shortest side gives the tighter upper limit. Use $0<x<4$ when deciding which solutions of $V'(x)=0$ could describe a real box."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ZzW-kBLtHgA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.10-objective-constraint-domain",
+          "kind": "concept",
+          "prompt": "In an optimization problem, what are the objective, the constraint and the feasible domain?",
+          "answer": "The objective is the quantity to maximize or minimize. The constraint links the variables. The feasible domain contains the inputs that satisfy the problem's physical or mathematical limits."
+        },
+        {
+          "id": "calc-ab-card-5.10-reduce-to-one-variable",
+          "kind": "formula",
+          "prompt": "A rectangle has perimeter $24$. Write the area as a function of its width $w$ and give the feasible widths for a nondegenerate rectangle.",
+          "answer": "The length is $12-w$ from $2w+2l=24$. The objective is $A(w)=w(12-w)$ for $0<w<12$."
+        },
+        {
+          "id": "calc-ab-card-5.10-surface-area-with-volume-constraint",
+          "kind": "formula",
+          "prompt": "An open-top box has a square base of side $x$ and a fixed volume of $32$. Write its surface area in terms of $x$ alone.",
+          "answer": "Volume gives $x^2h=32$, so $h=32/x^2$. The bottom and four sides have total area $A(x)=x^2+4xh=x^2+128/x$ for $x>0$."
+        },
+        {
+          "id": "calc-ab-card-5.10-feasible-shared-material",
+          "kind": "concept",
+          "prompt": "A single piece of wire of length $30$ is cut into two positive pieces. Why must the first piece have length $0<x<30$?",
+          "answer": "The first length is $x$ and the remaining length is $30-x$. Both must be positive, giving $x>0$ and $x<30$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-10-all-sides",
+          "prompt": "A rectangle uses $50$ m of fencing on all four sides. Let $x$ be the width. Write the area as a function of $x$ and give its feasible domain.",
+          "answer": "The constraint is $2x+2y=50$, so $y=25-x$. The objective becomes $A(x)=x(25-x)$. Both side lengths are positive when $0<x<25$.",
+          "response": "expression"
+        },
+        {
+          "id": "calc-ab-u5-5-10-cost-model",
+          "prompt": "Two positive measurements add to $12$. You want to minimize the sum of their squares. Write a one-variable objective and give its domain.",
+          "answer": "Let the first measurement be $x$. The second is $12-x$, so minimize $S(x)=x^2+(12-x)^2$ on $(0,12)$. The sum $12$ is the constraint, while the sum of squares is the objective.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p1-01",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nTwo positive numbers have product $192$. Let $x$ be the first number. Write the sum of the first plus three times the second as a function of $x$ to minimize.",
+          "answer": "The second number is $192/x$, so the function to minimize is $M(x)=x+\\frac{576}{x}$, with $x>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p1-02",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nAn open rectangular box is made from a $9$ by $12$ inch piece of tin by cutting squares of side $x$ from the corners and folding up the sides. Set up the volume to maximize.",
+          "answer": "After folding, the height is $x$ and the base dimensions are $9-2x$ and $12-2x$. Maximize $V(x)=x(9-2x)(12-2x)=4x^3-42x^2+108x$ for $0<x<4.5$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p1-03",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nTo find the point on $f(x)=x^2$ that is closest to $(2,\\frac12)$, express the distance in terms of $x$.",
+          "answer": "A point on the parabola is $(x,x^2)$. Minimize $d(x)=\\sqrt{(x-2)^2+(x^2-\\frac12)^2}$ or the quantity inside the square root.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p1-04",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA rectangle has its base on the $x$-axis and its top corners on $y=20-x^2$. Express the area to maximize using $x>0$, the horizontal coordinate of the right-hand corner.",
+          "answer": "The width is $2x$ and height is $20-x^2$. Maximize $A(x)=2x(20-x^2)=40x-2x^3$ for $0<x<\\sqrt{20}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p2-01",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA $216$ square meter rectangular pea patch is enclosed by a fence and divided in half by another fence parallel to one side. Let $x$ be the length of the dividing fence. Write the total length of fencing to minimize.",
+          "answer": "The other side is $216/x$. There are three lengths $x$ and two lengths $216/x$, so minimize $P(x)=3x+\\frac{432}{x}$, with $x>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p2-02",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nTwo towers are $45$ feet apart. One is $15$ feet high and the other is $20$ feet high. A stake lies between them. A wire runs from each tower top to the stake. Let $x$ be the distance from the $15$-foot tower. Write the wire length to minimize.",
+          "answer": "The wires are hypotenuses of right triangles. Minimize $W(x)=\\sqrt{15^2+x^2}+\\sqrt{20^2+(45-x)^2}$ for $0\\leq x\\leq45$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-253b76790fdf-p2-03",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA swimmer is $500$ meters from the nearest point on a straight shoreline. Her house is $2000$ meters down the shore. She swims at $\\frac12$ meter per second and runs at $4$ meters per second. Let $x$ be the distance along the shore from the nearest point to where she lands. Write her total travel time to minimize.",
+          "answer": "The swim covers $\\sqrt{500^2+x^2}$ meters and the run covers $2000-x$ meters. Minimize $T(x)=2\\sqrt{500^2+x^2}+\\frac{2000-x}{4}$ between the nearest point and the house.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-3a3a906fe510-p1-01",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nTwo positive numbers satisfy the condition that the first plus twice the second is $100$. Let $y$ be the second number. Write the product in terms of $y$ to maximize.",
+          "answer": "The first number is $100-2y$, so the product is $P(y)=y(100-2y)=100y-2y^2$ for $0<y<50$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-3a3a906fe510-p1-02",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA rectangle has its base on the $x$-axis and top corners on the parabola $y=12-x^2$. Write its area using $x>0$, the horizontal coordinate of its right-hand corner.",
+          "answer": "The width is $2x$ and the height is $12-x^2$, so $A(x)=2x(12-x^2)=24x-2x^3$, with $0<x<\\sqrt{12}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-3a3a906fe510-p1-03",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA kayaker is $500$ meters from the closest point on a straight shoreline. Her cottage is $1800$ meters down shore. She kayaks at $2$ meters per second and walks at $1$ meter per second. Let $x$ be the distance downshore from the nearest point to her landing spot. Write the total time to minimize for landing between the nearest point and the cottage.",
+          "answer": "The kayak distance is $\\sqrt{500^2+x^2}$ and the walking distance is $1800-x$. Total time is $T(x)=\\frac{\\sqrt{500^2+x^2}}2+1800-x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-3a3a906fe510-p2-01",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nAn open rectangular steel tank with a square base must hold $500$ cubic feet. Let $x$ be the base side length. Write the area of steel to minimize.",
+          "answer": "The height is $500/x^2$. The tank has the square base and four side faces, so minimize $A(x)=x^2+4x\\cdot\\frac{500}{x^2}=x^2+\\frac{2000}{x}$ for $x>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-5.10-3a3a906fe510-p2-02",
+          "prompt": "Set up the objective function in one variable. You do not need to solve the optimization problem.\n\nA farmer will fence a rectangular pasture with area $180{,}000$ square meters next to a river. There is no fence along the river. Let $x$ be the side length parallel to the river. Write the fence length to minimize.",
+          "answer": "The perpendicular sides each have length $180{,}000/x$. Minimize $P(x)=x+\\frac{360{,}000}{x}$ for $x>0$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-5.10-f92dd0e109c4"
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.7",
+  "title": "Particular Solutions using Initial Conditions and Separation of Variables",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "initial",
+          "title": "Use the initial value to choose one solution",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **general solution** contains a free constant. An **initial condition**, such as $y(2)=-1$, tells you which curve to keep. After separating and integrating, plug in the given $x$ and $y$. If you must take a square root, use the sign of the initial value to choose the branch.\n\nFor $\\frac{dy}{dx}=\\frac{x}{y}$ with $y(2)=-1$, separation gives $y^2=x^2+C$. Substituting $(2,-1)$ gives $1=4+C$, so $C=-3$. Choose $y=-\\sqrt{x^2-3}$ because the starting $y$ is negative. The original rule forbids $y=0$, so the solution interval containing $x=2$ is $(\\sqrt3,\\infty)$. The formula also has values on a separate interval to the left, which does not contain the initial point."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4889d565de90bc07ada82888b76e014e7514faabea4e81615aec4d46a8d4f8ae.png",
+              "alt": "Two separate lower curves on the left and right, with respective excluded endpoints at negative and positive square root of three. The filled point (2,-1) is on the right-hand curve. Only the right-hand curve is part of the solution interval through x equals 2.",
+              "caption": "The initial value $(2,-1)$ selects the lower right branch of $y^2=x^2-3$. The open circles mark points at which the differential equation is undefined."
+            }
+          ]
+        },
+        {
+          "id": "accumulation",
+          "title": "Use a starting amount plus accumulated change",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If the rate depends only on $x$, a particular solution can be written directly from the Fundamental Theorem: $y(x)=y(a)+\\int_a^x f(t)\\,dt$ for $y\\prime=f(x)$, on an interval where $f$ is continuous. At $x=a$ the integral is zero, and differentiating the integral gives $f(x)$.\n\nFor $y\\prime=2x$ and $y(1)=5$, write $y(x)=5+\\int_1^x2t\\,dt$. Then $y(3)=5+(3^2-1^2)=13$. The $5$ preserves the starting value while the integral adds the change. Solve for a free constant instead if using the antiderivative $y=x^2+C$."
+            }
+          ]
+        },
+        {
+          "id": "nonzero-start",
+          "title": "Use the initial value before dividing",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Solve $y\\prime=2x(y-1)$ with $y(2)=1$. The value $y=1$ makes the right side zero, so the constant function $y(x)=1$ already satisfies both the equation and the initial value. Dividing by $y-1$ would remove this case.\n\nChange the initial value to $y(2)=3$. Now separate the nonconstant solution to get $\\ln|y-1|=x^2+C$, hence $y=1+Ae^{x^2}$. Substitute $x=2$ and $y=3$: $2=Ae^4$. The resulting solution is $y=1+2e^{x^2-4}$. Its initial value is $3$, and differentiating gives $4xe^{x^2-4}=2x(y-1)$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "RBy5HpCSRfY"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.7-solve-for-the-constant",
+          "kind": "formula",
+          "prompt": "Use $y(0)=4$ to choose a particular solution from $y=Ce^{3x}$.",
+          "answer": "Substitute $x=0$, giving $4=C$ because $e^0=1$. The particular solution is $y=4e^{3x}$."
+        },
+        {
+          "id": "calc-ab-card-7.7-choose-the-right-branch",
+          "kind": "concept",
+          "prompt": "An implicit solution is $y^2=x^2+9$ and the initial value is $y(0)=-3$. Which branch is compatible near $0$?",
+          "answer": "Choose $y=-\\sqrt{x^2+9}$. At $x=0$ it gives $-3$ and stays on the same continuous branch near the initial point."
+        },
+        {
+          "id": "calc-ab-card-7.7-particular-cubic",
+          "kind": "formula",
+          "prompt": "Find the particular solution of $y\\prime=3x^2$ with $y(2)=5$.",
+          "answer": "Integrate to get $y=x^3+C$. Then $5=8+C$ gives $C=-3$, so $y=x^3-3$."
+        },
+        {
+          "id": "calc-ab-card-7.7-check-initial-equilibrium",
+          "kind": "concept",
+          "prompt": "For $y\\prime=x(y-4)$ with $y(1)=4$, what is the simplest solution to test?",
+          "answer": "Test the constant $y=4$. Its derivative is zero, the right side is $x(4-4)=0$, and its value at $x=1$ is $4$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-7-accumulation",
+          "prompt": "Given $y\\prime=3x^2$ and $y(1)=4$, find $y(2)$.",
+          "answer": "Use the initial value plus the change: $y(2)=4+\\int_1^2 3x^2\\,dx=4+(2^3-1^3)=11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "y(2)"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-7-branch",
+          "prompt": "Solve $y\\prime=x/y$ with $y(0)=-2$. Explain which square-root branch you use and give the solution interval.",
+          "answer": "Integrating $y\\,dy=x\\,dx$ gives $y^2=x^2+C$. Substitute $x=0$ and $y=-2$ to get $C=4$. The negative branch $y=-\\sqrt{x^2+4}$ gives $y(0)=-2$. Since $x^2+4>0$ for every real $x$, this branch never reaches the forbidden value $y=0$ and is defined on $(-\\infty,\\infty)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p1-01",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=e^{x+y}$ with initial condition $y(0)=-\\ln3$.",
+          "answer": "Integrate $e^{-y}\\,dy=e^x\\,dx$ to get $-e^{-y}=e^x+C$. At $x=0$, this gives $-3=1+C$, so $C=-4$. Thus $y=-\\ln(4-e^x)$ on the interval containing $0$ where $4-e^x>0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p1-02",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=y\\sec^2 x$ and $y=2$ when $x=0$.",
+          "answer": "For the branch through $y(0)=2$, integrate $\\dfrac{dy}{y}=\\sec^2x\\,dx$ to get $\\ln y=\\tan x+C$. The initial value gives $C=\\ln2$, so $y=2e^{\\tan x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p1-03",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=\\dfrac{x^3-2}{y}$ with initial condition $y(2)=-4$.",
+          "answer": "Integrating $2y\\,dy=(2x^3-4)\\,dx$ gives $y^2=\\dfrac12x^4-4x+C$. At $x=2$, $16=8-8+C$. Take the negative branch to match the initial condition, giving $y=-\\sqrt{\\dfrac12x^4-4x+16}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p1-04",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=2x^2y$ and $y=1$ when $x=3$.",
+          "answer": "Separating and integrating gives $\\ln y=\\dfrac23x^3+C$ near the initial point, where $y>0$. At $x=3$, $0=18+C$, so $y=e^{(2/3)x^3-18}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p2-01",
+          "prompt": "Solve the differential equation $\\dfrac{dy}{dx}=\\dfrac{x+2}{y}$ for the particular solution $y=f(x)$ when $f(-2)=-3$.",
+          "answer": "Integrate $2y\\,dy=(2x+4)\\,dx$ to get $y^2=x^2+4x+C$. At $x=-2$, $9=4-8+C$, so $C=13$. The negative root gives the correct initial value: $y=-\\sqrt{x^2+4x+13}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p1-01",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=(y-2)^2\\sin(\\pi x)$, $f\\left(\\dfrac12\\right)=3$.",
+          "answer": "Separate and integrate to get $-\\dfrac1{y-2}=-\\dfrac1\\pi\\cos(\\pi x)+C$. At $x=\\dfrac12$ we get $C=-1$. Thus $y=2+\\dfrac{1}{1+\\dfrac1\\pi\\cos(\\pi x)}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p1-02",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=e^y(2x-5)$, $f(2)=0$.",
+          "answer": "Integrate $e^{-y}\\,dy=(2x-5)\\,dx$ to get $-e^{-y}=x^2-5x+C$. At $x=2$, $-1=4-10+C$, so $C=5$. Then $y=-\\ln(-x^2+5x-5)$ on the interval through $2$ where the argument is positive.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p1-03",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=\\dfrac{3-y}{x}$, $f(4)=2$.",
+          "answer": "Separating and integrating gives $-\\ln|3-y|=\\ln|x|+C$. On the interval with $x>0$ containing $4$, $3-y=\\dfrac{C_1}{x}$. The initial condition makes $C_1=4$, so $y=3-\\dfrac4x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p1-04",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=\\dfrac{4x^3-1}{2y}$, $f(1)=-2$.",
+          "answer": "Integrating $2y\\,dy=(4x^3-1)\\,dx$ gives $y^2=x^4-x+C$. At $x=1$, $4=1-1+C$, so $C=4$. Choose the negative root $y=-\\sqrt{x^4-x+4}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p2-01",
+          "prompt": "For each differential equation, find the solution that passes through the given initial condition.\n\n$\\dfrac{dy}{dx}=-2xy$, $f(-1)=1$.",
+          "answer": "Separate and integrate to get $\\ln y=-x^2+C$ near the positive initial value. At $x=-1$, $0=-1+C$, so $y=e^{1-x^2}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p1-05",
+          "prompt": "The figure shows the slope field for $\\dfrac{dy}{dx}=2x^2y$. Draw the particular solution $y=f(x)$ that satisfies $f(3)=1$ on the slope field.",
+          "answer": "Separating and applying the initial condition gives $y=e^{(2/3)x^3-18}$. The curve passes through $(3,1)$; the solution stays positive and increases, with a horizontal tangent at $x=0$. It rises rapidly to the right of $(3,1)$. Draw a smooth curve that follows the slope marks along it.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/817f444c3c1622361112f0627445915129d217038e5507c21e892501a45c7e9c.png",
+            "alt": "Slope field for 2x squared times y. The horizontal marks include the x-axis, with upward-sloping marks above it and downward-sloping marks below it.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.7-b9c8df0ce66d-p2-02",
+          "prompt": "The figure shows the slope field for $\\dfrac{dy}{dx}=\\dfrac{x+2}{y}$. Draw the particular solution $y=f(x)$ that satisfies $f(-2)=-3$ on the slope field.",
+          "answer": "Separating and applying the initial condition gives $y=-\\sqrt{x^2+4x+13}$. The curve passes through $(-2,-3)$, where the solution has a horizontal tangent and a maximum. It stays below the $x$-axis and falls away from that point on both sides. Draw a smooth curve that follows the slope marks along it.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/49f809b8b621b506aa0d51871cbdcc08f01aa2c9f4181dc6683699e784aa942e.png",
+            "alt": "Slope field for x plus 2 divided by y. The row where y is zero has no defined slopes and the marks along x equals negative two are horizontal where y is nonzero.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.7_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p1-05",
+          "prompt": "The figure shows the slope field for $\\dfrac{dy}{dx}=\\dfrac{4x^3-1}{2y}$. Draw the particular solution $y=f(x)$ that satisfies $f(1)=-2$ on the slope field.",
+          "answer": "Separating and applying the initial condition gives $y=-\\sqrt{x^4-x+4}$. The curve passes through $(1,-2)$. Its highest point is at $x=\\sqrt[3]{1/4}$, a little to the right of the $y$-axis. It stays below the $x$-axis and bends down toward both sides of the plot. Draw a smooth curve that follows the slope marks along it.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/04e44bc2d04a4fc3f61c69db00cddd1e0a0b62469e39e8fa20017d3543e15629.png",
+            "alt": "Slope field for four x cubed minus one divided by two y. The image shows the coordinate axes with short dashed slopes throughout the upper and lower half-planes.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.7_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-7.7-a3b5542ba96b-p2-02",
+          "prompt": "The figure shows the slope field for $\\dfrac{dy}{dx}=-2xy$. Draw the particular solution $y=f(x)$ that satisfies $f(-1)=1$ on the slope field.",
+          "answer": "Separating and applying the initial condition gives $y=e^{1-x^2}$. The curve passes through $(-1,1)$. It is above the $x$-axis, rises to a horizontal tangent at $(0,e)$, and falls to the right of the $y$-axis. Draw a smooth curve that follows the slope marks along it.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/e7ed5688639222e7c8ab6eb06564ded0c30cb9544a33fed8a86d6eb2521189a5.png",
+            "alt": "Slope field for negative two xy. The slopes are zero on the axes, positive in the upper-left and lower-right quadrants, and negative in the other two quadrants.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_7.7_ca2.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-7-accumulation": [
+      [
+        "11"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.7-bd8f1ff98982"
+}

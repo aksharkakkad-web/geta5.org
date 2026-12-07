@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.14",
+  "title": "Selecting Techniques for Antidifferentiation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "choose",
+          "title": "Choose a method from the form of the integrand",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "First consider whether you can answer from signed areas, a given integral value, or an accumulation graph. If you need an antiderivative, simplify the algebra and look for a familiar form."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "What you notice",
+                "A useful first move"
+              ],
+              "rows": [
+                [
+                  "A sum of powers, exponentials or familiar trig terms",
+                  "Apply the basic rules term by term"
+                ],
+                [
+                  "An inside expression together with its derivative",
+                  "Substitute the inside expression"
+                ],
+                [
+                  "A numerator proportional to the derivative of its denominator",
+                  "Substitute the denominator and look for a logarithm"
+                ],
+                [
+                  "A rational fraction with numerator degree at least denominator degree",
+                  "Divide, then integrate the simpler terms"
+                ],
+                [
+                  "A reciprocal quadratic that can become a square plus a positive constant",
+                  "Complete the square and look for arctangent"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A product can hide an inside-derivative pair or simplify after expansion. Multiply out or substitute as appropriate before applying a basic rule. Differentiate an antiderivative to check it, and check the sign and size of a definite result against the problem’s interval."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Compare two valid approaches",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $\\int x^3/(1+x^2)\\,dx$, choose $u=1+x^2$. The factor $x\\,dx$ equals $du/2$ and the remaining $x^2$ equals $u-1$. Then\n$$\\frac12\\int\\frac{u-1}{u}\\,du=\\frac12(u-\\ln u)+C=\\frac12\\left(1+x^2-\\ln(1+x^2)\\right)+C.$$\n\nDivision also gives the simpler integrand $x-x/(1+x^2)$. It leads to $x^2/2-\\ln(1+x^2)/2+C$. The two forms differ only by an additive constant and differentiate to the same function."
+            }
+          ]
+        },
+        {
+          "id": "combine-two-techniques",
+          "title": "Split a numerator to use two techniques",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Consider $\\int (x+3)/(x^2+2x+5)\\,dx$. The denominator’s derivative is $2x+2$. Rewrite the numerator as $(x+1)+2$ so you can use that derivative in one part."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Part of the integrand",
+                "Method"
+              ],
+              "rows": [
+                [
+                  "$(x+1)/(x^2+2x+5)$",
+                  "Substitute the denominator. The numerator is half its derivative."
+                ],
+                [
+                  "$2/(x^2+2x+5)$",
+                  "Complete the square to get $(x+1)^2+4$ and use arctangent."
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The result is $\\tfrac12\\ln(x^2+2x+5)+\\arctan((x+1)/2)+C$. Differentiating the logarithm gives $(x+1)/(x^2+2x+5)$, and differentiating the arctangent gives $2/(x^2+2x+5)$. Adding recovers the original integrand."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "vbC3jC0ui7A"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.14-choose-log-or-arctan",
+          "kind": "concept",
+          "prompt": "How can a numerator help you decide between a logarithm and arctangent for a quadratic denominator?",
+          "answer": "A numerator proportional to the denominator's derivative fits the logarithm pattern. A constant numerator over a shifted square plus a positive constant can fit an arctangent after rescaling."
+        },
+        {
+          "id": "calc-ab-card-6.14-separate-mixed-methods",
+          "kind": "concept",
+          "prompt": "What makes it useful to split an integrand into a sum before choosing an antiderivative method?",
+          "answer": "Each part may have a simpler pattern. For example, $\\frac{x+1}{x^2+1}$ splits into a term that uses substitution and one whose antiderivative is $\\arctan x$."
+        },
+        {
+          "id": "calc-ab-card-6.14-try-algebra-first",
+          "kind": "concept",
+          "prompt": "What is a useful first move for $\\int (x^2+6x+9)/x\\,dx$?",
+          "answer": "Divide each numerator term by $x$ to get $x+6+9/x$, then integrate term by term."
+        },
+        {
+          "id": "calc-ab-card-6.14-product-choice-check",
+          "kind": "concept",
+          "prompt": "Which method fits $\\int 2x\\cos(x^2)\\,dx$, and what does your answer differentiate to?",
+          "answer": "Substitute $u=x^2$, so $du=2x\\,dx$. The answer $\\sin(x^2)+C$ differentiates to $2x\\cos(x^2)$ by the chain rule."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-14-recognize-proportion",
+          "prompt": "Choose a method to evaluate $\\int_0^1 6x/(3x^2+4)\\,dx$. Explain what suggests that approach.",
+          "answer": "$6x$ is the derivative of $3x^2+4$. Set $u=3x^2+4$, so the bounds become $4$ and $7$. The value is $[\\ln u]_4^7=\\ln(7/4)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-6-14-compare-methods",
+          "prompt": "Explain why $u=x^2+4$ is awkward for $\\int (x^2+8)/(x^2+4)\\,dx$, then find an antiderivative.",
+          "answer": "There is no $x\\,dx$ factor for $du=2x\\,dx$. Rewrite the fraction as $1+4/(x^2+4)$. Using $u=x/2$ in the second term gives $x+2\\arctan(x/2)+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p2-02",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{1} \\frac{x}{(x^2+1)^3}\\,dx$",
+          "answer": "Use $-\\frac1{4(x^2+1)^2}$ as an antiderivative. Taking its value at $1$ minus its value at $0$ gives $\\frac3{16}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p2-02",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{4} (2x+4)\\,dx$",
+          "answer": "Use $x^2+4x$ as an antiderivative. Taking its value at $4$ minus its value at $0$ gives $32$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p2-04",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{4}^{9} \\frac1{\\sqrt x}\\,dx$",
+          "answer": "Use $2\\sqrt x$ as an antiderivative. Taking its value at $9$ minus its value at $4$ gives $2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-02",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac{6x^2-63x+74}{x-9}\\,dx$",
+          "answer": "Divide to get $6x-9-7/(x-9)$. The result is $3x^2-9x-7\\ln|x-9|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-03",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac{\\sec^2 x}{\\sqrt{\\tan x}}\\,dx$",
+          "answer": "Let $u=\\tan x$. Then $du=\\sec^2 x\\,dx$, so integrate $u^{-1/2}$. The result is $2\\sqrt{\\tan x}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-04",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac{4x^2-3x+6}{x}\\right)\\,dx$",
+          "answer": "Divide each term by $x$ to get $4x-3+6/x$. The result is $2x^2-3x+6\\ln|x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-05",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac{(\\ln x)^5}{x}\\,dx$",
+          "answer": "Let $u=\\ln x$. Since $du=dx/x$, integrate $u^5$. The result is $\\frac{(\\ln x)^6}{6}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-07",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac1{\\sqrt{1-x^2}}\\,dx$",
+          "answer": "Recognize the derivative of $\\arcsin x$. The result is $\\arcsin x+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p1-08",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac{e^x}{4-e^x}\\,dx$",
+          "answer": "With $u=4-e^x$, the numerator gives $-du$. The result is $-\\ln|4-e^x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-01",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac1{\\sqrt{-x^2-6x-8}}\\,dx$",
+          "answer": "Complete the square to get $1-(x+3)^2$ inside the radical. The result is $\\arcsin(x+3)+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-03",
+          "prompt": "Find the indefinite integral.\n\n$\\int (x-2\\csc^2 x)\\,dx$",
+          "answer": "Use the power rule and $\\frac d{dx}\\cot x=-\\csc^2 x$. The result is $\\frac{x^2}{2}+2\\cot x+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-04",
+          "prompt": "Find the indefinite integral.\n\n$\\int e^x\\sin(e^x)\\,dx$",
+          "answer": "Let $u=e^x$. Then $du=e^x\\,dx$, so integrate $\\sin u$. The result is $-\\cos(e^x)+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-05",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac1{25x^2+1}\\,dx$",
+          "answer": "Use the inverse tangent rule after setting $u=5x$. The result is $\\frac15\\arctan(5x)+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-06",
+          "prompt": "Find the indefinite integral.\n\n$\\int 3^x\\,dx$",
+          "answer": "Divide by $\\ln 3$ to undo the derivative of $3^x$. The result is $\\frac{3^x}{\\ln 3}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p1-08",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac{90x^2-28x+3}{10x-2}\\,dx$",
+          "answer": "Division gives $9x-1+1/(10x-2)$. The result is $\\frac92x^2-x+\\frac1{10}\\ln|10x-2|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-290326a2c578-p2-05",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{-\\frac13}^{\\frac13} \\frac1{1+9t^2}\\,dt$",
+          "answer": "Use $\\frac13\\arctan(3t)$ as an antiderivative. Taking its value at $\\frac13$ minus its value at $-\\frac13$ gives $\\frac\\pi6$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p2-01",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{\\frac\\pi2}^{2\\pi} \\sin(x)e^{\\cos(x)}\\,dx$",
+          "answer": "Use $-e^{\\cos x}$ as an antiderivative. Taking its value at $2\\pi$ minus its value at $\\frac\\pi2$ gives $1-e$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.14-bc198ea07436-p2-03",
+          "prompt": "Evaluate the definite integral.\n\n$\\int_{0}^{\\frac\\pi6} (\\sin(3x)-3x)\\,dx$",
+          "answer": "Use $-\\frac13\\cos(3x)-\\frac32x^2$ as an antiderivative. Taking its value at $\\frac\\pi6$ minus its value at $0$ gives $\\frac13-\\frac{\\pi^2}{24}$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "fm-ab-6.14-290326a2c578-p2-02": [
+      [
+        "3/16"
+      ]
+    ],
+    "fm-ab-6.14-bc198ea07436-p2-02": [
+      [
+        "32"
+      ]
+    ],
+    "fm-ab-6.14-bc198ea07436-p2-04": [
+      [
+        "2"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.14-7c0a0adeb321"
+}

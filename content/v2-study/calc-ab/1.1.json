@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.1",
+  "title": "Can Change Occur at an Instant?",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Measure a rate over smaller intervals",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On a position graph, the **average rate of change** is the slope between two points. If $s(t)$ is position, the average velocity from $t=a$ to $t=a+h$ is $\\frac{s(a+h)-s(a)}{h}$. The numerator is change in position. The denominator is how long that change took. Metres divided by seconds give metres per second.\n\nTo estimate **instantaneous velocity**, shrink that interval toward $a$. The slopes of the secant lines can approach a single value, the tangent slope. The limit lets us ask what happens when $h$ gets arbitrarily close to zero while $h$ is still nonzero."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Find the velocity at one second",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $s(t)=t^2+2t$ metres. At $t=1$, $s(1)=3$. At $t=1+h$, $s(1+h)=3+4h+h^2$. For $h\\ne0$, the average velocity is $\\frac{3+4h+h^2-3}{h}=4+h$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time step $h$",
+                "Average velocity in metres per second"
+              ],
+              "rows": [
+                [
+                  "$-0.1$",
+                  "$4+(-0.1)=3.9$"
+                ],
+                [
+                  "$0.1$",
+                  "$4+0.1=4.1$"
+                ],
+                [
+                  "$0.01$",
+                  "$4+0.01=4.01$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Both sides approach $4$. The velocity at $t=1$ is $4$ metres per second. Canceling $h$ used only nonzero steps, which is exactly what the approaching intervals give us."
+            }
+          ]
+        },
+        {
+          "id": "check-the-two-slopes",
+          "title": "Check whether the two slopes agree",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A graph can approach a single height and still have no tangent slope. The height and the rate describe different things.\n\nFor $s(t)=|t-2|$ metres, the position at $t=2$ is $0$. The average velocity from $2$ to $2+h$ is $|h|/h$. When $h<0$, that velocity is $-1$ metre per second. When $h>0$, it is $1$ metre per second. The two sides give different rates, so there is no single instantaneous velocity at $2$ in this model.\n\nWhen the graph has a corner, check what the slopes do from **each side** before reporting an instantaneous rate."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/afaf3537285e857bad4da4aeb90dbe85d402477fe98d508e38f9546beff7e61a.png",
+              "alt": "A V-shaped position graph from time 0 to time 4. The left segment falls from (0, 2) to (2, 0) with slope minus 1, and the right segment rises from (2, 0) to (4, 2) with slope 1.",
+              "caption": "The horizontal axis gives time $t$ in seconds. The height gives position in metres. At $t=2$ the position is $0$, and the slopes on either side are different."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "antLFMkVfXI"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.1-instantaneous-velocity",
+          "kind": "formula",
+          "prompt": "How do average velocities give the instantaneous velocity at time $a$?",
+          "answer": "Take $\\lim_{h\\to0}\\frac{s(a+h)-s(a)}{h}$ if it exists. For $s(t)=t^2$ at $a=3$, the average velocity is $6+h$ and the limit is $6$."
+        },
+        {
+          "id": "calc-ab-card-1.1-secant-to-tangent",
+          "kind": "concept",
+          "prompt": "On a position graph, what changes as the second point of a secant approaches the first?",
+          "answer": "The secant slope measures an average velocity over a shrinking interval. If those slopes approach one value, that value is the tangent slope and instantaneous velocity."
+        },
+        {
+          "id": "calc-ab-card-1.1-corner-and-velocity",
+          "kind": "concept",
+          "prompt": "At the tip of $s(t)=|t-2|$, the position is defined. Is the instantaneous velocity defined?",
+          "answer": "No. At $t=2$, secant slopes from the left approach $-1$ and slopes from the right approach $1$. There is no single tangent slope."
+        },
+        {
+          "id": "calc-ab-card-1.1-signed-average-velocity",
+          "kind": "formula",
+          "prompt": "What is the average velocity on $[a,b]$? If positions drop from $9$ to $3$ metres in $2$ seconds, what is the rate?",
+          "answer": "Use $\\frac{s(b)-s(a)}{b-a}$. Here $(3-9)/2=-3$ metres per second. The minus sign gives the direction of the change."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.1-guide-01",
+          "prompt": "Position is $s(t)=t^2+3t$ metres. What is the average velocity from $t=2$ to $t=4$ in metres per second?",
+          "answer": "$s(4)=28$ and $s(2)=10$, so the average velocity is $(28-10)/(4-2)=9$ metres per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.1-guide-02",
+          "prompt": "For $s(t)=t^2+3t$, explain how to find the instantaneous velocity at $t=2$ using a limit.",
+          "answer": "$s(2+h)-s(2)=7h+h^2$. For $h\\ne0$, dividing by $h$ gives $7+h$. As $h\\to0$, the average velocity approaches $7$ metres per second.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.1-83850fdafad5-p1-11-a",
+          "prompt": "The number of people enlisting in the army each year is modeled by $E$, where $E(t)$ is the number of new recruits and $t$ is the number of years since 1980 for $0\\le t\\le20$. What does $E(7)$ represent?",
+          "answer": "The number of new recruits in 1987.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-83850fdafad5-p1-11-b",
+          "prompt": "The number of people enlisting in the army each year is modeled by $E$, where $E(t)$ is the number of new recruits and $t$ is the number of years since 1980 for $0\\le t\\le20$. What does $\\frac{E(7)-E(2)}{7-2}$ represent?",
+          "answer": "The average rate of change in the number of new recruits per year from 1982 to 1987.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-83850fdafad5-p1-11-c",
+          "prompt": "The number of people enlisting in the army each year is modeled by $E$, where $E(t)$ is the number of new recruits and $t$ is the number of years since 1980 for $0\\le t\\le20$. What does $\\frac{E(7)-E(6.999)}{7-6.999}$ represent?",
+          "answer": "The average rate of change in recruits per year from $t=6.999$ to $t=7$. Since the inputs are so close, this estimates the instantaneous rate of change in 1987.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-ca1-p1-q4-a",
+          "prompt": "The number of jobs created in the U.S. in 2021 is modeled by $J$, where $J(t)$ is the number of new jobs created and $t$ is the month for $0\\le t\\le12$. What does $J(3)$ represent?",
+          "answer": "The number of new jobs created in March 2021.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-ca1-p1-q4-b",
+          "prompt": "The number of jobs created in the U.S. in 2021 is modeled by $J$, where $J(t)$ is the number of new jobs created and $t$ is the month for $0\\le t\\le12$. What does $\\frac{J(6)-J(2)}{6-2}$ represent?",
+          "answer": "The average change in the number of new jobs created per month, from February to June 2021.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-ca1-p1-q4-c",
+          "prompt": "The number of jobs created in the U.S. in 2021 is modeled by $J$, where $J(t)$ is the number of new jobs created and $t$ is the month for $0\\le t\\le12$. What does $\\frac{J(10)-J(9.999)}{10-9.999}$ represent?",
+          "answer": "The average rate of change over this short period estimates how quickly the number of new jobs created was changing in October 2021, in jobs per month.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-10-a",
+          "prompt": "The number of graduating seniors at a high school is modeled by $G$, where $G(t)$ is the number of graduates and $t$ is the number of years since 2005 for $0\\le t\\le25$. What does $G(6)$ represent?",
+          "answer": "The number of graduating seniors in 2011.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-10-b",
+          "prompt": "The number of graduating seniors at a high school is modeled by $G$, where $G(t)$ is the number of graduates and $t$ is the number of years since 2005 for $0\\le t\\le25$. What does $\\frac{G(6)-G(1)}{6-1}$ represent?",
+          "answer": "The average rate of change in the number of graduates per year, from 2006 to 2011.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-10-c",
+          "prompt": "The number of graduating seniors at a high school is modeled by $G$, where $G(t)$ is the number of graduates and $t$ is the number of years since 2005 for $0\\le t\\le25$. What does $\\frac{G(6)-G(5.999)}{6-5.999}$ represent?",
+          "answer": "The average change in graduates per year over this very short interval estimates the instantaneous rate in 2011.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-12-a",
+          "prompt": "A hurricane is headed toward Miami. Its distance from Miami is modeled by $H$, where $H(t)$ is the distance in miles and $t$ is the number of hours since Monday at 9:00 a.m. for $0\\le t\\le96$. What does $H(24)$ represent?",
+          "answer": "The distance in miles from the hurricane to Miami at 9:00 a.m. Tuesday, 24 hours after the reference time.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-12-b",
+          "prompt": "A hurricane is headed toward Miami. Its distance from Miami is modeled by $H$, where $H(t)$ is the distance in miles and $t$ is the number of hours since Monday at 9:00 a.m. for $0\\le t\\le96$. What does $\\frac{H(48)-H(24)}{48-24}$ represent?",
+          "answer": "The average rate of change of the hurricane’s distance from Miami, in miles per hour, between hours 24 and 48. A negative value indicates the distance decreased.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.1-4f20f2dca8d3-p1-12-c",
+          "prompt": "A hurricane is headed toward Miami. Its distance from Miami is modeled by $H$, where $H(t)$ is the distance in miles and $t$ is the number of hours since Monday at 9:00 a.m. for $0\\le t\\le96$. What does $\\frac{H(50)-H(49.999)}{50-49.999}$ represent?",
+          "answer": "The average rate of change of the distance over these nearby times approximates its instantaneous rate of change at hour 50, in miles per hour.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.1-guide-01": [
+      [
+        "9"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.1-44a74c86768a"
+}

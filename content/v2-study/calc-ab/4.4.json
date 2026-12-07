@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.4",
+  "title": "Introduction to Related Rates",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "relate-first",
+          "title": "Build an equation that stays true as time changes",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "In a **related-rates** problem, two or more quantities depend on time. Write an equation connecting the quantities, then differentiate both sides with respect to $t$. The chain rule attaches a rate factor when you differentiate a varying quantity."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Quantity",
+                "Time derivative",
+                "Where it comes from"
+              ],
+              "rows": [
+                [
+                  "$[r(t)]^2$",
+                  "$2r\\frac{dr}{dt}$",
+                  "Power rule and chain rule"
+                ],
+                [
+                  "$x(t)y(t)$",
+                  "$y\\frac{dx}{dt}+x\\frac{dy}{dt}$",
+                  "Product rule"
+                ],
+                [
+                  "Fixed length $k$",
+                  "$0$",
+                  "The length stays constant"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A radius measured at a certain instant is a snapshot. Keep writing $r$ in the equation until after differentiating. Replacing it early by its current value would remove the change you are trying to calculate. A length fixed for the entire problem can be entered before differentiating."
+            }
+          ]
+        },
+        {
+          "id": "circle-rate",
+          "title": "Follow the chain rule from radius to area",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A circular light spot has area $A=\\pi r^2$. At one instant the radius is $6$ centimeters and is growing at $2$ centimeters per second. Differentiate **before substituting** those values.\n\n$$\\frac{dA}{dt}=2\\pi r\\frac{dr}{dt}=2\\pi(6)(2)=24\\pi\\ \\text{cm}^2/\\text{s}.$$\n\nThe multiplier $2\\pi r$ is the rate of area change per centimeter of radius at the current radius. Multiplying by the radius change per second converts the result to area change per second. A different radius would give a different area rate even if the radius still grew at the same speed."
+            }
+          ]
+        },
+        {
+          "id": "product-with-two-rates",
+          "title": "Track both changes in a product",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A rectangle is $10$ cm long and $4$ cm wide at an instant. Its length is growing at $3$ cm/s, and its width is shrinking at $1$ cm/s. To find the area rate, use $A=LW$ and differentiate with respect to time.\n\n$$\\frac{dA}{dt}=W\\frac{dL}{dt}+L\\frac{dW}{dt}.$$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Change at this instant",
+                "Contribution to the area rate"
+              ],
+              "rows": [
+                [
+                  "Length grows while width sets the scale",
+                  "$4(3)=12$ square centimeters per second"
+                ],
+                [
+                  "Width shrinks while length sets the scale",
+                  "$10(-1)=-10$ square centimeters per second"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The net area rate is $12-10=2$ square centimeters per second. The area grows because the first effect is larger at this instant. One length increasing and the other decreasing leaves the overall sign to be determined."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "fnDT0a1RxP0"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.4-choose-a-relationship",
+          "kind": "concept",
+          "prompt": "What should you write before differentiating in a related-rates problem?",
+          "answer": "Write an equation connecting the changing quantities, label them as functions of time, and identify which rate you need. A picture can clarify which lengths vary."
+        },
+        {
+          "id": "calc-ab-card-4.4-differentiate-before-substituting",
+          "kind": "formula",
+          "prompt": "Why is $\\frac{d}{dt}(r^2)=2r\\frac{dr}{dt}$ when a radius varies with time?",
+          "answer": "The square is a function of the changing radius. Apply the chain rule first. At $r=3$ and $dr/dt=2$, the derivative of $r^2$ is $12$ square units per time unit."
+        },
+        {
+          "id": "calc-ab-card-4.4-product-of-two-changing-lengths",
+          "kind": "formula",
+          "prompt": "If length $L$ and width $W$ both vary with time, what is the time rate of area $A=LW$?",
+          "answer": "$\\dfrac{dA}{dt}=W\\dfrac{dL}{dt}+L\\dfrac{dW}{dt}$. The first term records the effect of changing length, and the second records the effect of changing width."
+        },
+        {
+          "id": "calc-ab-card-4.4-opposite-area-contributions",
+          "kind": "concept",
+          "prompt": "A changing rectangle has $A=LW$. At one instant $W\\,dL/dt=12$ and $L\\,dW/dt=-12$. What is $dA/dt$?",
+          "answer": "The contributions cancel, so $dA/dt=0$ at that instant. Both sides can be changing, even while the instantaneous area rate is zero."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.4-square-area",
+          "prompt": "A square has side length $s(t)$ centimeters. When $s=9$, its sides are shrinking at $\\frac13$ centimeter per second. Find $dA/dt$ at that instant.",
+          "answer": "$A=s^2$, so $dA/dt=2s\\,ds/dt=2(9)(-1/3)=-6$ square centimeters per second.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area rate in cm²/s"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.4-perimeter-constant",
+          "prompt": "A rectangle's perimeter stays at $40$ meters. Write an equation relating its length and width, then differentiate. If the length grows by $3$ meters per minute, describe how the width changes.",
+          "answer": "$2L+2W=40$ at every time. Differentiating gives $2L'+2W'=0$, so $W'=-L'=-3$ meters per minute. The width shrinks at $3$ meters per minute.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-4.4-bdf110f69339-p1-03",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nA baseball diamond has the shape of a square. A player is running from first to second base. Relate the rate at which the distance between the runner and home plate is changing to the rate of the base runner.",
+          "answer": "Let $a$ be the runner’s distance from first base, $b$ the constant distance between home and first, and $c$ the distance from home to the runner. Then $a^2+b^2=c^2$. Differentiating and canceling a factor of 2 gives $a\\frac{da}{dt}=c\\frac{dc}{dt}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.4-bdf110f69339-p1-04",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nAn airplane is flying at a steady altitude and passes directly over a radar antenna. Relate the rate of change of the horizontal distance between the antenna and the plane to the rate of change of the direct line-of-sight distance.",
+          "answer": "Let $x$ be the horizontal distance, $h$ the constant altitude above the antenna, and $z$ the line-of-sight distance. Then $x^2+h^2=z^2$. Differentiating gives $x\\frac{dx}{dt}=z\\frac{dz}{dt}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.4-bdf110f69339-p1-05",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nA balloon rises into the air from a point on the ground 10 meters from an observer. Relate the rate of change of the angle of elevation to the rate of change of the distance between the observer and the balloon.",
+          "answer": "Let $\\theta$ be the elevation angle and $c$ the direct distance. Then $\\cos\\theta=10/c$. Differentiate to get $-\\sin\\theta\\frac{d\\theta}{dt}=-\\frac{10}{c^2}\\frac{dc}{dt}$, or $\\sin\\theta\\frac{d\\theta}{dt}=\\frac{10}{c^2}\\frac{dc}{dt}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.4-c5a2bfc55a4a-p1-03",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nA ladder leans against the wall of a house. The base of the ladder is pulled away from the wall at a constant rate.\n\n1. Relate the rates of change of the top and bottom of the ladder.\n2. Relate the rate of change of the area of the triangle formed by the house, ladder, and ground to the rates of the top and bottom of the ladder.",
+          "answer": "Let $x$ be the base distance from the wall and $y$ the height of the top of the ladder. The ladder length $L$ is constant. Differentiating $x^2+y^2=L^2$ gives $x \\frac{dx}{dt}+y\\frac{dy}{dt}=0$. Differentiating $A=\\frac12xy$ gives $\\frac{dA}{dt}=\\frac12y\\frac{dx}{dt}+\\frac12x\\frac{dy}{dt}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.4-c5a2bfc55a4a-p1-04",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nThe width of a rectangle is twice its length and both are increasing. Relate the rate of change of the length to the rate of change of the area.",
+          "answer": "Write the length as $\\ell$, so the width is $2\\ell$ and $A=2\\ell^2$. The chain rule gives $\\frac{dA}{dt}=4\\ell\\frac{d\\ell}{dt}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.4-c5a2bfc55a4a-p1-05",
+          "prompt": "Set up an equation relating the quantities in the situation. Then differentiate with respect to time $t$ to relate the rates.\n\nA fisherman stands on a dock and reels in a fish. The end of the fishing pole is 20 feet above the water. Relate the rate of change of the angle between the line and the water to the rate of change of the distance to the fish.",
+          "answer": "Let $\\theta$ be the angle, $x$ the horizontal distance, and $s$ the length of the line. If you use the horizontal distance, $\\tan\\theta=20/x$ gives $\\sec^2\\theta\\frac{d\\theta}{dt}=-\\frac{20}{x^2}\\frac{dx}{dt}$. If you measure distance directly along the line, $\\sin\\theta=20/s$ gives $\\cos\\theta\\frac{d\\theta}{dt}=-\\frac{20}{s^2}\\frac{ds}{dt}$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.4-square-area": [
+      [
+        "-6"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.4-5262c992888f"
+}

@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.15",
+  "title": "Limits at Infinity and Horizontal Asymptotes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Read the ends of the graph separately",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "$\\lim_{x\\to\\infty}f(x)$ describes the far right end of the graph. $\\lim_{x\\to-\\infty}f(x)$ describes the far left. If one of those limits equals a finite number $L$, then $y=L$ is a **horizontal asymptote**. The ends may approach different heights. A graph can cross a horizontal asymptote at ordinary inputs.\n\nFor a ratio of polynomials, divide every term by the highest power of $x$ in the denominator. Terms containing a positive power of $x$ downstairs approach zero as $|x|$ grows."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Let the small terms disappear",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=\\frac{3x^2-5}{2x^2+x}$, division by $x^2$ gives $\\frac{3-5/x^2}{2+1/x}$. At either end the terms $5/x^2$ and $1/x$ approach zero. The limit is $3/2$ in both directions."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Degree of numerator",
+                "End behavior for a rational function"
+              ],
+              "rows": [
+                [
+                  "Smaller than denominator degree",
+                  "Both ends approach zero"
+                ],
+                [
+                  "Equal to denominator degree",
+                  "Both ends approach the ratio of leading coefficients"
+                ],
+                [
+                  "Larger than denominator degree",
+                  "No finite horizontal asymptote"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A radical needs special attention. $\\sqrt{x^2}=|x|$, so $x/\\sqrt{x^2+1}$ tends to $1$ on the right and $-1$ on the left. Divide by $|x|$ to keep the sign of $x$ visible."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/2eeedd37ec48ffda1fe61b3ddae8b0b28b7435d3ae13ebaacc28b97753ab1eab.png",
+              "alt": "A rising curve stays between y equals negative 1 and y equals 1. Its left end approaches negative 1 and its right end approaches positive 1.",
+              "caption": "The ends of $x/\\sqrt{x^2+1}$ approach different heights."
+            }
+          ]
+        },
+        {
+          "id": "compare-growth",
+          "title": "Use a ratio to compare growth",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Limits also let you compare two quantities that both grow. For example, as $x\\to\\infty$, $\\frac{5x+2}{x^2}=\\frac{5}{x}+\\frac{2}{x^2}\\to0$. This says $5x+2$ becomes a smaller and smaller fraction of $x^2$. The quadratic grows faster in this comparison. If a ratio tends to a positive number, that number gives the long-run scale factor. For example, $(3x^2+1)/x^2\\to3$, so the first quantity is about three times the second for large $x$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "KWVlHJaDxkg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.15-leading-terms",
+          "kind": "formula",
+          "prompt": "How do leading terms give the horizontal asymptote of $\\frac{4x^2-3}{2x^2+x+5}$?",
+          "answer": "Divide by $x^2$. The lower-order terms vanish at either end, leaving $4/2=2$, so $y=2$ is a horizontal asymptote."
+        },
+        {
+          "id": "calc-ab-card-1.15-ends-can-differ",
+          "kind": "concept",
+          "prompt": "Can a function approach different horizontal asymptotes on the two ends? Give a reason or example.",
+          "answer": "Yes. For $f(x)=x/\\sqrt{x^2+1}$, the denominator behaves like $\\lvert x\\rvert$, so the limits are $1$ at $+\\infty$ and $-1$ at $-\\infty$."
+        },
+        {
+          "id": "calc-ab-card-1.15-horizontal-lines-can-be-crossed",
+          "kind": "concept",
+          "prompt": "Can a curve cross its horizontal asymptote at a finite input? Give an example.",
+          "answer": "Yes. For $f(x)=1+\\frac{x}{x^2+1}$, both ends approach $1$, but $f(0)=1$ and the curve crosses $y=1$ there."
+        },
+        {
+          "id": "calc-ab-card-1.15-numerator-degree-larger",
+          "kind": "concept",
+          "prompt": "Does $f(x)=\\frac{x^2+1}{x}$ have a horizontal asymptote?",
+          "answer": "No. Rewrite it as $x+1/x$. The $1/x$ term approaches $0$, but the $x$ term grows without bound on the right and decreases without bound on the left."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.15-guide-01",
+          "prompt": "Evaluate $\\lim_{x\\to-\\infty}\\frac{7x^2+2}{3x^2-5x}$.",
+          "answer": "Divide by $x^2$ to get $(7+2/x^2)/(3-5/x)$. Both smaller terms approach zero, giving $7/3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.15-guide-02",
+          "prompt": "For $f(x)=x/\\sqrt{4x^2+1}$, compare the two limits at infinity and give the horizontal asymptotes.",
+          "answer": "Divide the numerator and denominator by $|x|$. The denominator approaches $2$, while $x/|x|$ is $1$ on the right and $-1$ on the left. The horizontal asymptotes are $y=1/2$ and $y=-1/2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-02",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{(3x+1)(x-4)}{(5x+1)^2}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac3{25}$, so the horizontal asymptote is $y=\\frac3{25}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Horizontal asymptote y-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-03",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{(4x+3)(6-3x)}{(3x-4)^2}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac{-12}{9}=-\\frac43$, so the horizontal asymptote is $y=-\\frac43$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Horizontal asymptote y-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-05",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{2x^4+3x^3+4}{5x^7+2x^4+2x^3}$",
+          "answer": "The numerator has degree $4$ and the denominator has degree $7$. The denominator grows faster, so the limit is $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-06",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ 4^{-x}+1$",
+          "answer": "Since $4^{-x}=\\frac1{4^x}\\to 0$, the whole expression tends to $1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-07",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{6x^6-3x^3+5}{2x^3+x^8+2x^4}$",
+          "answer": "The numerator has degree $6$ and the denominator has degree $8$. The denominator grows faster, so the limit is $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-09",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\sin\\!\\left(\\frac{4x+\\pi x^2}{x^3}\\right)$",
+          "answer": "The angle equals $\\frac4{x^2}+\\frac{\\pi}{x}$ and tends to $0$. By continuity, the sine tends to $\\sin 0=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-11",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{-5x^4-3x^2-6}{10x^4+6x+11}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac{-5}{10}=-\\frac12$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-12",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\cos\\!\\left(\\frac{x+4\\pi x^2}{10-2x^2}\\right)$",
+          "answer": "The angle approaches $\\frac{4\\pi}{-2}=-2\\pi$. The cosine is continuous, so the limit is $\\cos(-2\\pi)=1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-14",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\left(3\\sin\\frac1x\\right)$",
+          "answer": "The angle $\\frac1x$ tends to $0$. Take the sine of the limiting angle to get $3\\sin 0=0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-15",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{e^3}{3^x}$",
+          "answer": "The numerator $e^3$ is constant, and $3^x$ grows without bound, so the quotient tends to $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-16",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\left(\\frac{\\sin x}{x}\\right)$",
+          "answer": "For $x>0$, the quotient lies between $-\\frac1x$ and $\\frac1x$. Both bounds tend to $0$, so the squeeze theorem gives a limit of $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-01",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{(x+6)(4x-1)}{(2x-7)^2}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac44=1$, so the horizontal asymptote is $y=1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Horizontal asymptote y-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-02",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{(x-5)(2-2x)}{(4x+1)^2}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac{-2}{16}=-\\frac18$, so the horizontal asymptote is $y=-\\frac18$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Horizontal asymptote y-value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-05",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{2x^4-3x^3+1}{x^5-x^4+4x^3}$",
+          "answer": "The numerator has degree $4$ and the denominator has degree $5$. The denominator grows faster, so the limit is $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-06",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ 3^{-x}-2$",
+          "answer": "Since $3^{-x}=\\frac1{3^x}\\to 0$, the expression tends to $-2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-07",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{x^3-2x^2+10}{5x^3-x^6+3x}$",
+          "answer": "The numerator has degree $3$ and the denominator has degree $6$. The denominator grows faster, so the limit is $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-09",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\cos\\!\\left(\\frac{4x+\\pi x^2}{x^3}\\right)$",
+          "answer": "The angle equals $\\frac4{x^2}+\\frac{\\pi}{x}$ and tends to $0$. By continuity, the cosine tends to $\\cos 0=1$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-11",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{2x^4-3x^2-6}{3x^4+6x+11}$",
+          "answer": "The numerator and denominator have the same degree. The leading-coefficient ratio is $\\frac23$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-14",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\left(4\\cos\\frac1x\\right)$",
+          "answer": "The angle $\\frac1x$ tends to $0$. Take the cosine of the limiting angle to get $4\\cos 0=4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-15",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{e^6}{2^x}$",
+          "answer": "The numerator $e^6$ is constant, and $2^x$ grows without bound, so the quotient tends to $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-16",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\left(\\frac{\\cos x}{x}\\right)$",
+          "answer": "For $x>0$, the quotient lies between $-\\frac1x$ and $\\frac1x$. Both bounds tend to $0$, so the squeeze theorem gives a limit of $0$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-01",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{\\sqrt{9x^6+2x^2+x}}{x^3+9x^2}$",
+          "answer": "The leading part of the numerator is $3|x|^3$, and the denominator behaves like $x^3$. The ratio approaches $3$ on the right and $-3$ on the left. The horizontal asymptotes are $y=3$ and $y=-3$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-04",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{5x^2}{\\sqrt{5x^4-2x}}$",
+          "answer": "The denominator grows like $\\sqrt5\\,x^2$ in both directions. Hence $f(x)$ tends to $\\frac5{\\sqrt5}=\\sqrt5$ at both ends, and the asymptote is $y=\\sqrt5$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-08",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ -x\\cos x$",
+          "answer": "At $x=2\\pi n$, the expression equals $-x$. At $x=(2n+1)\\pi$, it equals $x$. Those two sequences tend in opposite directions, so the limit does not exist.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-10",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\sin(6x)$",
+          "answer": "The angle $6x$ keeps passing through $\\frac\\pi2+2\\pi n$ and $\\frac{3\\pi}{2}+2\\pi n$, giving values $1$ and $-1$ arbitrarily far out. The limit does not exist.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-41234ddf75f0-p1-13",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{2x^2+3x^4+1}{6x^2+5x-10}$",
+          "answer": "The leading terms give $\\frac{3x^4}{6x^2}=\\frac12x^2$, which grows without bound. The limit is $+\\infty$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-03",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{\\sqrt{16x^2+3x}}{3x}$",
+          "answer": "The numerator grows like $4|x|$. Dividing by $3x$ gives the limits $\\frac43$ on the right and $-\\frac43$ on the left. Both $y=\\frac43$ and $y=-\\frac43$ are horizontal asymptotes.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-04",
+          "prompt": "Identify the horizontal asymptotes of each function.\n\n$f(x)=\\frac{\\sqrt{7x^8-2x^2+2x}}{x^4-3x}$",
+          "answer": "The leading part of the numerator is $\\sqrt7\\,x^4$ in either direction. The denominator grows like $x^4$, so the horizontal asymptote is $y=\\sqrt7$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-08",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ x\\sin x$",
+          "answer": "At $x=\\frac\\pi2+2\\pi n$, the expression equals $x$. At $x=\\frac{3\\pi}{2}+2\\pi n$, it equals $-x$. Those two sequences tend in opposite directions, so the limit does not exist.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-10",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\cos(x)$",
+          "answer": "At $x=2\\pi n$ the cosine equals $1$. At $x=(2n+1)\\pi$ it equals $-1$. The values keep oscillating, so the limit does not exist.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-12",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\sin\\!\\left(\\frac{x+4\\pi x^2}{10-16x^2}\\right)$",
+          "answer": "The angle approaches $\\frac{4\\pi}{-16}=-\\frac\\pi4$. The sine is continuous, so the limit is $\\sin\\!\\left(-\\frac\\pi4\\right)=-\\frac{\\sqrt2}{2}$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.15-295bc4e79ad5-p1-13",
+          "prompt": "Evaluate each limit.\n\n$\\lim_{x\\to\\infty}\\ \\frac{6x^2-9x^4+1}{2x^2+x+600}$",
+          "answer": "The leading terms give $\\frac{-9x^4}{2x^2}=-\\frac92x^2$, which decreases without bound. The limit is $-\\infty$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.15-guide-01": [
+      [
+        "7/3"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-02": [
+      [
+        "3/25"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-03": [
+      [
+        "-4/3"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-05": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-06": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-07": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-09": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-11": [
+      [
+        "-1/2"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-12": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-14": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-15": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-41234ddf75f0-p1-16": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-01": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-02": [
+      [
+        "-1/8"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-05": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-06": [
+      [
+        "-2"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-07": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-09": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-11": [
+      [
+        "2/3"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-14": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-15": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.15-295bc4e79ad5-p1-16": [
+      [
+        "0"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.15-3ed59a7e8ed8"
+}

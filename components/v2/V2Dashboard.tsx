@@ -31,7 +31,7 @@ function WorldStudyCard({ name, art }: { name: string; art: string }) {
 }
 
 export function V2Dashboard({ worldOnly = false }: { worldOnly?: boolean }) {
-  const { courses, authenticated, configured, ready, accountError, questionTotal, openSignIn } = useV2()
+  const { courses, authenticated, configured, ready, accountError, questionTotal, studyMetrics, openSignIn } = useV2()
   const [snapshot, setSnapshot] = useState<ClassroomSnapshot | null>(null)
   const [classFilter, setClassFilter] = useState('all')
   const [classError, setClassError] = useState(false)
@@ -136,7 +136,13 @@ export function V2Dashboard({ worldOnly = false }: { worldOnly?: boolean }) {
         </> : <section className="v2-panel"><h2 className="g5-heading">No courses selected</h2><Link href={v2Route('/v2/onboarding')} className="g5-button g5-button--primary">Choose my courses</Link></section>}
         {(usesCleanV2Routes() || questionTotal !== null) && <div className="v2-dashboard-meta">
           {usesCleanV2Routes() && <p><Link className="g5-link" href="/courses">Browse all AP courses</Link></p>}
-          {questionTotal !== null && <p className="g5-caption g5-muted" aria-live="polite">{questionTotal.toLocaleString()} lifetime questions answered</p>}
+          <div className="v2-dashboard-stats g5-caption g5-muted">
+            {questionTotal !== null && <span>{questionTotal.toLocaleString()} lifetime questions answered</span>}
+            {studyMetrics && <>
+              <span>{Math.floor(studyMetrics.activeSeconds / 60).toLocaleString()} study min</span>
+              <span>{studyMetrics.streakDays}-day streak</span>
+            </>}
+          </div>
         </div>}
       </section>
     </main>

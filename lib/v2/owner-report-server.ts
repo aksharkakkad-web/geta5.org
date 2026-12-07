@@ -68,7 +68,20 @@ export async function loadOwnerReport(days: OwnerWindowDays): Promise<OwnerAcces
       return { status: data.error === 'not_authorized' ? 'denied' : 'unavailable' }
     }
     const report = normalizeOwnerReport(data)
-    return report && report.windowDays === days ? { status: 'ready', report } : { status: 'unavailable' }
+    if (!report || report.windowDays !== days) return { status: 'unavailable' }
+
+    // The existing RPC includes all receipts in its distinct and first-answer
+    // counts. Include Calc numeric receipts in the activity breakdown as well.
+    const numericCount = async (source: 'practice' | 'assignment') => {
+      const { count: total, error: countError } = await session.db.from('v2_practice_attempts')
+        .select('attempt_id', { count: 'exact', head: true })
+        .eq('activity', 'numeric').eq('source', source)
+        .gte('accepted_at', data.windowStart).lt('accepted_at', data.windowEnd)
+      return countError ? null : count(total)
+    }
+    const [practice, assignment] = await Promise.all([numericCount('practice'), numericCount('assignment')])
+    if (practice !== 0 || assignment !== 0) report.attempts.byActivity.push({ activity: 'numeric', practice, assignment })
+    return { status: 'ready', report }
   } catch {
     return { status: 'unavailable' }
   }

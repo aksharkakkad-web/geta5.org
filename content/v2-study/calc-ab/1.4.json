@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.4",
+  "title": "Estimating Limit Values from Tables",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Read the input and output columns together",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Start with $x$-values on each side of your target. For $x\\to3^-$, look for inputs less than $3$ that get closer to it. For $x\\to3^+$, use inputs greater than $3$. Compare the output trends. Ignore the row at $x=3$ when estimating the limit.\n\nA table shows **samples**. A sequence of nearby outputs can support a guess, but a finite set of rows does not prove how the function acts at all inputs in between."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Estimate a limit from both sides",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$f(x)$",
+                "Approach"
+              ],
+              "rows": [
+                [
+                  "$2.9$",
+                  "$4.81$",
+                  "Left"
+                ],
+                [
+                  "$2.99$",
+                  "$4.9801$",
+                  "Left"
+                ],
+                [
+                  "$3$",
+                  "$8$",
+                  "At the point"
+                ],
+                [
+                  "$3.01$",
+                  "$5.0201$",
+                  "Right"
+                ],
+                [
+                  "$3.1$",
+                  "$5.21$",
+                  "Right"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "From the left, $4.81$ moves closer to $5$ at $4.9801$. From the right, $5.21$ moves closer to $5$ at $5.0201$. The table suggests $\\lim_{x\\to3}f(x)=5$. The row at $x=3$ says $f(3)=8$. It answers a different question."
+            }
+          ]
+        },
+        {
+          "id": "read-unevenly-spaced-rows",
+          "title": "Compare distances from the target",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The rows do not have to be evenly spaced or listed in order. Sort them mentally by **distance from the target**, separately for each side."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Input $x$",
+                "Output $p(x)$"
+              ],
+              "rows": [
+                [
+                  "$-0.001$",
+                  "$2.998$"
+                ],
+                [
+                  "$0.4$",
+                  "$3.8$"
+                ],
+                [
+                  "$-0.1$",
+                  "$2.8$"
+                ],
+                [
+                  "$0.002$",
+                  "$3.004$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "From the left, compare $2.8$ with $2.998$ as the input moves from $-0.1$ to $-0.001$. From the right, compare $3.8$ with $3.004$ as the input moves from $0.4$ to $0.002$. Both sides suggest a limit of $3$ at $0$. The closest rows give the most direct evidence here, and the farther rows help show the trend."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "qmzzZRr3-5k"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.4-inspect-both-sides",
+          "kind": "concept",
+          "prompt": "Which table entries help estimate $\\lim_{x\\to 1}f(x)$ most, and what would make you cautious?",
+          "answer": "Look at inputs increasingly close to $1$ from both sides. The values should approach the same output for a two-sided estimate. A finite table supplies evidence, and additional values may change the estimate."
+        },
+        {
+          "id": "calc-ab-card-1.4-table-divergence",
+          "kind": "concept",
+          "prompt": "In a table near $x=0$, positive inputs give outputs growing without bound, while negative inputs give outputs decreasing without bound. Which limits do the rows suggest?",
+          "answer": "The rows suggest a right-hand limit of $+\\infty$ and a left-hand limit of $-\\infty$. If more information confirms that pattern, the two-sided limit does not exist."
+        },
+        {
+          "id": "calc-ab-card-1.4-closest-table-rows",
+          "kind": "concept",
+          "prompt": "For a table near $x=2$, which input is closest to $2$ from the left: $1.9$, $1.999$, or $2.001$?",
+          "answer": "$1.999$ is below $2$ and only $0.001$ away. The equally close input $2.001$ belongs to the right-hand approach."
+        },
+        {
+          "id": "calc-ab-card-1.4-finite-samples-have-limits",
+          "kind": "concept",
+          "prompt": "A table shows $f(0.1)=f(0.01)=f(0.001)=3$. Does it prove the right-hand limit at $0$ is $3$?",
+          "answer": "No. It suggests $3$, but values at other nearby inputs can behave differently. A formula or additional conditions can justify an exact limit."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.4-guide-01",
+          "prompt": "Near $x=2$, the outputs for $x=1.9,1.99,2.01,2.1$ are $6.8,6.98,7.02,7.2$. Estimate the two-sided limit.",
+          "answer": "Both sides give outputs approaching $7$, so the table suggests a limit of $7$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.4-guide-02",
+          "prompt": "Near $x=5$, a table shows left-hand outputs tending toward $3$. Can you infer the two-sided limit from those rows alone?",
+          "answer": "You can estimate the left limit as $3$. The right-hand outputs must also approach $3$ before you can infer a two-sided limit.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.4-packet-001",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 9} f(x)=$\n\n| $x$ | $8.7$ | $8.999$ | $9.001$ | $9.8$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $-5.8$ | $-5.001$ | $-4.999$ | $-4$ |",
+          "answer": "The closest table values on either side of $x=9$ are $f(8.999)=-5.001$ and $f(9.001)=-4.999$. They suggest the same limit of $-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 9} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$8.7$",
+                "$8.999$",
+                "$9.001$",
+                "$9.8$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-5.8$",
+                  "$-5.001$",
+                  "$-4.999$",
+                  "$-4$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-packet-002",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -7} f(x)=$\n\n| $x$ | $-7.5$ | $-7.001$ | $-6.999$ | $-6.5$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $3.8$ | $3.501$ | $3.499$ | $3.2$ |",
+          "answer": "The closest table values on either side of $x=-7$ are $f(-7.001)=3.501$ and $f(-6.999)=3.499$. They suggest the same limit of $3.5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -7} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-7.5$",
+                "$-7.001$",
+                "$-6.999$",
+                "$-6.5$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$3.8$",
+                  "$3.501$",
+                  "$3.499$",
+                  "$3.2$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-packet-003",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -2} f(x)=$\n\n| $x$ | $-2.1$ | $-2.001$ | $-1.999$ | $-1.9$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $-8.7$ | $-8.999$ | $-9.001$ | $-9.4$ |",
+          "answer": "The closest table values on either side of $x=-2$ are $f(-2.001)=-8.999$ and $f(-1.999)=-9.001$. They suggest the same limit of $-9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -2} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-2.1$",
+                "$-2.001$",
+                "$-1.999$",
+                "$-1.9$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-8.7$",
+                  "$-8.999$",
+                  "$-9.001$",
+                  "$-9.4$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-packet-004",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 11} f(x)=$\n\n| $x$ | $10.7$ | $10.99$ | $11.01$ | $11.3$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $10.3$ | $10.001$ | $9.999$ | $9.6$ |",
+          "answer": "The closest table values on either side of $x=11$ are $f(10.99)=10.001$ and $f(11.01)=9.999$. They suggest the same limit of $10$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 11} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$10.7$",
+                "$10.99$",
+                "$11.01$",
+                "$11.3$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$10.3$",
+                  "$10.001$",
+                  "$9.999$",
+                  "$9.6$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-ca1-001",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -4} f(x)=$\n\n| $x$ | $-4.1$ | $-4.001$ | $-3.999$ | $-3.9$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $1.8$ | $1.999$ | $2.001$ | $2.2$ |",
+          "answer": "The closest table values on either side of $x=-4$ are $f(-4.001)=1.999$ and $f(-3.999)=2.001$. They suggest the same limit of $2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -4} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-4.1$",
+                "$-4.001$",
+                "$-3.999$",
+                "$-3.9$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$1.8$",
+                  "$1.999$",
+                  "$2.001$",
+                  "$2.2$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-ca1-002",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 6} f(x)=$\n\n| $x$ | $5.95$ | $5.99$ | $6.01$ | $6.1$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $-2.7$ | $-2.501$ | $-2.499$ | $-2.2$ |",
+          "answer": "The closest table values on either side of $x=6$ are $f(5.99)=-2.501$ and $f(6.01)=-2.499$. They suggest the same limit of $-2.5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 6} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$5.95$",
+                "$5.99$",
+                "$6.01$",
+                "$6.1$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-2.7$",
+                  "$-2.501$",
+                  "$-2.499$",
+                  "$-2.2$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-ca2-001",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 3} f(x)=$\n\n| $x$ | $2.95$ | $2.999$ | $3.001$ | $3.05$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $-5.3$ | $-5.01$ | $-4.99$ | $-4.87$ |",
+          "answer": "The closest table values on either side of $x=3$ are $f(2.999)=-5.01$ and $f(3.001)=-4.99$. They suggest the same limit of $-5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to 3} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$2.95$",
+                "$2.999$",
+                "$3.001$",
+                "$3.05$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-5.3$",
+                  "$-5.01$",
+                  "$-4.99$",
+                  "$-4.87$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.4-ca2-002",
+          "prompt": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -5} f(x)=$\n\n| $x$ | $-5.5$ | $-5.001$ | $-4.999$ | $-4.5$ |\n| --- | --- | --- | --- | --- |\n| $f(x)$ | $-11.1$ | $-11.001$ | $-10.99$ | $-10.2$ |",
+          "answer": "The closest table values on either side of $x=-5$ are $f(-5.001)=-11.001$ and $f(-4.999)=-10.99$. They suggest the same limit of $-11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Limit"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the table for each problem to evaluate the limit.\n\n$\\lim_{x\\to -5} f(x)=$"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-5.5$",
+                "$-5.001$",
+                "$-4.999$",
+                "$-4.5$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-11.1$",
+                  "$-11.001$",
+                  "$-10.99$",
+                  "$-10.2$"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.4-guide-01": [
+      [
+        "7"
+      ]
+    ],
+    "fm-ab-1.4-packet-001": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-1.4-packet-002": [
+      [
+        "3.5"
+      ]
+    ],
+    "fm-ab-1.4-packet-003": [
+      [
+        "-9"
+      ]
+    ],
+    "fm-ab-1.4-packet-004": [
+      [
+        "10"
+      ]
+    ],
+    "fm-ab-1.4-ca1-001": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.4-ca1-002": [
+      [
+        "-2.5"
+      ]
+    ],
+    "fm-ab-1.4-ca2-001": [
+      [
+        "-5"
+      ]
+    ],
+    "fm-ab-1.4-ca2-002": [
+      [
+        "-11"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.4-3bd175127d6b"
+}

@@ -1,4 +1,4 @@
-import { isV2PagePathname, legacyRootAuthKeys, usesCleanV2Routes, v2InternalPathname, v2Route } from './routes'
+import { isV2PagePathname, legacyRootAuthKeys, usesCalcAbCourse, usesCleanV2Routes, v2InternalPathname, v2Route } from './routes'
 
 export const TRIAL_LIMIT = 3
 
@@ -70,5 +70,6 @@ export const v2Courses = [
 export const v2Art = '/v2-assets/system/panda-scenes/pose-studies/'
 
 export function v2CourseComingSoon(courseId: string, worldOnly: boolean) {
+  if (courseId === 'calc-ab') return !usesCalcAbCourse()
   return worldOnly && courseId !== 'world' && v2Courses.some(course => course.id === courseId)
 }

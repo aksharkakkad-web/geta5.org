@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.6",
+  "title": "Determining Concavity of Functions over Their Domains",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "meaning",
+          "title": "Concavity tells you how the slopes change",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $f'$ increases, $f$ is concave up. If $f'$ decreases, $f$ is concave down. When $f''$ exists, a positive $f''$ signals concave up and a negative $f''$ signals concave down. A rising function can still bend downward if its positive slopes are getting smaller.\n\nAn **inflection point** is a point on the graph where concavity changes. Find possible inputs by solving $f''=0$ and checking where $f''$ is undefined and the function is defined. Then test concavity on both sides. A zero of $f''$ is only a candidate. A gap splits the domain, and it cannot itself be an inflection point on the graph."
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Test both sides explicitly",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^3-3x$, $f''(x)=6x$. Testing $x=-1$ gives $-6$, so the graph is concave down on $(-\\infty,0)$. Testing $x=1$ gives $6$, so the graph is concave up on $(0,\\infty)$. Since $f(0)=0$, the inflection point is $(0,0)$. The tangent there has slope $f'(0)=-3$. Inflection points can have nonzero slope.\n\nCompare $g(x)=x^4$. Its second derivative is $12x^2$, which is positive for $x<0$ and $x>0$. The graph stays concave up through zero. There is no inflection point there."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d9c65ae26b156e77ac9386f5b4139ad3d7acfcd46c6bda918a3190459cf8364d.png",
+              "alt": "A cubic rises to a crest, bends down until zero, and bends up after zero on its way through a valley.",
+              "caption": "The cubic changes from concave down to concave up at the marked origin."
+            }
+          ]
+        },
+        {
+          "id": "concavity-from-a-derivative-graph",
+          "title": "Read the change in slopes across intervals",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose a graph of $f'$ shows that its values decrease throughout $(-2,1)$ and increase throughout $(1,4)$. On the first interval, the slope of $f$ gets smaller, so $f$ is concave down. On the second, the slope of $f$ gets larger, so $f$ is concave up. If the graph of $f$ passes continuously through $(1,7)$, that point is an inflection point.\n\nThe sign of $f'$ answers a different question. Even if all those slopes are positive, the change from smaller slopes to larger slopes still changes the way the curve bends."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "CutK-XSnJew"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.6-second-derivative-concavity",
+          "kind": "formula",
+          "prompt": "How does the sign of $f''$ identify concavity on an interval?",
+          "answer": "For a twice-differentiable function, $f''>0$ throughout gives concave up and $f''<0$ throughout gives concave down. If $f''(x)=-6$ throughout an interval, the slopes decrease and the graph is concave down there."
+        },
+        {
+          "id": "calc-ab-card-5.6-falling-and-concave-up",
+          "kind": "concept",
+          "prompt": "Can a function decrease while being concave up, and what would its slopes look like?",
+          "answer": "Yes. Its slopes are negative and increasing, so the graph falls more gently. For $f(x)=e^{-x}$, $f'<0$ and $f''>0$ everywhere."
+        },
+        {
+          "id": "calc-ab-card-5.6-concavity-without-second-derivative",
+          "kind": "concept",
+          "prompt": "Can an inflection point occur where $f''$ is undefined?",
+          "answer": "Yes. If the point is on a continuous graph and concavity changes across it, it can be an inflection point. For example, $f(x)=x|x|$ is concave down to the left of $0$ and up to the right."
+        },
+        {
+          "id": "calc-ab-card-5.6-concavity-from-tangent-slopes",
+          "kind": "concept",
+          "prompt": "A graph has positive tangent slopes over an interval, and those slopes get smaller from left to right. What are its direction and concavity?",
+          "answer": "The function increases because the slopes are positive. It is concave down because the slopes decrease."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-6-quartic",
+          "prompt": "Find the concavity intervals and inflection coordinates for $f(x)=x^4-6x^2$.",
+          "answer": "$f''(x)=12(x^2-1)$. It is positive on $(-\\infty,-1)$ and $(1,\\infty)$ and negative on $(-1,1)$. Concavity changes at both roots, and $f(-1)=f(1)=-5$. The inflection points are $(-1,-5)$ and $(1,-5)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-u5-5-6-shift",
+          "prompt": "For $g(x)=(x-3)^3+2$, find the input where the graph changes concavity.",
+          "answer": "$g''(x)=6(x-3)$ changes from negative to positive as $x$ passes $3$, and the graph contains $(3,2)$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inflection input"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-01",
+          "prompt": "Find the points of inflection. Justify your answer.\n\n$g(x)=-x^3+x^2-4$.",
+          "answer": "$g^{\\prime\\prime}(x)=-6x+2$ changes from positive to negative at $x=\\frac13$. Since $g(\\frac13)=-\\frac{106}{27}$, the inflection point is $(\\frac13,-\\frac{106}{27})$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-02",
+          "prompt": "Find the points of inflection. Justify your answer.\n\n$g(x)=2\\cos x+x$ on the interval $(0,2\\pi)$.",
+          "answer": "$g^{\\prime\\prime}(x)=-2\\cos x$ changes sign at $x=\\frac\\pi2$ and $x=\\frac{3\\pi}{2}$. Both inputs have $\\cos x=0$, so the points are $(\\frac\\pi2,\\frac\\pi2)$ and $(\\frac{3\\pi}{2},\\frac{3\\pi}{2})$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-03",
+          "prompt": "Find the points of inflection. Justify your answer.\n\n$f(x)=xe^x$.",
+          "answer": "$f^{\\prime\\prime}(x)=e^x(x+2)$. The sign switches from negative to positive at $x=-2$, so the inflection point is $(-2,-2e^{-2})$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-04",
+          "prompt": "Find the points of inflection. Justify your answer.\n\n$f(x)=x^{2/5}$.",
+          "answer": "There is no inflection point. For $x\\neq0$, $f^{\\prime\\prime}(x)=-\\frac{6}{25x^{8/5}}<0$ on both sides of $0$. The concavity does not change where $f^{\\prime\\prime}$ is undefined.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-05",
+          "prompt": "State the intervals of concavity.\n\n$f(t)=t^3-12t^2+45t+7$.",
+          "answer": "$f^{\\prime\\prime}(t)=6t-24$. It is negative for $t<4$ and positive for $t>4$, so $f$ is concave down on $(-\\infty,4)$ and concave up on $(4,\\infty)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p1-06",
+          "prompt": "State the intervals of concavity.\n\n$g(x)=\\frac{x}{x+2}$.",
+          "answer": "$g^{\\prime\\prime}(x)=-\\frac{4}{(x+2)^3}$. Thus $g$ is concave up on $(-\\infty,-2)$ and concave down on $(-2,\\infty)$. The excluded input $-2$ separates the intervals.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-05",
+          "prompt": "Near the given input, does the tangent line lie above or below the graph? Why?\n\n$h(x)=e^x-x^3$ at $x=-2$.",
+          "answer": "Locally the tangent line lies below the graph because $h^{\\prime\\prime}(-2)=e^{-2}+12>0$, so the graph is concave up near the point.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-06",
+          "prompt": "Near the given input, does the tangent line lie above or below the graph? Why?\n\n$h(x)=5x^2-2x^3$ at $x=1$.",
+          "answer": "Locally the tangent line lies above the graph because $h^{\\prime\\prime}(1)=10-12=-2<0$, so the graph is concave down near the point.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-01",
+          "prompt": "The graph of $f^\\prime$ is shown. Find the input or inputs where $f$ has an inflection point.",
+          "answer": "The slope of the first derivative changes sign at $x=-1$, $0$, and $2$. Thus the concavity of $f$ changes at all three inputs.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/d6f8c5c4a790e2d3bab83a738f04a51f08bb7a15d76360c586859923c385f50c.png",
+            "alt": "Graph of the first derivative, with a red curve rising to a corner at x = −1, falling to a valley at x = 0, and rising to a peak at x = 2 before falling again.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.6_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-02",
+          "prompt": "The graph of $f^\\prime$ is shown. Find the input or inputs where $f$ has an inflection point.",
+          "answer": "The graph of $f^\\prime$ changes from rising to falling at $x=-2$ and from falling to rising at $x=2$. Those are the inflection inputs. At $x=3$, $f^\\prime$ continues to increase and there is no change in concavity.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/ee391c0a6ad3ed4cdddb494f739c3d4d5c437de7b9d0420bb5d25a810b85af7b.png",
+            "alt": "Graph of the first derivative with a peak at x = −2 and a valley at x = 2. At x = 3 it levels briefly, then continues increasing.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.6_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-03",
+          "prompt": "The graph of $f^{\\prime\\prime}$ is shown. State the intervals where $f$ is concave up or down. Where does $f$ have an inflection point?",
+          "answer": "The graph of $f^{\\prime\\prime}$ is above the axis on $(-\\infty,-3)$ and $(3,\\infty)$, so $f$ is concave up there. It is below the axis on $(-3,3)$, so $f$ is concave down there. Inflections occur at $x=-3$ and $x=3$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/e447ec32f9a3a78cf48ff6deab35f724b530483e5bc0c03943e38de08432c24e.png",
+            "alt": "Graph of the second derivative with a black curve crossing the horizontal axis at x = −3 and x = 3. Its central section stays below the horizontal axis.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.6_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-5.6-5ebd54f20126-p2-04",
+          "prompt": "The graph of $f^{\\prime\\prime}$ is shown. State the intervals where $f$ is concave up or down. Where does $f$ have an inflection point?",
+          "answer": "$f$ is concave up on $(-2,0)$ and $(1,\\infty)$ and concave down on $(-\\infty,-2)$ and $(0,1)$. The sign of $f^{\\prime\\prime}$ changes at $x=-2$, $0$, and $1$. At $x=3$ the curve only touches the axis, so there is no inflection there.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/6e3f167f776441dd1b121bebee69f536ab8a1208b55c0bcd692e47c96645ea6c.png",
+            "alt": "Graph of the second derivative with a red curve crossing the horizontal axis at x = −2, 0, and 1, and touching the axis at x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_5.6_ca1.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-6-shift": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.6-cce2876b0b45"
+}

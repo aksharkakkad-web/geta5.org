@@ -9,12 +9,13 @@ import { useV2, V2AuthGate } from '@/components/v2/V2Provider'
 import { useWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
-import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVocab, type StudyActivities, type StudyActivity, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
+import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVocab, type StudyActivities, type StudyActivity, type StudyPackage, type StudyScope, type StudyTopic } from '@/lib/v2/study-types'
 import { McqStudy } from './McqStudy'
 import { VocabStudy } from './VocabStudy'
 import { GuideStudy } from './GuideStudy'
-import { UnitGuideStudy } from './UnitGuideStudy'
+import { UnitGuideStudy, type CalcUnitGuide } from './UnitGuideStudy'
 import { WrittenStudy } from './WrittenStudy'
+import { CalcPractice } from './CalcPractice'
 
 import { asset, StudyBackLink, type StudyWindow } from './StudyShared'
 
@@ -24,6 +25,7 @@ const workspaceStyles: Record<StudyActivity, string[]> = {
   guide: ['screens/study-guide/guide.css'],
   vocab: ['screens/vocab/vocab.css', 'screens/mcq/mcq.css'],
   mcq: ['screens/mcq/mcq.css'],
+  numeric: ['screens/mcq/mcq.css'],
   saq: [...writingStyles, 'screens/mcq/mcq.css'],
   dbq: [...writingStyles, 'screens/frq/dbq.css', 'screens/mcq/mcq.css'],
   leq: [...writingStyles, 'screens/frq/leq.css', 'screens/mcq/mcq.css'],
@@ -39,8 +41,9 @@ export type StudyScreenProps = {
   availableTopics: StudyTopic[]
   unavailableTopics: string[]
   content: Partial<StudyActivities>
+  localNumericKeys?: StudyPackage['numericAnswers']
   guideResources?: GuideResources
-  unitGuide?: UnitGuide
+  unitGuide?: UnitGuide | CalcUnitGuide
   unitGuideStart?: string
   guideReturnHref?: string
   initialVocabMode?: 'recall' | 'flashcards' | 'bank'
@@ -52,13 +55,14 @@ function studyTopicTitle({ topic, title }: StudyTopic) {
   return titleNumber === topic ? title : topic + ' · ' + title
 }
 
-export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
+export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, localNumericKeys, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
   const { ready, authenticated } = useV2()
   const backdrop = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(true)
   const [vocabMode, setVocabMode] = useState(initialVocabMode)
   const vocab = activity === 'vocab'
   const course = scope?.course ?? 'world'
+  const calc = course === 'calc-ab'
   const topics = scope?.topics.join(',') ?? ''
   const query = new URLSearchParams({ course, topics }).toString()
   const activityQuery = new URLSearchParams(query)
@@ -81,10 +85,10 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     index === 0 || availableTopics[index - 1].topic.split('.')[0] !== entry.topic.split('.')[0]) : []
   const href = mixedVocab ? studyLink(undefined, undefined, true, false)
     : studyLink(currentTopic?.topic, currentTopic?.version, false, false)
-  const activityTitle = activity === 'mcq' ? 'Multiple-choice questions' : STUDY_LABELS[activity]
+  const activityTitle = vocab && calc ? 'Formulas & Concepts' : activity === 'mcq' ? 'Multiple-choice questions' : STUDY_LABELS[activity]
   const written = activity === 'saq' || activity === 'dbq' || activity === 'leq'
   const progress = useWorldTopicProgress(course === 'world' && (activity === 'mcq' || written) ? currentTopic?.topic.split('.')[0] : null)
-  const authOnly = activity !== 'mcq' && activity !== 'vocab'
+  const authOnly = activity !== 'mcq' && (activity !== 'vocab' || calc)
   const props = { course, topics: currentTopic?.topic ?? topics, href, activities, version: currentTopic?.version ?? '' }
   const vocabTopicMenu = vocab && currentTopic && <details className="study-vocab-topic-menu"
     onBlur={event => {
@@ -97,11 +101,11 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       event.currentTarget.querySelector('summary')?.focus()
     }}>
     <summary className="g5-button">Topics <ChevronDown size={15} aria-hidden /></summary>
-    <nav className="study-vocab-topic-panel g5-card" aria-label="Vocabulary topics">
+    <nav className="study-vocab-topic-panel g5-card" aria-label={calc ? 'Formula and concept topics' : 'Vocabulary topics'}>
       {availableTopics.length > 1 && <ul className="study-vocab-topic-options">
-        <li>{mixedVocab
+        {!calc && <li>{mixedVocab
           ? <span className="study-vocab-topic-option" aria-current="page"><Shuffle size={16} aria-hidden /> All topics shuffled</span>
-          : <Link className="study-vocab-topic-option" href={studyLink(undefined, undefined, true)}><Shuffle size={16} aria-hidden /> Shuffle all topics</Link>}</li>
+          : <Link className="study-vocab-topic-option" href={studyLink(undefined, undefined, true)}><Shuffle size={16} aria-hidden /> Shuffle all topics</Link>}</li>}
         {availableTopics.map(entry => {
           const title = studyTopicTitle(entry)
           return <li key={entry.topic}>{!(mixedVocab || archived) && entry.topic === currentTopic.topic
@@ -113,7 +117,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     </nav>
   </details>
 
-  return <div className={'course-screen g5-learning study-screen ' + (activity === 'guide' ? 'guide-screen' : activity + '-screen') + (unitGuide ? ' unit-guide-screen' : '')}>
+  return <div className={'course-screen g5-learning study-screen ' + (activity === 'guide' ? 'guide-screen' : activity + '-screen') + (unitGuide ? ' unit-guide-screen' : '') + (calc ? ' calc-study' : '')}>
     {[...sharedStyles, ...workspaceStyles[activity]].map((path) =>
       <link key={path} rel="stylesheet" href={asset(path)} />)}
     <Script src={asset('screens/dashboard/dashboard-breeze.js')} strategy="afterInteractive"
@@ -124,7 +128,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       <svg className="course-clouds" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false"><path d="M0 125C220 145 290 20 470 58S740 135 920 30S1240-50 1440 70V0H0Z"/><path d="M0 435C140 350 220 590 480 550S800 540 1070 465S1310 300 1440 325V510C1250 540 1195 600 1010 595S560 610 375 595S135 430 0 520Z"/><path d="M0 790C230 800 320 960 580 885S950 815 1120 855S1320 860 1440 790V900H0Z"/></svg>
       {['upper', 'lower'].map((edge) => <div className="course-bamboo-cluster dashboard-bamboo" key={edge}><span className={'course-bamboo course-bamboo--' + edge + ' dashboard-bamboo-stem'}><img src={asset('screens/dashboard/assets/bamboo-edge.png')} alt="" decoding="async" draggable={false} /><canvas className="course-bamboo-canvas" hidden /></span></div>)}
     </div>
-    <a className="g5-button course-skip" href="#study-main">Skip to {STUDY_LABELS[activity]}</a>
+    <a className="g5-button course-skip" href="#study-main">Skip to {calc ? activityTitle : STUDY_LABELS[activity]}</a>
     <header className="g5-app-header"><div className="g5-page g5-page--wide g5-app-header-inner course-header">
       <Link className="g5-wordmark" href={v2Route('/v2/dashboard')} aria-label="GetA5 dashboard">GetA<span className="g5-wordmark-five">5</span></Link>
       <div className="g5-cluster">
@@ -136,12 +140,12 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
         }}>{sound ? <Volume2 size={20} aria-hidden /> : <VolumeX size={20} aria-hidden />}</button>}
       </div>
     </div></header>
-    <main id="study-main" tabIndex={-1} className={'g5-page g5-page--wide study-main ' + (activity === 'guide' ? 'guide-main' : activity === 'vocab' ? 'vocab-main' : activity === 'mcq' ? 'mcq-main' : activity === 'leq' ? 'frq-main leq-main' : 'frq-main')}>
+    <main id="study-main" tabIndex={-1} className={'g5-page g5-page--wide study-main ' + (activity === 'guide' ? 'guide-main' : activity === 'vocab' ? 'vocab-main' : activity === 'mcq' || activity === 'numeric' ? 'mcq-main' : activity === 'leq' ? 'frq-main leq-main' : 'frq-main')}>
       {currentTopic && <header className={activity === 'guide' ? 'guide-hero' : vocab ? 'study-vocab-heading' : 'study-scope'}>
         {unitGuide ? <div className="unit-guide-hero">
-          <p className="g5-caption g5-muted">AP World History <span aria-hidden>·</span> Unit {unitGuide.unit}</p>
+          <p className="g5-caption g5-muted">{calc ? 'AP Calculus AB' : 'AP World History'} <span aria-hidden>·</span> Unit {unitGuide.unit}</p>
           <h1 className="g5-title">{unitGuide.title}</h1>
-          <p className="g5-muted">{unitGuide.period}</p>
+          {'period' in unitGuide && <p className="g5-muted">{unitGuide.period}</p>}
         </div> : activity === 'guide' ? <h1 className="g5-title">{studyTopicTitle(currentTopic)}</h1> : <div className="study-scope-copy">
           <p className="g5-caption g5-muted">{activityTitle}</p>
           <h1 className="g5-title">{mixedVocab ? 'Mixed topics' : activity === 'dbq' || activity === 'leq' ? content[activity]?.label ?? studyTopicTitle(currentTopic) : studyTopicTitle(currentTopic)}</h1>
@@ -176,10 +180,11 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
       </section> : !ready ? <div className="g5-card study-message" role="status">Loading your study session…</div>
       : authOnly && !authenticated ? <V2AuthGate href={guideReturnHref ?? href} />
       : activity === 'mcq' && content.mcq ? <McqStudy {...props} content={content.mcq} />
+      : activity === 'numeric' && content.numeric ? <CalcPractice {...props} content={content.numeric} localNumericKeys={localNumericKeys} />
       : vocab && content.vocab ? <VocabStudy {...props} content={content.vocab} initialMode={initialVocabMode}
         mixed={mixedVocab} onModeChange={setVocabMode} topicMenu={vocabTopicMenu} />
       : activity === 'guide' && unitGuide ? <UnitGuideStudy guide={unitGuide} startTopic={unitGuideStart} />
-      : activity === 'guide' && content.guide ? <GuideStudy content={content.guide} resources={guideResources} />
+      : activity === 'guide' && content.guide ? <GuideStudy content={content.guide} resources={guideResources} calc={calc} />
       : written && content[activity]
         ? <WrittenStudy {...props} activity={activity} content={content[activity]} />
         : <section className="g5-card study-message" role="alert">Could not load this material. Return to Activities and try again.</section>}

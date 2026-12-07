@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "5.7",
+  "title": "Using the Second Derivative Test to Determine Extrema",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "test",
+          "title": "Use the bend at a horizontal tangent",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **Second Derivative Test** begins with $f'(c)=0$ at an interior input where the second derivative exists. If $f''(c)>0$, the point is a local minimum. If $f''(c)<0$, it is a local maximum. The idea is that positive $f''(c)$ makes the slope near $c$ change from negative to positive, while negative $f''(c)$ reverses that pattern.\n\nIf $f''(c)=0$ or is undefined, use another test. For instance, $x^4$, $-x^4$, and $x^3$ all have first and second derivatives equal to zero at the origin. The origin is respectively a minimum, a maximum, and neither."
+            }
+          ]
+        },
+        {
+          "id": "example",
+          "title": "Classify stationary points and check the interval for absolute claims",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $f(x)=x^3-12x$, solve $f'(x)=3x^2-12=0$ to get $x=-2$ and $x=2$. Since $f''(x)=6x$, the values $f''(-2)=-12$ and $f''(2)=12$ give a local max at $-2$ and a local min at $2$.\n\nA local classification alone does not determine the absolute extrema on an arbitrary interval. Compare both endpoints and every interior candidate on a closed interval. There is also a useful shortcut: if a continuous function has only one critical point on an interval and that point is a local extremum there, it is also an absolute extremum of that type on the interval."
+            }
+          ]
+        },
+        {
+          "id": "see-the-test-at-work",
+          "title": "Start with the horizontal tangents",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On the graph of $f(x)=x^3-12x$, the tangent at $x=-2$ is horizontal and the curve bends downward there. The tangent at $x=2$ is also horizontal, but the curve bends upward. The signs of $f''(-2)$ and $f''(2)$ distinguish the crest from the valley.\n\nCheck the **first derivative** before looking for a maximum or minimum. At $x=1$, $f''(1)=6>0$ and $f'(1)=-9$. The graph is bending up while it is still falling, so $x=1$ fails the first step of the test."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/95b53b823cf1e7742cc862bb4458b5f9b8046a7ade0d5801fb0cd35fd939a8e8.png",
+              "alt": "A cubic rises to a crest at negative two, sixteen, then falls to a valley at two, negative sixteen. Each turning point is marked with a dot and a horizontal tangent segment.",
+              "caption": "The curve $f(x)=x^3-12x$ has a crest at $(-2,16)$ and a valley at $(2,-16)$. The short horizontal segments show the two tangent directions."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "wk6jNAW7JWU"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-5.7-second-derivative-test",
+          "kind": "formula",
+          "prompt": "At a critical number where $f'(c)=0$, what do $f''(c)>0$ and $f''(c)<0$ tell you?",
+          "answer": "For $f$ twice differentiable near $c$, positive gives a local minimum and negative gives a local maximum. For $f(x)=x^2$, $f''(0)=2>0$, so $0$ is a local minimum location."
+        },
+        {
+          "id": "calc-ab-card-5.7-zero-test-inconclusive",
+          "kind": "concept",
+          "prompt": "Why does $f''(c)=0$ at a stationary point leave the Second Derivative Test inconclusive?",
+          "answer": "Different behaviors can give the same two zero derivatives. At $0$, $x^4$ has a local minimum and $x^3$ keeps increasing. Try checking the sign of $f'$."
+        },
+        {
+          "id": "calc-ab-card-5.7-check-stationary-before-curvature",
+          "kind": "concept",
+          "prompt": "At $x=1$ a differentiable function has $f'(1)=-4$ and $f''(1)=2$. Can the Second Derivative Test classify $x=1$ as a local minimum?",
+          "answer": "The test starts with $f'(1)=0$. Here the slope is $-4$, so $x=1$ cannot be a local extremum of this differentiable function."
+        },
+        {
+          "id": "calc-ab-card-5.7-classify-two-cubic-candidates",
+          "kind": "formula",
+          "prompt": "For $f(x)=x^3-3x$, classify the two stationary points using $f''$.",
+          "answer": "$f'(x)=3x^2-3$ vanishes at $x=-1$ and $x=1$. Since $f''(x)=6x$, the point at $-1$ is a local maximum and the point at $1$ is a local minimum."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-u5-5-7-quadratic",
+          "prompt": "Use the Second Derivative Test to find the input at the local maximum of $f(x)=-2x^2+12x-1$.",
+          "answer": "$f'(x)=-4x+12=0$ at $x=3$. Since $f''(3)=-4<0$, the stationary point is a local maximum.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Maximum input"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-7-inconclusive",
+          "prompt": "Apply the Second Derivative Test at $x=0$ for $p(x)=x^6$. Explain how to settle the result.",
+          "answer": "The test is inconclusive because $p'(0)=p''(0)=0$. But $p'(x)=6x^5$ changes from negative to positive, so $p$ has a local minimum at $0$ by the First Derivative Test.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-d52c55745d49-p1-01",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$f(x)=xe^x$.",
+          "answer": "$f^\\prime=e^x(x+1)$ vanishes at $-1$, and $f^{\\prime\\prime}(-1)=e^{-1}>0$. This gives a local minimum. Since $f^\\prime<0$ to the left and $f^\\prime>0$ to the right, it is also absolute.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-d52c55745d49-p1-02",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$g(x)=x^{2/3}-3$.",
+          "answer": "The Second Derivative Test cannot be used. The derivative is never zero and is undefined at $0$. In fact $x^{2/3}\\geq0$ for all real $x$, so the cusp at $x=0$ is an absolute minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-d52c55745d49-p1-03",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$g(x)=2\\cos x+x$ on $[0,2\\pi]$.",
+          "answer": "$g^\\prime(x)=1-2\\sin x$ vanishes at $\\frac\\pi6$ and $\\frac{5\\pi}{6}$. Because $g^{\\prime\\prime}(x)=-2\\cos x$ is negative at the first input and positive at the second, they are a local maximum and local minimum, respectively.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-d52c55745d49-p1-04",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$h(x)=-x^3+4x^2-5$.",
+          "answer": "$h^\\prime(x)=x(8-3x)$ is zero at $0$ and $\\frac83$. Since $h^{\\prime\\prime}(0)=8>0$ and $h^{\\prime\\prime}(\\frac83)=-8<0$, $h$ has a local minimum at $0$ and a local maximum at $\\frac83$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-759794b30d16-p1-01",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$f(x)=x^3-3x^2-1$.",
+          "answer": "$f^\\prime(x)=3x(x-2)$, so the stationary inputs are $0$ and $2$. With $f^{\\prime\\prime}(x)=6x-6$, there is a local maximum at $0$ and a local minimum at $2$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-759794b30d16-p1-02",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$h(x)=x^4-4x^2+4$.",
+          "answer": "$h^\\prime(x)=4x(x^2-2)$, so the candidates are $0$ and $\\pm\\sqrt2$. The second derivative is $-8$ at $0$ and $16$ at each of $\\pm\\sqrt2$, giving one local maximum and two local minima.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-759794b30d16-p1-03",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$g(x)=2\\sin x+\\sqrt3 x$ on $[0,2\\pi]$.",
+          "answer": "$g^\\prime(x)=2\\cos x+\\sqrt3$ vanishes at $\\frac{5\\pi}{6}$ and $\\frac{7\\pi}{6}$. At those inputs $g^{\\prime\\prime}(x)=-2\\sin x$ is negative and positive, respectively, yielding a local maximum then a local minimum.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-5.7-759794b30d16-p1-04",
+          "prompt": "Use the Second Derivative Test whenever it applies to classify the interior critical points. Justify your answer.\n\n$h(x)=-x^3+x^2-4$.",
+          "answer": "$h^\\prime(x)=x(2-3x)$ is zero at $0$ and $\\frac23$. Since $h^{\\prime\\prime}(0)=2>0$ and $h^{\\prime\\prime}(\\frac23)=-2<0$, these are a local minimum and local maximum, respectively.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-u5-5-7-quadratic": [
+      [
+        "3"
+      ]
+    ]
+  },
+  "version": "calc-ab-5.7-66e2aa67f1e5"
+}

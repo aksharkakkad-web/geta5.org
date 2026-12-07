@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "2.5",
+  "title": "Applying the Power Rule",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "power",
+          "title": "Multiply by the exponent, then reduce it by one",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **power rule** is $\\frac{d}{dx}x^r=rx^{r-1}$ where the derivative is defined. For instance, $\\frac{d}{dx}x^5=5x^{5-1}=5x^4$. The coefficient comes from the old exponent. The new exponent is one less.\n\nRewrite roots and reciprocals as powers first."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Original function",
+                "Rewritten",
+                "Derivative on the stated inputs"
+              ],
+              "rows": [
+                [
+                  "$x^6$",
+                  "$x^6$",
+                  "$6x^5$ for all real $x$"
+                ],
+                [
+                  "$1/x^3$",
+                  "$x^{-3}$",
+                  "$-3x^{-4}=-3/x^4$ for $x\\ne0$"
+                ],
+                [
+                  "$\\sqrt{x}$",
+                  "$x^{1/2}$",
+                  "$\\tfrac12x^{-1/2}=1/(2\\sqrt{x})$ for $x>0$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A constant such as $x^0=1$ on $x\\ne0$ has derivative zero wherever it is locally constant. Apply the constant rule directly to $f(x)=1$ on all real numbers, including $0$."
+            }
+          ]
+        },
+        {
+          "id": "domain",
+          "title": "Keep track of the original domain",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A derivative can have a smaller domain than its original function. For $f(x)=\\sqrt{x}$, the original function is defined at $0$, but the right-hand difference quotient there is $\\sqrt h/h=1/\\sqrt h$, which grows without bound as $h\\to0^+$. There is no finite derivative at $0$.\n\nFor a quick check with the limit definition, use $f(x)=x^3$. Its difference quotient simplifies to $3x^2+3xh+h^2$. The terms containing $h$ tend to zero, leaving $3x^2$, which is exactly what the power rule predicts."
+            }
+          ]
+        },
+        {
+          "id": "odd-root-domain",
+          "title": "An odd root can take negative inputs",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The cube root $f(x)=\\sqrt[3]x$ is real on both sides of zero. To work with a negative input, read $x^{-2/3}$ as the reciprocal of the square of the real cube root. Use the power rule for $x\\ne0$:\n\n$$\nf'(x)=\\frac13x^{-2/3}=\\frac1{3(\\sqrt[3]x)^2}.\n$$\n\nAt $x=-8$, the cube root is $-2$. Squaring gives $4$, so the slope is $1/12$. The slope is positive even though the original output is negative. At zero the reciprocal formula is undefined, and the difference quotient grows without bound."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "j7P7dNbNoME"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-2.5-power-rule",
+          "kind": "formula",
+          "prompt": "State the power rule and use it on $x^{-3}$.",
+          "answer": "$\\frac{d}{dx}x^n=nx^{n-1}$ where the power and its derivative are defined. For $x\\ne0$, $(x^{-3})'=-3x^{-4}$."
+        },
+        {
+          "id": "calc-ab-card-2.5-rewrite-a-radical",
+          "kind": "concept",
+          "prompt": "How does rewriting $\\sqrt[3]{x^2}$ help differentiate it for $x>0$?",
+          "answer": "Write $x^{2/3}$ and use the power rule to get $\\frac23x^{-1/3}$. Check any point where a negative exponent would leave the derivative undefined."
+        },
+        {
+          "id": "calc-ab-card-2.5-constant-vs-variable-exponent",
+          "kind": "concept",
+          "prompt": "Which is a direct power-rule example, $x^3$ or $3^x$? Why?",
+          "answer": "$x^3$ uses the power rule because the base is variable and the exponent is fixed. In $3^x$ the exponent changes, so it is an exponential function."
+        },
+        {
+          "id": "calc-ab-card-2.5-negative-rational-at-negative-input",
+          "kind": "formula",
+          "prompt": "Use the power rule to find the slope of $y=\\sqrt[3]x$ at $x=-27$.",
+          "answer": "Use $y'=1/[3(\\sqrt[3]x)^2]$ for $x\\ne0$. Since the cube root of $-27$ is $-3$, the slope is $1/[3(9)]=1/27$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-2-25-evaluate",
+          "prompt": "If $f(x)=x^{-2}$, find $f'(2)$.",
+          "answer": "$f'(x)=-2x^{-3}$, so $f'(2)=-2/2^3=-1/4$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-2-25-domain",
+          "prompt": "What is the derivative of $g(x)=x^{1/3}$ and what happens at $x=0$?",
+          "answer": "For $x\\ne0$, $g'(x)=\\tfrac13 x^{-2/3}$. The difference quotient at $0$ is $h^{1/3}/h=1/h^{2/3}$ for $h\\ne0$. It tends to positive infinity, so $g$ has no finite derivative at $0$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-05",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=\\sqrt[4]{x}$ Find $f'(16)$.",
+          "answer": "Write the function as $x^{\\frac{1}{4}}$. The power rule gives $\\frac{1}{4}x^{-\\frac{3}{4}}$. Substitute $x=16$ to get $f'(16)=\\frac{1}{32}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-07",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=x^6$ Find $f'(-2)$.",
+          "answer": "Write the function as $x^{6}$. The power rule gives $6x^{5}$. Substitute $x=-2$ to get $f'(-2)=-192$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-05",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=\\sqrt{x}$ Find $f'(49)$.",
+          "answer": "Write the function as $x^{\\frac{1}{2}}$. The power rule gives $\\frac{1}{2}x^{-\\frac{1}{2}}$. Substitute $x=49$ to get $f'(49)=\\frac{1}{14}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-06",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=\\frac{1}{x}$ Find $f'(-8)$.",
+          "answer": "Write the function as $x^{-1}$. The power rule gives $-1x^{-2}$. Substitute $x=-8$ to get $f'(-8)=-\\frac{1}{64}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-07",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=\\frac{1}{\\sqrt[6]{x}}$ Find $f'(1)$.",
+          "answer": "Write the function as $x^{-\\frac{1}{6}}$. The power rule gives $-\\frac{1}{6}x^{-\\frac{7}{6}}$. Substitute $x=1$ to get $f'(1)=-\\frac{1}{6}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative value"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-01",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=x^{17}$",
+          "answer": "Write the function as $x^{17}$. The power rule gives $17x^{16}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-02",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\sqrt[5]{x^3}$",
+          "answer": "Write the function as $x^{\\frac{3}{5}}$. The power rule gives $\\frac{3}{5}x^{-\\frac{2}{5}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-03",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\frac{1}{x^{10}}$",
+          "answer": "Write the function as $x^{-10}$. The power rule gives $-10x^{-11}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-04",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\frac{1}{\\sqrt[4]{x^3}}$",
+          "answer": "Write the function as $x^{-\\frac{3}{4}}$. The power rule gives $-\\frac{3}{4}x^{-\\frac{7}{4}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-06",
+          "prompt": "Find $f'(a)$ for each function at the given value of $a$.\n\n$f(x)=\\frac{1}{x^6}$ Find $f'(\\pi)$.",
+          "answer": "Write the function as $x^{-6}$. The power rule gives $-6x^{-7}$. Substitute $x=\\pi$ to get $f'(\\pi)=-6\\pi^{-7}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-08",
+          "prompt": "Find the equation of the tangent line of each function at the given value of $x$.\n\n$y=x^3$ at $x=6$",
+          "answer": "Write the function as $x^{3}$. The power rule gives $3x^{2}$. The point is $(6,216)$ and the slope is $108$. The point-slope equation is $y-216=108(x-6)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-cfb47c91ebbf-p1-09",
+          "prompt": "Find the equation of the tangent line of each function at the given value of $x$.\n\n$f(x)=\\frac{1}{x^4}$ at $x=2$",
+          "answer": "Write the function as $x^{-4}$. The power rule gives $-4x^{-5}$. The point is $(2,\\frac{1}{16})$ and the slope is $-\\frac{1}{8}$. The point-slope equation is $y-\\frac{1}{16}=-\\frac{1}{8}(x-2)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-01",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=x^{41}$",
+          "answer": "Write the function as $x^{41}$. The power rule gives $41x^{40}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-02",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\sqrt[7]{x}$",
+          "answer": "Write the function as $x^{\\frac{1}{7}}$. The power rule gives $\\frac{1}{7}x^{-\\frac{6}{7}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-03",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\frac{1}{x^3}$",
+          "answer": "Write the function as $x^{-3}$. The power rule gives $-3x^{-4}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-04",
+          "prompt": "Find $\\frac{dy}{dx}$.\n\n$y=\\frac{1}{\\sqrt[6]{x}}$",
+          "answer": "Write the function as $x^{-\\frac{1}{6}}$. The power rule gives $-\\frac{1}{6}x^{-\\frac{7}{6}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-08",
+          "prompt": "Find the equation of the tangent line of each function at the given value of $x$.\n\n$y=x^4$ at $x=-2$",
+          "answer": "Write the function as $x^{4}$. The power rule gives $4x^{3}$. The point is $(-2,16)$ and the slope is $-32$. The point-slope equation is $y-16=-32(x+2)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-2.5-f3f86d6c2338-p1-09",
+          "prompt": "Find the equation of the tangent line of each function at the given value of $x$.\n\n$y=\\sqrt[3]{x}$ at $x=8$",
+          "answer": "Write the function as $x^{\\frac{1}{3}}$. The power rule gives $\\frac{1}{3}x^{-\\frac{2}{3}}$. The point is $(8,2)$ and the slope is $\\frac{1}{12}$. The point-slope equation is $y-2=\\frac{1}{12}(x-8)$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-2-25-evaluate": [
+      [
+        "-1/4",
+        "-0.25"
+      ]
+    ],
+    "fm-ab-2.5-cfb47c91ebbf-p1-05": [
+      [
+        "1/32"
+      ]
+    ],
+    "fm-ab-2.5-cfb47c91ebbf-p1-07": [
+      [
+        "-192"
+      ]
+    ],
+    "fm-ab-2.5-f3f86d6c2338-p1-05": [
+      [
+        "1/14"
+      ]
+    ],
+    "fm-ab-2.5-f3f86d6c2338-p1-06": [
+      [
+        "-1/64"
+      ]
+    ],
+    "fm-ab-2.5-f3f86d6c2338-p1-07": [
+      [
+        "-1/6"
+      ]
+    ]
+  },
+  "version": "calc-ab-2.5-fcec548e3fb0"
+}

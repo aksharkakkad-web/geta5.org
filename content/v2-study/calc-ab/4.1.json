@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.1",
+  "title": "Interpreting the Meaning of the Derivative in Context",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "instantaneous-rate",
+          "title": "What a derivative says about a quantity",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $Q(t)$ is a quantity at time $t$, then $Q'(a)$ is how fast $Q$ is changing **at the instant** $t=a$. Name the quantity, the instant, the direction of change, and the units. The units of $Q'$ are the units of $Q$ divided by the units of $t$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Expression",
+                "Meaning",
+                "Example units"
+              ],
+              "rows": [
+                [
+                  "$Q(5)$",
+                  "Amount at time $5$",
+                  "Liters"
+                ],
+                [
+                  "$Q'(5)$",
+                  "Rate of change at time $5$",
+                  "Liters per minute"
+                ],
+                [
+                  "$\\frac{Q(7)-Q(5)}{7-5}$",
+                  "Average rate from time $5$ to time $7$",
+                  "Liters per minute"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "A positive derivative means the quantity is increasing at that instant. A negative derivative means it is decreasing. A zero derivative gives a zero instantaneous rate. The quantity can still change just before or after that time."
+            }
+          ]
+        },
+        {
+          "id": "tank-reading",
+          "title": "Calculate the rate and write the sentence",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A tank contains $Q(t)=160-4t-2t^2$ liters after $t$ minutes, for $0\\le t\\le7$. Differentiate to get $Q'(t)=-4-4t$. At $t=3$,\n\n$$Q'(3)=-4-4(3)=-16\\ \\text{liters per minute}.$$\n\nA useful interpretation is, “Three minutes after the start, the amount of water in the tank is decreasing at $16$ liters per minute.” The $16$ is a rate. The amount in the tank at that moment is $Q(3)=130$ liters. When you use the word “decreasing,” give the positive magnitude of the rate."
+            }
+          ]
+        },
+        {
+          "id": "compare-two-slopes",
+          "title": "Same units, different questions",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "On an amount-versus-time graph, a **secant** joins two points and tells you the average rate over that stretch. A **tangent** at one point tells you the instantaneous rate there.\n\nFor the tank above, $Q(1)=154$ and $Q(3)=130$. The amount drops by $24$ liters across those $2$ minutes, so the average rate is $-24/2=-12$ liters per minute. That describes the whole interval. At the end, the tangent slope is $Q'(3)=-16$ liters per minute. The last-instant rate is more negative because the tank is draining faster as time passes.\n\nIf the question asks for **total change**, use the difference $130-154=-24$ liters. The extra division by time is what turns that change into a rate."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/f4293e0fcdf89054888e0e2ee92b07b1f6666b90fa5b0ec0ae40a42585afcb21.png",
+              "alt": "A falling curve gets steeper as time passes. The secant joins two marked points at t equals 1 and 3. The tangent touches the second point and falls more steeply than the secant.",
+              "caption": "Horizontal values are minutes and vertical values are liters. The secant from $(1,154)$ to $(3,130)$ has slope $-12$. The tangent at $(3,130)$ is steeper, with slope $-16$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "KRRVYYogYaA"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.1-units-and-direction",
+          "kind": "concept",
+          "prompt": "The amount of water is $W(t)$ liters after $t$ minutes, and $W'(5)=-3$. Describe the situation at $t=5$.",
+          "answer": "The amount is decreasing at $3$ liters per minute at that moment. This rate gives neither the amount currently in the tank nor the total change over five minutes."
+        },
+        {
+          "id": "calc-ab-card-4.1-tangent-as-rate-times-change",
+          "kind": "formula",
+          "prompt": "Use $f'(a)$ to estimate a small output change. What if $f'(a)=-4$ and the input increases by $0.2$?",
+          "answer": "For differentiable $f$ and small $\\Delta x$, $\\Delta f\\approx f'(a)\\Delta x$. Here the estimated change is $-4(0.2)=-0.8$ output units."
+        },
+        {
+          "id": "calc-ab-card-4.1-read-the-two-slopes",
+          "kind": "concept",
+          "prompt": "On a graph of amount versus time, which slope gives the average rate from time $2$ to $5$ and which gives the rate at time $5$?",
+          "answer": "The secant joining the two points gives the average rate. The tangent at $t=5$ gives the instantaneous rate. Both have units of amount per time."
+        },
+        {
+          "id": "calc-ab-card-4.1-zero-rate-is-local",
+          "kind": "concept",
+          "prompt": "If $Q'(3)=0$, must $Q$ have been constant for the first three minutes?",
+          "answer": "No. The rate is zero at that instant. For example, $Q(t)=15+(t-3)^2$ varies before $t=3$, but $Q'(3)=0$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.1-interpret-mass",
+          "prompt": "At time $t=8$ minutes, a sample's mass satisfies $M'(8)=-0.75$ grams per minute. Write a sentence interpreting this value.",
+          "answer": "Eight minutes after the start, the sample's mass is decreasing at $0.75$ grams per minute. The derivative gives an instantaneous rate.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-instant-rate",
+          "prompt": "A greenhouse temperature is $T(t)=18+2t-\\tfrac12t^2$ degrees Celsius after $t$ hours. Find the instantaneous rate of change at $t=3$ hours.",
+          "answer": "$T'(t)=2-t$, so $T'(3)=2-3=-1$. After three hours, the temperature is decreasing at $1$ degree Celsius per hour.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Rate in °C per hour"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.1-table-tank",
+          "prompt": "The table shows how much water $W(t)$ remains in a tank. Use the readings immediately before and after 4 minutes to estimate $W'(4)$. In a sentence, say what the answer means and give its units.\n\n| Time $t$ (minutes) | 2 | 3 | 4 | 5 | 6 |\n| --- | --- | --- | --- | --- | --- |\n| Water $W(t)$ (liters) | 64 | 59 | 52 | 43 | 32 |",
+          "answer": "Use the readings at 3 and 5 minutes. The secant slope is $\\dfrac{43-59}{5-3}=-8$. At 4 minutes, the amount of water in the tank is decreasing at about 8 liters per minute.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The table shows how much water $W(t)$ remains in a tank. Use the readings immediately before and after 4 minutes to estimate $W'(4)$. In a sentence, say what the answer means and give its units."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time $t$ (minutes)",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "rows": [
+                [
+                  "Water $W(t)$ (liters)",
+                  "64",
+                  "59",
+                  "52",
+                  "43",
+                  "32"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.1-read-tangent",
+          "prompt": "The curve shows $V(t)$, the volume of water in a tank in liters, $t$ minutes after the start. The straight line is tangent to the curve at $t=2$. Use the marked points on the tangent line to find $V'(2)$, then explain its meaning with units.",
+          "answer": "The tangent passes through $(1,48)$ and $(3,36)$, so its slope is $\\dfrac{36-48}{3-1}=-6$. Two minutes after the start, the amount of water in the tank is decreasing at 6 liters per minute.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/878421a83030d4f135315496b88b061aab53cc78f0b91296df205775d66f3f81.png",
+            "alt": "A falling water-volume curve and its straight tangent at (2, 42). The tangent passes through two marked points at (1, 48) and (3, 36).",
+            "caption": "The horizontal axis shows minutes and the vertical axis shows liters. The marked points $(1,48)$ and $(3,36)$ are on the straight tangent line."
+          }
+        },
+        {
+          "id": "calc-ab-4.1-formula-rain",
+          "prompt": "After $t$ hours, a gauge has collected $R(t)=2t+0.5t^2$ millimeters of rain. Find $R'(3)$ and explain its meaning. How does that answer differ from $R(3)$?",
+          "answer": "$R'(t)=2+t$, so $R'(3)=5$. Three hours after the start, rain is being collected at 5 millimeters per hour. $R(3)=10.5$ millimeters is the amount already collected by that time.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-interpret-negative-flow",
+          "prompt": "Water enters a pool at a rate $r(t)=12+4\\cos(\\pi t/6)$ gallons per minute, where $t$ is minutes after the pump starts. Find $r'(3)$ and explain what its sign says about the inflow. Is the amount of water added by the pump increasing at that moment?",
+          "answer": "$r'(t)=-\\dfrac{2\\pi}{3}\\sin(\\pi t/6)$, so $r'(3)=-2\\pi/3$. At 3 minutes the inflow rate is falling by $2\\pi/3$ gallons per minute each minute. But $r(3)=12$ gallons per minute is positive, so the total amount added by the pump is still increasing.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-4.1-table-rate-of-rate",
+          "prompt": "A toll plaza records its crossing rate $C(t)$ in vehicles per hour, where $t$ is hours after 7 a.m. Use the times that surround $t=3$ most closely to estimate $C'(3)$. Show your setup and explain what the sign and units say about traffic at 10 a.m.\n\n| Time $t$ (hours) | 1 | 2 | 4 | 6 |\n| --- | --- | --- | --- | --- |\n| Crossing rate $C(t)$ (vehicles per hour) | 420 | 480 | 360 | 290 |",
+          "answer": "Use $t=2$ and $t=4$. The estimate is $\\dfrac{C(4)-C(2)}{4-2}=\\dfrac{360-480}{2}=-60$. At 10 a.m., the crossing rate was decreasing by about 60 vehicles per hour each hour. The negative sign describes the change in that rate.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "A toll plaza records its crossing rate $C(t)$ in vehicles per hour, where $t$ is hours after 7 a.m. Use the times that surround $t=3$ most closely to estimate $C'(3)$. Show your setup and explain what the sign and units say about traffic at 10 a.m."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Time $t$ (hours)",
+                "1",
+                "2",
+                "4",
+                "6"
+              ],
+              "rows": [
+                [
+                  "Crossing rate $C(t)$ (vehicles per hour)",
+                  "420",
+                  "480",
+                  "360",
+                  "290"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-4.1-7cce6e671ece-p1-01",
+          "prompt": "Interpret the given derivative in the context of the problem.\n\nThe function $P(t)$ models the population of the world, in billions of people, where $t$ is the number of years since January 1, 1990. Interpret $P'(15)=0.08$.",
+          "answer": "In 2005, the model says the world population was increasing at an instantaneous rate of 0.08 billion people per year, or 80 million people per year.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.1-7cce6e671ece-p1-02",
+          "prompt": "Interpret the given derivative in the context of the problem.\n\nThe rate of water flowing from a dam is modeled by $w(t)$, where $w$ is measured in gallons per second and $t$ is seconds. Interpret $w'(5)=200$.",
+          "answer": "At 5 seconds, the flow rate is increasing by 200 gallons per second each second. The derivative has units of gallons per second squared.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.1-instant-rate": [
+      [
+        "-1"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.1-afdb85ffdd74"
+}

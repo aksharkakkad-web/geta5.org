@@ -11,7 +11,6 @@ import { v2Courses } from '@/lib/v2/shell'
 
 type History = {
   drafts: { activity: string; course: string; topics: string; updated_at: string }[] | null
-  savedStreak: { streak_count: number; streak_last_date: string | null } | null
   legacyCourses: { subject: string; unit: string; total_attempts: number }[] | null
   previousWriting: {
     id: string; subject: string; question_id: string; responses: Record<string, string>;
@@ -23,7 +22,7 @@ const courseName = (subject: string) => v2Courses.find(course => course.legacy =
 const formatDate = (date: string) => new Date(date).toLocaleDateString()
 
 export function V2History() {
-  const { ready, authenticated, configured, questionTotal } = useV2()
+  const { ready, authenticated, configured, questionTotal, studyMetrics } = useV2()
   const [record, setRecord] = useState<History | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -46,10 +45,10 @@ export function V2History() {
       {!ready ? <p role="status">Loading progress…</p> : !authenticated ? <V2AuthGate href={v2Route('/v2/history')} /> : <>
         <h1 className="g5-title">Study history</h1>
         {questionTotal !== null && <p>{questionTotal.toLocaleString()} lifetime questions answered</p>}
+        {studyMetrics && <p>{Math.floor(studyMetrics.activeSeconds / 60).toLocaleString()} study min · {studyMetrics.streakDays}-day streak</p>}
         {!configured ? <p>Local test work is saved on this browser.</p> : failed ?
           <p role="alert">Could not load your history. <button className="g5-button g5-button--quiet" onClick={() => location.reload()}>Retry</button></p>
           : !record ? <p role="status">Loading history…</p> : <>
-          {record.savedStreak && <p>Saved streak: {record.savedStreak.streak_count} days</p>}
           <section className="v2-panel">
             <h2 className="g5-heading">Saved study sessions</h2>
             {record.drafts === null ? <p>Saved sessions are unavailable.</p> : !record.drafts.length ? <p>No saved sessions yet.</p> : <ul>

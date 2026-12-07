@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.16",
+  "title": "Intermediate Value Theorem (IVT)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use continuity to guarantee an intermediate output",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The **Intermediate Value Theorem** applies when $f$ is continuous on $[a,b]$. If a number $N$ lies strictly between $f(a)$ and $f(b)$, then some $c$ in $(a,b)$ satisfies $f(c)=N$. The graph has to pass through every height between the two endpoint heights.\n\nThe theorem gives existence. It does not find $c$ or guarantee that only one $c$ works. If $N$ equals an endpoint value, that endpoint already gives $N$. An interior solution would need more evidence."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Guarantee a root without solving the equation",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $p(x)=x^3+x-3$ on $[1,2]$. A polynomial is continuous there. Calculate $p(1)=1+1-3=-1$ and $p(2)=8+2-3=7$. Since $0$ is strictly between $-1$ and $7$, the IVT guarantees some $c$ in $(1,2)$ with $p(c)=0$.\n\nA sign change across a gap does not establish a root. For example, $1/x$ is negative at $-1$ and positive at $1$, but it is undefined at $0$ and is never zero. Check continuity before using endpoint values."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d749ada2cca50a2ddff2fd05e1c17c96c2fe52eaf2ffb23094913d96863437b4.png",
+              "alt": "The polynomial rises from the point (1, negative 1) to (2, 7) and crosses the horizontal axis at an input between them.",
+              "caption": "The continuous curve passes through height zero between $x=1$ and $x=2$."
+            }
+          ]
+        },
+        {
+          "id": "find-two-different-crossings",
+          "title": "Use separate intervals to guarantee multiple solutions",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "You can apply the Intermediate Value Theorem on more than one interval. Suppose $f$ is continuous on $[0,4]$, with $f(0)=1$, $f(2)=5$, and $f(4)=2$. The target $3$ lies between the values at $0$ and $2$, so it is reached at some input in $(0,2)$. It also lies between the values at $2$ and $4$, so it is reached again in $(2,4)$.\n\nThe two open intervals are disjoint, so these must be **different inputs**. This gives at least two solutions of $f(x)=3$. The theorem allows additional crossings and gives no exact locations."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "cHp3foku50g"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.16-bracket-an-output",
+          "kind": "formula",
+          "prompt": "How does the Intermediate Value Theorem guarantee a root when $f(2)=-3$ and $f(5)=6$?",
+          "answer": "If $f$ is continuous on $[2,5]$, it attains every value between $-3$ and $6$. Since zero lies strictly between them, some $c\\in(2,5)$ has $f(c)=0$."
+        },
+        {
+          "id": "calc-ab-card-1.16-existence-versus-uniqueness",
+          "kind": "concept",
+          "prompt": "What can the Intermediate Value Theorem establish about a root, and what question remains?",
+          "answer": "It establishes that at least one root exists under its conditions. The exact location and whether there are other roots require more information."
+        },
+        {
+          "id": "calc-ab-card-1.16-separate-ivt-intervals",
+          "kind": "concept",
+          "prompt": "A continuous function satisfies $f(0)=1$, $f(2)=5$, and $f(4)=2$. How many solutions of $f(x)=3$ are guaranteed?",
+          "answer": "At least two. The IVT gives one in $(0,2)$ and another in $(2,4)$. The intervals do not overlap."
+        },
+        {
+          "id": "calc-ab-card-1.16-target-outside-endpoint-values",
+          "kind": "concept",
+          "prompt": "A continuous function has endpoint outputs $2$ and $5$. Can you conclude the function never reaches $6$ inside?",
+          "answer": "No. The IVT guarantees every height between $2$ and $5$. The graph can still rise above $5$ and come back down."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.16-guide-01",
+          "prompt": "Use the IVT to show that $x^3-2x-2=0$ has a solution in $(1,2)$.",
+          "answer": "The polynomial is continuous on $[1,2]$. Its values are $1-2-2=-3$ and $8-4-2=2$. Since $0$ lies between them, the IVT gives a root in $(1,2)$.",
+          "response": "self-check"
+        },
+        {
+          "id": "calc-ab-1.16-guide-02",
+          "prompt": "A continuous function has $f(2)=4$ and $f(6)=9$. What does the IVT tell you about $f(x)=7$ and $f(x)=10$ on $(2,6)$?",
+          "answer": "$7$ is between the endpoint values, so at least one interior input gives $7$. The IVT gives no guarantee for $10$. The function could rise above both endpoint values before coming back down.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.16-ca1-blank-002",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nOn the interval $0 \\le x \\le 10$ what is the minimum number of zeros?\n\n| $x$ | $0$ | $2$ | $4$ | $7$ | $10$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $-100$ | $-1$ | $-3$ | $2$ | $-5$ |",
+          "answer": "The sampled outputs lie on opposite sides of $0$ across $(4,7)$, $(7,10)$. By the Intermediate Value Theorem, $f$ reaches $0$ at least once in each of these intervals. Connecting consecutive table points with line segments reaches $0$ exactly that many times, so the minimum is **2**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nOn the interval $0 \\le x \\le 10$ what is the minimum number of zeros?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$2$",
+                "$4$",
+                "$7$",
+                "$10$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-100$",
+                  "$-1$",
+                  "$-3$",
+                  "$2$",
+                  "$-5$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca1-blank-003",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nFor $2 \\le x \\le 7$, what is the fewest possible times $f(x)=1$?\n\n| $x$ | $0$ | $2$ | $4$ | $7$ | $10$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $-100$ | $-1$ | $-3$ | $2$ | $-5$ |",
+          "answer": "The sampled outputs lie on opposite sides of $1$ across $(4,7)$. By the Intermediate Value Theorem, $f$ reaches $1$ at least once in this interval. Connecting consecutive table points with line segments reaches $1$ exactly that many times, so the minimum is **1**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nFor $2 \\le x \\le 7$, what is the fewest possible times $f(x)=1$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$2$",
+                "$4$",
+                "$7$",
+                "$10$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-100$",
+                  "$-1$",
+                  "$-3$",
+                  "$2$",
+                  "$-5$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca1-blank-004",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nFor $0 \\le x \\le 7$, what is the fewest possible times $f(x)=-2$?\n\n| $x$ | $0$ | $2$ | $4$ | $7$ | $10$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $-100$ | $-1$ | $-3$ | $2$ | $-5$ |",
+          "answer": "The sampled outputs lie on opposite sides of $-2$ across $(0,2)$, $(2,4)$, $(4,7)$. By the Intermediate Value Theorem, $f$ reaches $-2$ at least once in each of these intervals. Connecting consecutive table points with line segments reaches $-2$ exactly that many times, so the minimum is **3**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nFor $0 \\le x \\le 7$, what is the fewest possible times $f(x)=-2$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$2$",
+                "$4$",
+                "$7$",
+                "$10$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$-100$",
+                  "$-1$",
+                  "$-3$",
+                  "$2$",
+                  "$-5$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca1-blank-006",
+          "prompt": "Below is a table of values for a continuous function $g$.\n\nOn the interval $-5 \\le x \\le 30$ what is the minimum number of zeros?\n\n| $x$ | $-5$ | $10$ | $17$ | $20$ | $30$ |\n| --- | --- | --- | --- | --- | --- |\n| $g(x)$ | $2$ | $6$ | $-5$ | $9$ | $1$ |",
+          "answer": "The sampled outputs lie on opposite sides of $0$ across $(10,17)$, $(17,20)$. By the Intermediate Value Theorem, $g$ reaches $0$ at least once in each of these intervals. Connecting consecutive table points with line segments reaches $0$ exactly that many times, so the minimum is **2**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $g$.\n\nOn the interval $-5 \\le x \\le 30$ what is the minimum number of zeros?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-5$",
+                "$10$",
+                "$17$",
+                "$20$",
+                "$30$"
+              ],
+              "rows": [
+                [
+                  "$g(x)$",
+                  "$2$",
+                  "$6$",
+                  "$-5$",
+                  "$9$",
+                  "$1$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-002",
+          "prompt": "Below is a table of values for a continuous function $g$.\n\nOn the interval $0 \\le x \\le 50$ what is the minimum number of zeros?\n\n| $x$ | $0$ | $5$ | $13$ | $28$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| $g(x)$ | $-4$ | $8$ | $20$ | $11$ | $-15$ |",
+          "answer": "The sampled outputs lie on opposite sides of $0$ across $(0,5)$, $(28,50)$. By the Intermediate Value Theorem, $g$ reaches $0$ at least once in each of these intervals. Connecting consecutive table points with line segments reaches $0$ exactly that many times, so the minimum is **2**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $g$.\n\nOn the interval $0 \\le x \\le 50$ what is the minimum number of zeros?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$5$",
+                "$13$",
+                "$28$",
+                "$50$"
+              ],
+              "rows": [
+                [
+                  "$g(x)$",
+                  "$-4$",
+                  "$8$",
+                  "$20$",
+                  "$11$",
+                  "$-15$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-003",
+          "prompt": "Below is a table of values for a continuous function $g$.\n\nFor $5 \\le x \\le 28$, what is the fewest possible times $g(x)=10$?\n\n| $x$ | $0$ | $5$ | $13$ | $28$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| $g(x)$ | $-4$ | $8$ | $20$ | $11$ | $-15$ |",
+          "answer": "The sampled outputs lie on opposite sides of $10$ across $(5,13)$. By the Intermediate Value Theorem, $g$ reaches $10$ at least once in this interval. Connecting consecutive table points with line segments reaches $10$ exactly that many times, so the minimum is **1**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $g$.\n\nFor $5 \\le x \\le 28$, what is the fewest possible times $g(x)=10$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$5$",
+                "$13$",
+                "$28$",
+                "$50$"
+              ],
+              "rows": [
+                [
+                  "$g(x)$",
+                  "$-4$",
+                  "$8$",
+                  "$20$",
+                  "$11$",
+                  "$-15$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-004",
+          "prompt": "Below is a table of values for a continuous function $g$.\n\nFor $0 \\le x \\le 28$, what is the fewest possible times $g(x)=5$?\n\n| $x$ | $0$ | $5$ | $13$ | $28$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| $g(x)$ | $-4$ | $8$ | $20$ | $11$ | $-15$ |",
+          "answer": "The sampled outputs lie on opposite sides of $5$ across $(0,5)$. By the Intermediate Value Theorem, $g$ reaches $5$ at least once in this interval. Connecting consecutive table points with line segments reaches $5$ exactly that many times, so the minimum is **1**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $g$.\n\nFor $0 \\le x \\le 28$, what is the fewest possible times $g(x)=5$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$0$",
+                "$5$",
+                "$13$",
+                "$28$",
+                "$50$"
+              ],
+              "rows": [
+                [
+                  "$g(x)$",
+                  "$-4$",
+                  "$8$",
+                  "$20$",
+                  "$11$",
+                  "$-15$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-006",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nOn the interval $-12 \\le x \\le 40$ what is the minimum number of zeros?\n\n| $x$ | $-12$ | $-6$ | $-1$ | $30$ | $40$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $6$ | $30$ | $-40$ | $-10$ | $10$ |",
+          "answer": "The sampled outputs lie on opposite sides of $0$ across $(-6,-1)$, $(30,40)$. By the Intermediate Value Theorem, $f$ reaches $0$ at least once in each of these intervals. Connecting consecutive table points with line segments reaches $0$ exactly that many times, so the minimum is **2**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nOn the interval $-12 \\le x \\le 40$ what is the minimum number of zeros?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-12$",
+                "$-6$",
+                "$-1$",
+                "$30$",
+                "$40$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$6$",
+                  "$30$",
+                  "$-40$",
+                  "$-10$",
+                  "$10$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-007",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nFor $-1 \\le x \\le 40$, what is the fewest possible times $f(x)=15$?\n\n| $x$ | $-12$ | $-6$ | $-1$ | $30$ | $40$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $6$ | $30$ | $-40$ | $-10$ | $10$ |",
+          "answer": "The table does not force $f(x)=15$ on $[-1,40]$. Connecting consecutive table points with line segments gives a continuous function that never reaches $15$. The minimum is **0**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nFor $-1 \\le x \\le 40$, what is the fewest possible times $f(x)=15$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-12$",
+                "$-6$",
+                "$-1$",
+                "$30$",
+                "$40$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$6$",
+                  "$30$",
+                  "$-40$",
+                  "$-10$",
+                  "$10$"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.16-ca2-blank-008",
+          "prompt": "Below is a table of values for a continuous function $f$.\n\nFor $-12 \\le x \\le -1$, what is the fewest possible times $f(x)=3$?\n\n| $x$ | $-12$ | $-6$ | $-1$ | $30$ | $40$ |\n| --- | --- | --- | --- | --- | --- |\n| $f(x)$ | $6$ | $30$ | $-40$ | $-10$ | $10$ |",
+          "answer": "The sampled outputs lie on opposite sides of $3$ across $(-6,-1)$. By the Intermediate Value Theorem, $f$ reaches $3$ at least once in this interval. Connecting consecutive table points with line segments reaches $3$ exactly that many times, so the minimum is **1**.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Minimum number"
+            }
+          ],
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Below is a table of values for a continuous function $f$.\n\nFor $-12 \\le x \\le -1$, what is the fewest possible times $f(x)=3$?"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$x$",
+                "$-12$",
+                "$-6$",
+                "$-1$",
+                "$30$",
+                "$40$"
+              ],
+              "rows": [
+                [
+                  "$f(x)$",
+                  "$6$",
+                  "$30$",
+                  "$-40$",
+                  "$-10$",
+                  "$10$"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "fm-ab-1.16-ca1-blank-002": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.16-ca1-blank-003": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.16-ca1-blank-004": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-1.16-ca1-blank-006": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-002": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-003": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-004": [
+      [
+        "1"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-006": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-007": [
+      [
+        "0"
+      ]
+    ],
+    "fm-ab-1.16-ca2-blank-008": [
+      [
+        "1"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.16-4fd4ae8833ec"
+}

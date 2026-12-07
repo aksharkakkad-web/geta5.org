@@ -1,4 +1,6 @@
-export type StudyActivity = 'guide' | 'vocab' | 'mcq' | 'saq' | 'dbq' | 'leq'
+import { checkNumericAnswer } from './numeric-answers'
+
+export type StudyActivity = 'guide' | 'vocab' | 'mcq' | 'numeric' | 'saq' | 'dbq' | 'leq'
 export type ScoredActivity = Exclude<StudyActivity, 'guide'>
 export type WrittenActivity = 'saq' | 'dbq' | 'leq'
 export type StudyScope = { course: string; topics: string[] }
@@ -8,18 +10,32 @@ export type StudyScope = { course: string; topics: string[] }
  * generated. `credit` includes any required disclosure of changes to the source image.
  */
 export type StimulusImage = { src: string; alt: string; credit?: string; sourceUrl?: string; licenseUrl?: string }
+export type CalcFigure = StimulusImage & { caption?: string }
 /** A table stimulus split for rendering: ordered prose (literal text plus **bold**) and tables, with provenance. */
 export type McqStimulusTable = { title: string; blocks: GuideBlock[]; references: WrittenReference[] }
 export type McqContent = {
   questions: {
     id: string
     question: string
+    reviewedExplanation?: string
+    stimulusAfterPrompt?: boolean
     /** `content` is always the verbatim editorial stimulus; when `table` is present it is what gets rendered. */
     stimulus?: { content: string; image?: StimulusImage; table?: McqStimulusTable } | null
-    choices: { id: string; text: string; is_correct: boolean; explanation: string }[]
+    choices: { id: string; text: string; is_correct: boolean; explanation: string; image?: StimulusImage }[]
   }[]
 }
-export type VocabContent = { practiceIds: string[]; cards: { id: string; prompt: string; answer: string }[] }
+export type VocabContent = { practiceIds: string[]; cards: { id: string; prompt: string; answer: string; kind?: 'formula' | 'concept' }[] }
+export type NumericContent = {
+  questions: Array<{
+    id: string
+    prompt: string
+    answer: string
+    response: 'numeric' | 'expression' | 'self-check'
+    fields?: { label: string }[]
+    figure?: CalcFigure
+    promptBlocks?: GuideBlock[]
+  }>
+}
 export type MixedVocab = {
   version: string
   topics: string[]
@@ -42,7 +58,7 @@ export type PracticeReference = {
 }
 export type GuideContent = {
   /** Each section uses exactly one of markdown, blocks (imported packages) or html (staging fixture). */
-  sections: { id: string; title: string; markdown?: string; blocks?: GuideBlock[]; html?: string }[]
+  sections: { id: string; title: string; markdown?: string; blocks?: GuideBlock[]; html?: string; figure?: CalcFigure; figures?: CalcFigure[] }[]
   prompts: { id: string; title: string; prompt: string }[]
   youtubeId?: string
   practiceReferences?: PracticeReference[]
@@ -101,6 +117,7 @@ export type StudyActivities = {
   guide: GuideContent
   vocab: VocabContent
   mcq: McqContent
+  numeric: NumericContent
   saq: WrittenContent
   dbq: WrittenContent
   leq: WrittenContent
@@ -112,11 +129,13 @@ export type StudyPackage = {
   version: string
   staging?: boolean
   activities: Partial<StudyActivities>
+  /** Server catalog keys. Only activities may be projected to the student screen. */
+  numericAnswers?: Record<string, string[][]>
 }
 export type StudyTopic = Pick<StudyPackage, 'course' | 'topic' | 'title' | 'version' | 'staging'>
 
 export const STUDY_LABELS: Record<StudyActivity, string> = {
-  guide: 'Study Guide', vocab: 'Vocab', mcq: 'MCQs', saq: 'SAQ', dbq: 'DBQ', leq: 'LEQ',
+  guide: 'Study Guide', vocab: 'Vocab', mcq: 'MCQs', numeric: 'Practice questions', saq: 'SAQ', dbq: 'DBQ', leq: 'LEQ',
 }
 /** Version of the saved Topic 1.1 layout fixture (`study-catalog.ts`); client-safe, so it does not bundle the fixture. */
 export const STAGING_FIXTURE_VERSION = 'world-1.1-staging-1'
@@ -206,6 +225,11 @@ export function findStudyItem(packet: StudyPackage, id: string): {
   id: string; version: string; activity: ScoredActivity; check: (answer: unknown) => boolean | null
 } | undefined {
   const base = { id, version: packet.version }
+  const numeric = packet.activities.numeric?.questions.find(question => question.id === id)
+  const keys = packet.numericAnswers?.[id]
+  if (numeric?.response === 'numeric' && keys) {
+    return { ...base, activity: 'numeric', check: answer => checkNumericAnswer(answer, keys) }
+  }
   const mcq = packet.activities.mcq?.questions.find((question) => question.id === id)
   if (mcq) return { ...base, activity: 'mcq', check(answer) {
     const choice = mcq.choices.find((option) => option.id === answer)
@@ -333,6 +357,8 @@ export function writtenGradingPrompt(activity: WrittenActivity, content: Written
 }
 
 export function assignableMcqs(packet: StudyPackage) {
+  // Classroom snapshots cannot yet preserve Calc choice graphics or render its math.
+  if (packet.course === 'calc-ab') return []
   return (packet.activities.mcq?.questions ?? []).map((question) => ({
     id: question.id,
     version: packet.version,

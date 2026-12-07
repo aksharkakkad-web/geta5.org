@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.4",
+  "title": "Area Between Curves (with respect to x)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Make a vertical strip",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For curves written as functions of $x$, draw a thin **vertical** rectangle. Its height is upper $y$ minus lower $y$, and its width is $dx$. Then $A=\\int_a^b[y_{\\text{top}}(x)-y_{\\text{bottom}}(x)]\\,dx$ as long as these roles stay the same across the interval.\n\nFind $a,b$ from the given vertical boundaries or from the $x$-coordinates of intersections. Take a sample $x$ between the intersection values to identify the top curve. The height of a strip is positive even if both curves are below the $x$-axis. If the order changes, use separate integrals as in Topic 8.6."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Area between a line and a parabola",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the area bounded by $y=x+2$ and $y=x^2$. Setting them equal gives $x^2-x-2=(x-2)(x+1)=0$. The bounds are $-1$ and $2$. Test $x=0$: the line has height $2$ and the parabola has height $0$, so the line is above throughout the inside of this interval.\n\n$A=\\int_{-1}^{2}(x+2-x^2)\\,dx=\\left[x^2/2+2x-x^3/3\\right]_{-1}^{2}=10/3-(-7/6)=9/2$ square units. Keep both heights evaluated at the same $x$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4c50e254592bc9c5eb14fb23deff1b7edd9c71f9112ec8471aa5f8e39d8995a9.png",
+              "alt": "A rising line and an upward parabola meet at (-1,1) and (2,4). A vertical segment at x equals zero connects the two boundaries.",
+              "caption": "At $x=0$, the vertical strip goes from the parabola at $0$ to the line at $2$."
+            }
+          ]
+        },
+        {
+          "id": "given-vertical-boundaries",
+          "title": "Use the bounds named in the problem",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the area between $y=5-x$ and $y=x-1$ **from $x=1$ to $x=2$**. The lines intersect at $x=3$, but the two stated vertical lines close off this region first. Use $1$ and $2$ as the integral bounds.\n\nAt $x=1.5$, the upper curve has height $3.5$ and the lower curve has height $0.5$. Their gap is $(5-x)-(x-1)=6-2x$ throughout $[1,2]$. Thus\n\n$A=\\int_1^2 (6-2x)\\,dx=[6x-x^2]_1^2=3$ square units.\n\nA quick check is to see that the slice height falls linearly from $4$ to $2$ over a width of $1$. That makes a trapezoid of area $3$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "jCFtJZ-DcuE"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.4-vertical-slices",
+          "kind": "formula",
+          "prompt": "How do you find the area between $y=u(x)$ and $y=\\ell(x)$ on $[a,b]$ when $u(x)\\ge\\ell(x)$ throughout?",
+          "answer": "Integrate $\\int_a^b[u(x)-\\ell(x)]\\,dx$. For upper $y=x$ and lower $y=x^2$ on $[0,1]$, the area is $\\int_0^1(x-x^2)\\,dx=1/6$."
+        },
+        {
+          "id": "calc-ab-card-8.4-why-top-minus-bottom",
+          "kind": "concept",
+          "prompt": "Why can you use top minus bottom even if both curves lie below the horizontal axis?",
+          "answer": "A vertical slice's height is the difference of its endpoint coordinates. The higher endpoint has the larger coordinate, so the difference remains nonnegative."
+        },
+        {
+          "id": "calc-ab-card-8.4-use-given-x-boundaries",
+          "kind": "concept",
+          "prompt": "Two curves meet at $x=5$, but a question asks for the area between them from $x=1$ to $x=3$. What bounds go in the integral?",
+          "answer": "Use $1$ and $3$. Those vertical lines bound the requested region. Intersections matter when the curves themselves close the region or change order within the requested interval."
+        },
+        {
+          "id": "calc-ab-card-8.4-subtract-entire-curve",
+          "kind": "formula",
+          "prompt": "At a fixed $x$, the upper curve is $4-x^2$ and the lower curve is $2-x$. What is the slice height?",
+          "answer": "Subtract the whole lower expression: $(4-x^2)-(2-x)=2+x-x^2$. The minus sign applies to both terms in $2-x$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-4-arch-area",
+          "prompt": "Find the area between $y=4-x^2$ and $y=0$ from $x=-2$ to $x=2$.",
+          "answer": "The parabola is above the axis there. The area is $[4x-x^3/3]_{-2}^2=32/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-4-line-v-parabola",
+          "prompt": "Between $x=0$ and $x=1$, which curve is on top, $y=x$ or $y=x^2$? Use this to find the area between them.",
+          "answer": "$x\\ge x^2$ on $[0,1]$, so the line is on top. Integrate $\\int_0^1(x-x^2)\\,dx=1/2-1/3=1/6$ square unit.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-01",
+          "prompt": "Find the area of the region bounded by the given graphs. Show your work.\n\n$y=x^2-4x-5$ and $y=2x-5$.",
+          "answer": "Setting the two equations equal gives $x=0$ and $x=6$. The line is on top between these points, so $\\int_0^6(6x-x^2)\\,dx=[3x^2-x^3/3]_0^6=36$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area (square units)"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-02",
+          "prompt": "Find the area of the region bounded by the given graphs. Show your work.\n\n$y=3x^2$, $y=0$, $x=1$, and $x=3$.",
+          "answer": "The parabola lies above the $x$-axis over $[1,3]$. The area is $\\int_1^3 3x^2\\,dx=[x^3]_1^3=26$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area (square units)"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p1-01",
+          "prompt": "Find the area of the region bounded by the given graphs. Show your work.\n\n$y=\\sqrt[3]{x}$, $x=0$, and $y=2$.",
+          "answer": "The cube-root curve meets $y=2$ at $x=8$. The area is $\\int_0^8(2-\\sqrt[3]{x})\\,dx=[2x-\\tfrac34x^{4/3}]_0^8=4$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area (square units)"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p1-02",
+          "prompt": "Find the area of the region bounded by the given graphs. Show your work.\n\n$y=x^2$ and $y=4x-x^2$.",
+          "answer": "The curves intersect at $x=0,2$. The upper parabola on that interval is $4x-x^2$, so the area is $\\int_0^2(4x-2x^2)\\,dx=8/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area (square units)"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-03",
+          "prompt": "Find the area of the region bounded by the given graphs. Show your work.\n\n$y=\\ln x$, $y=-\\sqrt{x}$, and $x=3$.",
+          "answer": "The two curves intersect where $\\ln x+\\sqrt{x}=0$, at $a\\approx0.4948664$. The logarithm lies on top for $a<x\\le3$. The area is $\\int_a^3(\\ln x+\\sqrt{x})\\,dx=[x\\ln x-x+\\tfrac23x^{3/2}]_a^3\\approx4.3708$ square units.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-04",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$f(x)=x^2-4$, $g(x)=x-2$, and $h(x)=2-3x^2$.",
+          "answer": "The left endpoint is $x=-1$, where $f=g$. The top switches from $g$ to $h$ at $x=1$, and the right endpoint is $x=\\sqrt{3/2}$, where $f=h$. The area is $\\int_{-1}^{1}(-x^2+x+2)\\,dx+\\int_1^{\\sqrt{3/2}}(-4x^2+6)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/f5dfa49c0f14e17e1e8d2af16bd92cf1eb0dc15dc70ce958f253dcc2e25446c1.png",
+            "alt": "The shaded region is above the upward parabola and below the line on the left and the downward parabola on the right.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-05",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$y=\\sqrt{x}$, $y=x-3$, $x=0$, and $y=-2$.",
+          "answer": "The lower edge switches from $y=-2$ to $y=x-3$ at $x=1$. The line meets the square-root curve at $a=(7+\\sqrt{13})/2\\approx5.3028$. Thus the area is $\\int_0^1(\\sqrt{x}+2)\\,dx+\\int_1^a(\\sqrt{x}-x+3)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/1bc37f45cc95ef388b4687065415af9102de6b982e7a146b3bb77a95995e1157.png",
+            "alt": "The shaded region lies below the square-root curve. Its lower edge is the horizontal line y = −2 up to the slanted line, then y = x − 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p1-06",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$f(x)=\\sqrt{3x}+1$ and $g(x)=x+1$.",
+          "answer": "The curves meet at $x=0$ and $x=3$ from $\\sqrt{3x}=x$. The square-root graph lies on top between those points. Use $\\int_0^3(\\sqrt{3x}-x)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/bda430a552717c421b1e2cba91d010623f46d1d0b889c18204f4e75cc2640687.png",
+            "alt": "The shaded region lies between the square-root curve above and the rising line below, from x = 0 to x = 3.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p2-01",
+          "prompt": "Let $R$ be the shaded region bounded by the given curves. If $x=k$ divides $R$ into two regions of equal area, find $k$.\n\n$y=3\\sqrt{x}$, $y=-\\sqrt{x}$, and $x=4$.",
+          "answer": "The slice height is $4\\sqrt{x}$ and the full area is $[\\tfrac83x^{3/2}]_0^4=64/3$. Solve $\\int_0^k4\\sqrt{x}\\,dx=32/3$. This gives $k=4^{2/3}\\approx2.5198$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/03365e44662832009833e1667ddda2b22cef8d1daed823f1b1b0d8b3f409ab82.png",
+            "alt": "The region lies between the upper and lower square-root curves from their common endpoint at x = 0 to the vertical line x = 4.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-30773fc79547-p2-02",
+          "prompt": "Let $R$ be the shaded region bounded by the given curves. If $x=k$ divides $R$ into two regions of equal area, find $k$.\n\n$y=-\\frac1{x^2}$, $y=3$, $x=-3$, and $x=-1$.",
+          "answer": "The slice height is $3+1/x^2$ and an antiderivative is $F(x)=3x-1/x$. The equal-area condition is $F(k)=\\frac12(F(-3)+F(-1))=-16/3$. Solving and selecting the root in $[-3,-1]$ gives $k=\\frac{-8-\\sqrt{91}}9\\approx-1.9488$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/2a4c9d252ec13dd825dbd5a6e5860bc978f2aa0636d2571f9b9de138b05bb9e5.png",
+            "alt": "The shaded region lies below the line y = 3 and above the negative reciprocal-square curve, between x = −3 and x = −1.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p1-03",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$f(x)=\\sqrt[3]{x}$ and $g(x)=x$.",
+          "answer": "The shaded part is between $x=0$ and $x=1$ where the cube-root curve lies above the line. Its area is $\\int_0^1(\\sqrt[3]{x}-x)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/1f41a66a394419f07138607dbbd01377f41a05110e6711392256e6d3ed2baebd.png",
+            "alt": "Only the first-quadrant region between the cube-root curve and the line is shaded, from (0, 0) to (1, 1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p1-04",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$y=-\\sqrt{x}-1$, $y=1$, $y=5-2x$, and $x=0$.",
+          "answer": "The upper boundary is $y=1$ until it reaches $y=5-2x$ at $x=2$. The slanted line meets the lower curve at $x=4$. Use $\\int_0^2(2+\\sqrt{x})\\,dx+\\int_2^4(6-2x+\\sqrt{x})\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/ee7be130294a2900f9bffa61594447dbb6a569b6d46f53cde5df25952254d898.png",
+            "alt": "The shaded region starts at the y-axis, lies above the negative square-root curve, and has a flat upper edge followed by a descending straight upper edge.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p1-05",
+          "prompt": "Set up integrals for the area of the shaded region. Do not evaluate. Use a calculator if needed to find the bounds.\n\n$y=x^2+1$, $y=-2$, $y=2-x$, and $x=-1$.",
+          "answer": "The upper boundary changes where $x^2+1=2-x$, at $a=(\\sqrt5-1)/2$ within the region. The bottom is always $y=-2$ and the right endpoint is $x=4$. Use $\\int_{-1}^a(x^2+3)\\,dx+\\int_a^4(4-x)\\,dx$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/78c87778ea62ac1e9ef5303b5037ce8747ce70ed8d0163e60dde1a34182738e7.png",
+            "alt": "The shaded region has bottom y = −2 and left boundary x = −1. Its upper edge follows the parabola before switching to the slanted line.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p2-01",
+          "prompt": "Let $R$ be the shaded region bounded by the given curves. If $x=k$ divides $R$ into two regions of equal area, find $k$.\n\n$y=-x^2+x+3$, $y=\\frac12x^2-x-3$, $x=-1$, and $x=2$.",
+          "answer": "The slice height is $-\\tfrac32x^2+2x+6$, whose antiderivative is $F(x)=-\\tfrac12x^3+x^2+6x$. Solve $F(k)=\\frac12(F(-1)+F(2))=15/4$ in $[-1,2]$ to get $k\\approx0.547$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/1fe36be16db53c96b9b89d15d31d74d57b8d435e9e71136178faf9a716b68af5.png",
+            "alt": "The shaded region lies between the upper and lower parabola and is cut off by the lines x = −1 and x = 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.4-4990d30896d9-p2-02",
+          "prompt": "Let $R$ be the shaded region bounded by the given curves. If $x=k$ divides $R$ into two regions of equal area, find $k$.\n\n$y=x^3$ and $y=4x$.",
+          "answer": "The shaded region is the positive-$x$ lobe, with area $\\int_0^2(4x-x^3)\\,dx=4$. Set $2k^2-k^4/4=2$. The solution in $[0,2]$ is $k=\\sqrt{4-2\\sqrt2}\\approx1.082$.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/4abb7d63001ac10ecf2dbbdd52deff2c999d47e99eacf0e4ea6e36e2132738c5.png",
+            "alt": "Only the region with positive x is shaded, between the line above and the cubic below, from (0, 0) to (2, 8).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.4_ca2.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-4-arch-area": [
+      [
+        "32/3"
+      ]
+    ],
+    "calc-ab-8-4-line-v-parabola": [
+      [
+        "1/6"
+      ]
+    ],
+    "fm-ab-8.4-30773fc79547-p1-01": [
+      [
+        "36"
+      ]
+    ],
+    "fm-ab-8.4-30773fc79547-p1-02": [
+      [
+        "26"
+      ]
+    ],
+    "fm-ab-8.4-4990d30896d9-p1-01": [
+      [
+        "4"
+      ]
+    ],
+    "fm-ab-8.4-4990d30896d9-p1-02": [
+      [
+        "8/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.4-492575abd611"
+}

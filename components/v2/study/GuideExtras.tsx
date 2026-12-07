@@ -23,12 +23,13 @@ export function GuideTakeaways({ id, heading: Heading, children }: GuideSectionP
 
 type GuideVideoProps = GuideSectionProps & NonNullable<GuideResources['video']> & {
   heimler: boolean
+  provider?: string
   topicTitle?: string
 }
 
-export function GuideVideo({ id, heading: Heading, videoId, scope, heimler, topicTitle }: GuideVideoProps) {
+export function GuideVideo({ id, heading: Heading, videoId, scope, heimler, provider, topicTitle }: GuideVideoProps) {
   const headingId = useId()
-  const title = heimler ? 'Heimler’s History' : guideVideoLabel
+  const title = provider ?? (heimler ? 'Heimler’s History' : guideVideoLabel)
   const label = scope === 'unit-short' ? 'Quick unit review' : scope === 'unit' ? 'Unit review' : 'Topic review'
   const playerTitle = [title, label, topicTitle].filter(Boolean).join(' · ')
 

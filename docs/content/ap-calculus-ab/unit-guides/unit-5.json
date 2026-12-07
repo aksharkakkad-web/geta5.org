@@ -1,0 +1,2989 @@
+{
+  "unit": 5,
+  "title": "Analytical Applications of Differentiation",
+  "overview": "A derivative tells you how a function behaves near a point or over an interval. In this unit you will use slopes to locate rising and falling parts of a graph, identify its highest and lowest values, and describe how it bends. You will also use those tools to find a best choice, such as the garden dimensions that give the greatest area.\n\nStart by asking what type of evidence you need. Use $f'$ for direction, $f''$ for concavity, and values of $f$ to compare actual heights. When a problem involves a theorem, check its conditions before stating its conclusion.",
+  "synthesis": "Start with the domain. A hole, a corner and an endpoint each affect what you can conclude, and they are easy to miss when you only solve $f'(x)=0$. Use this checklist when a problem combines several skills:\n\n1. Find intervals of increase and decrease with the sign of $f'$.\n2. Find local extrema at sign changes in $f'$, or use the Second Derivative Test when its conditions apply.\n3. Find changes in concavity using $f''$, or the direction of motion of $f'$. Verify changes on both sides.\n4. For absolute extrema on a closed interval, compare values of $f$ at the endpoints and interior candidates.\n5. For an applied maximum or minimum, give a feasible input, justify the result, and state the best value with its units.\n\nIf you start with an implicit equation, every proposed point still needs to satisfy it. If you start with a graph of a derivative, say which graph supplies the evidence in your justification.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 5",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=95"
+    },
+    {
+      "title": "FlippedMath AP Calculus Version 1, Unit 5 topic list",
+      "url": "https://calculus.flippedmath.com/version-1.html"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Applications of Derivatives chapter outline",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-introduction"
+    }
+  ],
+  "topics": [
+    {
+      "id": "5.1",
+      "title": "5.1 Using the Mean Value Theorem",
+      "sections": [
+        {
+          "id": "meaning",
+          "title": "An average slope that becomes a tangent slope",
+          "markdown": "Draw the segment from $(a,f(a))$ to $(b,f(b))$. Its slope is the **average rate of change**, $[f(b)-f(a)]/(b-a)$. The Mean Value Theorem guarantees at least one interior input $c$ where the tangent has that same slope.\n\nCheck two conditions before using it: $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Continuity includes the endpoints. Differentiability is only required between them. If a condition fails, you lose the guarantee. A corner or break does not by itself rule out a matching slope elsewhere."
+        },
+        {
+          "id": "example",
+          "title": "Find the point where the slopes match",
+          "markdown": "Take $f(x)=x^2$ on $[1,3]$. A polynomial meets both conditions. Its average slope is $(f(3)-f(1))/(3-1)=(9-1)/2=4$. For a tangent to have slope $4$, solve $f'(c)=2c=4$. The solution $c=2$ lies inside $(1,3)$.\n\nIf the endpoint heights agree, the average slope is zero. This special case is **Rolle’s theorem**. There must be a horizontal tangent somewhere in the interior if both conditions hold. To prove a strictly increasing function is one-to-one, you can also use the theorem: if $f'>0$ on the interval, each secant slope between distinct points is positive.",
+          "figure": {
+            "caption": "The secant through (1, 1) and (3, 9) is parallel to the tangent at (2, 4).",
+            "description": "A parabola has a secant connecting the marked endpoints and a tangent touching the middle marked point. Both lines have slope four.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              0,
+              13
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.1944,
+                    0.0378
+                  ],
+                  [
+                    0.3889,
+                    0.1512
+                  ],
+                  [
+                    0.5833,
+                    0.3403
+                  ],
+                  [
+                    0.7778,
+                    0.6049
+                  ],
+                  [
+                    0.9722,
+                    0.9452
+                  ],
+                  [
+                    1.1667,
+                    1.3611
+                  ],
+                  [
+                    1.3611,
+                    1.8526
+                  ],
+                  [
+                    1.5556,
+                    2.4198
+                  ],
+                  [
+                    1.75,
+                    3.0625
+                  ],
+                  [
+                    1.9444,
+                    3.7809
+                  ],
+                  [
+                    2.1389,
+                    4.5748
+                  ],
+                  [
+                    2.3333,
+                    5.4444
+                  ],
+                  [
+                    2.5278,
+                    6.3897
+                  ],
+                  [
+                    2.7222,
+                    7.4105
+                  ],
+                  [
+                    2.9167,
+                    8.5069
+                  ],
+                  [
+                    3.1111,
+                    9.679
+                  ],
+                  [
+                    3.3056,
+                    10.9267
+                  ],
+                  [
+                    3.5,
+                    12.25
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    3.0,
+                    8.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 9
+              }
+            ]
+          }
+        },
+        {
+          "id": "interpret-mean-value",
+          "title": "What the guaranteed slope means",
+          "markdown": "A scooter travels $120$ meters in $20$ seconds. Its average velocity is $120/20=6$ meters per second. If the position is continuous on $[0,20]$ and differentiable on $(0,20)$, at some instant in that interval the scooter's **instantaneous velocity** is $6$ meters per second.\n\nThe theorem guarantees an instant. To find its time, you'd need a position formula, velocity graph, or other information about the trip."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-1-cubic",
+          "prompt": "For $f(x)=x^3$ on $[0,3]$, find the positive input $c$ guaranteed by the Mean Value Theorem.",
+          "answer": "The average slope is $(27-0)/(3-0)=9$. Set $3c^2=9$. The positive interior solution is $c=\\sqrt3$."
+        },
+        {
+          "id": "calc-ab-u5-5-1-corner",
+          "prompt": "Explain why the Mean Value Theorem does not guarantee a point with slope zero for $f(x)=\\lvert x-2\\rvert$ on $[0,4]$. Is there such an interior point?",
+          "answer": "The function is continuous and the average slope is $(2-2)/4=0$, but $f$ is not differentiable at $2$. The derivative is $-1$ to the left and $1$ to the right, so there is no interior point with slope zero."
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "5.2 Extreme Value Theorem, Global Versus Local Extrema, and Critical Points",
+      "sections": [
+        {
+          "id": "scope",
+          "title": "What extrema mean and when they exist",
+          "markdown": "An **absolute** maximum or minimum compares an output with every output in the stated domain. A **local** extremum compares it with nearby outputs. Distinguish the input where an extremum occurs from the value attained there.\n\nThe Extreme Value Theorem says a function continuous on a closed, bounded interval $[a,b]$ attains an absolute maximum and minimum. It does not tell you where. If a hypothesis fails, inspect the actual range. For example, $f(x)=2-x$ on $[0,2)$ attains its maximum $2$ at $x=0$, but it has no minimum because the output $0$ is never reached."
+        },
+        {
+          "id": "critical",
+          "title": "Find candidates in the function’s domain",
+          "markdown": "At a smooth interior extremum, $f'(c)=0$. If the graph has a corner or cusp, $f'(c)$ can be undefined even though $f(c)$ exists. An interior input in either case is a **critical number**. A hole or vertical asymptote is not a critical number because the original function has no value there. List interval endpoints separately for an absolute-extrema problem.\n\n| What you know at an interior input $c$ | What it means |\n|---|---|\n| $f'(c)=0$ and $f(c)$ exists | Critical number, check the neighboring behavior |\n| $f'(c)$ is undefined and $f(c)$ exists | Critical number, check the neighboring behavior |\n| $f(c)$ is undefined | Not a candidate for an attained extremum |\n\nFor $p(x)=x^3$, $p'(0)=0$, yet $p$ rises on both sides of zero. The critical number did not create a turning point. For $q(x)=\\lvert x-3\\rvert$, the slopes at either side of $3$ disagree, but $q(3)=0$ is the lowest output."
+        },
+        {
+          "id": "compare-local-global",
+          "title": "A local peak can be lower than an endpoint",
+          "markdown": "Suppose a continuous graph on $[0,5]$ starts at height $0$, rises to height $4$ at $x=1$, falls to height $2$ at $x=3$, then rises to height $6$ at $x=5$. At $x=1$ the graph is higher than its neighbors, so it has a **local maximum** there. The **absolute maximum** is $6$ at $x=5$. The local minimum at $x=3$ has value $2$, while the absolute minimum is $0$ at $x=0$.\n\nFor a local question, compare the heights just to the left and right. For an absolute question, include the endpoints and compare with the whole interval."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-2-ev-conditions",
+          "prompt": "Does $g(x)=3x+2$ on $(1,4]$ attain its absolute maximum and minimum? Give any values attained and explain any missing one.",
+          "answer": "It attains a maximum of $g(4)=14$. Its values approach $5$ from above as $x$ approaches $1$ from the right, but $1$ is excluded. There is no absolute minimum."
+        },
+        {
+          "id": "calc-ab-u5-5-2-critical-corner",
+          "prompt": "Find the critical input of $h(x)=\\lvert x+2\\rvert+5$.",
+          "answer": "At $x=-2$ the slope changes from $-1$ to $1$, so the derivative is undefined while $h(-2)=5$ exists. Everywhere else the derivative is nonzero.",
+          "fields": [
+            {
+              "label": "Critical input",
+              "accepted": [
+                "-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-2-ev-applies",
+          "prompt": "A sensor gives a continuous temperature reading $T(t)$ for the entire time interval $0\\le t\\le6$. It records $T(0)=18$, $T(3)=24$, and $T(6)=20$, in degrees Celsius. Explain why the temperature must have a highest and a lowest value on this interval. Do these readings establish that the highest value is 24 degrees?",
+          "answer": "The reading is continuous and the interval $[0,6]$ is closed and bounded, so the Extreme Value Theorem guarantees both values are attained. The maximum is at least 24 degrees Celsius. The reading could be higher at a time between the samples."
+        },
+        {
+          "id": "calc-ab-u5-5-2-local-versus-absolute",
+          "prompt": "Let $f(x)=x^3-3x$ on $[-2,3]$. Find the interior local maximum and the absolute maximum. Give both their inputs and their values. Why can they differ?",
+          "answer": "$f'(x)=3(x-1)(x+1)$. Its sign changes from positive to negative at $-1$, so the local maximum there is $f(-1)=2$. Compare the endpoints and both critical points: $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, and $f(3)=18$. Thus the absolute maximum is $18$ at $x=3$. A local maximum only needs to be higher than nearby values."
+        },
+        {
+          "id": "calc-ab-u5-5-2-zero-slope-neither",
+          "prompt": "Let $g(x)=(x-1)^3+4$ on $[0,3]$. Find the interior critical input. Is it a local high, a local low, or neither? Give a reason.",
+          "answer": "$g'(x)=3(x-1)^2$ is zero at $x=1$. The cube function is increasing, so $g$ takes smaller values just left of $1$ and larger values just right of $1$. The point has a horizontal tangent and is neither a local maximum nor a local minimum."
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "5.3 Determining Intervals on Which a Function is Increasing or Decreasing",
+      "sections": [
+        {
+          "id": "read",
+          "title": "Read increasing and decreasing from the sign of the slope",
+          "markdown": "On an interval where $f'(x)>0$, $f$ increases. Where $f'(x)<0$, $f$ decreases. Think of walking along the graph of $f$ from left to right. Uphill matches positive slope, and downhill matches negative slope.\n\nFor a formula, split the domain at zeros of $f'$ and at places where $f'$ or $f$ is undefined. Test one input per interval after finding every possible sign change. If given a graph of $f'$, use its position relative to the horizontal axis. Its own upward or downward motion describes how the slope of $f$ is changing. A few samples in a table do not establish the sign between samples unless the problem supplies more information."
+        },
+        {
+          "id": "chart",
+          "title": "Work through a sign chart",
+          "markdown": "Suppose $f'(x)=(x-1)(x+3)$. Its zeros at $-3$ and $1$ split the line into three intervals. The signs are constant within each interval because neither factor can switch sign without crossing its zero.\n\n| Interval | Test and substitute | Sign of $f'$ | What $f$ does |\n|---|---|---|---|\n| $(-\\infty,-3)$ | $f'(-4)=(-5)(-1)=5$ | $+$ | Increases |\n| $(-3,1)$ | $f'(0)=(-1)(3)=-3$ | $-$ | Decreases |\n| $(1,\\infty)$ | $f'(2)=(1)(5)=5$ | $+$ | Increases |\n\nAn isolated zero may leave the motion unchanged. For $g(x)=x^3$, $g'(0)=0$, yet $g$ is increasing across zero. Be careful not to connect intervals across a break in the domain."
+        },
+        {
+          "id": "see-the-sign-chart",
+          "title": "Build a sign chart from the derivative graph",
+          "markdown": "The graph below is $f'$, the slope of $f$. Put ticks at $-3$ and $1$ where it meets the axis. Write $+$ over each interval where the curve is above the axis and $-$ where it is below. Those three marks tell you that $f$ **rises**, then **falls**, then **rises** again.\n\nFor example, at $x=0$ the derivative has height $-3$, so the original function is falling there. From $x=-1$ to $x=0$ the derivative graph rises, but its heights stay negative. The original graph is still falling, with a slope that is getting closer to zero.",
+          "figure": {
+            "caption": "The graph of $f'(x)=(x-1)(x+3)$ crosses at $-3$ and $1$. Its heights are positive on the two outside intervals and negative in the middle.",
+            "description": "An upward-opening parabola crosses the horizontal axis at negative three and one. It is above the axis before negative three and after one, and below between them.",
+            "x": [
+              -5,
+              3
+            ],
+            "y": [
+              -5,
+              13
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -5.0,
+                    12.0
+                  ],
+                  [
+                    -4.9,
+                    11.21
+                  ],
+                  [
+                    -4.8,
+                    10.44
+                  ],
+                  [
+                    -4.7,
+                    9.69
+                  ],
+                  [
+                    -4.6,
+                    8.96
+                  ],
+                  [
+                    -4.5,
+                    8.25
+                  ],
+                  [
+                    -4.4,
+                    7.56
+                  ],
+                  [
+                    -4.3,
+                    6.89
+                  ],
+                  [
+                    -4.2,
+                    6.24
+                  ],
+                  [
+                    -4.1,
+                    5.61
+                  ],
+                  [
+                    -4.0,
+                    5.0
+                  ],
+                  [
+                    -3.9,
+                    4.41
+                  ],
+                  [
+                    -3.8,
+                    3.84
+                  ],
+                  [
+                    -3.7,
+                    3.29
+                  ],
+                  [
+                    -3.6,
+                    2.76
+                  ],
+                  [
+                    -3.5,
+                    2.25
+                  ],
+                  [
+                    -3.4,
+                    1.76
+                  ],
+                  [
+                    -3.3,
+                    1.29
+                  ],
+                  [
+                    -3.2,
+                    0.84
+                  ],
+                  [
+                    -3.1,
+                    0.41
+                  ],
+                  [
+                    -3.0,
+                    -0.0
+                  ],
+                  [
+                    -2.9,
+                    -0.39
+                  ],
+                  [
+                    -2.8,
+                    -0.76
+                  ],
+                  [
+                    -2.7,
+                    -1.11
+                  ],
+                  [
+                    -2.6,
+                    -1.44
+                  ],
+                  [
+                    -2.5,
+                    -1.75
+                  ],
+                  [
+                    -2.4,
+                    -2.04
+                  ],
+                  [
+                    -2.3,
+                    -2.31
+                  ],
+                  [
+                    -2.2,
+                    -2.56
+                  ],
+                  [
+                    -2.1,
+                    -2.79
+                  ],
+                  [
+                    -2.0,
+                    -3.0
+                  ],
+                  [
+                    -1.9,
+                    -3.19
+                  ],
+                  [
+                    -1.8,
+                    -3.36
+                  ],
+                  [
+                    -1.7,
+                    -3.51
+                  ],
+                  [
+                    -1.6,
+                    -3.64
+                  ],
+                  [
+                    -1.5,
+                    -3.75
+                  ],
+                  [
+                    -1.4,
+                    -3.84
+                  ],
+                  [
+                    -1.3,
+                    -3.91
+                  ],
+                  [
+                    -1.2,
+                    -3.96
+                  ],
+                  [
+                    -1.1,
+                    -3.99
+                  ],
+                  [
+                    -1.0,
+                    -4.0
+                  ],
+                  [
+                    -0.9,
+                    -3.99
+                  ],
+                  [
+                    -0.8,
+                    -3.96
+                  ],
+                  [
+                    -0.7,
+                    -3.91
+                  ],
+                  [
+                    -0.6,
+                    -3.84
+                  ],
+                  [
+                    -0.5,
+                    -3.75
+                  ],
+                  [
+                    -0.4,
+                    -3.64
+                  ],
+                  [
+                    -0.3,
+                    -3.51
+                  ],
+                  [
+                    -0.2,
+                    -3.36
+                  ],
+                  [
+                    -0.1,
+                    -3.19
+                  ],
+                  [
+                    0.0,
+                    -3.0
+                  ],
+                  [
+                    0.1,
+                    -2.79
+                  ],
+                  [
+                    0.2,
+                    -2.56
+                  ],
+                  [
+                    0.3,
+                    -2.31
+                  ],
+                  [
+                    0.4,
+                    -2.04
+                  ],
+                  [
+                    0.5,
+                    -1.75
+                  ],
+                  [
+                    0.6,
+                    -1.44
+                  ],
+                  [
+                    0.7,
+                    -1.11
+                  ],
+                  [
+                    0.8,
+                    -0.76
+                  ],
+                  [
+                    0.9,
+                    -0.39
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    1.1,
+                    0.41
+                  ],
+                  [
+                    1.2,
+                    0.84
+                  ],
+                  [
+                    1.3,
+                    1.29
+                  ],
+                  [
+                    1.4,
+                    1.76
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    1.6,
+                    2.76
+                  ],
+                  [
+                    1.7,
+                    3.29
+                  ],
+                  [
+                    1.8,
+                    3.84
+                  ],
+                  [
+                    1.9,
+                    4.41
+                  ],
+                  [
+                    2.0,
+                    5.0
+                  ],
+                  [
+                    2.1,
+                    5.61
+                  ],
+                  [
+                    2.2,
+                    6.24
+                  ],
+                  [
+                    2.3,
+                    6.89
+                  ],
+                  [
+                    2.4,
+                    7.56
+                  ],
+                  [
+                    2.5,
+                    8.25
+                  ],
+                  [
+                    2.6,
+                    8.96
+                  ],
+                  [
+                    2.7,
+                    9.69
+                  ],
+                  [
+                    2.8,
+                    10.44
+                  ],
+                  [
+                    2.9,
+                    11.21
+                  ],
+                  [
+                    3.0,
+                    12.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": -3,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-3-intervals",
+          "prompt": "Suppose $f'(x)=2(x+1)(x-4)$. Give the intervals where $f$ decreases and justify your answer.",
+          "answer": "The roots are $-1$ and $4$. On $(-1,4)$ the factor $x+1$ is positive and $x-4$ is negative, so $f'$ is negative. Outside that interval the factors have the same sign, so the function decreases only on $(-1,4)$."
+        },
+        {
+          "id": "calc-ab-u5-5-3-read-derivative",
+          "prompt": "A graph of $h'$ falls from height $5$ to height $2$ over $(2,6)$. Is $h$ increasing or decreasing there?",
+          "answer": "It is increasing because $h'$ stays positive. The slopes get smaller as you move right, so $h$ is increasing at a decreasing rate."
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "5.4 Using the First Derivative Test to Determine Relative Local Extrema",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "What makes a point a local high or low?",
+          "markdown": "A **local maximum** occurs at an input where the function's value is at least as large as the other values nearby. A **local minimum** occurs where the function's value is at least as small as the nearby values. AP also calls these relative extrema. A hill can be a local high even if another hill farther away is taller.\n\nThe First Derivative Test locates and classifies these highs and lows. The sign of $f'$ tells you how $f$ moves on each side of a possible turning point. If $f$ rises toward the point and falls after it, you have a local maximum. A local minimum reverses that motion."
+        },
+        {
+          "id": "critical-numbers",
+          "title": "Where to look for a turning point",
+          "markdown": "A **critical number** is an input $c$ in the domain of $f$ where $f'(c)=0$ or $f'(c)$ is undefined. This lesson uses critical numbers in the interior of the interval so you can compare behavior on both sides.\n\n- Smooth points: At an interior local extremum where $f$ is differentiable, the tangent must be horizontal, so $f'(c)=0$.\n- Corners or cusps: The function can be continuous at a turning point even when the derivative is undefined there. For example, $h(x)=\\lvert x+4\\rvert$ decreases on the left of $-4$ and increases on the right, so it has a local minimum at $x=-4$.\n- Gaps: A break in the domain can split a sign chart. At $x=2$, the function $p(x)=1/(x-2)$ has no value, so it cannot have an extremum there.\n\nTo find candidates from a formula for $f$, start with its domain and calculate $f'$. From a graph of $f'$, look for intercepts and places where the derivative is undefined while $f$ is defined.",
+          "visuals": "critical-points"
+        },
+        {
+          "id": "sign-test",
+          "title": "Read the sign of the derivative on both sides",
+          "markdown": "For a point $c$ where $f$ is continuous and differentiable immediately to either side, read the signs from left to right. On an interval, $f'>0$ means $f$ increases and $f'<0$ means $f$ decreases.\n\n| $f'$ to the left | $f'$ to the right | What $f$ does | Conclusion at $c$ |\n|---|---|---|---|\n| Positive | Negative | Rises, then falls | Local maximum |\n| Negative | Positive | Falls, then rises | Local minimum |\n| Positive | Positive | Keeps rising | Neither |\n| Negative | Negative | Keeps falling | Neither |\n\n### Build the sign chart yourself\n\nSay $f'(x)=(x+1)(x-2)$ and $f$ is defined and continuous everywhere. You have a formula, so start with a blank number line.\n\n1. **Mark the breakpoints.** The derivative is zero at $-1$ and $2$. It is defined everywhere, so those are the only marks.\n2. **Test each interval.** Choose any convenient number to the left of $-1$, between $-1$ and $2$, and to the right of $2$. Replace every $x$ in $f'(x)$ with your test number. For the first interval, use $x=-2$: $f'(-2)=((-2)+1)((-2)-2)=(-1)(-4)=4$. Since $4$ is positive, write $+$ over that interval.\n3. **Read the changes.** Write $+$ or $-$ over each interval. At $x=-1$ the signs go $+$ to $-$, so $f$ has a local maximum there. At $x=2$ they go $-$ to $+$, so $f$ has a local minimum.\n\n| Interval | Test input | What you get from $f'$ | Sign |\n|---|---|---|---|\n| $(-\\infty,-1)$ | $-2$ | $f'(-2)=((-2)+1)((-2)-2)=4$ | $+$ |\n| $(-1,2)$ | $0$ | $f'(0)=(0+1)(0-2)=-2$ | $-$ |\n| $(2,\\infty)$ | $3$ | $f'(3)=(3+1)(3-2)=4$ | $+$ |\n\nIn another problem, also split the number line wherever $f'$ is undefined or $f$ has a break in its domain. Check that $f$ actually has a value at a candidate before calling it a high or low point.",
+          "visuals": "sign-chart-demo"
+        },
+        {
+          "id": "given-derivative",
+          "title": "If you already have a graph or table",
+          "markdown": "- **Graph of $f'$:** Above the horizontal axis means $+$. Below it means $-$. Copy those signs onto your number line.\n- **Table of signs on intervals:** Copy the signs the table gives you. A few sampled values only tell you the sign at those inputs.\n\nIf a calculator is allowed, it can help find a hard-to-solve zero. Use the zero to split your chart, then check the sign on each side."
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked example: a crossing and a touch",
+          "markdown": "Suppose $f$ is differentiable everywhere and $f'(x)=(x+2)(x-1)^2(x-3)$. The zeros at $-2$, $1$, and $3$ divide the number line into four intervals. Inside each interval $(x-1)^2$ is positive, so the sign comes from the two remaining factors.\n\n| Interval | Example input | Sign of $f'$ | Motion of $f$ |\n|---|---|---|---|\n| $(-\\infty,-2)$ | $-3$ | Positive | Rising |\n| $(-2,1)$ | $0$ | Negative | Falling |\n| $(1,3)$ | $2$ | Negative | Falling |\n| $(3,\\infty)$ | $4$ | Positive | Rising |\n\n1. At $x=-2$, $f'$ changes from positive to negative, so $f$ has a local maximum.\n2. At $x=1$, $f'$ is negative on both sides. The squared factor reaches zero without changing sign. $f$ keeps decreasing through a horizontal tangent.\n3. At $x=3$, $f'$ changes from negative to positive, so $f$ has a local minimum.\n\nTry it in your notebook. Sketch one possible graph of $f$ with those three features. Give it a crest at $-2$, a brief flattening while descending at $1$, and a valley at $3$. Its vertical placement is free because the derivative gives slopes and the problem supplies no value of $f$.",
+          "figure": {
+            "type": "derivative-sign",
+            "caption": "The graph shows the derivative. It crosses zero at −2 and 3 and touches zero from below at 1."
+          }
+        },
+        {
+          "id": "justify",
+          "title": "Write the classification and the reason",
+          "markdown": "For a justification, state the location, classification, and sign change in a complete sentence. For example, “$f$ has a local minimum at $x=3$ because $f'(x)$ changes from negative to positive there.” If the question asks for the minimum value, evaluate $f(3)$ when you have enough information to do so. The location is an $x$-coordinate and the value is a $y$-coordinate.\n\nA horizontal tangent supplies a candidate. To finish the test, compare signs. For $f(x)=x^3$, $f'(0)=0$ and $f'$ is positive on both sides, so $f$ rises through $0$. Keep this example in mind when a graph of $f'$ touches the axis."
+        },
+        {
+          "id": "sources",
+          "title": "Sources and further reading",
+          "markdown": "- [College Board CED, Topic 5.4 and FUN-4.A.2](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=102)\n- [FlippedMath Version 1, Topic 5.4](https://calculus.flippedmath.com/54-using-the-first-derivative-test-to-determine-relative-local-extrema.html)\n- [OpenStax Calculus Volume 1, §4.5 Derivatives and the Shape of a Graph](https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph)"
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-4-three-candidates",
+          "prompt": "Suppose $f$ is differentiable and $f'(x)=(x+4)(x-2)^2(x-5)$. At each of $x=-4$, $x=2$, and $x=5$, does $f$ have a local maximum, a local minimum, or neither? Use the sign of $f'$ on both sides to explain each choice.",
+          "answer": "The squared factor is positive away from $2$. The signs are $+,-,-,+$ from left to right, so $-4$ is a local maximum, $2$ is neither, and $5$ is a local minimum."
+        },
+        {
+          "id": "calc-ab-u5-5-4-corner-test",
+          "prompt": "For $q(x)=2\\lvert x-4\\rvert+x$, find the input where a local minimum occurs and explain the sign change.",
+          "answer": "For $x<4$, $q(x)=8-x$ and the slope is $-1$. For $x>4$, $q(x)=3x-8$ and the slope is $3$. Since $q$ is continuous and decreases before rising, the local minimum occurs at $x=4$.",
+          "fields": [
+            {
+              "label": "Minimum input",
+              "accepted": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "5.5 Using the Candidates Test to Determine Absolute (Global) Extrema",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Find the highest and lowest values on the interval",
+          "markdown": "An **absolute maximum** is the highest value a function actually reaches on the stated interval. An **absolute minimum** is the lowest. The word global means the same as absolute here. Every point in the interval matters, including the endpoints. A local hilltop from Topic 5.4 can have a smaller value than an endpoint that the graph is still climbing toward.\n\nThe **Candidates Test** reduces this comparison to a list of possible locations. Find those inputs with the derivative and the interval, then use the original function to compare their heights."
+        },
+        {
+          "id": "existence",
+          "title": "Check that an extremum is guaranteed",
+          "markdown": "The **Extreme Value Theorem** guarantees that a function continuous on a **closed interval** $[a,b]$ reaches both an absolute high and an absolute low. Continuity keeps the graph from jumping past a potential extreme value. A closed interval includes both endpoints.\n\nAn open endpoint or a discontinuity can leave a value unachieved, so examine the domain and actual outputs if the assumptions fail. For example, $k(x)=x+1$ on $[-1,2)$ takes values from $0$ up toward $3$. It reaches $0$ at the included endpoint $-1$. It has no absolute maximum because the endpoint that would give $3$ is excluded."
+        },
+        {
+          "id": "candidates",
+          "title": "Build the full candidate list",
+          "markdown": "On a typical closed-interval problem, write each candidate once. Include both endpoints and every **critical number** in the interior of the interval. An interior point where $f'$ exists and is nonzero is on a slope, so a nearby point beats it in the increasing direction and another beats it in the decreasing direction.\n\n| Candidate | What to add to your list | Why it matters |\n|---|---|---|\n| Left or right endpoint | $a$ and $b$ | The graph can keep rising or falling right up to the edge. |\n| Horizontal tangent | Each interior $c$ where $f'(c)=0$ | A smooth interior extremum must have zero derivative. |\n| Derivative undefined | Each interior $c$ where $f(c)$ exists and $f'(c)$ is undefined | A corner or cusp can be the highest or lowest point. |\n\n### Compare outputs\n\nEvaluate $f$ at every candidate and compare the resulting values. A value may be attained at multiple inputs. Report every location that ties if the question asks where it occurs. A candidate list can include stationary points that turn out to be neither maxima nor minima. The comparison handles those cases.\n\nFor a smooth example, take $h(x)=e^{-x^2}$ on $[-1,2]$. Its derivative is $-2xe^{-x^2}$, so $0$ is the sole interior candidate. Compare $h(-1)=e^{-1}$, $h(0)=1$, and $h(2)=e^{-4}$. The maximum occurs at the interior candidate $0$, and the minimum occurs at the right endpoint $2$."
+        },
+        {
+          "id": "worked-example",
+          "title": "Worked example: a corner against two endpoints",
+          "markdown": "Find the absolute extrema of $g(x)=\\lvert x-1\\rvert+\\frac{x}{2}$ on $[-2,3]$. The function is continuous. For $x<1$, the absolute value is $1-x$, so $g(x)=1-\\frac{x}{2}$ and the slope is $-\\frac12$. For $x>1$, the absolute value is $x-1$, so $g(x)=\\frac{3x}{2}-1$ and the slope is $\\frac32$. Neither slope is zero. At $x=1$, the slopes disagree, so $g'$ is undefined there and $g(1)$ exists.\n\n| Candidate input | Why it is included | Value of $g$ |\n|---|---|---|\n| $-2$ | Left endpoint | $3-1=2$ |\n| $1$ | Interior corner | $0+\\frac12=\\frac12$ |\n| $3$ | Right endpoint | $2+\\frac32=\\frac72$ |\n\nThe absolute minimum value is $\\frac12$, attained at $x=1$. The absolute maximum value is $\\frac72$, attained at $x=3$. The left endpoint is also higher than the corner, but the right endpoint is the highest after comparing all three values.\n\nTry it in your notebook. Plot the three points and connect the two segments. Then imagine looking only from $x=-2$ to $x=1$. On that smaller interval, the left endpoint gives the maximum. Absolute extrema depend on the interval specified in the question.",
+          "figure": {
+            "type": "candidate-values",
+            "caption": "The graph compares three candidate values. The corner at (1, 0.5) is lowest, and the right endpoint at (3, 3.5) is highest."
+          }
+        },
+        {
+          "id": "derivative-graph",
+          "title": "Work from a graph of the derivative",
+          "markdown": "First mark the endpoints and possible critical numbers of $f$. Then see what the graph actually lets you compare. For $f$ continuous on the closed interval, if $f'$ is positive throughout the interior, $f$ keeps rising, so the right endpoint gives the absolute maximum. If $f'$ changes from positive to negative just once and keeps those signs on the two sides, $f$ rises to that turning point and falls afterward, so the point gives the absolute maximum.\n\nA graph with several turns can identify several local highs and lows from the signs. To compare two local highs, you need evidence of how $f$ changes between them. Use given values of $f$ or enough information about the increases and decreases to compare their net effect. If the problem gives signed areas under $f'$, their sum from one candidate to another gives the change in $f$. A higher point on the graph of $f'$ represents a greater slope of $f$."
+        },
+        {
+          "id": "report",
+          "title": "Show what you compared and answer the question asked",
+          "markdown": "Give the candidate list, give the values of $f$ there, and state the corresponding locations. If a question asks for the **maximum value**, write an output such as $\\frac72$. If it asks **where the maximum occurs**, write the input, such as $x=3$.\n\nIn context, carry the units through the comparison. If $H(t)$ is height in meters and $t$ is measured in seconds, compare heights using $H$ and report the location as a time. The derivative $H'$ describes the rate of change of height and helps locate candidates."
+        },
+        {
+          "id": "sources",
+          "title": "Sources and further reading",
+          "markdown": "- [College Board CED, Topic 5.5 and FUN-4.A.3](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=103)\n- [FlippedMath Version 1, Topic 5.5](https://calculus.flippedmath.com/55-using-the-candidates-test-to-determine-absolute-global-extrema.html)\n- [OpenStax Calculus Volume 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima)"
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-5-cubic-endpoints",
+          "prompt": "Find the absolute maximum and minimum values of $f(x)=x^3-3x$ on $[-2,2]$. Give the locations too.",
+          "answer": "Check $-2,-1,1,2$. The interior candidates follow from $f'(x)=3(x^2-1)=0$. The corresponding outputs are $-2,2,-2,2$. The max value $2$ occurs at $-1$ and $2$, and the min value $-2$ occurs at $-2$ and $1$."
+        },
+        {
+          "id": "calc-ab-u5-5-5-closed-corner",
+          "prompt": "Find the absolute minimum value of $g(x)=2\\lvert x-1\\rvert+3$ on $[-1,2]$.",
+          "answer": "Compare $g(-1)=7$, $g(1)=3$, and $g(2)=5$. The absolute minimum is $3$ at the corner $x=1$.",
+          "fields": [
+            {
+              "label": "Minimum value",
+              "accepted": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.6",
+      "title": "5.6 Determining Concavity of Functions over Their Domains",
+      "sections": [
+        {
+          "id": "meaning",
+          "title": "Concavity tells you how the slopes change",
+          "markdown": "If $f'$ increases, $f$ is concave up. If $f'$ decreases, $f$ is concave down. When $f''$ exists, a positive $f''$ signals concave up and a negative $f''$ signals concave down. A rising function can still bend downward if its positive slopes are getting smaller.\n\nAn **inflection point** is a point on the graph where concavity changes. Find possible inputs by solving $f''=0$ and checking where $f''$ is undefined and the function is defined. Then test concavity on both sides. A zero of $f''$ is only a candidate. A gap splits the domain, and it cannot itself be an inflection point on the graph."
+        },
+        {
+          "id": "example",
+          "title": "Test both sides explicitly",
+          "markdown": "For $f(x)=x^3-3x$, $f''(x)=6x$. Testing $x=-1$ gives $-6$, so the graph is concave down on $(-\\infty,0)$. Testing $x=1$ gives $6$, so the graph is concave up on $(0,\\infty)$. Since $f(0)=0$, the inflection point is $(0,0)$. The tangent there has slope $f'(0)=-3$. Inflection points can have nonzero slope.\n\nCompare $g(x)=x^4$. Its second derivative is $12x^2$, which is positive for $x<0$ and $x>0$. The graph stays concave up through zero. There is no inflection point there.",
+          "figure": {
+            "caption": "The cubic changes from concave down to concave up at the marked origin.",
+            "description": "A cubic rises to a crest, bends down until zero, and bends up after zero on its way through a valley.",
+            "x": [
+              -2.2,
+              2.2
+            ],
+            "y": [
+              -4.5,
+              4.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2.2,
+                    -4.048
+                  ],
+                  [
+                    -2.1,
+                    -2.961
+                  ],
+                  [
+                    -2.0,
+                    -2.0
+                  ],
+                  [
+                    -1.9,
+                    -1.159
+                  ],
+                  [
+                    -1.8,
+                    -0.432
+                  ],
+                  [
+                    -1.7,
+                    0.187
+                  ],
+                  [
+                    -1.6,
+                    0.704
+                  ],
+                  [
+                    -1.5,
+                    1.125
+                  ],
+                  [
+                    -1.4,
+                    1.456
+                  ],
+                  [
+                    -1.3,
+                    1.703
+                  ],
+                  [
+                    -1.2,
+                    1.872
+                  ],
+                  [
+                    -1.1,
+                    1.969
+                  ],
+                  [
+                    -1.0,
+                    2.0
+                  ],
+                  [
+                    -0.9,
+                    1.971
+                  ],
+                  [
+                    -0.8,
+                    1.888
+                  ],
+                  [
+                    -0.7,
+                    1.757
+                  ],
+                  [
+                    -0.6,
+                    1.584
+                  ],
+                  [
+                    -0.5,
+                    1.375
+                  ],
+                  [
+                    -0.4,
+                    1.136
+                  ],
+                  [
+                    -0.3,
+                    0.873
+                  ],
+                  [
+                    -0.2,
+                    0.592
+                  ],
+                  [
+                    -0.1,
+                    0.299
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.1,
+                    -0.299
+                  ],
+                  [
+                    0.2,
+                    -0.592
+                  ],
+                  [
+                    0.3,
+                    -0.873
+                  ],
+                  [
+                    0.4,
+                    -1.136
+                  ],
+                  [
+                    0.5,
+                    -1.375
+                  ],
+                  [
+                    0.6,
+                    -1.584
+                  ],
+                  [
+                    0.7,
+                    -1.757
+                  ],
+                  [
+                    0.8,
+                    -1.888
+                  ],
+                  [
+                    0.9,
+                    -1.971
+                  ],
+                  [
+                    1.0,
+                    -2.0
+                  ],
+                  [
+                    1.1,
+                    -1.969
+                  ],
+                  [
+                    1.2,
+                    -1.872
+                  ],
+                  [
+                    1.3,
+                    -1.703
+                  ],
+                  [
+                    1.4,
+                    -1.456
+                  ],
+                  [
+                    1.5,
+                    -1.125
+                  ],
+                  [
+                    1.6,
+                    -0.704
+                  ],
+                  [
+                    1.7,
+                    -0.187
+                  ],
+                  [
+                    1.8,
+                    0.432
+                  ],
+                  [
+                    1.9,
+                    1.159
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ],
+                  [
+                    2.1,
+                    2.961
+                  ],
+                  [
+                    2.2,
+                    4.048
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "concavity-from-a-derivative-graph",
+          "title": "Read the change in slopes across intervals",
+          "markdown": "Suppose a graph of $f'$ shows that its values decrease throughout $(-2,1)$ and increase throughout $(1,4)$. On the first interval, the slope of $f$ gets smaller, so $f$ is concave down. On the second, the slope of $f$ gets larger, so $f$ is concave up. If the graph of $f$ passes continuously through $(1,7)$, that point is an inflection point.\n\nThe sign of $f'$ answers a different question. Even if all those slopes are positive, the change from smaller slopes to larger slopes still changes the way the curve bends."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-6-quartic",
+          "prompt": "Find the concavity intervals and inflection coordinates for $f(x)=x^4-6x^2$.",
+          "answer": "$f''(x)=12(x^2-1)$. It is positive on $(-\\infty,-1)$ and $(1,\\infty)$ and negative on $(-1,1)$. Concavity changes at both roots, and $f(-1)=f(1)=-5$. The inflection points are $(-1,-5)$ and $(1,-5)$."
+        },
+        {
+          "id": "calc-ab-u5-5-6-shift",
+          "prompt": "For $g(x)=(x-3)^3+2$, find the input where the graph changes concavity.",
+          "answer": "$g''(x)=6(x-3)$ changes from negative to positive as $x$ passes $3$, and the graph contains $(3,2)$.",
+          "fields": [
+            {
+              "label": "Inflection input",
+              "accepted": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5.7",
+      "title": "5.7 Using the Second Derivative Test to Determine Extrema",
+      "sections": [
+        {
+          "id": "test",
+          "title": "Use the bend at a horizontal tangent",
+          "markdown": "The **Second Derivative Test** begins with $f'(c)=0$ at an interior input where the second derivative exists. If $f''(c)>0$, the point is a local minimum. If $f''(c)<0$, it is a local maximum. The idea is that positive $f''(c)$ makes the slope near $c$ change from negative to positive, while negative $f''(c)$ reverses that pattern.\n\nIf $f''(c)=0$ or is undefined, use another test. For instance, $x^4$, $-x^4$, and $x^3$ all have first and second derivatives equal to zero at the origin. The origin is respectively a minimum, a maximum, and neither."
+        },
+        {
+          "id": "example",
+          "title": "Classify stationary points and check the interval for absolute claims",
+          "markdown": "For $f(x)=x^3-12x$, solve $f'(x)=3x^2-12=0$ to get $x=-2$ and $x=2$. Since $f''(x)=6x$, the values $f''(-2)=-12$ and $f''(2)=12$ give a local max at $-2$ and a local min at $2$.\n\nA local classification alone does not determine the absolute extrema on an arbitrary interval. Compare both endpoints and every interior candidate on a closed interval. There is also a useful shortcut: if a continuous function has only one critical point on an interval and that point is a local extremum there, it is also an absolute extremum of that type on the interval."
+        },
+        {
+          "id": "see-the-test-at-work",
+          "title": "Start with the horizontal tangents",
+          "markdown": "On the graph of $f(x)=x^3-12x$, the tangent at $x=-2$ is horizontal and the curve bends downward there. The tangent at $x=2$ is also horizontal, but the curve bends upward. The signs of $f''(-2)$ and $f''(2)$ distinguish the crest from the valley.\n\nCheck the **first derivative** before looking for a maximum or minimum. At $x=1$, $f''(1)=6>0$ and $f'(1)=-9$. The graph is bending up while it is still falling, so $x=1$ fails the first step of the test.",
+          "figure": {
+            "caption": "The curve $f(x)=x^3-12x$ has a crest at $(-2,16)$ and a valley at $(2,-16)$. The short horizontal segments show the two tangent directions.",
+            "description": "A cubic rises to a crest at negative two, sixteen, then falls to a valley at two, negative sixteen. Each turning point is marked with a dot and a horizontal tangent segment.",
+            "x": [
+              -4,
+              4
+            ],
+            "y": [
+              -21,
+              21
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -4.0,
+                    -16.0
+                  ],
+                  [
+                    -3.9,
+                    -12.519
+                  ],
+                  [
+                    -3.8,
+                    -9.272
+                  ],
+                  [
+                    -3.7,
+                    -6.253
+                  ],
+                  [
+                    -3.6,
+                    -3.456
+                  ],
+                  [
+                    -3.5,
+                    -0.875
+                  ],
+                  [
+                    -3.4,
+                    1.496
+                  ],
+                  [
+                    -3.3,
+                    3.663
+                  ],
+                  [
+                    -3.2,
+                    5.632
+                  ],
+                  [
+                    -3.1,
+                    7.409
+                  ],
+                  [
+                    -3.0,
+                    9.0
+                  ],
+                  [
+                    -2.9,
+                    10.411
+                  ],
+                  [
+                    -2.8,
+                    11.648
+                  ],
+                  [
+                    -2.7,
+                    12.717
+                  ],
+                  [
+                    -2.6,
+                    13.624
+                  ],
+                  [
+                    -2.5,
+                    14.375
+                  ],
+                  [
+                    -2.4,
+                    14.976
+                  ],
+                  [
+                    -2.3,
+                    15.433
+                  ],
+                  [
+                    -2.2,
+                    15.752
+                  ],
+                  [
+                    -2.1,
+                    15.939
+                  ],
+                  [
+                    -2.0,
+                    16.0
+                  ],
+                  [
+                    -1.9,
+                    15.941
+                  ],
+                  [
+                    -1.8,
+                    15.768
+                  ],
+                  [
+                    -1.7,
+                    15.487
+                  ],
+                  [
+                    -1.6,
+                    15.104
+                  ],
+                  [
+                    -1.5,
+                    14.625
+                  ],
+                  [
+                    -1.4,
+                    14.056
+                  ],
+                  [
+                    -1.3,
+                    13.403
+                  ],
+                  [
+                    -1.2,
+                    12.672
+                  ],
+                  [
+                    -1.1,
+                    11.869
+                  ],
+                  [
+                    -1.0,
+                    11.0
+                  ],
+                  [
+                    -0.9,
+                    10.071
+                  ],
+                  [
+                    -0.8,
+                    9.088
+                  ],
+                  [
+                    -0.7,
+                    8.057
+                  ],
+                  [
+                    -0.6,
+                    6.984
+                  ],
+                  [
+                    -0.5,
+                    5.875
+                  ],
+                  [
+                    -0.4,
+                    4.736
+                  ],
+                  [
+                    -0.3,
+                    3.573
+                  ],
+                  [
+                    -0.2,
+                    2.392
+                  ],
+                  [
+                    -0.1,
+                    1.199
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.1,
+                    -1.199
+                  ],
+                  [
+                    0.2,
+                    -2.392
+                  ],
+                  [
+                    0.3,
+                    -3.573
+                  ],
+                  [
+                    0.4,
+                    -4.736
+                  ],
+                  [
+                    0.5,
+                    -5.875
+                  ],
+                  [
+                    0.6,
+                    -6.984
+                  ],
+                  [
+                    0.7,
+                    -8.057
+                  ],
+                  [
+                    0.8,
+                    -9.088
+                  ],
+                  [
+                    0.9,
+                    -10.071
+                  ],
+                  [
+                    1.0,
+                    -11.0
+                  ],
+                  [
+                    1.1,
+                    -11.869
+                  ],
+                  [
+                    1.2,
+                    -12.672
+                  ],
+                  [
+                    1.3,
+                    -13.403
+                  ],
+                  [
+                    1.4,
+                    -14.056
+                  ],
+                  [
+                    1.5,
+                    -14.625
+                  ],
+                  [
+                    1.6,
+                    -15.104
+                  ],
+                  [
+                    1.7,
+                    -15.487
+                  ],
+                  [
+                    1.8,
+                    -15.768
+                  ],
+                  [
+                    1.9,
+                    -15.941
+                  ],
+                  [
+                    2.0,
+                    -16.0
+                  ],
+                  [
+                    2.1,
+                    -15.939
+                  ],
+                  [
+                    2.2,
+                    -15.752
+                  ],
+                  [
+                    2.3,
+                    -15.433
+                  ],
+                  [
+                    2.4,
+                    -14.976
+                  ],
+                  [
+                    2.5,
+                    -14.375
+                  ],
+                  [
+                    2.6,
+                    -13.624
+                  ],
+                  [
+                    2.7,
+                    -12.717
+                  ],
+                  [
+                    2.8,
+                    -11.648
+                  ],
+                  [
+                    2.9,
+                    -10.411
+                  ],
+                  [
+                    3.0,
+                    -9.0
+                  ],
+                  [
+                    3.1,
+                    -7.409
+                  ],
+                  [
+                    3.2,
+                    -5.632
+                  ],
+                  [
+                    3.3,
+                    -3.663
+                  ],
+                  [
+                    3.4,
+                    -1.496
+                  ],
+                  [
+                    3.5,
+                    0.875
+                  ],
+                  [
+                    3.6,
+                    3.456
+                  ],
+                  [
+                    3.7,
+                    6.253
+                  ],
+                  [
+                    3.8,
+                    9.272
+                  ],
+                  [
+                    3.9,
+                    12.519
+                  ],
+                  [
+                    4.0,
+                    16.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.7,
+                    16
+                  ],
+                  [
+                    -1.3,
+                    16
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1.3,
+                    -16
+                  ],
+                  [
+                    2.7,
+                    -16
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": -2,
+                "y": 16
+              },
+              {
+                "x": 2,
+                "y": -16
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-7-quadratic",
+          "prompt": "Use the Second Derivative Test to find the input at the local maximum of $f(x)=-2x^2+12x-1$.",
+          "answer": "$f'(x)=-4x+12=0$ at $x=3$. Since $f''(3)=-4<0$, the stationary point is a local maximum.",
+          "fields": [
+            {
+              "label": "Maximum input",
+              "accepted": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-7-inconclusive",
+          "prompt": "Apply the Second Derivative Test at $x=0$ for $p(x)=x^6$. Explain how to settle the result.",
+          "answer": "The test is inconclusive because $p'(0)=p''(0)=0$. But $p'(x)=6x^5$ changes from negative to positive, so $p$ has a local minimum at $0$ by the First Derivative Test."
+        }
+      ]
+    },
+    {
+      "id": "5.8",
+      "title": "5.8 Sketching Graphs of Functions and Their Derivatives",
+      "sections": [
+        {
+          "id": "translate",
+          "title": "Sketch from heights, slopes, and how the slopes change",
+          "markdown": "To sketch $f'$ from $f$, estimate tangent slopes as you move from left to right. Put $f'$ above the axis where $f$ rises and below it where $f$ falls. Put a zero where $f$ has a horizontal tangent, and do not give $f'$ a value at a corner. Steeper tangents give values of $f'$ farther from zero.\n\nTo sketch $f$ from $f'$, turn signs into increasing and decreasing intervals. Turn rising and falling portions of $f'$ into concavity up and down for $f$. Decide where to place the graph vertically using any given value of $f$. With no value given, vertical shifts are all possible."
+        },
+        {
+          "id": "example",
+          "title": "Sketch a function and its derivative together",
+          "markdown": "Take $f(x)=x^2-1$. At the inputs $-1,0,1$, its slopes are $-2,0,2$. The derivative graph is the straight line $f'(x)=2x$, through $(-1,-2)$, $(0,0)$, and $(1,2)$. The function crosses the axis at $x=-1$ and $x=1$, but those crossings do not make its slope zero. The horizontal tangent is at the vertex $(0,-1)$. This is where $f'$ crosses its own axis.\n\nIf another function is $g(x)=x^2+3$, both graphs have the same slopes. Their derivative graphs coincide, even though the original graphs have different heights.",
+          "figure": {
+            "caption": "The parabola is f and the straight line is its derivative. Each graph uses a different meaning for height.",
+            "description": "A vertically shifted parabola has its vertex at zero input and negative one output. Its derivative is a rising straight line through the origin.",
+            "x": [
+              -2.1,
+              2.1
+            ],
+            "y": [
+              -4.5,
+              4.5
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2.1,
+                    3.41
+                  ],
+                  [
+                    -1.9688,
+                    2.876
+                  ],
+                  [
+                    -1.8375,
+                    2.3764
+                  ],
+                  [
+                    -1.7063,
+                    1.9113
+                  ],
+                  [
+                    -1.575,
+                    1.4806
+                  ],
+                  [
+                    -1.4438,
+                    1.0844
+                  ],
+                  [
+                    -1.3125,
+                    0.7227
+                  ],
+                  [
+                    -1.1812,
+                    0.3954
+                  ],
+                  [
+                    -1.05,
+                    0.1025
+                  ],
+                  [
+                    -0.9187,
+                    -0.1559
+                  ],
+                  [
+                    -0.7875,
+                    -0.3798
+                  ],
+                  [
+                    -0.6562,
+                    -0.5693
+                  ],
+                  [
+                    -0.525,
+                    -0.7244
+                  ],
+                  [
+                    -0.3938,
+                    -0.845
+                  ],
+                  [
+                    -0.2625,
+                    -0.9311
+                  ],
+                  [
+                    -0.1313,
+                    -0.9828
+                  ],
+                  [
+                    0.0,
+                    -1.0
+                  ],
+                  [
+                    0.1313,
+                    -0.9828
+                  ],
+                  [
+                    0.2625,
+                    -0.9311
+                  ],
+                  [
+                    0.3937,
+                    -0.845
+                  ],
+                  [
+                    0.525,
+                    -0.7244
+                  ],
+                  [
+                    0.6562,
+                    -0.5693
+                  ],
+                  [
+                    0.7875,
+                    -0.3798
+                  ],
+                  [
+                    0.9188,
+                    -0.1559
+                  ],
+                  [
+                    1.05,
+                    0.1025
+                  ],
+                  [
+                    1.1812,
+                    0.3954
+                  ],
+                  [
+                    1.3125,
+                    0.7227
+                  ],
+                  [
+                    1.4438,
+                    1.0844
+                  ],
+                  [
+                    1.575,
+                    1.4806
+                  ],
+                  [
+                    1.7063,
+                    1.9113
+                  ],
+                  [
+                    1.8375,
+                    2.3764
+                  ],
+                  [
+                    1.9688,
+                    2.876
+                  ],
+                  [
+                    2.1,
+                    3.41
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.1,
+                    -4.2
+                  ],
+                  [
+                    2.1,
+                    4.2
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": -1
+              },
+              {
+                "x": 0,
+                "y": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "sketch-a-corner",
+          "title": "Pause at a corner before drawing the derivative",
+          "markdown": "For $f(x)=|x|$, the graph is a line of slope $-1$ on the left of zero and a line of slope $1$ on the right. Sketch $f'$ as a horizontal line at $-1$ for $x<0$ and another at $1$ for $x>0$. Use open circles at the two ends above $x=0$. They show that neither line includes zero.\n\nA graph can be continuous and still have a corner. The two one-sided slopes disagree here, so $f'(0)$ is undefined."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-8-sketch-derivative",
+          "prompt": "Sketch $f'$ when $f(x)=x^3-3x$. Label the zeros of $f'$ and explain what they represent.",
+          "answer": "$f'(x)=3x^2-3$ is an upward-opening parabola with vertex $(0,-3)$ and zeros at $-1$ and $1$. The function $f$ has horizontal tangents at both inputs. Its slope is positive outside those roots and negative between them."
+        },
+        {
+          "id": "calc-ab-u5-5-8-missing-height",
+          "prompt": "A differentiable function has $g'(x)=4x$ everywhere. Can you determine $g(0)$ from the derivative? Explain.",
+          "answer": "No. For example, $g(x)=2x^2$ and $g(x)=2x^2+7$ have the same derivative but different values at zero. The derivative supplies slopes."
+        }
+      ]
+    },
+    {
+      "id": "5.9",
+      "title": "5.9 Connecting a Function, Its First Derivative, and Its Second Derivative",
+      "sections": [
+        {
+          "id": "connections",
+          "title": "Keep the three graphs straight",
+          "markdown": "Identify which graph you have before reading off a property. Height on the graph of $f'$ is slope on the graph of $f$. Slope on the graph of $f'$ is height on the graph of $f''$ where $f''$ exists.\n\n| Evidence | What it says about $f$ |\n|---|---|\n| $f'$ is positive | $f$ increases |\n| $f'$ is negative | $f$ decreases |\n| $f'$ increases | $f$ is concave up |\n| $f'$ decreases | $f$ is concave down |\n| $f'$ changes from positive to negative | $f$ has a local maximum, assuming continuity |\n| $f''$ changes sign across a point on the graph | Check the concavity change for an inflection point |\n\nIn particular, a graph can have positive heights, negative slopes and positive concavity all at once. Picture a curve that stays above the axis and falls more gently as it moves right."
+        },
+        {
+          "id": "example",
+          "title": "Combine signs at a specific input",
+          "markdown": "For $f(x)=-x^3+3x$, we have $f'(x)=3-3x^2$ and $f''(x)=-6x$. At $x=1/2$, $f'(1/2)=3-3(1/4)=9/4>0$ and $f''(1/2)=-6(1/2)=-3<0$. So $f$ is increasing and concave down near $1/2$. It rises with progressively smaller slopes.\n\nAt zero, $f''$ changes from positive to negative, so $(0,0)$ is an inflection point. But $f'(0)=3$, so it does not mark an extremum of $f$. Instead, zero is where the derivative $f'$ reaches its local maximum."
+        },
+        {
+          "id": "trace-three-levels",
+          "title": "Follow a point through all three graphs",
+          "markdown": "For $f(x)=x^3-x+2$, its height, slope, and change in slope are three separate measurements. At $x=0$, they are $f(0)=2$, $f'(0)=-1$, and $f''(0)=0$. The graph of $f$ goes through $(0,2)$ and is falling there. The graph of $f'$ has height $-1$ at that input.\n\nBecause $f''(x)=6x$ is negative to the left of zero and positive to the right, $f$ changes from concave down to concave up at $(0,2)$. The turning point on the graph of $f'$ and the inflection point on the graph of $f$ occur at the same input.",
+          "figure": {
+            "caption": "Follow the curves at $x=0$. The original function $f$ has height $2$, its derivative $f'$ has height $-1$, and its second derivative $f''$ is zero. The curves for $f$, $f'$, and $f''$ are green, blue, and brown, respectively.",
+            "description": "Three curves share coordinate axes. The cubic for f passes through zero two. The parabola for the first derivative has its minimum at zero negative one. The straight line for the second derivative crosses at the origin.",
+            "x": [
+              -2,
+              2
+            ],
+            "y": [
+              -12,
+              12
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -2.0,
+                    -4.0
+                  ],
+                  [
+                    -1.95,
+                    -3.46487
+                  ],
+                  [
+                    -1.9,
+                    -2.959
+                  ],
+                  [
+                    -1.85,
+                    -2.48163
+                  ],
+                  [
+                    -1.8,
+                    -2.032
+                  ],
+                  [
+                    -1.75,
+                    -1.60938
+                  ],
+                  [
+                    -1.7,
+                    -1.213
+                  ],
+                  [
+                    -1.65,
+                    -0.84212
+                  ],
+                  [
+                    -1.6,
+                    -0.496
+                  ],
+                  [
+                    -1.55,
+                    -0.17388
+                  ],
+                  [
+                    -1.5,
+                    0.125
+                  ],
+                  [
+                    -1.45,
+                    0.40138
+                  ],
+                  [
+                    -1.4,
+                    0.656
+                  ],
+                  [
+                    -1.35,
+                    0.88962
+                  ],
+                  [
+                    -1.3,
+                    1.103
+                  ],
+                  [
+                    -1.25,
+                    1.29688
+                  ],
+                  [
+                    -1.2,
+                    1.472
+                  ],
+                  [
+                    -1.15,
+                    1.62913
+                  ],
+                  [
+                    -1.1,
+                    1.769
+                  ],
+                  [
+                    -1.05,
+                    1.89237
+                  ],
+                  [
+                    -1.0,
+                    2.0
+                  ],
+                  [
+                    -0.95,
+                    2.09262
+                  ],
+                  [
+                    -0.9,
+                    2.171
+                  ],
+                  [
+                    -0.85,
+                    2.23588
+                  ],
+                  [
+                    -0.8,
+                    2.288
+                  ],
+                  [
+                    -0.75,
+                    2.32812
+                  ],
+                  [
+                    -0.7,
+                    2.357
+                  ],
+                  [
+                    -0.65,
+                    2.37538
+                  ],
+                  [
+                    -0.6,
+                    2.384
+                  ],
+                  [
+                    -0.55,
+                    2.38362
+                  ],
+                  [
+                    -0.5,
+                    2.375
+                  ],
+                  [
+                    -0.45,
+                    2.35887
+                  ],
+                  [
+                    -0.4,
+                    2.336
+                  ],
+                  [
+                    -0.35,
+                    2.30713
+                  ],
+                  [
+                    -0.3,
+                    2.273
+                  ],
+                  [
+                    -0.25,
+                    2.23438
+                  ],
+                  [
+                    -0.2,
+                    2.192
+                  ],
+                  [
+                    -0.15,
+                    2.14662
+                  ],
+                  [
+                    -0.1,
+                    2.099
+                  ],
+                  [
+                    -0.05,
+                    2.04988
+                  ],
+                  [
+                    0.0,
+                    2.0
+                  ],
+                  [
+                    0.05,
+                    1.95013
+                  ],
+                  [
+                    0.1,
+                    1.901
+                  ],
+                  [
+                    0.15,
+                    1.85337
+                  ],
+                  [
+                    0.2,
+                    1.808
+                  ],
+                  [
+                    0.25,
+                    1.76562
+                  ],
+                  [
+                    0.3,
+                    1.727
+                  ],
+                  [
+                    0.35,
+                    1.69287
+                  ],
+                  [
+                    0.4,
+                    1.664
+                  ],
+                  [
+                    0.45,
+                    1.64112
+                  ],
+                  [
+                    0.5,
+                    1.625
+                  ],
+                  [
+                    0.55,
+                    1.61638
+                  ],
+                  [
+                    0.6,
+                    1.616
+                  ],
+                  [
+                    0.65,
+                    1.62462
+                  ],
+                  [
+                    0.7,
+                    1.643
+                  ],
+                  [
+                    0.75,
+                    1.67188
+                  ],
+                  [
+                    0.8,
+                    1.712
+                  ],
+                  [
+                    0.85,
+                    1.76412
+                  ],
+                  [
+                    0.9,
+                    1.829
+                  ],
+                  [
+                    0.95,
+                    1.90738
+                  ],
+                  [
+                    1.0,
+                    2.0
+                  ],
+                  [
+                    1.05,
+                    2.10762
+                  ],
+                  [
+                    1.1,
+                    2.231
+                  ],
+                  [
+                    1.15,
+                    2.37087
+                  ],
+                  [
+                    1.2,
+                    2.528
+                  ],
+                  [
+                    1.25,
+                    2.70312
+                  ],
+                  [
+                    1.3,
+                    2.897
+                  ],
+                  [
+                    1.35,
+                    3.11038
+                  ],
+                  [
+                    1.4,
+                    3.344
+                  ],
+                  [
+                    1.45,
+                    3.59863
+                  ],
+                  [
+                    1.5,
+                    3.875
+                  ],
+                  [
+                    1.55,
+                    4.17387
+                  ],
+                  [
+                    1.6,
+                    4.496
+                  ],
+                  [
+                    1.65,
+                    4.84212
+                  ],
+                  [
+                    1.7,
+                    5.213
+                  ],
+                  [
+                    1.75,
+                    5.60938
+                  ],
+                  [
+                    1.8,
+                    6.032
+                  ],
+                  [
+                    1.85,
+                    6.48163
+                  ],
+                  [
+                    1.9,
+                    6.959
+                  ],
+                  [
+                    1.95,
+                    7.46488
+                  ],
+                  [
+                    2.0,
+                    8.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2.0,
+                    11.0
+                  ],
+                  [
+                    -1.95,
+                    10.4075
+                  ],
+                  [
+                    -1.9,
+                    9.83
+                  ],
+                  [
+                    -1.85,
+                    9.2675
+                  ],
+                  [
+                    -1.8,
+                    8.72
+                  ],
+                  [
+                    -1.75,
+                    8.1875
+                  ],
+                  [
+                    -1.7,
+                    7.67
+                  ],
+                  [
+                    -1.65,
+                    7.1675
+                  ],
+                  [
+                    -1.6,
+                    6.68
+                  ],
+                  [
+                    -1.55,
+                    6.2075
+                  ],
+                  [
+                    -1.5,
+                    5.75
+                  ],
+                  [
+                    -1.45,
+                    5.3075
+                  ],
+                  [
+                    -1.4,
+                    4.88
+                  ],
+                  [
+                    -1.35,
+                    4.4675
+                  ],
+                  [
+                    -1.3,
+                    4.07
+                  ],
+                  [
+                    -1.25,
+                    3.6875
+                  ],
+                  [
+                    -1.2,
+                    3.32
+                  ],
+                  [
+                    -1.15,
+                    2.9675
+                  ],
+                  [
+                    -1.1,
+                    2.63
+                  ],
+                  [
+                    -1.05,
+                    2.3075
+                  ],
+                  [
+                    -1.0,
+                    2.0
+                  ],
+                  [
+                    -0.95,
+                    1.7075
+                  ],
+                  [
+                    -0.9,
+                    1.43
+                  ],
+                  [
+                    -0.85,
+                    1.1675
+                  ],
+                  [
+                    -0.8,
+                    0.92
+                  ],
+                  [
+                    -0.75,
+                    0.6875
+                  ],
+                  [
+                    -0.7,
+                    0.47
+                  ],
+                  [
+                    -0.65,
+                    0.2675
+                  ],
+                  [
+                    -0.6,
+                    0.08
+                  ],
+                  [
+                    -0.55,
+                    -0.0925
+                  ],
+                  [
+                    -0.5,
+                    -0.25
+                  ],
+                  [
+                    -0.45,
+                    -0.3925
+                  ],
+                  [
+                    -0.4,
+                    -0.52
+                  ],
+                  [
+                    -0.35,
+                    -0.6325
+                  ],
+                  [
+                    -0.3,
+                    -0.73
+                  ],
+                  [
+                    -0.25,
+                    -0.8125
+                  ],
+                  [
+                    -0.2,
+                    -0.88
+                  ],
+                  [
+                    -0.15,
+                    -0.9325
+                  ],
+                  [
+                    -0.1,
+                    -0.97
+                  ],
+                  [
+                    -0.05,
+                    -0.9925
+                  ],
+                  [
+                    0.0,
+                    -1.0
+                  ],
+                  [
+                    0.05,
+                    -0.9925
+                  ],
+                  [
+                    0.1,
+                    -0.97
+                  ],
+                  [
+                    0.15,
+                    -0.9325
+                  ],
+                  [
+                    0.2,
+                    -0.88
+                  ],
+                  [
+                    0.25,
+                    -0.8125
+                  ],
+                  [
+                    0.3,
+                    -0.73
+                  ],
+                  [
+                    0.35,
+                    -0.6325
+                  ],
+                  [
+                    0.4,
+                    -0.52
+                  ],
+                  [
+                    0.45,
+                    -0.3925
+                  ],
+                  [
+                    0.5,
+                    -0.25
+                  ],
+                  [
+                    0.55,
+                    -0.0925
+                  ],
+                  [
+                    0.6,
+                    0.08
+                  ],
+                  [
+                    0.65,
+                    0.2675
+                  ],
+                  [
+                    0.7,
+                    0.47
+                  ],
+                  [
+                    0.75,
+                    0.6875
+                  ],
+                  [
+                    0.8,
+                    0.92
+                  ],
+                  [
+                    0.85,
+                    1.1675
+                  ],
+                  [
+                    0.9,
+                    1.43
+                  ],
+                  [
+                    0.95,
+                    1.7075
+                  ],
+                  [
+                    1.0,
+                    2.0
+                  ],
+                  [
+                    1.05,
+                    2.3075
+                  ],
+                  [
+                    1.1,
+                    2.63
+                  ],
+                  [
+                    1.15,
+                    2.9675
+                  ],
+                  [
+                    1.2,
+                    3.32
+                  ],
+                  [
+                    1.25,
+                    3.6875
+                  ],
+                  [
+                    1.3,
+                    4.07
+                  ],
+                  [
+                    1.35,
+                    4.4675
+                  ],
+                  [
+                    1.4,
+                    4.88
+                  ],
+                  [
+                    1.45,
+                    5.3075
+                  ],
+                  [
+                    1.5,
+                    5.75
+                  ],
+                  [
+                    1.55,
+                    6.2075
+                  ],
+                  [
+                    1.6,
+                    6.68
+                  ],
+                  [
+                    1.65,
+                    7.1675
+                  ],
+                  [
+                    1.7,
+                    7.67
+                  ],
+                  [
+                    1.75,
+                    8.1875
+                  ],
+                  [
+                    1.8,
+                    8.72
+                  ],
+                  [
+                    1.85,
+                    9.2675
+                  ],
+                  [
+                    1.9,
+                    9.83
+                  ],
+                  [
+                    1.95,
+                    10.4075
+                  ],
+                  [
+                    2.0,
+                    11.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2,
+                    -12
+                  ],
+                  [
+                    2,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": -1
+              },
+              {
+                "x": 0,
+                "y": 0
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-9-above-and-falling",
+          "prompt": "The graph of $f'$ is above the horizontal axis and descending on an interval. What two things can you conclude about $f$ there?",
+          "answer": "$f$ increases because $f'>0$. It is concave down because $f'$ decreases."
+        },
+        {
+          "id": "calc-ab-u5-5-9-at-input",
+          "prompt": "For $f(x)=x^3-6x^2+9x$, decide whether the graph rises or falls and how it bends near $x=2$.",
+          "answer": "Compute $f'(2)=3(2)^2-12(2)+9=-3$. The graph is decreasing near $2$. Meanwhile $f''(x)=6x-12$ goes from negative to positive at $2$, so $f$ changes from concave down to concave up at $(2,2)$."
+        }
+      ]
+    },
+    {
+      "id": "5.10",
+      "title": "5.10 Introduction to Optimization Problems",
+      "sections": [
+        {
+          "id": "model",
+          "title": "Name what you are optimizing and what limits it",
+          "markdown": "The **objective** is the quantity you want to make largest or smallest. The **constraint** is a relationship the problem fixes. Name variables with units, write both equations, then use the constraint to express the objective with just one variable. Finish the setup by writing the feasible interval. The interval comes from the situation, such as available material or a requirement that lengths are positive.\n\n| Part of the setup | Question to ask |\n|---|---|\n| Variables | Which quantities can I choose? |\n| Objective | Which output must be a maximum or minimum? |\n| Constraint | Which equation connects my choices? |\n| Domain | Which choices are possible in the actual situation? |"
+        },
+        {
+          "id": "example",
+          "title": "Set up the model before differentiating",
+          "markdown": "A school garden uses a wall as one side. You have $28$ meters of fencing for the other three sides. Let $x$ be each side perpendicular to the wall and $y$ the side parallel to it. The objective is area, $A=xy$. The constraint is $2x+y=28$. Substitute $y=28-2x$ into the objective to get $A(x)=x(28-2x)$ square meters.\n\nPositive side lengths require $0<x<14$. You can include $x=0$ and $x=14$ as degenerate cases while comparing values on the closed extension $[0,14]$. Both have zero area, so a maximum with positive area must come from an interior input."
+        },
+        {
+          "id": "box-setup",
+          "title": "Let the physical dimensions set the domain",
+          "markdown": "Cut squares of side $x$ from the corners of a $12$ cm by $8$ cm sheet. Fold the edges up to make an open box. The height is $x$, the length is $12-2x$, and the width is $8-2x$. Multiply to get the objective $V(x)=x(12-2x)(8-2x)$ cubic centimeters.\n\nEach dimension has to stay positive, so $x>0$, $x<6$, and $x<4$. The shortest side gives the tighter upper limit. Use $0<x<4$ when deciding which solutions of $V'(x)=0$ could describe a real box."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-10-all-sides",
+          "response": "expression",
+          "prompt": "A rectangle uses $50$ m of fencing on all four sides. Let $x$ be the width. Write the area as a function of $x$ and give its feasible domain.",
+          "answer": "The constraint is $2x+2y=50$, so $y=25-x$. The objective becomes $A(x)=x(25-x)$. Both side lengths are positive when $0<x<25$."
+        },
+        {
+          "id": "calc-ab-u5-5-10-cost-model",
+          "response": "expression",
+          "prompt": "Two positive measurements add to $12$. You want to minimize the sum of their squares. Write a one-variable objective and give its domain.",
+          "answer": "Let the first measurement be $x$. The second is $12-x$, so minimize $S(x)=x^2+(12-x)^2$ on $(0,12)$. The sum $12$ is the constraint, while the sum of squares is the objective."
+        }
+      ]
+    },
+    {
+      "id": "5.11",
+      "title": "5.11 Solving Optimization Problems",
+      "sections": [
+        {
+          "id": "solve",
+          "title": "Find candidates and justify the best feasible choice",
+          "markdown": "Once you have a one-variable objective, differentiate it. Find feasible interior inputs where the derivative is zero or undefined. For a continuous objective on a closed feasible interval, compare their objective values with both endpoints. On an open or unbounded interval, you can often show that the objective decreases up to a candidate and increases after it, or the reverse. Consider the limits at any excluded endpoints if you are using a comparison approach.\n\nFinish with a sentence that answers the question in context. Give the input and the best objective value when both are useful. A length and an area have different units."
+        },
+        {
+          "id": "example",
+          "title": "Optimize the garden area",
+          "markdown": "From Topic 5.10, $A(x)=28x-2x^2$, so $A'(x)=28-4x$. Solve $28-4x=0$ to get $x=7$. This is the only critical input between $0$ and $14$.\n\n| Candidate $x$ in meters | Area in square meters |\n|---|---|\n| $0$ | $0$ |\n| $7$ | $28(7)-2(7)^2=196-98=98$ |\n| $14$ | $0$ |\n\nThe best garden is $7$ meters deep and $28-2(7)=14$ meters long along the wall. Its area is $98$ square meters. The endpoint comparison justifies the maximum, and both dimensions are positive.",
+          "figure": {
+            "caption": "The area peaks at the feasible interior candidate x = 7.",
+            "description": "A concave-down parabola passes through the two marked zero-area endpoints and reaches the marked maximum at x equals seven.",
+            "x": [
+              0,
+              15
+            ],
+            "y": [
+              0,
+              105
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    13.5
+                  ],
+                  [
+                    1.0,
+                    26.0
+                  ],
+                  [
+                    1.5,
+                    37.5
+                  ],
+                  [
+                    2.0,
+                    48.0
+                  ],
+                  [
+                    2.5,
+                    57.5
+                  ],
+                  [
+                    3.0,
+                    66.0
+                  ],
+                  [
+                    3.5,
+                    73.5
+                  ],
+                  [
+                    4.0,
+                    80.0
+                  ],
+                  [
+                    4.5,
+                    85.5
+                  ],
+                  [
+                    5.0,
+                    90.0
+                  ],
+                  [
+                    5.5,
+                    93.5
+                  ],
+                  [
+                    6.0,
+                    96.0
+                  ],
+                  [
+                    6.5,
+                    97.5
+                  ],
+                  [
+                    7.0,
+                    98.0
+                  ],
+                  [
+                    7.5,
+                    97.5
+                  ],
+                  [
+                    8.0,
+                    96.0
+                  ],
+                  [
+                    8.5,
+                    93.5
+                  ],
+                  [
+                    9.0,
+                    90.0
+                  ],
+                  [
+                    9.5,
+                    85.5
+                  ],
+                  [
+                    10.0,
+                    80.0
+                  ],
+                  [
+                    10.5,
+                    73.5
+                  ],
+                  [
+                    11.0,
+                    66.0
+                  ],
+                  [
+                    11.5,
+                    57.5
+                  ],
+                  [
+                    12.0,
+                    48.0
+                  ],
+                  [
+                    12.5,
+                    37.5
+                  ],
+                  [
+                    13.0,
+                    26.0
+                  ],
+                  [
+                    13.5,
+                    13.5
+                  ],
+                  [
+                    14.0,
+                    0.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 98
+              },
+              {
+                "x": 14,
+                "y": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "global-minimum-with-signs",
+          "title": "Prove a minimum on an open interval",
+          "markdown": "A model for the cost of a trip is $C(t)=2t+8/t$, where $t>0$ is the travel time. Its derivative is $C'(t)=2-8/t^2$. Setting $C'(t)=0$ gives the feasible time $t=2$.\n\nFor $0<t<2$, the derivative is negative, so the cost decreases toward $t=2$. For $t>2$, the derivative is positive, so the cost increases away from it. This compares the candidate with every other positive time. The **global minimum cost** is $C(2)=4+4=8$ cost units."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-11-square-area",
+          "prompt": "A rectangular dog run has $40$ m of fencing for all four sides. What is the largest possible area in square meters?",
+          "answer": "With width $x$, the length is $20-x$. Then $A=20x-x^2$ and $A'=20-2x=0$ gives $x=10$. At $x=0,20$ the area is zero. The dimensions are $10$ by $10$ m and the maximum area is $100$ square meters.",
+          "fields": [
+            {
+              "label": "Maximum area in square meters",
+              "accepted": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-u5-5-11-minimum-cost",
+          "prompt": "A model gives total effort $E(x)=x+9/x$ for a positive speed setting $x$. Find the setting that minimizes effort and justify that it is a global minimum.",
+          "answer": "For $x>0$, $E'(x)=1-9/x^2$. The only feasible zero is $x=3$. For $0<x<3$, the derivative is negative. For $x>3$, it is positive. Thus $x=3$ has the lowest effort over the full domain, with $E(3)=6$."
+        }
+      ]
+    },
+    {
+      "id": "5.12",
+      "title": "5.12 Exploring Behaviors of Implicit Relations",
+      "sections": [
+        {
+          "id": "implicit",
+          "title": "Use the original relation to find the actual points",
+          "markdown": "An implicit equation may describe multiple branches. Differentiate with respect to $x$, remembering that $y$ depends on $x$. Solve for $y'$. For a quotient expression for $y'$, a zero numerator and nonzero denominator give a horizontal tangent. A zero denominator and nonzero numerator can indicate a vertical tangent at a point on the original curve. If both are zero, inspect the equation or branch directly. Check all proposed points in the original equation.\n\nFor $x^2+y^2=25$, differentiate to get $2x+2yy'=0$, hence $y'=-x/y$ when $y\\ne 0$. At $x=0$, the original circle gives $y=5$ or $y=-5$, so both points have horizontal tangents. At $y=0$, the curve passes through $(5,0)$ and $(-5,0)$, where it has vertical tangents. The circle is not one function of $x$ over its whole graph."
+        },
+        {
+          "id": "second",
+          "title": "Substitute the first derivative into the second",
+          "markdown": "Differentiate $y'=-x/y$ using the quotient rule, then substitute the formula for $y'$:\n\n$$y''=\\frac{-y+xy'}{y^2}=\\frac{-y-x^2/y}{y^2}=-\\frac{x^2+y^2}{y^3}=-\\frac{25}{y^3}.$$\n\nAt $(0,5)$, $y'=0$ and $y''=-25/125=-1/5<0$, so the upper branch has a local maximum. At $(0,-5)$, $y''=-25/(-125)=1/5>0$, so the lower branch has a local minimum. Where $y=0$, this second-derivative expression cannot be used.",
+          "figure": {
+            "caption": "The top and bottom of the circle have horizontal tangents. The left and right sides have vertical tangents.",
+            "description": "A circle of radius five centered at the origin has marked points at the left, right, top and bottom, with upper and lower branches.",
+            "x": [
+              -6,
+              6
+            ],
+            "y": [
+              -6,
+              6
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -5.0,
+                    0.0
+                  ],
+                  [
+                    -4.75,
+                    1.5612
+                  ],
+                  [
+                    -4.5,
+                    2.1794
+                  ],
+                  [
+                    -4.25,
+                    2.6339
+                  ],
+                  [
+                    -4.0,
+                    3.0
+                  ],
+                  [
+                    -3.75,
+                    3.3072
+                  ],
+                  [
+                    -3.5,
+                    3.5707
+                  ],
+                  [
+                    -3.25,
+                    3.7997
+                  ],
+                  [
+                    -3.0,
+                    4.0
+                  ],
+                  [
+                    -2.75,
+                    4.1758
+                  ],
+                  [
+                    -2.5,
+                    4.3301
+                  ],
+                  [
+                    -2.25,
+                    4.4651
+                  ],
+                  [
+                    -2.0,
+                    4.5826
+                  ],
+                  [
+                    -1.75,
+                    4.6837
+                  ],
+                  [
+                    -1.5,
+                    4.7697
+                  ],
+                  [
+                    -1.25,
+                    4.8412
+                  ],
+                  [
+                    -1.0,
+                    4.899
+                  ],
+                  [
+                    -0.75,
+                    4.9434
+                  ],
+                  [
+                    -0.5,
+                    4.9749
+                  ],
+                  [
+                    -0.25,
+                    4.9937
+                  ],
+                  [
+                    0.0,
+                    5.0
+                  ],
+                  [
+                    0.25,
+                    4.9937
+                  ],
+                  [
+                    0.5,
+                    4.9749
+                  ],
+                  [
+                    0.75,
+                    4.9434
+                  ],
+                  [
+                    1.0,
+                    4.899
+                  ],
+                  [
+                    1.25,
+                    4.8412
+                  ],
+                  [
+                    1.5,
+                    4.7697
+                  ],
+                  [
+                    1.75,
+                    4.6837
+                  ],
+                  [
+                    2.0,
+                    4.5826
+                  ],
+                  [
+                    2.25,
+                    4.4651
+                  ],
+                  [
+                    2.5,
+                    4.3301
+                  ],
+                  [
+                    2.75,
+                    4.1758
+                  ],
+                  [
+                    3.0,
+                    4.0
+                  ],
+                  [
+                    3.25,
+                    3.7997
+                  ],
+                  [
+                    3.5,
+                    3.5707
+                  ],
+                  [
+                    3.75,
+                    3.3072
+                  ],
+                  [
+                    4.0,
+                    3.0
+                  ],
+                  [
+                    4.25,
+                    2.6339
+                  ],
+                  [
+                    4.5,
+                    2.1794
+                  ],
+                  [
+                    4.75,
+                    1.5612
+                  ],
+                  [
+                    5.0,
+                    0.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -5.0,
+                    -0.0
+                  ],
+                  [
+                    -4.75,
+                    -1.5612
+                  ],
+                  [
+                    -4.5,
+                    -2.1794
+                  ],
+                  [
+                    -4.25,
+                    -2.6339
+                  ],
+                  [
+                    -4.0,
+                    -3.0
+                  ],
+                  [
+                    -3.75,
+                    -3.3072
+                  ],
+                  [
+                    -3.5,
+                    -3.5707
+                  ],
+                  [
+                    -3.25,
+                    -3.7997
+                  ],
+                  [
+                    -3.0,
+                    -4.0
+                  ],
+                  [
+                    -2.75,
+                    -4.1758
+                  ],
+                  [
+                    -2.5,
+                    -4.3301
+                  ],
+                  [
+                    -2.25,
+                    -4.4651
+                  ],
+                  [
+                    -2.0,
+                    -4.5826
+                  ],
+                  [
+                    -1.75,
+                    -4.6837
+                  ],
+                  [
+                    -1.5,
+                    -4.7697
+                  ],
+                  [
+                    -1.25,
+                    -4.8412
+                  ],
+                  [
+                    -1.0,
+                    -4.899
+                  ],
+                  [
+                    -0.75,
+                    -4.9434
+                  ],
+                  [
+                    -0.5,
+                    -4.9749
+                  ],
+                  [
+                    -0.25,
+                    -4.9937
+                  ],
+                  [
+                    0.0,
+                    -5.0
+                  ],
+                  [
+                    0.25,
+                    -4.9937
+                  ],
+                  [
+                    0.5,
+                    -4.9749
+                  ],
+                  [
+                    0.75,
+                    -4.9434
+                  ],
+                  [
+                    1.0,
+                    -4.899
+                  ],
+                  [
+                    1.25,
+                    -4.8412
+                  ],
+                  [
+                    1.5,
+                    -4.7697
+                  ],
+                  [
+                    1.75,
+                    -4.6837
+                  ],
+                  [
+                    2.0,
+                    -4.5826
+                  ],
+                  [
+                    2.25,
+                    -4.4651
+                  ],
+                  [
+                    2.5,
+                    -4.3301
+                  ],
+                  [
+                    2.75,
+                    -4.1758
+                  ],
+                  [
+                    3.0,
+                    -4.0
+                  ],
+                  [
+                    3.25,
+                    -3.7997
+                  ],
+                  [
+                    3.5,
+                    -3.5707
+                  ],
+                  [
+                    3.75,
+                    -3.3072
+                  ],
+                  [
+                    4.0,
+                    -3.0
+                  ],
+                  [
+                    4.25,
+                    -2.6339
+                  ],
+                  [
+                    4.5,
+                    -2.1794
+                  ],
+                  [
+                    4.75,
+                    -1.5612
+                  ],
+                  [
+                    5.0,
+                    -0.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": -5
+              },
+              {
+                "x": -5,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "zero-over-zero",
+          "title": "Check the branches when both parts vanish",
+          "markdown": "The relation $y^2=x^2$ is the pair of lines $y=x$ and $y=-x$. Implicit differentiation gives $2yy'=2x$, so $y'=x/y$ wherever $y\\ne0$ on the relation. At $(0,0)$ both parts of this quotient are zero.\n\nGo back to the two lines. One passes through the origin with slope $1$ and the other with slope $-1$. The whole relation has **two tangent lines** at that point. Checking the branches shows what the derivative formula alone leaves unresolved."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-u5-5-12-ellipse-tangents",
+          "prompt": "Find every point where $4x^2+y^2=16$ has a horizontal tangent and every point where it has a vertical tangent.",
+          "answer": "Implicit differentiation gives $8x+2yy\\prime=0$, so $y\\prime=-4x/y$ when $y\\ne0$. Setting $x=0$ gives horizontal tangents at $(0,4)$ and $(0,-4)$. Setting $y=0$ gives vertical tangents at $(2,0)$ and $(-2,0)$."
+        },
+        {
+          "id": "calc-ab-u5-5-12-parabola-second",
+          "prompt": "For $y^2=4x$, find the value of $y\\prime\\prime$ at $(4,4)$.",
+          "answer": "From $2yy\\prime=4$, $y\\prime=2/y$ when $y\\ne0$. Differentiate again to get $y\\prime\\prime=-2y\\prime/y^2=-4/y^3$. At $y=4$, this is $-4/64=-1/16$.",
+          "fields": [
+            {
+              "label": "Second derivative",
+              "accepted": [
+                "-1/16"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

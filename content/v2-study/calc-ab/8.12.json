@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.12",
+  "title": "Washer Method: Revolving Around Other Axes",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Identify near and far edges from the actual axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For an offset axis, draw the line of rotation and one perpendicular strip. Use the distance to the farther endpoint for $R$, the distance to the nearer endpoint for $r$, and $\\pi(R^2-r^2)$ for the cross-sectional area. For a horizontal axis $y=k$, distances have the form $\\lvert y_{\\text{edge}}-k\\rvert$ and the slice thickness is $dx$. For a vertical axis $x=h$, distances have the form $\\lvert x_{\\text{edge}}-h\\rvert$ and the slice thickness is $dy$.\n\nWhen an axis lies **above a region**, its bottom is farther away. When the axis lies **to the right**, its left edge is farther away. Recheck the ordering and whether the strip reaches the axis if the region changes shape."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A shifted axis above the region",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=x$ and $y=x+1$ for $0\\le x\\le2$ about $y=5$. At $x=1$, the endpoints are $y=1$ and $y=2$. Their distances to the axis are $4$ and $3$, respectively, so the lower curve gives the outer radius.\n\nFor general $x$, $R=5-x$ and $r=5-(x+1)=4-x$. Thus $V=\\pi\\int_0^2[(5-x)^2-(4-x)^2]\\,dx=\\pi\\int_0^2(9-2x)\\,dx=\\pi(18-4)=14\\pi$.\n\nIf the same region rotates about $y=-1$, the upper edge is now farther. The radii become $R=x+2$ and $r=x+1$, and $V=\\pi\\int_0^2(2x+3)\\,dx=10\\pi$. The region stayed the same, but the distances to the axis changed."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4bb81013aa0e6d605671e1235dff3c12a4b355919f7390c3052c28024ece7140.png",
+              "alt": "Two parallel rising lines enclose a slanted band between x zero and two. The horizontal rotation axis is at height five. A vertical measurement at x one spans from the lower line at one to the axis at five, with the upper edge at height two.",
+              "caption": "At $x=1$, the top edge is 3 units from $y=5$ and the bottom edge is 4 units from it."
+            }
+          ]
+        },
+        {
+          "id": "washers-transition-to-disks",
+          "title": "Check where a washer turns into a disk",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=0$ and $y=x+1$ for $0\\le x\\le2$ about $y=2$. For $x<1$ the whole vertical strip lies below the axis, leaving an inner hole. The top of the region reaches the axis at $x=1$. After that, the strip crosses the axis, so there is no hole.\n\nThe lower edge has distance $2$ from the axis throughout. After $x=1$, the upper edge extends at most $1$ unit above the axis, so the lower edge still determines the outer radius. For $0\\le x\\le1$, the inner radius is $2-(x+1)=1-x$. For $1\\le x\\le2$, it is zero. So\n\n$V=\\pi\\int_0^1[4-(1-x)^2]\\,dx+\\pi\\int_1^2 4\\,dx=\\frac{23\\pi}{3}$.\n\nExtending $1-x$ past $x=1$ would give a negative inner radius. Squaring it would incorrectly cut a hole from what is now a full disk."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "-syuzvTJV4o"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.12-offset-washer-radii",
+          "kind": "formula",
+          "prompt": "A vertical strip runs from $y=1$ to $y=3$ and rotates around $y=6$. What radii and cross-sectional area result?",
+          "answer": "The lower edge is farther: $R=6-1=5$ and $r=6-3=3$. The washer area is $\\pi(25-9)=16\\pi$."
+        },
+        {
+          "id": "calc-ab-card-8.12-outer-radius-is-distance",
+          "kind": "concept",
+          "prompt": "How can shifting the axis above a region make the lower curve determine the outer radius?",
+          "answer": "The outer radius is the greater distance to the axis. Above the region, its lower boundary is farther away than its upper boundary."
+        },
+        {
+          "id": "calc-ab-card-8.12-axis-right-of-region",
+          "kind": "formula",
+          "prompt": "A horizontal strip goes from $x=y$ to $x=y+2$ for $0\\le y\\le1$. It rotates about $x=5$. What are its radii?",
+          "answer": "The left edge is farther away, so $R=5-y$. The right edge is nearer, so $r=5-(y+2)=3-y$. Both are horizontal distances."
+        },
+        {
+          "id": "calc-ab-card-8.12-find-washer-disc-transition",
+          "kind": "concept",
+          "prompt": "What do you solve to find where a vertical strip first reaches a horizontal axis of rotation $y=k$?",
+          "answer": "Set the boundary that approaches the axis equal to $k$. Check strips on both sides of the solution. If a strip crosses or touches the axis, its inner radius is zero."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-12-axis-above",
+          "prompt": "Rotate the region between $y=1$ and $y=x+2$ for $0\\le x\\le1$ about $y=5$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The axis lies above both boundaries. The outer radius is $5-1=4$ and the inner radius is $5-(x+2)=3-x$. Thus $V=\\pi\\int_0^1(7+6x-x^2)\\,dx=29\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-12-axis-left",
+          "prompt": "Rotate the region between $x=y$ and $x=y+2$ for $0\\le y\\le2$ about $x=-2$. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "Use horizontal strips. The farther edge is $x=y+2$, giving $R=y+4$. The nearer edge is $x=y$, giving $r=y+2$. Then $V=\\pi\\int_0^2(4y+12)\\,dy=32\\pi$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.12-3455d67d3e4e-p1-04",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x-1$, $x=0$, and $y=3$. Rotate $S$ about $y=-1$.",
+          "answer": "Use vertical slices on $0\\le x\\le4$. The upper boundary is $y=3$, giving $R=4$. The lower boundary is $y=x-1$, giving $r=x$. Thus $V=\\pi\\int_0^4(16-x^2)\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-3455d67d3e4e-p1-05",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x-1$, $x=0$, and $y=3$. Rotate $S$ about $y=5$.",
+          "answer": "Use vertical slices on $0\\le x\\le4$. The lower boundary is farther from the axis, so $R=5-(x-1)=6-x$. The upper boundary gives $r=5-3=2$. Thus $V=\\pi\\int_0^4[(6-x)^2-4]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-3455d67d3e4e-p1-06",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x-1$, $x=0$, and $y=3$. Rotate $S$ about $x=-1$.",
+          "answer": "Use horizontal slices on $-1\\le y\\le3$. The right boundary $x=y+1$ gives $R=y+2$ and $x=0$ gives $r=1$. Thus $V=\\pi\\int_{-1}^3[(y+2)^2-1]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-9686b4d3b34a-p1-04",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x^2$ and $y=2x$. Rotate $S$ about $y=4$.",
+          "answer": "Use vertical slices between $x=0$ and $x=2$. The parabola is the lower boundary, so $R=4-x^2$, while $r=4-2x$. Thus $V=\\pi\\int_0^2[(4-x^2)^2-(4-2x)^2]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-9686b4d3b34a-p1-05",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x^2$ and $y=2x$. Rotate $S$ about $x=2$.",
+          "answer": "Use horizontal slices on $0\\le y\\le4$. The left boundary $x=y/2$ is farther from $x=2$, so $R=2-y/2$. The right boundary $x=\\sqrt y$ gives $r=2-\\sqrt y$. Thus $V=\\pi\\int_0^4[(2-y/2)^2-(2-\\sqrt y)^2]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-9686b4d3b34a-p1-06",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x^2$ and $y=2x$. Rotate $S$ about $x=-1$.",
+          "answer": "Use horizontal slices on $0\\le y\\le4$. The right boundary $x=\\sqrt y$ gives $R=\\sqrt y+1$, while the left boundary $x=y/2$ gives $r=y/2+1$. Thus $V=\\pi\\int_0^4[(\\sqrt y+1)^2-(y/2+1)^2]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p2-01-d",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x$, $x=0$, and $y=3$. Rotate the region around $x=3$.",
+          "answer": "At a fixed $y$, the left boundary is $x=0$ and the right boundary is $x=y$. From $x=3$, these give $R=3$ and $r=3-y$. Thus $V=\\pi\\int_0^3[9-(3-y)^2]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p2-01-e",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x$, $x=0$, and $y=3$. Rotate the region around $y=-1$.",
+          "answer": "At a fixed $x$, the upper boundary $y=3$ gives $R=4$. The lower boundary $y=x$ gives $r=x+1$. Thus $V=\\pi\\int_0^3[16-(x+1)^2]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p2-01-f",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $S$ is bounded by $y=x$, $x=0$, and $y=3$. Rotate the region around $x=-1$.",
+          "answer": "At a fixed $y$, the right boundary $x=y$ gives $R=y+1$. The left boundary $x=0$ gives $r=1$. Thus $V=\\pi\\int_0^3[(y+1)^2-1]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p2-02-c",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $T$ is bounded by $y=x^2$ and $y=4x-x^2$. Rotate the region around $y=6$.",
+          "answer": "The curves intersect at $x=0$ and $x=2$. Since the axis is above both curves, the lower curve gives $R=6-x^2$ and the upper one gives $r=6-4x+x^2$. Thus $V=\\pi\\int_0^2[(6-x^2)^2-(6-4x+x^2)^2]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p2-02-d",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $T$ is bounded by $y=x^2$ and $y=4x-x^2$. Rotate the region around $y=-3$.",
+          "answer": "The curves intersect at $x=0$ and $x=2$. The upper curve is farther from the axis, so $R=3+4x-x^2$ and $r=3+x^2$. Thus $V=\\pi\\int_0^2[(3+4x-x^2)^2-(3+x^2)^2]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p3-01-d",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $D$ is bounded by $y=(x-3)^2-5$ and $y=-1$. Rotate the region around $y=9$.",
+          "answer": "The intersections are at $x=1$ and $x=5$. Distances below $y=9$ give $R=14-(x-3)^2$ and $r=10$. Thus $V=\\pi\\int_1^5[(14-(x-3)^2)^2-100]\\,dx$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p3-01-e",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $D$ is bounded by $y=(x-3)^2-5$ and $y=-1$. Rotate the region around $x=-2$.",
+          "answer": "The horizontal boundaries are $x=3\\pm\\sqrt{y+5}$ for $-5\\le y\\le-1$. The right branch gives $R=5+\\sqrt{y+5}$, and the left branch gives $r=5-\\sqrt{y+5}$. Thus $V=\\pi\\int_{-5}^{-1}[(5+\\sqrt{y+5})^2-(5-\\sqrt{y+5})^2]\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.12-29fa0086b1cd-p3-01-f",
+          "prompt": "Give the outer radius $R$, the inner radius $r$, and the volume integral for the indicated axis of rotation. Do not evaluate the integral.\n\nA region $D$ is bounded by $y=(x-3)^2-5$ and $y=-1$. Rotate the region around $x=5$.",
+          "answer": "The horizontal boundaries are $x=3\\pm\\sqrt{y+5}$ for $-5\\le y\\le-1$. The left branch gives $R=2+\\sqrt{y+5}$, and the right branch gives $r=2-\\sqrt{y+5}$. Thus $V=\\pi\\int_{-5}^{-1}[(2+\\sqrt{y+5})^2-(2-\\sqrt{y+5})^2]\\,dy$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-12-axis-above": [
+      [
+        "29/3"
+      ]
+    ],
+    "calc-ab-8-12-axis-left": [
+      [
+        "32"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.12-c9610d498382"
+}

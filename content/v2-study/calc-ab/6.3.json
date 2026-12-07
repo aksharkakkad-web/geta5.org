@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.3",
+  "title": "Riemann Sums, Summation Notation, and Definite Integral Notation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "limit",
+          "title": "Let the rectangles get arbitrarily narrow",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Split $[a,b]$ into $n$ equal intervals of width $\\Delta x=(b-a)/n$. The right endpoints are $x_i=a+i\\Delta x$ for $i=1,\\ldots,n$. Each product $f(x_i)\\Delta x$ is signed area for one rectangle. For a continuous $f$, the limit gives the definite integral.\n\n$$\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f\\!\\left(a+i\\frac{b-a}{n}\\right)\\frac{b-a}{n}.$$\n\nThe bounds tell you the interval, the integrand tells you the height, and $dx$ identifies the width variable. Regions below the axis subtract from the result. Geometric area treats those regions as positive.\n\nFor left endpoints use $i=0,\\ldots,n-1$ in $a+i\\Delta x$. For midpoints use $a+(i-\\frac12)\\Delta x$ with $i=1,\\ldots,n$. The finite sums can differ, but the limits agree for a continuous function."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Match the width, sample points, and height",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "In $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n (2+3i/n)^3(3/n)$, the width $3/n$ means the interval has length $3$. The sampling formula starts from $2$ and ends at $2+3=5$. The height is the cube of the sampled input, so the expression represents $\\int_2^5 x^3\\,dx$.\n\nWatch the place of the width factor. It multiplies each height. The sample position determines the bounds, so a shifted input can look like a different integrand if you pick a different interval. Use a consistent interval and integrand pair."
+            }
+          ]
+        },
+        {
+          "id": "read-one-rectangle",
+          "title": "See where the sample points come from",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Read the midpoint sum below by separating the height and the width.\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\underbrace{2\\left(1+\\frac{3(i-\\tfrac12)}n\\right)}_{\\text{height}}\\underbrace{\\frac3n}_{\\text{width}}$$\n\nThe width is $3/n$, so $n$ rectangles cover length $3$. The sampling points start half a rectangle to the right of $1$. The right edge of the last rectangle is $4$. The function doubles the sampled input, so the sum represents $\\int_1^4 2x\\,dx$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Rectangle when $n=3$",
+                "Midpoint input",
+                "Height from $f(x)=2x$"
+              ],
+              "rows": [
+                [
+                  "$[1,2]$",
+                  "$1.5$",
+                  "$3$"
+                ],
+                [
+                  "$[2,3]$",
+                  "$2.5$",
+                  "$5$"
+                ],
+                [
+                  "$[3,4]$",
+                  "$3.5$",
+                  "$7$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Each rectangle in the picture has width $1$, so their signed areas add to $15$. For this straight line, the extra area on one side of each midpoint cancels the missing area on the other side. For a curved graph, the same rectangle setup generally gives an estimate for finite $n$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/89e7ef066b9d87fa1d2dc16ac18f786c350689c45276167023313eca6dcb17b2.png",
+              "alt": "The line y equals 2x crosses the midpoint of each rectangle top. The first rectangle spans 1 to 2 and has height 3. The second spans 2 to 3 and has height 5. The third spans 3 to 4 and has height 7.",
+              "caption": "Each rectangle has width $1$. Its height comes from the marked midpoint on the line $y=2x$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "wpbPzBcX42c"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.3-sum-to-integral",
+          "kind": "formula",
+          "prompt": "Write the right-endpoint Riemann sum that tends to $\\int_a^b f(x)\\,dx$.",
+          "answer": "For continuous $f$ on $[a,b]$, use $\\lim_{n\\to\\infty}\\sum_{i=1}^n f(a+i\\Delta x)\\Delta x$ with $\\Delta x=(b-a)/n$. On $[2,5]$ the first sample is $2+3/n$."
+        },
+        {
+          "id": "calc-ab-card-6.3-interpret-rectangle-factors",
+          "kind": "concept",
+          "prompt": "In $\\sum f(x_i)\\Delta x$, what do the two factors represent?",
+          "answer": "$f(x_i)$ is the sampled height and $\\Delta x$ is the width of a slice. A negative height contributes a negative amount to the signed total."
+        },
+        {
+          "id": "calc-ab-card-6.3-midpoint-sample",
+          "kind": "formula",
+          "prompt": "With $\\Delta x=(b-a)/n$, what is the midpoint of subinterval $i$ if counting starts at $i=1$?",
+          "answer": "$a+(i-\\tfrac12)\\Delta x$. Move half a width left from its right endpoint."
+        },
+        {
+          "id": "calc-ab-card-6.3-limit-width-with-offset",
+          "kind": "concept",
+          "prompt": "In $\\sum_{i=1}^n f(4+2i/n)(2/n)$, what interval is split into rectangles?",
+          "answer": "$[4,6]$. The construction begins at $4$ and the total width is $n(2/n)=2$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-3-recover-bounds",
+          "prompt": "Rewrite $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n \\sin(1+2i/n)(2/n)$ as a definite integral. Explain the bounds.",
+          "answer": "The width is $2/n$, so the interval is $2$ units long. The sampling formula starts its partition at $1$ and has last right endpoint $3$. The height function is $\\sin x$, giving $\\int_1^3\\sin x\\,dx$.",
+          "response": "expression"
+        },
+        {
+          "id": "calc-ab-6-3-write-left-sum",
+          "prompt": "Write a left-endpoint limit that represents $\\int_{-2}^{2}(x^2-1)\\,dx$.",
+          "answer": "Use width $4/n$ and sample at $-2+4i/n$ for $i=0$ through $n-1$. The result is $\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=0}^{n-1}[(-2+4i/n)^2-1](4/n)$.",
+          "response": "expression"
+        }
+      ]
+    },
+    "mcq": {
+      "questions": [
+        {
+          "id": "fm-ab-6.3-4b23d13422df-p3-07",
+          "question": "Which of the following expressions is equal to $\\lim_{n\\to\\infty}\\frac{1}{n}\\left(e^{1+\\frac{1}{n}}+e^{1+\\frac{2}{n}}+e^{1+\\frac{3}{n}}+\\cdots+e^{1+\\frac{n}{n}}\\right)$?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_0^1 e^x\\,dx$",
+              "is_correct": false,
+              "explanation": "The right endpoints run over [1, 2] with width 1/n and the exponential is evaluated at each endpoint."
+            },
+            {
+              "id": "B",
+              "text": "$\\int_1^2 e^x\\,dx$",
+              "is_correct": true,
+              "explanation": "The right endpoints run over [1, 2] with width 1/n and the exponential is evaluated at each endpoint."
+            },
+            {
+              "id": "C",
+              "text": "$\\int_1^2 e^{1+x}\\,dx$",
+              "is_correct": false,
+              "explanation": "The right endpoints run over [1, 2] with width 1/n and the exponential is evaluated at each endpoint."
+            },
+            {
+              "id": "D",
+              "text": "$\\int_0^2 e^{1+x}\\,dx$",
+              "is_correct": false,
+              "explanation": "The right endpoints run over [1, 2] with width 1/n and the exponential is evaluated at each endpoint."
+            }
+          ],
+          "reviewedExplanation": "The right endpoints run over [1, 2] with width 1/n and the exponential is evaluated at each endpoint."
+        },
+        {
+          "id": "fm-ab-6.3-4b23d13422df-p4-01",
+          "question": "The expression $\\frac{1}{5}\\left(\\ln\\left(2+\\frac{1}{5}\\right)+\\ln\\left(2+\\frac{2}{5}\\right)+\\ln\\left(2+\\frac{3}{5}\\right)+\\ln\\left(2+\\frac{4}{5}\\right)+\\ln\\left(2+\\frac{5}{5}\\right)\\right)$ is a Riemann sum approximation of which of the following integrals?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_2^3 \\ln\\left(\\frac{x}{5}\\right)\\,dx$",
+              "is_correct": false,
+              "explanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{1}{5}\\int_0^5 \\ln x\\,dx$",
+              "is_correct": false,
+              "explanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{1}{5}\\int_2^3 \\ln x\\,dx$",
+              "is_correct": false,
+              "explanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+            },
+            {
+              "id": "D",
+              "text": "$\\int_2^3 \\ln x\\,dx$",
+              "is_correct": true,
+              "explanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+            },
+            {
+              "id": "E",
+              "text": "$\\int_0^5 \\ln(2+x)\\,dx$",
+              "is_correct": false,
+              "explanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+            }
+          ],
+          "reviewedExplanation": "Five intervals of width 1/5 cover [2, 3]. The logarithm is evaluated at the right endpoint of each."
+        },
+        {
+          "id": "fm-ab-6.3-0cd184b855d4-p1-05",
+          "question": "Which of the following expressions is equal to $\\lim_{n\\to\\infty}\\frac{4}{n}\\left(\\left(1+\\frac{4}{n}\\right)^3+\\left(1+\\frac{8}{n}\\right)^3+\\left(1+\\frac{12}{n}\\right)^3+\\cdots+\\left(1+\\frac{4n}{n}\\right)^3\\right)$?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_1^5 1+x^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = (1+x)^3 and right endpoints 4k/n on [0, 4]. The upside-down answer box shows the corresponding integral rather than a letter."
+            },
+            {
+              "id": "B",
+              "text": "$\\int_0^4 (1+x)^3\\,dx$",
+              "is_correct": true,
+              "explanation": "Take f(x) = (1+x)^3 and right endpoints 4k/n on [0, 4]. The upside-down answer box shows the corresponding integral rather than a letter."
+            },
+            {
+              "id": "C",
+              "text": "$\\int_0^4 1+x^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = (1+x)^3 and right endpoints 4k/n on [0, 4]. The upside-down answer box shows the corresponding integral rather than a letter."
+            },
+            {
+              "id": "D",
+              "text": "$\\int_1^5 (1+x)^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = (1+x)^3 and right endpoints 4k/n on [0, 4]. The upside-down answer box shows the corresponding integral rather than a letter."
+            }
+          ],
+          "reviewedExplanation": "Take f(x) = (1+x)^3 and right endpoints 4k/n on [0, 4]. The upside-down answer box shows the corresponding integral rather than a letter."
+        },
+        {
+          "id": "fm-ab-6.3-0cd184b855d4-p1-06",
+          "question": "The expression $\\frac{2}{9}\\left[\\left(\\frac{1}{3+\\frac{2}{9}+1}\\right)+\\left(\\frac{1}{3+\\frac{4}{9}+1}\\right)+\\left(\\frac{1}{3+\\frac{6}{9}+1}\\right)+\\cdots+\\left(\\frac{1}{3+\\frac{18}{9}+1}\\right)\\right]$ is a Riemann sum approximation of which of the following integrals?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_0^2 \\frac{1}{x+1}\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "B",
+              "text": "$\\int_3^5 \\frac{1}{x+1}\\,dx$",
+              "is_correct": true,
+              "explanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{1}{9}\\int_0^2\\left(\\frac{1}{3+x}\\right)\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "D",
+              "text": "$\\int_0^2 \\frac{1}{3+x}\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{1}{9}\\int_3^5 \\frac{1}{2x+1}\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+            }
+          ],
+          "reviewedExplanation": "Take f(x) = 1/(x+1) and right endpoints 3+2k/9 on [3, 5]. This matches the integral in the upside-down answer box."
+        },
+        {
+          "id": "fm-ab-6.3-21c4e075e014-p1-05",
+          "question": "Which of the following expressions is equal to $\\lim_{n\\to\\infty}\\frac{3}{n}\\left(\\sin\\left(7+\\frac{3}{n}\\right)+\\sin\\left(7+\\frac{6}{n}\\right)+\\sin\\left(7+\\frac{9}{n}\\right)+\\cdots+\\sin\\left(7+\\frac{3n}{n}\\right)\\right)$?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_0^3 \\sin(x)\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = sin(x) and right endpoints 7+3k/n on [7, 10]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "B",
+              "text": "$\\int_0^3 7+\\sin(x)\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = sin(x) and right endpoints 7+3k/n on [7, 10]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "C",
+              "text": "$\\int_7^{10}\\sin(x)\\,dx$",
+              "is_correct": true,
+              "explanation": "Take f(x) = sin(x) and right endpoints 7+3k/n on [7, 10]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "D",
+              "text": "$\\int_7^{10}\\sin(7+x)\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = sin(x) and right endpoints 7+3k/n on [7, 10]. This matches the integral in the upside-down answer box."
+            }
+          ],
+          "reviewedExplanation": "Take f(x) = sin(x) and right endpoints 7+3k/n on [7, 10]. This matches the integral in the upside-down answer box."
+        },
+        {
+          "id": "fm-ab-6.3-21c4e075e014-p1-06",
+          "question": "The expression $\\frac{1}{100}\\left(\\left(\\frac{1}{100}\\right)^3+\\left(\\frac{2}{100}\\right)^3+\\left(\\frac{3}{100}\\right)^3+\\cdots+\\left(\\frac{100}{100}\\right)^3\\right)$ is a Riemann sum approximation of which of the following integrals?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_0^1 \\left(\\frac{x}{100}\\right)^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "B",
+              "text": "$\\frac{1}{100}\\int_0^1\\left(\\frac{x}{100}\\right)^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{1}{100}\\int_0^1 x^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{1}{100}\\int_0^{100} x^3\\,dx$",
+              "is_correct": false,
+              "explanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+            },
+            {
+              "id": "E",
+              "text": "$\\int_0^1 x^3\\,dx$",
+              "is_correct": true,
+              "explanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+            }
+          ],
+          "reviewedExplanation": "Take f(x) = x³ and right endpoints k/100 on [0, 1]. This matches the integral in the upside-down answer box."
+        },
+        {
+          "id": "fm-ab-u6-review1-7f9f8c125ad1-p2-03",
+          "question": "The expression $\\frac{1}{8}\\left(\\sqrt{\\frac{1}{8}}+\\sqrt{\\frac{2}{8}}+\\sqrt{\\frac{3}{8}}+\\cdots+\\sqrt{\\frac{8}{8}}\\right)$ is a Riemann sum approximation of which of the following integrals?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "$\\int_0^1 \\sqrt{\\frac{x}{8}}\\,dx$",
+              "is_correct": false,
+              "explanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+            },
+            {
+              "id": "B",
+              "text": "$\\int_0^1 \\sqrt{x}\\,dx$",
+              "is_correct": true,
+              "explanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+            },
+            {
+              "id": "C",
+              "text": "$\\frac{1}{8}\\int_0^1 \\sqrt{\\frac{x}{8}}\\,dx$",
+              "is_correct": false,
+              "explanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+            },
+            {
+              "id": "D",
+              "text": "$\\frac{1}{8}\\int_0^1 \\sqrt{x}\\,dx$",
+              "is_correct": false,
+              "explanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+            },
+            {
+              "id": "E",
+              "text": "$\\frac{1}{8}\\int_0^8 \\sqrt{x}\\,dx$",
+              "is_correct": false,
+              "explanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+            }
+          ],
+          "reviewedExplanation": "Eight right endpoints k/8 and a width of 1/8 give the integral of the square root on [0, 1]."
+        }
+      ]
+    }
+  },
+  "numericAnswers": {},
+  "version": "calc-ab-6.3-f92e2ae1a53d"
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.5",
+  "title": "Area Between Curves (with respect to y)",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Make a horizontal strip",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A **horizontal** strip has length $x_{\\text{right}}(y)-x_{\\text{left}}(y)$ and thickness $dy$. The bounds are $y$-values, ordered from the lowest point to the highest point of the part you are integrating. Then $A=\\int_c^d[x_{\\text{right}}(y)-x_{\\text{left}}(y)]\\,dy$.\n\nIf a curve is given as $y=f(x)$, solve for $x$ and choose the branch shown by the region. For example, $y=x^2$ gives $x=-\\sqrt y$ on the left and $x=\\sqrt y$ on the right. Horizontal strips are useful when they describe the whole region with fewer pieces. If the boundary changes along the way, split at the relevant $y$-value."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A region best measured left to right",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The region lies between $x=y^2+1$ and $x=5$. Solve $y^2+1=5$ to get $y=-2,2$. At $y=0$, the left boundary is $x=1$ and the right boundary is $x=5$. The slice length is $5-(y^2+1)=4-y^2$.\n\n$A=\\int_{-2}^2(4-y^2)\\,dy=\\left[4y-y^3/3\\right]_{-2}^2=16-16/3=32/3$ square units. An $x$-value identifies the end of a strip, while the $y$-values identify where the strips begin and end."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/55cd52a6576b71c9fb7505c1b90fb3f0044ab6a97195e9d546b14c40c7dc4e42.png",
+              "alt": "A sideways parabola with vertex (1,0) opens right, meeting the vertical line x equals 5 at y equals negative two and two. A horizontal segment connects the boundaries at y equals zero.",
+              "caption": "The strip at $y=0$ runs from $x=1$ to $x=5$."
+            }
+          ]
+        },
+        {
+          "id": "choose-fewer-pieces",
+          "title": "Choose the direction that avoids an extra split",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Find the area in the first quadrant bounded by $x=0$, $x=y$, and $x=4-y$. The two slanted lines meet when $y=4-y$, so they cross at $(2,2)$. A vertical strip runs from $y=x$ to $y=4-x$ throughout $0\\le x\\le2$. Its area integral is $\\int_0^2(4-2x)\\,dx=4$.\n\nTry a horizontal strip. The left edge is always $x=0$. The right edge follows $x=y$ below $y=2$ and $x=4-y$ above it, so the setup is $\\int_0^2y\\,dy+\\int_2^4(4-y)\\,dy=2+2=4$. Both directions work. Sketch one strip in each direction and choose the one with fewer boundary changes."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "YuP1GocyG0o"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.5-horizontal-slices",
+          "kind": "formula",
+          "prompt": "How do you find area with horizontal slices when $x=r(y)$ is the right boundary and $x=\\ell(y)$ is the left?",
+          "answer": "Integrate $\\int_c^d[r(y)-\\ell(y)]\\,dy$ over the relevant $y$-values. For $x=3$ and $x=y$ on $0\\le y\\le2$, the area is $\\int_0^2(3-y)\\,dy=4$."
+        },
+        {
+          "id": "calc-ab-card-8.5-choose-dy",
+          "kind": "concept",
+          "prompt": "When might $dy$ give a cleaner area setup than $dx$?",
+          "answer": "When a horizontal slice has one consistent left and right boundary across the region while vertical slices would require different formulas or interval splits."
+        },
+        {
+          "id": "calc-ab-card-8.5-horizontal-branch-choice",
+          "kind": "formula",
+          "prompt": "A horizontal strip crosses the full region inside $y=x^2$ and below $y=9$. At a height $y$ between $0$ and $9$, what is its width?",
+          "answer": "The strip goes from $x=-\\sqrt y$ to $x=\\sqrt y$, so its width is $\\sqrt y-(-\\sqrt y)=2\\sqrt y$."
+        },
+        {
+          "id": "calc-ab-card-8.5-bounds-match-dy",
+          "kind": "concept",
+          "prompt": "Two curves enclose a region from the point $(1,-2)$ to $(4,3)$ in height. What bounds do you use with $dy$ if those are the lowest and highest points?",
+          "answer": "Use $-2$ and $3$. Horizontal strips sweep upward through the $y$-values of the region. The $x$-coordinates tell you about widths, not the bounds for $dy$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-5-horizontal",
+          "prompt": "Find the area between $x=2y$ and $x=y^2$ for $0\\le y\\le2$.",
+          "answer": "At $y=1$, the line is at $x=2$ and the parabola is at $x=1$. In this interval, the length is $2y-y^2$. Integrating gives $[y^2-y^3/3]_0^2=4/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-5-branch-width",
+          "prompt": "Write and evaluate an integral with respect to $y$ for the area between $y=x^2$ and $y=4$.",
+          "answer": "The $y$-limits are $0$ and $4$. For a given $y$, the left and right branches are $-\\sqrt y$ and $\\sqrt y$. The area is $\\int_0^4 2\\sqrt y\\,dy=[(4/3)y^{3/2}]_0^4=32/3$ square units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Area"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.5-af66cab5347a-p1-01",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$y=\\sqrt[3]{x}$ and $y=x$.",
+          "answer": "The shaded lobe goes from $y=0$ to $y=1$. The right edge is $x=y$ and the left edge is $x=y^3$. Use $\\int_0^1(y-y^3)\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/a2d6ea0abadef234dde5fb5eda5aad978ebd82e8dfccd0aef4b6c23bcea9f5fd.png",
+            "alt": "Only the first-quadrant lobe is shaded, between the cube-root curve and the line from (0, 0) to (1, 1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-af66cab5347a-p1-02",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$y=x^2-2$ and $y=2$.",
+          "answer": "The $y$-values run from the vertex $-2$ to the top boundary $2$. A horizontal slice runs from $x=-\\sqrt{y+2}$ to $x=\\sqrt{y+2}$. Use $\\int_{-2}^2 2\\sqrt{y+2}\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/5a8690ffa2fc4defc5471302e97117cf8d4ecc92e4df5d8d194fdb3748dfdd9e.png",
+            "alt": "The shaded region lies inside an upward parabola with vertex (0, −2) and below the horizontal line y = 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-af66cab5347a-p1-03",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$x=4-y^2$, $y=\\frac23x-1$, and $x=0$.",
+          "answer": "The right edge is $x=4-y^2$ throughout. The left edge is $x=0$ from $y=-2$ to $y=-1$, then $x=\\tfrac32(y+1)$ until the line meets the right edge at $y=1$. Use $\\int_{-2}^{-1}(4-y^2)\\,dy+\\int_{-1}^{1}(-y^2-\\tfrac32y+\\tfrac52)\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/e6e7f323bf934a8ccd2b3242c03b6838cabb4385223c7f1abf2ffbfa344840ee.png",
+            "alt": "The shaded region is bounded on the right by a sideways parabola, and on the left by the y-axis below y = −1 and the slanted line above it.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca1.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-af66cab5347a-p1-04",
+          "prompt": "Sketch the region bounded by the given equations. Set up integrals for its area with respect to $x$ and with respect to $y$.\n\n$y=x^3$ and $y=x$, in the first quadrant only.",
+          "answer": "The sketch has intersections at $(0,0)$ and $(1,1)$, with the line above the cubic for $0<x<1$. Vertical slices give $\\int_0^1(x-x^3)\\,dx$. Horizontal slices go from $x=y$ to $x=\\sqrt[3]{y}$, giving $\\int_0^1(\\sqrt[3]{y}-y)\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.5-af66cab5347a-p1-05",
+          "prompt": "Find the area of the region bounded by the given curves. Integrate with respect to $y$. A calculator is allowed to evaluate the integral.\n\n$y=1-x^2$, $y=\\sqrt{x}-1$, and $y=-\\sqrt{x}-1$.",
+          "answer": "The square-root branches give the left edge $x=(y+1)^2$. The right edge is $x=\\sqrt{1-y}$. The curves meet at $y=0$ and $a\\approx-2.35321$ on these branches. The area is $\\int_a^0[\\sqrt{1-y}-(y+1)^2]\\,dy\\approx2.268$ square units.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.5-bfd823990f3e-p1-01",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$y=\\sqrt{3x}+1$ and $y=x+1$.",
+          "answer": "The curves meet at $y=1$ and $y=4$. The line is the right edge $x=y-1$, and the curve is the left edge $x=(y-1)^2/3$. The required integral is $\\int_1^4\\left[y-1-\\frac{(y-1)^2}{3}\\right]\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/ec052a88619882c5b52c177c00af078c4004e759d8aa5b685f24f393f25b22a3.png",
+            "alt": "The shaded region extends from (0, 1) to (3, 4) between the rising square-root curve and the line.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-bfd823990f3e-p1-02",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$x=y^2+1$, $x=0$, $y=-1$, and $y=2$.",
+          "answer": "For $-1\\le y\\le2$, the right edge is $x=y^2+1$ and the left edge is $x=0$. Use $\\int_{-1}^2(y^2+1)\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/7d7bdaa017a5e125a269bbca8c6ebda569e785d3f1f21f3932250fa392248649.png",
+            "alt": "The shaded region lies between the y-axis and a right-opening parabola, above y = −1 and below y = 2.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-bfd823990f3e-p1-03",
+          "prompt": "For the shaded region, set up an integral with respect to $y$ that represents its area. Do not evaluate.\n\n$y=x^2-5$ and $y=x-3$.",
+          "answer": "The parabola and line meet at $(-1,-4)$ and $(2,-1)$. The right edge is always $\\sqrt{y+5}$. The left edge is $-\\sqrt{y+5}$ between $y=-5$ and $y=-4$, then $y+3$ up to $y=-1$. Use $\\int_{-5}^{-4}2\\sqrt{y+5}\\,dy+\\int_{-4}^{-1}(\\sqrt{y+5}-y-3)\\,dy$.",
+          "response": "expression",
+          "figure": {
+            "src": "/study-media/fcbba9796d14dd4a0ee486406d6d80b2f8751acca4bcfdfcd35cdb081a09cfbc.png",
+            "alt": "The region between the line and upward parabola includes the vertex at y = −5. The line crosses the parabola at (−1, −4) and (2, −1).",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_8.5_ca2.pdf"
+          }
+        },
+        {
+          "id": "fm-ab-8.5-bfd823990f3e-p1-04",
+          "prompt": "Sketch the region bounded by the given equations. Set up integrals for its area with respect to $x$ and with respect to $y$.\n\n$y=3x^2$, $y=0$, $x=1$, and $x=3$.",
+          "answer": "The region is above the $x$-axis and below $y=3x^2$ between $x=1$ and $x=3$. Vertical slices give $\\int_1^3 3x^2\\,dx$. The right edge is $x=3$ throughout. The left edge is $x=1$ up to $y=3$, then $x=\\sqrt{y/3}$ up to $y=27$. Thus the horizontal setup is $\\int_0^3(3-1)\\,dy+\\int_3^{27}(3-\\sqrt{y/3})\\,dy$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.5-bfd823990f3e-p1-05",
+          "prompt": "Find the area of the region bounded by the given curves. Integrate with respect to $y$. A calculator is allowed to evaluate the integral.\n\n$y=x^3$ and $x=y^2-1$.",
+          "answer": "Solve $\\sqrt[3]{y}=y^2-1$ to get the intersection heights $a\\approx-0.4711$ and $b\\approx1.4661$. The cubic has $x=\\sqrt[3]{y}$ on the right between them, so the area is $\\int_a^b(\\sqrt[3]{y}-y^2+1)\\,dy\\approx1.826$ square units.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-5-horizontal": [
+      [
+        "4/3"
+      ]
+    ],
+    "calc-ab-8-5-branch-width": [
+      [
+        "32/3"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.5-97514a928629"
+}

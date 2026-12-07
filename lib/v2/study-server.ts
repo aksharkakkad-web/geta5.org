@@ -2,6 +2,8 @@ import { lstat, readdir, readFile, stat } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { stagingStudyPackage } from './study-catalog'
+import { isNumericAnswer } from './numeric-answers'
+import { usesCalcAbCourse } from './routes'
 import { assignableMcqs, courseKey, findStudyItem, isHttpsUrl, isLabeledStimulusImage, isOfficialReferenceUrl, isStudyActivity, topicKey, type MixedVocab, type StudyActivity, type StudyActivities, type StudyPackage, type StudyScope, type StudyTopic, type VocabContent } from './study-types'
 
 const contentRoot = path.join(process.cwd(), 'content', 'v2-study')
@@ -16,7 +18,8 @@ const list = (value: unknown, max = 150): value is unknown[] => Array.isArray(va
 const distinct = (values: unknown[]) => new Set(values).size === values.length
 
 const optionalHttps = (value: unknown) => value === undefined || value === null || isHttpsUrl(value)
-const approvedStimulus = (value: unknown) => object(value) && text(value.content) &&
+const approvedStimulus = (value: unknown, allowImageOnly: boolean) => object(value) &&
+  (text(value.content) || (allowImageOnly && value.content === '' && isLabeledStimulusImage(value.image))) &&
   (value.image === undefined || isLabeledStimulusImage(value.image)) &&
   (value.table === undefined || (value.image === undefined && stimulusTable(value.table)))
 
@@ -27,8 +30,12 @@ const approvedBlock = (block: unknown) => object(block) && (
   (block.type === 'table' && Array.isArray(block.columns) && block.columns.length >= 2 && block.columns.length <= 6 &&
     block.columns.every(cell) && list(block.rows, 60) &&
     block.rows.every((row) => Array.isArray(row) && row.length === (block.columns as unknown[]).length && row.every(cell))))
+const approvedFigure = (value: unknown) => object(value) && optionalText(value.caption, 3000) &&
+  isLabeledStimulusImage(value)
 // Exactly one body per imported section: Markdown, or ordered blocks. Fixture HTML never imports.
 const approvedSection = (section: unknown) => object(section) && id(section.id) && text(section.title, 240) &&
+  (section.figure === undefined || approvedFigure(section.figure)) &&
+  (section.figures === undefined || (list(section.figures, 5) && section.figures.every(approvedFigure))) &&
   section.html === undefined && (section.blocks === undefined
     ? text(section.markdown)
     : section.markdown === undefined && list(section.blocks, 40) && section.blocks.every(approvedBlock))
@@ -49,6 +56,7 @@ const stimulusTable = (value: unknown) => object(value) && text(value.title, 400
 
 // Additive written-task fields. Each is optional; a present field must be well formed or the package is rejected.
 const optionalText = (value: unknown, max: number) => value === undefined || text(value, max)
+const numericQuestionKeys = new Set(['id', 'prompt', 'answer', 'response', 'fields', 'figure', 'promptBlocks'])
 const textList = (value: unknown, max: number) => value === undefined || (list(value, 20) && value.every((entry) => text(entry, max)))
 const writtenTable = (value: unknown) => object(value) && Array.isArray(value.columns) && value.columns.length >= 2 &&
   value.columns.length <= 6 && value.columns.every(cell) && list(value.rows, 30) &&
@@ -66,7 +74,7 @@ const writtenPassage = (value: unknown) => object(value) && text(value.attributi
   (value.table === undefined || writtenTable(value.table)) &&
   (value.references === undefined || (list(value.references, 10) && value.references.every(writtenReference)))
 
-function approvedActivity(activity: StudyActivity, value: unknown): boolean {
+function approvedActivity(activity: StudyActivity, value: unknown, course: string): boolean {
   if (!object(value)) return false
   if (activity === 'guide') {
     if (value.youtubeId !== undefined && !(text(value.youtubeId, 11) && /^[\w-]{11}$/.test(value.youtubeId))) return false
@@ -80,18 +88,40 @@ function approvedActivity(activity: StudyActivity, value: unknown): boolean {
   if (activity === 'mcq') {
     return list(value.questions) && value.questions.every((question) => {
       if (!object(question) || !id(question.id) || !text(question.question, 4000)) return false
-      if (question.stimulus != null && !approvedStimulus(question.stimulus)) return false
+      if (question.stimulus != null && !approvedStimulus(question.stimulus, course === 'calc-ab')) return false
+      if (!optionalText(question.reviewedExplanation, 4000) ||
+        (question.stimulusAfterPrompt !== undefined && (question.stimulusAfterPrompt !== true || !question.stimulus))) return false
       return list(question.choices, 8) && question.choices.length >= 2 &&
-        question.choices.every((choice) => object(choice) && id(choice.id) && text(choice.text, 4000) &&
+        question.choices.every((choice) => object(choice) && id(choice.id) &&
+          (text(choice.text, 4000) || (choice.text === '' && isLabeledStimulusImage(choice.image))) &&
+          (choice.image === undefined || isLabeledStimulusImage(choice.image)) &&
           typeof choice.is_correct === 'boolean' && text(choice.explanation, 4000)) &&
         distinct(question.choices.map((choice) => (choice as RecordValue).id)) &&
         question.choices.filter((choice) => (choice as RecordValue).is_correct).length === 1
     })
   }
   if (activity === 'vocab') {
-    if (!list(value.cards, 500) || !list(value.practiceIds) || !distinct(value.practiceIds)) return false
-    const cardIds = value.cards.map((card) => object(card) && id(card.id) && text(card.prompt, 4000) && text(card.answer, 240) ? card.id : null)
-    return !cardIds.includes(null) && distinct(cardIds) && value.practiceIds.every((key) => id(key) && cardIds.includes(key))
+    const formulas = course === 'calc-ab'
+    const { practiceIds } = value
+    if (!list(value.cards, 500) || !Array.isArray(practiceIds) ||
+      (formulas ? practiceIds.length !== 0 : !list(practiceIds)) || !distinct(practiceIds)) return false
+    const cardIds = value.cards.map((card) => object(card) && id(card.id) && text(card.prompt, 4000) &&
+      text(card.answer, formulas ? 4000 : 240) &&
+      (formulas ? card.kind === 'formula' || card.kind === 'concept' : card.kind === undefined) ? card.id : null)
+    return !cardIds.includes(null) && distinct(cardIds) && practiceIds.every((key) => id(key) && cardIds.includes(key))
+  }
+  if (activity === 'numeric') {
+    return course === 'calc-ab' && Object.keys(value).length === 1 && list(value.questions, 80) && value.questions.every(question => {
+      if (!object(question) || !Object.keys(question).every(key => numericQuestionKeys.has(key)) ||
+        !id(question.id) || !text(question.prompt, 8000) || !text(question.answer, 8000) ||
+        (question.figure !== undefined && !approvedFigure(question.figure)) ||
+        (question.promptBlocks !== undefined && !(list(question.promptBlocks, 20) && question.promptBlocks.every(approvedBlock)))) return false
+      if (question.response === 'numeric') {
+        return list(question.fields, 8) && question.fields.every(field =>
+          object(field) && Object.keys(field).length === 1 && text(field.label, 240))
+      }
+      return (question.response === 'self-check' || question.response === 'expression') && question.fields === undefined
+    })
   }
   if (!id(value.id) || !text(value.label, 240) || !list(value.parts, 8) || !list(value.criteria, 20) ||
       !optionalHttps(value.questionUrl) || !optionalHttps(value.rubricUrl) ||
@@ -110,10 +140,11 @@ function approvedActivity(activity: StudyActivity, value: unknown): boolean {
 }
 
 function packageIds(packet: StudyPackage): string[] {
-  const { mcq, vocab, saq, leq, dbq, guide } = packet.activities
+  const { mcq, vocab, numeric, saq, leq, dbq, guide } = packet.activities
   return [
     ...(mcq?.questions.map((question) => question.id) ?? []),
     ...(vocab?.cards.map((card) => card.id) ?? []),
+    ...(numeric?.questions.map((question) => question.id) ?? []),
     ...[saq?.id, leq?.id, dbq?.id].filter((value): value is string => !!value),
     // Unscored, but a reference belongs to one topic: a repeat anywhere is a collision.
     ...(guide?.practiceReferences?.map((reference) => reference.id) ?? []),
@@ -137,6 +168,16 @@ function consistentOwners(keys: (string | null)[]) {
  */
 type Approval = 'approved' | 'staged'
 
+function validNumericKeys(packet: StudyPackage, keys: unknown): keys is NonNullable<StudyPackage['numericAnswers']> {
+  const graded = packet.activities.numeric?.questions.filter(question => question.response === 'numeric') ?? []
+  if (!object(keys) || Object.keys(keys).length !== graded.length) return false
+  return graded.every(question => {
+    const fields = keys[question.id]
+    return Array.isArray(fields) && fields.length === question.fields!.length &&
+      fields.every(field => list(field, 12) && field.every(isNumericAnswer))
+  })
+}
+
 async function readPackage(filename: string, course: string, topic: string, approval: Approval = 'approved'): Promise<StudyPackage | null> {
   try {
     if ((await stat(filename)).size > 1024 * 1024) return null
@@ -145,10 +186,14 @@ async function readPackage(filename: string, course: string, topic: string, appr
       data.course !== course || data.topic !== topic || !id(data.version) || !text(data.title, 240) ||
       !object(data.activities)) return null
     const entries = Object.entries(data.activities)
-    if (!entries.length || entries.some(([activity, value]) => !isStudyActivity(activity) || !approvedActivity(activity, value))) return null
+    if (!entries.length || entries.some(([activity, value]) => !isStudyActivity(activity) || !approvedActivity(activity, value, course))) return null
     const packet: StudyPackage = {
       course, topic, title: data.title, version: data.version, activities: data.activities as Partial<StudyActivities>,
       ...(approval === 'staged' ? { staging: true } : {}),
+    }
+    if (packet.activities.numeric || data.numericAnswers !== undefined) {
+      if (!validNumericKeys(packet, data.numericAnswers)) return null
+      packet.numericAnswers = data.numericAnswers
     }
     return distinct(packageIds(packet)) ? packet : null
   } catch {
@@ -216,10 +261,12 @@ let published: ReturnType<typeof readApprovedStudyPackages> | undefined
 let staged: { root: string; packets: Promise<StudyPackage[]> } | undefined
 export async function getServerStudyPackages() {
   const development = process.env.NODE_ENV === 'development'
-  const approved = await (development ? readApprovedStudyPackages() : (published ??= readApprovedStudyPackages()))
+  const catalog = await (development ? readApprovedStudyPackages() : (published ??= readApprovedStudyPackages()))
+  const enabled = (packet: StudyPackage) => packet.course !== 'calc-ab' || usesCalcAbCourse()
+  const approved = catalog.filter(enabled)
   const root = stagingContentRoot()
   if (root && (development || staged?.root !== root)) staged = { root, packets: readStagedStudyPackages(root, approved) }
-  const packets = root ? [...approved, ...await staged!.packets] : approved
+  const packets = root ? [...approved, ...(await staged!.packets).filter(enabled)] : approved
   if ((process.env.NODE_ENV === 'production' && process.env.GETA5_V2_STAGING_CONTENT !== '1') || packets.some((packet) =>
     (packet.course === 'world' && packet.topic === '1.1') ||
     packageIds(packet).some((key) => packageIds(stagingStudyPackage).includes(key)))) return packets
@@ -251,10 +298,13 @@ export async function readApprovedStudyRevision(course: string, topic: string, v
   }
 }
 
-export async function resolveVersionedStudyItem(itemId: string, version: string | undefined, active: StudyPackage[], directory = archiveRoot) {
+export async function resolveVersionedStudyItem(
+  itemId: string, version: string | undefined, active: StudyPackage[], directory = archiveRoot,
+  courseEnabled: (course: string) => boolean = () => true,
+) {
   if (version !== undefined && !itemKey.test(version)) return undefined
   const matches = active.flatMap((packet) => {
-    if (version !== undefined && packet.version !== version) return []
+    if (!courseEnabled(packet.course) || (version !== undefined && packet.version !== version)) return []
     const item = findStudyItem(packet, itemId)
     return item ? [{ item, key: sharedVocabKey(packet, itemId) }] : []
   })
@@ -263,7 +313,8 @@ export async function resolveVersionedStudyItem(itemId: string, version: string 
   if (version === undefined) return undefined
 
   const courses = await readdir(directory, { withFileTypes: true }).catch(() => [])
-  const nested = await Promise.all(courses.filter((entry) => entry.isDirectory() && courseKey.test(entry.name)).map(async ({ name: course }) => {
+  const nested = await Promise.all(courses.filter(entry =>
+    entry.isDirectory() && courseKey.test(entry.name) && courseEnabled(entry.name)).map(async ({ name: course }) => {
     const topics = await readdir(path.join(directory, course), { withFileTypes: true }).catch(() => [])
     return Promise.all(topics.filter((entry) => entry.isDirectory() && topicKey.test(entry.name)).map(async ({ name: topic }) => {
       const packet = await readApprovedStudyRevision(course, topic, version, directory)
@@ -276,7 +327,8 @@ export async function resolveVersionedStudyItem(itemId: string, version: string 
 }
 
 export async function getServerStudyItem(itemId: string, version?: string) {
-  return resolveVersionedStudyItem(itemId, version, await getServerStudyPackages())
+  return resolveVersionedStudyItem(itemId, version, await getServerStudyPackages(), archiveRoot,
+    course => course !== 'calc-ab' || usesCalcAbCourse())
 }
 
 export async function resolveStudyMaterial(scope: StudyScope, activity: StudyActivity, requestedTopic?: string, revision?: string | null, preferredTopic?: string) {

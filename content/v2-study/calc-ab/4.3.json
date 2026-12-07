@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "4.3",
+  "title": "Rates of Change in Applied Contexts Other Than Motion",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "name-the-input",
+          "title": "Choose what you are differentiating with respect to",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A rate can be per hour, per degree, per meter, or per item produced. Ask which variable the question is changing. If a shop's cost is $C(q)$ dollars for $q$ cases, $C'(q)$ is the **marginal cost** in dollars per case. If production also depends on time, $C'(q)$ and the time rate of cost answer different questions.\n\nA small change in output can be estimated by multiplying the derivative by the change in input. Near $q=a$,\n\n$$C(a+h)-C(a)\\approx C'(a)h.$$\n\nFrom a table, use a nearby secant to estimate a derivative. Its calculation is exact for an average rate on that interval and generally approximate for the instantaneous rate. If the question gives the formula, differentiate to get the instantaneous rate directly."
+            }
+          ]
+        },
+        {
+          "id": "stock-model",
+          "title": "Approximate a rate from a table",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A shelf holds $N(t)$ bags after $t$ hours. The stock count is $96$ bags at $t=4$ and $88$ bags at $t=6$. Use the readings on either side of $t=5$ to estimate its rate there.\n\n$$N'(5)\\approx\\frac{N(6)-N(4)}{6-4}=\\frac{88-96}{2}=-4\\ \\text{bags per hour}.$$\n\nThe stock is estimated to be falling at $4$ bags per hour at that instant. If deliveries and sales are both happening, this estimate describes the **net** effect on inventory. It gives no separate count of deliveries or sales."
+            }
+          ]
+        },
+        {
+          "id": "output-per-input",
+          "title": "Convert a rate to the units the question asks for",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A print shop has produced $40$ posters by hour $2$. At that moment it is producing $6$ posters per hour. Its total cost $C(q)$ is measured in dollars after producing $q$ posters, and $C'(40)=9$ dollars per poster.\n\nThe question is how fast the **total cost** is changing per hour. Multiply the cost rise per poster by the number of posters being produced per hour.\n\n$$\\frac{dC}{dt}=\\frac{dC}{dq}\\cdot\\frac{dq}{dt}=9\\cdot6=54\\ \\text{dollars per hour}.$$\n\nOne factor has posters in the denominator and the other has posters in the numerator, so those units cancel. If the shop stopped printing at that instant and costs depended only on the number produced, $dq/dt$ would be zero. The time rate would be zero even though the next poster would still have a positive marginal cost."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "wIzh3fBlY-Y"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-4.3-marginal-cost",
+          "kind": "concept",
+          "prompt": "If $C'(80)=12$ dollars per unit, what does that estimate about production near $80$ units?",
+          "answer": "One additional unit near that level costs about $12$ dollars. The derivative describes a local rate of change of the total cost."
+        },
+        {
+          "id": "calc-ab-card-4.3-rate-with-respect-to-which-variable",
+          "kind": "concept",
+          "prompt": "A graph has temperature on the vertical axis and height on the horizontal axis. What does a slope of $-0.6$ degrees per meter mean?",
+          "answer": "Near that height, temperature decreases about $0.6$ degrees for each additional meter upward. The rate is with respect to height."
+        },
+        {
+          "id": "calc-ab-card-4.3-convert-marginal-cost-to-time-rate",
+          "kind": "formula",
+          "prompt": "If cost is rising by $9$ dollars per poster and production is $6$ posters per hour, how fast is cost rising per hour?",
+          "answer": "Multiply the rates. The poster units cancel, giving $9\\cdot6=54$ dollars per hour. This is the chain rule for cost as a function of time."
+        },
+        {
+          "id": "calc-ab-card-4.3-marginal-profit-from-two-rates",
+          "kind": "formula",
+          "prompt": "At a production level, revenue rises by $19$ dollars per item and cost rises by $12$ dollars per item. What is the marginal profit?",
+          "answer": "Profit is revenue minus cost, so its rate per item is $19-12=7$ dollars per item at that production level."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-4.3-marginal-cost",
+          "prompt": "A model gives the cost of producing $q$ boxes as $C(q)=80+3q+\\frac{q^2}{20}$ dollars. Find the marginal cost at $q=40$ boxes.",
+          "answer": "$C'(q)=3+q/10$, so $C'(40)=3+40/10=7$ dollars per box. Near 40 boxes, producing one more box adds about $7$ dollars to the total cost.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Marginal cost in dollars per box"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.3-estimate-from-water",
+          "prompt": "At $t=2$ hours, a tank has $84$ liters. At $t=4$ hours, it has $91$ liters. Estimate the instantaneous rate at $t=3$ using these readings. Explain whether the result is exact as an instantaneous rate.",
+          "answer": "The secant slope is $(91-84)/(4-2)=7/2$ liters per hour. It is the exact average rate from $t=2$ to $t=4$ and an estimate of the instantaneous rate at $t=3$. Different tank histories can have the same readings.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.3-2d19d5da88d4-p1-01",
+          "prompt": "The tide removes sand from a beach at a rate $R(t)=1+6\\sin\\left(\\frac{2\\pi t}{25}\\right)$. A pumping station adds sand at a rate $S(t)=\\frac{18t}{1+4t}$. Both rates are in cubic yards per hour, and $t$ is measured in hours for $0\\le t\\le10$. Find the rate at which the total amount of sand is changing at $t=6$.",
+          "answer": "The net rate is the rate added minus the rate removed. Thus $S(6)-R(6)=\\frac{108}{25}-\\left[1+6\\sin(12\\pi/25)\\right]\\approx-2.668$ cubic yards per hour.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.3-2d19d5da88d4-p1-04",
+          "prompt": "The amount $P(t)$ of a pollutant in a lake changes at the rate $P'(t)=2-4e^{-0.3\\sqrt{t}}$ gallons per day, where $t$ is in days. There are 100 gallons of pollutant in the lake at $t=0$. Is the amount of pollutant increasing at $t=7$? Why or why not?",
+          "answer": "$P'(7)=2-4e^{-0.3\\sqrt7}\\approx0.191$ gallons per day. The rate is positive, so the amount is increasing at $t=7$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.3-2d19d5da88d4-p2-01",
+          "prompt": "Use the data from the table to approximate $R'(40)$. Show the computations that lead to your answer and indicate the units.\n\n| $t$ (minutes) | $R(t)$ (gallons per minute) |\n| --- | --- |\n| 0 | 15 |\n| 20 | 25 |\n| 30 | 45 |\n| 50 | 60 |\n| 60 | 70 |\n| 90 | 75 |",
+          "answer": "The points at 30 and 50 minutes lie equally far on either side of 40. Their secant slope is $\\frac{R(50)-R(30)}{50-30}=\\frac{60-45}{20}=0.75$ gallon per minute squared.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "Use the data from the table to approximate $R'(40)$. Show the computations that lead to your answer and indicate the units."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (minutes)",
+                "$R(t)$ (gallons per minute)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "15"
+                ],
+                [
+                  "20",
+                  "25"
+                ],
+                [
+                  "30",
+                  "45"
+                ],
+                [
+                  "50",
+                  "60"
+                ],
+                [
+                  "60",
+                  "70"
+                ],
+                [
+                  "90",
+                  "75"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-4.3-e00d583df8b7-p1-01",
+          "prompt": "The function $D(t)=20-5.8\\cos\\left(\\frac{\\pi}{6}t\\right)$ models the depth, in feet, of water $t$ hours after 10 a.m. Find the instantaneous rate of change of the depth of the water at 1 p.m. Use appropriate units.",
+          "answer": "At 1 p.m., $t=3$. The derivative is $D'(t)=\\frac{5.8\\pi}{6}\\sin(\\pi t/6)$, so $D'(3)=\\frac{5.8\\pi}{6}\\approx3.0369$ feet per hour. The water is getting deeper.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.3-e00d583df8b7-p1-02",
+          "prompt": "The water in a bathtub cools for 30 minutes. The strictly decreasing, twice-differentiable function $W$ gives the temperature, in degrees Fahrenheit, $t$ minutes after cooling begins.\n\n| $t$ (minutes) | 0 | 10 | 20 | 30 |\n| --- | --- | --- | --- | --- |\n| $W(t)$ (degrees Fahrenheit) | 100 | 89 | 81 | 75 |\n\nUse the data in the table to estimate $W'(20)$. Show the computation and interpret your answer with correct units.",
+          "answer": "Using the values equally spaced around $t=20$ gives $\\frac{75-89}{30-10}=-0.7$ degree Fahrenheit per minute. The water is cooling at about $0.7$ degree Fahrenheit per minute after 20 minutes. The adjacent one-sided secants give estimates of $-0.8$ and $-0.6$ degree Fahrenheit per minute.",
+          "response": "self-check",
+          "promptBlocks": [
+            {
+              "type": "markdown",
+              "markdown": "The water in a bathtub cools for 30 minutes. The strictly decreasing, twice-differentiable function $W$ gives the temperature, in degrees Fahrenheit, $t$ minutes after cooling begins."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "$t$ (minutes)",
+                "0",
+                "10",
+                "20",
+                "30"
+              ],
+              "rows": [
+                [
+                  "$W(t)$ (degrees Fahrenheit)",
+                  "100",
+                  "89",
+                  "81",
+                  "75"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Use the data in the table to estimate $W'(20)$. Show the computation and interpret your answer with correct units."
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-4.3-e00d583df8b7-p1-04",
+          "prompt": "The wind chill is the temperature, in degrees Fahrenheit, a person feels based on the air temperature and wind velocity $v$, in miles per hour. If the air temperature is $32^\\circ\\mathrm{F}$, the wind chill is $w(v)=55.628-22.07v^{0.16}$. Find $w'(30)$ and explain its meaning with units.",
+          "answer": "$w'(30)=-22.07(0.16)(30)^{-0.84}\\approx-0.2028$. At a wind speed of 30 miles per hour, the felt temperature falls by approximately $0.2028^\\circ\\mathrm{F}$ per additional mile per hour of wind speed.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-4.3-e00d583df8b7-p2-01",
+          "prompt": "A high school’s lunch line has 100 people waiting when the cafeteria opens. The cafeteria can serve 100 people per minute. The graph shows the rate $r(t)$ at which students get in line during the 30-minute lunch period, where $t$ is measured in minutes from its start. Is the number waiting for lunch increasing or decreasing between $t=5$ and $t=10$? Justify.",
+          "answer": "The arrival rate is above 100 people per minute throughout this interval. Since students arrive faster than the cafeteria serves them, the number of people in the line is increasing.",
+          "response": "self-check",
+          "figure": {
+            "src": "/study-media/39c0d7333195c44acddf3af897f87df522ea8fadd93c67eb963bdec795ab07db.png",
+            "alt": "The vertical axis shows people per minute, and the horizontal axis shows time in minutes. The arrival rate rises from 100 at t = 0 to 160 at t = 15, stays at 160 until t = 20, then falls through 150 at t = 25 to 0 at t = 30.",
+            "credit": "FlippedMath",
+            "sourceUrl": "https://calculus.flippedmath.com/uploads/1/1/3/0/11305589/calc_4.3_ca2.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-4.3-marginal-cost": [
+      [
+        "7"
+      ]
+    ]
+  },
+  "version": "calc-ab-4.3-1a16f0c104c3"
+}

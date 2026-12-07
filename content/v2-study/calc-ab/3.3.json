@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "3.3",
+  "title": "Differentiating Inverse Functions",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "undo",
+          "title": "Find the matching point on the original function",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An **inverse function** undoes a one-to-one function. If $f(a)=b$, then $f^{-1}(b)=a$. The points $(a,b)$ and $(b,a)$ reflect across $y=x$. The notation $f^{-1}(x)$ means the inverse. The reciprocal is $\\frac{1}{f(x)}$.\n\nWhen $f$ is differentiable with nonzero slope at the corresponding original input, the inverse slope is\n\n$$\\bigl(f^{-1}\\bigr)'(b)=\\frac{1}{f'(a)},\\qquad a=f^{-1}(b).$$\n\nWhy does the slope flip? The identity $f(f^{-1}(x))=x$ says the two functions undo each other. Differentiate it to get $f'(f^{-1}(x))\\cdot(f^{-1})'(x)=1$. The slope of the original is taken at the inverse’s **output**."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Read the output first and the slope second",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Take $f(x)=x^2$ on $x\\ge0$. To find $\\bigl(f^{-1}\\bigr)'(4)$, find the original input whose output is $4$. Because the domain is $x\\ge0$, that input is $2$. Now $f'(2)=2\\cdot2=4$, so $\\bigl(f^{-1}\\bigr)'(4)=\\frac14$. The square-root curve confirms this. It rises more gently at $(4,2)$ than $f$ does at $(2,4)$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Step",
+                "In a formula",
+                "In a table or graph"
+              ],
+              "rows": [
+                [
+                  "Locate the original input",
+                  "Solve $f(a)=b$",
+                  "Look for the original point at height $b$"
+                ],
+                [
+                  "Find the original slope",
+                  "Substitute $a$ into $f'$",
+                  "Read $f'(a)$ in the matching row or from a given tangent"
+                ],
+                [
+                  "Find the inverse slope",
+                  "Compute $\\frac{1}{f'(a)}$",
+                  "Swap rise and run at the reflected point"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "If $f'(a)=0$, the reciprocal formula gives no finite slope. For example, $x^3$ is one-to-one with $f'(0)=0$, and its cube-root inverse has a vertical tangent at the origin. If a function fails the horizontal line test, restrict its domain to a one-to-one branch before treating an inverse as a function."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/93b0d7102c00d99a55612966fb2a0b66c328ac3960c0ec21a6f32f6ec9b29727.png",
+              "alt": "A parabola restricted to nonnegative inputs and its square-root inverse lie on opposite sides of the diagonal y equals x beyond (1, 1). The parabola is marked at (2, 4) and the inverse at (4, 2).",
+              "caption": "The curves reflect across y = x. The marked points switch from (2, 4) to (4, 2)."
+            }
+          ]
+        },
+        {
+          "id": "branch-and-sign",
+          "title": "The chosen branch determines the slope",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The equation $x^2=9$ has two solutions. If an inverse question gives $f(x)=x^2$, look for the restriction on $x$ before choosing between $3$ and $-3$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Domain of $f$",
+                "Which input gives $9$?",
+                "Original slope at that input",
+                "Slope of the inverse at $9$"
+              ],
+              "rows": [
+                [
+                  "$x\\ge0$",
+                  "$3$",
+                  "$f'(3)=6$",
+                  "$\\frac16$"
+                ],
+                [
+                  "$x\\le0$",
+                  "$-3$",
+                  "$f'(-3)=-6$",
+                  "$-\\frac16$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "This also explains the shape of the graphs. On the first branch, the inverse is $y=\\sqrt{x}$ and rises toward $(9,3)$. On the second branch, the inverse is $y=-\\sqrt{x}$ and falls toward $(9,-3)$. Taking a reciprocal changes the steepness but keeps the sign. If both branches are allowed, there is no single inverse output at $9$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/8201cf63d1e2f41509b9ba728b61a47a6f4e39eec8426a8330e9288b84313283.png",
+              "alt": "The upper and lower square-root curves start at the origin and reach marked points (9, 3) and (9, −3). A short tangent line rises through the upper point and a short tangent line falls through the lower point.",
+              "caption": "The two domain restrictions give two inverse functions. At the same input, x = 9, their tangent lines have opposite slopes."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "1dkGdEjXHZc"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-3.3-inverse-slope",
+          "kind": "formula",
+          "prompt": "If $f(a)=b$, how do you find the derivative of $f^{-1}$ at $b$?",
+          "answer": "On an invertible differentiable branch with $f'(a)\\ne0$, $(f^{-1})'(b)=1/f'(a)$. If $f(2)=5$ and $f'(2)=4$, the inverse derivative at $5$ is $1/4$."
+        },
+        {
+          "id": "calc-ab-card-3.3-match-the-inverse-input",
+          "kind": "concept",
+          "prompt": "Why do you find the $x$ with $f(x)=7$ before computing $(f^{-1})'(7)$?",
+          "answer": "The inverse starts at the original output $7$. Its slope comes from the original slope at the corresponding input, then taking that slope's reciprocal."
+        },
+        {
+          "id": "calc-ab-card-3.3-negative-branch-inverse",
+          "kind": "concept",
+          "prompt": "If $f(x)=x^2$ on $x\\le0$, which original input gives $9$ and what is $(f^{-1})'(9)$?",
+          "answer": "The input is $-3$. Its original slope is $-6$, so the inverse slope is $-1/6$."
+        },
+        {
+          "id": "calc-ab-card-3.3-vertical-inverse-tangent",
+          "kind": "concept",
+          "prompt": "What happens to the tangent of the inverse of $f(x)=x^3$ at the origin?",
+          "answer": "It is vertical. Reflecting the original horizontal tangent $y=0$ across $y=x$ gives $x=0$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-3.3-negative-slope",
+          "prompt": "Let $f$ be differentiable and one-to-one, with $f(-2)=5$ and $f'(-2)=-3$. Find $\\bigl(f^{-1}\\bigr)'(5)$.",
+          "answer": "The inverse sends $5$ to $-2$. At that original input $f'$ is $-3$, so the inverse slope is $-\\frac13$. Its negative sign makes sense for the inverse of a decreasing branch.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse slope at 5"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-3.3-branch-choice",
+          "prompt": "Let $f(x)=x^2+6$ on $x\\le0$. Find $\\bigl(f^{-1}\\bigr)'(10)$ and explain why the branch matters.",
+          "answer": "Solve $a^2+6=10$ using $a\\le0$ to get $a=-2$. Then $f'(-2)=-4$, and the inverse slope is $-\\frac14$. Using $a=2$ would give the slope of the inverse of a different branch.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-3.3-d9902d851bfc-p1-09",
+          "prompt": "For each function $g(x)$, its inverse $g^{-1}(x)=f(x)$. Evaluate the given derivative.\n\n$g(x)=\\sqrt{4x+4}$. Find $f'(6)$.",
+          "answer": "Since $g(8)=6$, the inverse maps $6$ to $8$. The derivative is $g'(x)=\\frac{2}{\\sqrt{4x+4}}$, so $g'(8)=\\frac13$. Take the reciprocal to get $f'(6)=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.3-d9902d851bfc-p1-11",
+          "prompt": "For each function $g(x)$, its inverse $g^{-1}(x)=f(x)$. Evaluate the given derivative.\n\n$g(x)=\\frac{1}{5-x}$. Find $f'\\!\\left(\\frac13\\right)$.",
+          "answer": "Since $g(2)=\\frac13$, take the reciprocal of $g'(2)$. The derivative is $g'(x)=\\frac{1}{(5-x)^2}$, so $g'(2)=\\frac19$ and $f'\\!\\left(\\frac13\\right)=9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.3-bb1bc891dc5f-p1-01",
+          "prompt": "For each problem, let $f$ and $g$ be differentiable functions where $g(x)=f^{-1}(x)$ for all $x$.\n\n$f(4)=2$, $f(-1)=6$, $f'(4)=-5$, $f'(-1)=-3$. Find $g'(6)$.",
+          "answer": "Since $f(-1)=6$, the inverse maps $6$ to $-1$. Its slope at $6$ is the reciprocal of $f'(-1)$, so $g'(6)=\\frac{1}{-3}=-\\frac13$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.3-bb1bc891dc5f-p1-02",
+          "prompt": "For each problem, let $f$ and $g$ be differentiable functions where $g(x)=f^{-1}(x)$ for all $x$.\n\n$f(-8)=-10$, $f(-2)=-4$, $f'(-8)=7$, and $f'(-2)=5$. Find $g'(-10)$.",
+          "answer": "Since $f(-8)=-10$, the inverse maps $-10$ to $-8$. Take the reciprocal of $f'(-8)=7$ to get $g'(-10)=\\frac17$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.3-bb1bc891dc5f-p1-07",
+          "prompt": "For each function $g(x)$, its inverse $g^{-1}(x)=f(x)$. Evaluate the given derivative.\n\n$g(x)=\\sqrt{2x+1}$. Find $f'(3)$.",
+          "answer": "Since $g(4)=3$, the inverse maps $3$ to $4$. Differentiate to get $g'(x)=\\frac{1}{\\sqrt{2x+1}}$, so $g'(4)=\\frac13$ and $f'(3)=3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-3.3-bb1bc891dc5f-p1-09",
+          "prompt": "For each function $g(x)$, its inverse $g^{-1}(x)=f(x)$. Evaluate the given derivative.\n\n$g(x)=x^3+4$. Find $f'(12)$.",
+          "answer": "Since $g(2)=12$, the inverse maps $12$ to $2$. The original slope is $g'(2)=3(2)^2=12$, so the inverse slope is $f'(12)=\\frac1{12}$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Inverse derivative"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-3.3-negative-slope": [
+      [
+        "-1/3"
+      ]
+    ],
+    "fm-ab-3.3-d9902d851bfc-p1-09": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-3.3-d9902d851bfc-p1-11": [
+      [
+        "9"
+      ]
+    ],
+    "fm-ab-3.3-bb1bc891dc5f-p1-01": [
+      [
+        "-1/3"
+      ]
+    ],
+    "fm-ab-3.3-bb1bc891dc5f-p1-02": [
+      [
+        "1/7"
+      ]
+    ],
+    "fm-ab-3.3-bb1bc891dc5f-p1-07": [
+      [
+        "3"
+      ]
+    ],
+    "fm-ab-3.3-bb1bc891dc5f-p1-09": [
+      [
+        "1/12"
+      ]
+    ]
+  },
+  "version": "calc-ab-3.3-43188e70291f"
+}

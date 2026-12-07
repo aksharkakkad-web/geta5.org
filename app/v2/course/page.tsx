@@ -11,7 +11,13 @@ type CoursePageProps = { searchParams: Promise<{ course?: string; topics?: strin
 
 export async function generateMetadata({ searchParams }: CoursePageProps): Promise<Metadata> {
   const { course = 'world' } = await searchParams
-  if (!usesCleanV2Routes() || course !== 'world') return {}
+  if (!usesCleanV2Routes() || (course !== 'world' && course !== 'calc-ab') || v2CourseComingSoon(course, true)) return {}
+  if (course === 'calc-ab') return {
+    title: 'AP Calculus AB | GetA5',
+    description: 'Study AP Calculus AB with unit guides, formulas, and practice questions.',
+    alternates: { canonical: v2Route('/v2/course?course=calc-ab') },
+    robots: { index: true, follow: true },
+  }
   return {
     title: 'AP World History: Modern | GetA5',
     description: 'Study AP World History with topic guides, vocabulary, and practice questions.',

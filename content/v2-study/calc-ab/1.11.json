@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "1.11",
+  "title": "Defining Continuity at a Point",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Check all three conditions at the point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "At an interior input $a$, continuity means the values near $a$ tend to the actual value at $a$. Check these three conditions in order.\n\n1. $f(a)$ is defined.\n2. $\\lim_{x\\to a}f(x)$ exists as a finite number.\n3. $\\lim_{x\\to a}f(x)=f(a)$.\n\nA filled dot checks only the first condition. Matching branches check the second. All three must hold."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Check a piecewise join",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Let $f(x)=2x+1$ for $x<2$ and $f(x)=x^2+1$ for $x\\ge2$. The second rule gives $f(2)=2^2+1=5$. The left limit uses the first rule and is $2(2)+1=5$. The right limit uses the second and is $2^2+1=5$. Both sides approach the defined value $5$, so $f$ is continuous at $2$.\n\nIf the value at $2$ alone were changed to $6$, both side limits would stay $5$. The third condition would fail."
+            }
+          ]
+        },
+        {
+          "id": "compare-the-point-with-the-limit",
+          "title": "Check the value at the join separately",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Suppose $p(x)=x+1$ for $x<0$, $p(0)=3$, and $p(x)=1-x$ for $x>0$. The left and right sides both approach $1$. The point value is $3$, so $\\lim_{x\\to0}p(x)=1$ while $p(0)=3$.\n\nThe function fails the final continuity check. A quick way to show this on paper is to write **left limit, right limit, value** in that order: $1,1,3$. The first two entries must agree to give a limit, and the third must match it for continuity."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/8afd8e6775ee497ec66ca463385451dcdc5dcfc18ea5685218b2610dbb1d3754.png",
+              "alt": "Two line segments approach the open point at (0, 1) from opposite sides. The filled point at (0, 3) shows the separate value at zero.",
+              "caption": "Both branches head to $1$. The filled point gives $p(0)=3$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "ufcSuOwXirg"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-1.11-continuity-check",
+          "kind": "formula",
+          "prompt": "What three checks establish continuity at an interior point $x=a$?",
+          "answer": "$f(a)$ is defined, $\\lim_{x\\to a}f(x)$ exists, and the limit equals $f(a)$. A hole filled at a different height fails the third check."
+        },
+        {
+          "id": "calc-ab-card-1.11-continuous-looking-branch",
+          "kind": "concept",
+          "prompt": "Why can two continuous formulas form a discontinuous piecewise function at their joining point?",
+          "answer": "Each formula can be continuous on its own branch while the left limit, right limit, and assigned value disagree at the join."
+        },
+        {
+          "id": "calc-ab-card-1.11-record-three-continuity-quantities",
+          "kind": "concept",
+          "prompt": "The left limit is $1$, the right limit is $1$, and $f(a)=3$. Which continuity check fails?",
+          "answer": "The limit exists and equals $1$, but it is different from $f(a)$. Continuity requires the common limit to equal the point value."
+        },
+        {
+          "id": "calc-ab-card-1.11-continuous-at-corner",
+          "kind": "concept",
+          "prompt": "The graph of $f(x)=|x|$ has a corner at $0$. Does that prevent continuity there?",
+          "answer": "No. Both sides approach $0$, and $f(0)=0$. A corner can prevent a tangent slope without breaking continuity."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-1.11-guide-01",
+          "prompt": "Let $f(x)=3x-1$ for $x\\ne2$ and $f(2)=k$. What value of $k$ makes $f$ continuous at $2$?",
+          "answer": "The nearby values approach $3(2)-1=5$. Continuity requires $f(2)=5$, so $k=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Answer"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-1.11-guide-02",
+          "prompt": "Let $g(x)=x+4$ for $x<1$ and $g(x)=3x+1$ for $x\\ge1$. Check continuity at $1$.",
+          "answer": "$g(1)=4$ is defined. The right limit is $4$, but the left limit is $1+4=5$. The two-sided limit does not exist, so $g$ is discontinuous at $1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-06",
+          "prompt": "Find the value of $k$ that makes $g(x)=\\begin{cases}x^2+6,&x\\le2\\\\\\frac x3+k,&x>2\\end{cases}$ continuous.",
+          "answer": "At $2$, continuity requires $10=\\frac23+k$, so $k=\\frac{28}3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.11-1f7b9cfee3b8-p1-05",
+          "prompt": "Find the value of $k$ that makes $g(x)=\\begin{cases}8-2x^2,&x\\le-1\\\\5x+k,&x>-1\\end{cases}$ continuous.",
+          "answer": "At $-1$, continuity requires $6=-5+k$, so $k=11$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-01",
+          "prompt": "Determine whether $f(x)=\\begin{cases}2^x+1,&x\\le-1\\\\2+\\frac x2,&-1<x\\le4\\\\x^2-3x,&x>4\\end{cases}$ is continuous at $x=-1$ and $x=4$. Justify each answer.",
+          "answer": "At $-1$, both one-sided limits equal $\\frac32=f(-1)$. At $4$, both one-sided limits equal $4=f(4)$. The function is continuous at both points.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-02",
+          "prompt": "Determine whether $g(x)=\\begin{cases}x^2+3x-7,&x<-3\\\\2x-1,&-3\\le x<1\\\\\\ln x,&x\\ge1\\end{cases}$ is continuous at $x=-3$ and $x=1$. Justify each answer.",
+          "answer": "At $-3$, both one-sided limits and the function value equal $-7$, so $g$ is continuous. At $1$, the left limit is $1$ and the right limit is $0$, so it is discontinuous.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-1f7b9cfee3b8-p1-01",
+          "prompt": "Determine whether $f(x)=\\begin{cases}e^x,&x\\le\\ln3\\\\3^x,&\\ln3<x<2\\\\x^2+3x-1,&x\\ge2\\end{cases}$ is continuous at $x=\\ln3$ and $x=2$. Justify each answer.",
+          "answer": "At $\\ln3$, the left limit is $3$, but the right limit is $3^{\\ln3}\\ne3$, so $f$ is discontinuous. At $2$, both sides approach $9$ and $f(2)=9$, so $f$ is continuous.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-1f7b9cfee3b8-p1-02",
+          "prompt": "Determine whether $g(x)=\\begin{cases}\\sin(2x),&x<-\\pi\\\\\\cos(\\frac x2),&-\\pi\\le x\\le\\frac\\pi2\\\\\\sin x,&x>\\frac\\pi2\\end{cases}$ is continuous at $x=-\\pi$ and $x=\\frac\\pi2$. Justify each answer.",
+          "answer": "At $-\\pi$, the limits and value are all $0$. At $\\frac\\pi2$, the left limit is $\\frac{\\sqrt2}{2}$ and the right limit is $1$, so $g$ is discontinuous there.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-03",
+          "prompt": "Identify the type and location of each discontinuity of $h(x)=\\begin{cases}4^x,&x<-1\\\\2,&x=-1\\\\-\\frac x4,&-1<x\\le4\\\\\\sqrt x,&x>4\\end{cases}$.",
+          "answer": "The limit at $-1$ is $\\frac14$ from both sides, while $h(-1)=2$. This is a removable discontinuity. At $4$, the one-sided limits are $-1$ and $2$, a jump.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-04",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\begin{cases}\\cos(\\frac x3),&x<\\frac\\pi2\\\\\\frac{\\sqrt3}{2},&x=\\frac\\pi2\\\\\\sin x,&\\frac\\pi2<x<\\pi\\\\\\sin(\\frac x2),&x\\ge\\pi\\end{cases}$.",
+          "answer": "The one-sided limits at $\\frac\\pi2$ are $\\frac{\\sqrt3}{2}$ and $1$. At $\\pi$ they are $0$ and $1$. Both are jump discontinuities.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-1f7b9cfee3b8-p1-04",
+          "prompt": "Identify the type and location of each discontinuity of $f(x)=\\begin{cases}3^x,&x<-1\\\\4,&x=-1\\\\x+\\frac43,&-1<x\\le1\\\\x^2-2,&x>1\\end{cases}$.",
+          "answer": "At $-1$, both sides approach $\\frac13$, but $f(-1)=4$, so the discontinuity is removable. At $1$, the limits are $\\frac73$ and $-1$, so the discontinuity is a jump.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-1.11-758a81a3bad2-p1-05",
+          "prompt": "Find all values of $k$ that make $h(x)=\\begin{cases}(k-x)(k+1),&x\\le-1\\\\-13x-2k,&x>-1\\end{cases}$ continuous.",
+          "answer": "At $-1$, set $(k+1)^2=13-2k$. This gives $(k+6)(k-2)=0$, so $k=-6$ or $k=2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-1.11-1f7b9cfee3b8-p1-06",
+          "prompt": "Find all values of $k$ that make $h(x)=\\begin{cases}(k+x)(k-3),&x\\le4\\\\k-2x,&x>4\\end{cases}$ continuous.",
+          "answer": "At $4$, set $(k+4)(k-3)=k-8$. Expanding and simplifying gives $k^2=4$, so $k=2$ or $k=-2$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-1.11-guide-01": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-1.11-758a81a3bad2-p1-06": [
+      [
+        "28/3"
+      ]
+    ],
+    "fm-ab-1.11-1f7b9cfee3b8-p1-05": [
+      [
+        "11"
+      ]
+    ]
+  },
+  "version": "calc-ab-1.11-73fdba40bda3"
+}

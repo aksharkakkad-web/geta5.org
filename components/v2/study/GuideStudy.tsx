@@ -7,6 +7,7 @@ import type { GuideBlock, GuideContent } from '@/lib/v2/study-types'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import { GuideTakeaways, GuideVideo, guideTakeawaysLabel, guideVideoLabel } from './GuideExtras'
 import { guideCitations, guideTermEmphasis } from './guide-display'
+import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 
 type Section = GuideContent['sections'][number]
 const inlineElements = ['strong', 'em', 'code', 'a']
@@ -46,7 +47,17 @@ function SectionContent({ section, citations = true }: { section: Section; citat
   return <div dangerouslySetInnerHTML={{ __html: (section.html ?? '').replace(/<aside class="guide-concept[\s\S]*?<\/aside>/g, '') }} />
 }
 
-export function GuideStudy({ content, resources }: { content: GuideContent; resources?: GuideResources }) {
+export function CalcGuideSections({ content }: { content: GuideContent }) {
+  return <>{content.sections.map(section => <section className="guide-section" key={section.id}>
+    <h3>{section.title}</h3>
+    {section.blocks ? <CalcBlocks blocks={section.blocks} /> : <CalcMath>{section.markdown ?? ''}</CalcMath>}
+    {section.figure && <CalcFigure figure={section.figure} />}
+    {section.figures && <div className="calc-study-figure-grid">{section.figures.map((figure, index) =>
+      <CalcFigure figure={figure} key={index} />)}</div>}
+  </section>)}</>
+}
+
+export function GuideStudy({ content, resources, calc = false }: { content: GuideContent; resources?: GuideResources; calc?: boolean }) {
   const { sections, youtubeId } = content
   const summary = sections.filter(part => summaryTitle.test(part.title)).at(-1)
   const sources = sections.filter(part => sourceTitle.test(part.title))
@@ -88,17 +99,22 @@ export function GuideStudy({ content, resources }: { content: GuideContent; reso
     <article className="g5-card guide-reading-surface" aria-label="Study guide">
       <div className="g5-learning-prose guide-prose" id="guide-prose">
         {showReview && <GuideTakeaways id={summaryId} heading="h2">
-          {resources?.recap ? <ReactMarkdown skipHtml>{resources.recap}</ReactMarkdown>
+          {calc && summary ? (summary.blocks ? <CalcBlocks blocks={summary.blocks} /> : <CalcMath>{summary.markdown ?? ''}</CalcMath>)
+            : resources?.recap ? <ReactMarkdown skipHtml>{resources.recap}</ReactMarkdown>
             : summary?.markdown !== undefined
               ? <ReactMarkdown skipHtml rehypePlugins={[[guideTermEmphasis, resources?.terms ?? []]]}>{summary.markdown}</ReactMarkdown>
               : summary && <SectionContent section={summary} />}
         </GuideTakeaways>}
-        {video && <GuideVideo {...video} id="guide-video" heading="h2" heimler={Boolean(resources?.video)} />}
+        {video && <GuideVideo {...video} id="guide-video" heading="h2" heimler={Boolean(resources?.video)} provider={calc ? 'FlippedMath' : undefined} />}
         <section className="guide-notes" aria-labelledby="guide-detailed-heading">
           <h2 id="guide-detailed-heading"><BookOpen size={21} aria-hidden />Detailed notes</h2>
           {notes.map(part => <section className="guide-section" id={part.id} key={part.id}>
             <h3>{part.title}</h3>
-            <SectionContent section={part} />
+            {calc ? <>
+              {part.blocks ? <CalcBlocks blocks={part.blocks} /> : <CalcMath>{part.markdown ?? ''}</CalcMath>}
+              {part.figure && <CalcFigure figure={part.figure} />}
+              {part.figures?.map((figure, index) => <CalcFigure figure={figure} key={index} />)}
+            </> : <SectionContent section={part} />}
           </section>)}
         </section>
         {resources?.recap && summary && <details className="guide-reference-panel">

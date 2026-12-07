@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "7.2",
+  "title": "Verifying Solutions for Differential Equations",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "check",
+          "title": "Differentiate and compare both sides",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A solution must make the equation true **throughout an interval**. To check $y=f(x)$ in $y\\prime=F(x,y)$, find $f\\prime(x)$ on the left and substitute $y=f(x)$ into $F(x,y)$ on the right. Simplify both expressions and compare. Check any given initial condition separately.\n\nFor example, does $y=3+x^2$ solve $y\\prime=2x(y-x^2-2)$ with $y(0)=3$? The derivative is $2x$. Substituting on the right gives $2x((3+x^2)-x^2-2)=2x(1)=2x$. Finally, $y(0)=3+0^2=3$. This function satisfies both requirements."
+            }
+          ]
+        },
+        {
+          "id": "domain",
+          "title": "Check where the expressions exist",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Consider $y\\prime=-y^2$ and $y=1/(x-2)$. Differentiating gives $-\\frac{1}{(x-2)^2}$. The right side is $-\\big(\\frac{1}{x-2}\\big)^2$, which agrees. The function and its derivative are defined separately on $x<2$ and $x>2$. A solution through $x=3$ belongs to the interval $x>2$.\n\nMatching at one input is weaker than matching across an interval. A proposed function can have the right starting value and the right starting slope while failing the equation at other points.\n\nIf the equation contains a second derivative, compute that as well. For $y=4\\cos x$, the second derivative is $y\\prime\\prime=-4\\cos x$, so $y\\prime\\prime=-y$. The same check works for every function $y=A\\cos x$ with a constant $A$. The equation can have more than one solution without an initial condition."
+            }
+          ]
+        },
+        {
+          "id": "same-start",
+          "title": "Check the equation beyond the starting point",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Consider $y\\prime=y$ and $y(0)=1$. The formula $y=1+x$ gives the correct starting height, and its slope is $1$ there. Try $x=1$. The proposed slope is still $1$, but the equation asks for a slope of $y(1)=2$. The formula fits the start and fails the equation.\n\nNow try $y=e^x$. Its derivative is $e^x$, which equals $y$ at every input, and $e^0=1$. So $e^x$ passes both checks. On the graph, the line and the exponential curve have the same tangent at $(0,1)$, yet they separate as you move away from $0$."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/4fad8b72abb4dfc473627cf56d7c5e688e424092871f7c053db8650b6f380980.png",
+              "alt": "The increasing exponential curve y equals e to the x and the line y equals 1 plus x meet at (0,1) and have the same tangent there. The exponential curve lies above the line on both sides.",
+              "caption": "The curved graph $y=e^x$ and straight graph $y=1+x$ start at $(0,1)$ with slope $1$. Only the curved graph keeps matching $y\\prime=y$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "4JY40RKmC9c"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-7.2-verify-equation-and-data",
+          "kind": "concept",
+          "prompt": "What two checks verify a proposed solution of an initial-value problem?",
+          "answer": "Differentiate the proposed function and substitute it into the differential equation. Also check that it passes through the given initial point."
+        },
+        {
+          "id": "calc-ab-card-7.2-check-an-exponential-solution",
+          "kind": "formula",
+          "prompt": "Verify $y=3e^{2t}$ for $y'=2y$ and $y(0)=3$.",
+          "answer": "Differentiating gives $y'=6e^{2t}=2(3e^{2t})=2y$. At $t=0$ the proposed solution gives $3e^0=3$."
+        },
+        {
+          "id": "calc-ab-card-7.2-same-tangent-trap",
+          "kind": "concept",
+          "prompt": "If a proposed function has the right starting height and slope, has it passed the check for a differential equation?",
+          "answer": "Check the derivative and the slope rule throughout an interval. They can agree at the starting point and disagree immediately afterward."
+        },
+        {
+          "id": "calc-ab-card-7.2-second-order-substitution",
+          "kind": "formula",
+          "prompt": "Does $y=4\\sin(2x)$ solve $y\\prime\\prime=-4y$?",
+          "answer": "Yes. Differentiate twice: $y\\prime=8\\cos(2x)$ and $y\\prime\\prime=-16\\sin(2x)=-4y$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-7-7-2-verify-initial",
+          "prompt": "For $y=Ce^{-2x}$ to solve the initial-value problem $y\\prime=-2y$ and $y(0)=5$, what must $C$ equal? Check the differential equation before applying the initial value.",
+          "answer": "Differentiating gives $y\\prime=-2Ce^{-2x}=-2y$. At $x=0$, $y=Ce^0=C$. The condition $y(0)=5$ gives $C=5$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "C"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-7-7-2-point-versus-interval",
+          "prompt": "A student proposes $y=2x+1$ for $y\\prime=2y$, $y(0)=1$. At $x=0$ both sides equal $2$. Does the function solve the initial-value problem? Justify.",
+          "answer": "It satisfies the initial value, but its derivative is $2$ while $2y=4x+2$. For example, at $x=1$ these expressions equal $2$ and $6$. Equality at the initial point does not establish a solution on an interval.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p2-01",
+          "prompt": "For what value of $k$, if any, will $y=ke^{-3x}+8\\sin(2x)$ be a solution to the differential equation $y^{\\prime\\prime}+4y=26e^{-3x}$?",
+          "answer": "The sine terms cancel in $y^{\\prime\\prime}+4y$, leaving $(9+4)ke^{-3x}=13ke^{-3x}$. Match the right-hand side to find $13k=26$, so $k=2$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p2-02",
+          "prompt": "For what value of $k$, if any, will $y=k\\cos(3x)-\\sin(5x)$ be a solution to the differential equation $y^{\\prime\\prime}+25y=8\\cos(3x)$?",
+          "answer": "The sine terms cancel in $y^{\\prime\\prime}+25y$, leaving $(-9+25)k\\cos(3x)=16k\\cos(3x)$. Thus $16k=8$ and $k=\\dfrac12$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p2-01",
+          "prompt": "For what value of $k$, if any, will $y=ke^{-3x}-2\\sin(4x)$ be a solution to the differential equation $y^{\\prime\\prime}+16y=-75e^{-3x}$?",
+          "answer": "The sine terms cancel in $y^{\\prime\\prime}+16y$. The remaining coefficient is $(9+16)k=25k$. Thus $25k=-75$, so $k=-3$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p2-02",
+          "prompt": "For what value of $k$, if any, is $y=e^{-2x}+ke^{5x}$ a solution to the differential equation $2y^{\\prime}+y^{\\prime\\prime}=15e^{5x}$?",
+          "answer": "The coefficient of $e^{-2x}$ cancels because $2(-2)+(-2)^2=0$. The $e^{5x}$ coefficient is $(2\\cdot5+5^2)k=35k$. Therefore $35k=15$ and $k=\\dfrac37$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Value of k"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p1-01",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=\\dfrac{12}{3x-2}-\\dfrac{1}{x^2}$; $(1,-3)$.",
+          "answer": "An antiderivative is $4\\ln|3x-2|+\\dfrac1x+C$. At $x=1$ the logarithm is zero, so $1+C=-3$. The solution through the given point is $y=4\\ln|3x-2|+\\dfrac1x-4$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p1-02",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=10\\sin(5x)$; $\\left(\\dfrac{\\pi}{5},1\\right)$.",
+          "answer": "Integrate to obtain $y=-2\\cos(5x)+C$. At $x=\\dfrac{\\pi}{5}$, $-2\\cos\\pi=2$, so $C=-1$ and $y=-2\\cos(5x)-1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p1-03",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=6e^{2x}-4x$; $(0,-2)$.",
+          "answer": "Integrating gives $y=3e^{2x}-2x^2+C$. Substitute $x=0$ and $y=-2$ to find $C=-5$. Thus $y=3e^{2x}-2x^2-5$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p1-04",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{d^2y}{dx^2}=\\sin(2x)$, $y^{\\prime}\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac54$, and $y\\left(\\dfrac{\\pi}{2}\\right)=\\pi$.",
+          "answer": "First integrate to get $y^{\\prime}=-\\dfrac12\\cos(2x)+C$. The derivative condition gives $-\\dfrac14+C=\\dfrac54$, so $C=\\dfrac32$. Integrate again to get $y=-\\dfrac14\\sin(2x)+\\dfrac32x+D$. At $x=\\dfrac{\\pi}{2}$ the sine term is zero, giving $D=\\dfrac\\pi4$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-176676931e28-p1-05",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{d^2y}{dx^2}=e^{2x}+4x$, $y^{\\prime}(0)=2$, and $y(0)=\\dfrac34$.",
+          "answer": "After integrating once, $y^{\\prime}=\\dfrac12e^{2x}+2x^2+C$ and $C=\\dfrac32$. Integrating again gives $y=\\dfrac14e^{2x}+\\dfrac23x^3+\\dfrac32x+D$. The value condition gives $D=\\dfrac12$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p1-01",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=\\dfrac{4}{5-2x}-10x$; $(2,3)$.",
+          "answer": "Integrate to get $y=-2\\ln|5-2x|-5x^2+C$. The point $(2,3)$ gives $-20+C=3$, so $y=-2\\ln|5-2x|-5x^2+23$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p1-02",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=\\cos(-x)$; $\\left(\\dfrac{\\pi}{6},-\\dfrac12\\right)$.",
+          "answer": "Because cosine is even, $\\cos(-x)=\\cos x$. Thus $y=\\sin x+C$. At $x=\\dfrac\\pi6$, $\\sin x=\\dfrac12$, so $y=\\sin x-1$, which also equals $-\\sin(-x)-1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p1-03",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{dy}{dx}=12e^{4x-1}-\\dfrac{1}{x^2}$; $\\left(\\dfrac14,8\\right)$.",
+          "answer": "Integrate to get $y=3e^{4x-1}+\\dfrac1x+C$. Substitution gives $8=3+4+C$, so $y=3e^{4x-1}+\\dfrac1x+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-7.2-8c59d44e616c-p1-04",
+          "prompt": "For each differential equation, find the particular solution that passes through the given point.\n\n$\\dfrac{d^2y}{dx^2}=\\cos(5x)$, $y^{\\prime}\\left(\\dfrac{\\pi}{5}\\right)=3$, and $y\\left(\\dfrac{3\\pi}{10}\\right)=0$.",
+          "answer": "Integrate to get $y^{\\prime}=\\dfrac15\\sin(5x)+C$. The sine term is zero at $x=\\dfrac\\pi5$, so $C=3$. Now $y=-\\dfrac1{25}\\cos(5x)+3x+D$. At $x=\\dfrac{3\\pi}{10}$ the cosine term is zero, so $D=-\\dfrac{9\\pi}{10}$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-7-7-2-verify-initial": [
+      [
+        "5"
+      ]
+    ],
+    "fm-ab-7.2-176676931e28-p2-01": [
+      [
+        "2"
+      ]
+    ],
+    "fm-ab-7.2-176676931e28-p2-02": [
+      [
+        "1/2"
+      ]
+    ],
+    "fm-ab-7.2-8c59d44e616c-p2-01": [
+      [
+        "-3"
+      ]
+    ],
+    "fm-ab-7.2-8c59d44e616c-p2-02": [
+      [
+        "3/7"
+      ]
+    ]
+  },
+  "version": "calc-ab-7.2-fa3ca5555d53"
+}

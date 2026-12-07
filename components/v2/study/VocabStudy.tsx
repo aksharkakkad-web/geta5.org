@@ -6,6 +6,7 @@ import { V2ChangingCount, V2Reveal } from '@/components/v2/V2Interaction'
 import { checkRecall, type MixedVocab, type VocabContent } from '@/lib/v2/study-types'
 import { scramble } from '@/utils/scramble'
 import { playStudySound, StudyCompletion, StudyProgress, StudyStatus, StudyLoading, type StudyWorkspaceProps } from './StudyShared'
+import { CalcMath } from './CalcMath'
 
 const modes = { recall: 'Typed recall', flashcards: 'Flashcards', bank: 'Word bank' } as const
 type Mode = keyof typeof modes
@@ -28,6 +29,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
   content: VocabContent; initialMode?: Mode; mixed?: MixedVocab; onModeChange?: (mode: Mode) => void; topicMenu?: ReactNode
 }) {
   const { cards, practiceIds } = content
+  const calc = course === 'calc-ab'
   const { authenticated, remaining, submitAttempt } = useV2()
   const { draft, setDraft, ready, saveError } = useStudyDraft({
     activity: 'vocab', course, topics: mixed?.topics.join(',') ?? topics, version: mixed?.version ?? version,
@@ -55,16 +57,17 @@ export function VocabStudy({ course, topics, href, activities, version, content,
   const [review, setReview] = useState(false)
   const [revealResults, setRevealResults] = useState(false)
   const card = practice[draft.index] ?? practice[0]
-  const flashCard = practice[flashIndex]
-  const checked = Object.hasOwn(draft.checked, card.id)
+  const flashCards = calc ? cards : practice
+  const flashCard = flashCards[flashIndex]
+  const checked = Boolean(card && Object.hasOwn(draft.checked, card.id))
   const incorrect = checked && draft.checked[card.id] === false
-  const answer = draft.inputs[card.id] ?? ''
+  const answer = card ? draft.inputs[card.id] ?? '' : ''
   const total = Object.keys(draft.checked).length
   const isGuestBlocked = !authenticated && remaining <= 0
   const matched = cards.filter(({ answer, prompt }) => (answer + ' ' + prompt).toLowerCase().includes(search.trim().toLowerCase()))
 
   async function check() {
-    if (checked || !answer.trim() || request.current) return
+    if (!card || checked || !answer.trim() || request.current) return
     if (isGuestBlocked) { setGate(true); return }
     const sessionId = draft.sessionId ?? crypto.randomUUID()
     const id = draft.attemptIds[card.id] ?? crypto.randomUUID()
@@ -148,10 +151,10 @@ export function VocabStudy({ course, topics, href, activities, version, content,
 
   return <div>
     <div className="study-vocab-toolbar">
-      <div className="study-vocab-tabs" role="group" aria-label="Vocabulary modes">
+      {!calc && <div className="study-vocab-tabs" role="group" aria-label="Vocabulary modes">
         {(Object.entries(modes) as [Mode, string][]).map(([id, label]) =>
           <button type="button" className="g5-button" aria-pressed={mode === id} key={id} disabled={pending} onClick={() => chooseMode(id)}>{label}</button>)}
-      </div>
+      </div>}
       {topicMenu}
     </div>
     {mode !== 'recall' && !authenticated ? <V2AuthGate href={href + '&mode=' + mode} />
@@ -162,19 +165,22 @@ export function VocabStudy({ course, topics, href, activities, version, content,
       </dl>}
     </section>
     : mode === 'flashcards' ? flashCard ? <section className="g5-card vocab-workspace study-flash-workspace">
-      <header className="vocab-progress-row"><p>Card {flashIndex + 1} of {practice.length}</p><p className="g5-caption">{Object.values(flashRatings).filter(Boolean).length} known</p></header>
-      <StudyProgress value={flashIndex} total={practice.length} label="Cards reviewed" />
+      <header className="vocab-progress-row"><p>Card {flashIndex + 1} of {flashCards.length}</p><p className="g5-caption">{Object.values(flashRatings).filter(Boolean).length} known</p></header>
+      <StudyProgress value={flashIndex} total={flashCards.length} label="Cards reviewed" />
       <div className="vocab-flip-stage"><div className="vocab-flip-inner" data-flipped={flipped}>
         <button type="button" ref={flashFront} className="g5-card vocab-flip-face vocab-flip-front" inert={flipped} aria-hidden={flipped} onClick={flipCard}>
-          <span className="vocab-definition">{flashCard.prompt}</span><span className="g5-caption g5-muted">Flip card</span>
+          {calc && flashCard.kind && <span className="g5-caption">{flashCard.kind === 'formula' ? 'Formula' : 'Concept'}</span>}
+          <span className="vocab-definition">{calc ? <CalcMath inline>{flashCard.prompt}</CalcMath> : flashCard.prompt}</span><span className="g5-caption g5-muted">Flip card</span>
         </button>
         <div className="g5-card vocab-flip-face vocab-flip-back" inert={!flipped} aria-hidden={!flipped}>
           <div className="vocab-answer-area"><button type="button" ref={flashBack} className="g5-button g5-button--quiet vocab-term"
-            aria-label={flashCard.answer + ', flip card back'} onClick={flipCard}>{flashCard.answer}</button></div>
+            aria-label={calc ? undefined : flashCard.answer + ', flip card back'} onClick={flipCard}>{calc
+              ? <><CalcMath inline>{flashCard.answer}</CalcMath><span className="course-sr-only"> · Flip card back</span></>
+              : flashCard.answer}</button></div>
           <div className="vocab-rating-actions"><button type="button" className="g5-button" onClick={() => rateCard(false)}>Still learning</button><button type="button" className="g5-button" onClick={() => rateCard(true)}>Know it</button></div>
         </div>
       </div></div>
-    </section> : <StudyCompletion summary={Object.values(flashRatings).filter(Boolean).length + ' of ' + practice.length + ' marked as known'} activities={activities}
+    </section> : <StudyCompletion summary={Object.values(flashRatings).filter(Boolean).length + ' of ' + flashCards.length + ' marked as known'} activities={activities}
       onRestart={() => setDraft((previous) => ({ ...previous, flashIndex: 0, flashRatings: {} }))} />
     : (gate || (isGuestBlocked && !checked && !review && !pending)) && !authenticated && !draft.finished
       ? <section className="g5-stack"><V2AuthGate href={href} />

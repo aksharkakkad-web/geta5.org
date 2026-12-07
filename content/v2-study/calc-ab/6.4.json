@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.4",
+  "title": "The Fundamental Theorem of Calculus and Accumulation Functions",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "accumulation",
+          "title": "The Fundamental Theorem of Calculus and Accumulation Functions",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The function $A(x)=\\int_a^x f(t)\\,dt$ records signed area from a fixed starting point $a$ to a variable endpoint $x$. At the start, $A(a)=0$. Changing $x$ by a small amount $h$ changes $A$ by the area on the short interval from $x$ to $x+h$.\n\nIf $f$ is continuous at $x$, that strip has width $h$ and height close to $f(x)$. Divide the change by $h$ and let $h$ approach zero to get $A'(x)=f(x)$. The theorem gives the instantaneous change of accumulated area even when the area itself is hard to evaluate. The letter $t$ is an integration variable, so you substitute the endpoint into the formula written in $t$."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Apply the chain rule to moving bounds",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $A(x)=\\int_1^{x^2+2}\\sqrt{1+t}\\,dt$, substitute $x^2+2$ for $t$ to get the height at the moving endpoint. Then multiply by the derivative $2x$ of that endpoint. Thus $A'(x)=2x\\sqrt{x^2+3}$, and $A'(1)=2(1)\\sqrt{1+3}=4$.\n\nIf both endpoints move, split the accumulation into the contribution up to the upper endpoint minus the contribution up to the lower endpoint. For continuous $f$ and differentiable $u,v$,\n$$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt=f(v(x))v'(x)-f(u(x))u'(x).$$\nMoving the lower limit forward removes the area near that endpoint, which explains the subtraction."
+            }
+          ]
+        },
+        {
+          "id": "moving-lower-bound",
+          "title": "Watch what happens when the lower bound moves",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "For $B(x)=\\int_{x^2}^3 (1+t)\\,dt$, the **upper bound is fixed**. Near $x=1$, raising $x$ pushes the lower bound to the right and cuts off a strip of positive area. So $B$ is decreasing there.\n\nThe height of the strip is $1+x^2$, and its left edge moves at rate $2x$. Multiply and subtract to get $B'(x)=-2x(1+x^2)$, so $B'(1)=-4$.\n\nA moving lower bound contributes a minus sign, but that does not guarantee a negative derivative. For example, at $x=-1$ the lower bound moves left as $x$ increases, so $B'(-1)=4$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "hnSWSHGHs34"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.4-differentiate-moving-bounds",
+          "kind": "formula",
+          "prompt": "Differentiate $A(x)=\\int_{u(x)}^{v(x)} f(t)\\,dt$ for continuous $f$ and differentiable bounds.",
+          "answer": "$A'(x)=f(v(x))v'(x)-f(u(x))u'(x)$. If the lower bound is constant and $v(x)=x^2$, this reduces to $2xf(x^2)$."
+        },
+        {
+          "id": "calc-ab-card-6.4-why-continuity-at-endpoint",
+          "kind": "concept",
+          "prompt": "Why does a continuous rate $f$ give $A'(x)=f(x)$ when $A(x)=\\int_a^x f(t)\\,dt$?",
+          "answer": "A short change in $x$ adds a strip whose average height approaches $f(x)$. The change in accumulated area per unit width approaches that height."
+        },
+        {
+          "id": "calc-ab-card-6.4-lower-limit-only",
+          "kind": "formula",
+          "prompt": "For continuous $f$, differentiate $\\int_{x^2}^{3} f(t)\\,dt$.",
+          "answer": "$-2x f(x^2)$. A moving lower bound contributes a minus sign and is multiplied by its own derivative."
+        },
+        {
+          "id": "calc-ab-card-6.4-constant-endpoint-effect",
+          "kind": "concept",
+          "prompt": "How do $\\int_1^x f(t)\\,dt$ and $\\int_2^x f(t)\\,dt$ differ on a common interval?",
+          "answer": "The first is the second plus the constant $\\int_1^2 f(t)\\,dt$. They have the same derivative $f(x)$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-4-moving-upper",
+          "prompt": "Let $B(x)=\\int_2^{3x}(t^2+1)\\,dt$. Find $B'(1)$.",
+          "answer": "The FTC and chain rule give $B'(x)=3((3x)^2+1)$. At $x=1$ this is $3(9+1)=30$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Derivative"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-4-moving-both",
+          "prompt": "Find the derivative of $C(x)=\\int_{x^2}^{x+1}(2t+1)\\,dt$. Explain the subtraction.",
+          "answer": "The upper term is $(2(x+1)+1)(1)=2x+3$. The lower term is $(2x^2+1)(2x)$. Subtract it because the integral removes accumulation up to the lower endpoint. This gives $C'(x)=2x+3-2x(2x^2+1)=3-4x^3$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-10",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{x}^{2-x} (3t+1)\\,dt$",
+          "answer": "Apply the chain rule at both endpoints. The upper-limit derivative is $-1$. This gives $F'(x)=-(3(2-x)+1)-(3x+1)=-8$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Your answer"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-01",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{4}^{x} \\frac1{\\sqrt t}\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit. This gives $F'(x)=\\frac1{\\sqrt x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-02",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{3}^{x} t^2\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit. This gives $F'(x)=x^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-03",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{\\pi}^{x} \\tan t\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit on the domain where the integral is defined. This gives $F'(x)=\\tan x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-04",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{5}^{x} \\frac1t\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit. This gives $F'(x)=\\frac1x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-05",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{-1}^{2x} 1-t^2\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $2$. This gives $F'(x)=2(1-(2x)^2)=2-8x^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-06",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{e}^{e^x} \\ln t\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $e^x$. This gives $F'(x)=e^x\\ln(e^x)=xe^x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-07",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{9}^{x^4} \\sqrt t\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $4x^3$. This gives $F'(x)=4x^3\\sqrt{x^4}=4x^5$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-08",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{0}^{x^2-x} t^2\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $2x-1$. This gives $F'(x)=(x^2-x)^2(2x-1)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-09",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{-\\pi}^{\\cos x} 2^t\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $-\\sin x$. This gives $F'(x)=-\\sin x\\,2^{\\cos x}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-10",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{-x}^{x} \\sin^2 t\\,dt$",
+          "answer": "Subtract the contribution at the lower limit. Its derivative is $-1$, so the two contributions add. This gives $F'(x)=\\sin^2x+\\sin^2(-x)=2\\sin^2x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-6fe12f841724-p1-11",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{-x}^{3x^2} t^2\\,dt$",
+          "answer": "Use the chain rule at both bounds. The lower-limit derivative $-1$ reverses the subtraction sign. This gives $F'(x)=(3x^2)^2(6x)+(-x)^2=54x^5+x^2$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-01",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_0^x\\frac{1}{\\sqrt{1-t^2}}\\,dt$, for $-1<x<1$.",
+          "answer": "The integrand is continuous between $0$ and any such $x$. By the Fundamental Theorem of Calculus, $F'(x)=\\frac{1}{\\sqrt{1-x^2}}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-02",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{e}^{x} \\ln t\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit. This gives $F'(x)=\\ln x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-03",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{\\pi}^{x} \\sin t\\,dt$",
+          "answer": "Evaluate the integrand at the upper limit. This gives $F'(x)=\\sin x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-05",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{1}^{x^3} t^2\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $3x^2$. This gives $F'(x)=(x^3)^2(3x^2)=3x^8$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-06",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{\\pi}^{x^2} \\cos(t)\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $2x$. This gives $F'(x)=2x\\cos(x^2)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-07",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{\\pi}^{\\sin x} t\\,dt$",
+          "answer": "Substitute the upper limit and multiply by its derivative, $\\cos x$. This gives $F'(x)=\\sin x\\cos x$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-08",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{1}^{g(x)} \\tan(t)\\,dt$",
+          "answer": "Apply the chain rule to the moving upper limit. This gives $F'(x)=\\tan(g(x))g\\prime(x)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-09",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{4}^{3x} f(t)\\,dt$",
+          "answer": "Substitute $3x$ in the integrand and multiply by $3$. This gives $F'(x)=3f(3x)$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-11",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{-x^2}^{x} (t-1)\\,dt$",
+          "answer": "Subtract the lower-limit contribution using its derivative, $-2x$. This gives $F'(x)=(x-1)-(-x^2-1)(-2x)=-2x^3-x-1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.4-077cc92c673a-p1-12",
+          "prompt": "Find $F'(x)$.\n\n$F(x)=\\int_{x}^{3x} t^2\\,dt$",
+          "answer": "Subtract the lower-limit contribution using its derivative, $1$. This gives $F'(x)=3(3x)^2-x^2=26x^2$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-6-4-moving-upper": [
+      [
+        "30"
+      ]
+    ],
+    "fm-ab-6.4-077cc92c673a-p1-10": [
+      [
+        "-8"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.4-a006fda5c566"
+}

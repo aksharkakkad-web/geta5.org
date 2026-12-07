@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
 import { fullSwitchRedirects } from "./lib/v2/full-switch";
-import { isWorldLaunch, worldLaunchRedirects, worldLaunchRewrites } from "./lib/v2/routes";
+import { isCalcAbLaunch, isWorldLaunch, worldLaunchRedirects, worldLaunchRewrites } from "./lib/v2/routes";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  env: { GETA5_V2_WORLD_ROUTES: isWorldLaunch() ? "1" : "0" },
+  env: {
+    GETA5_V2_WORLD_ROUTES: isWorldLaunch() ? "1" : "0",
+    GETA5_V2_CALC_AB_ROUTES: isCalcAbLaunch() ? "1" : "0",
+  },
   redirects: async () => [...fullSwitchRedirects(), ...worldLaunchRedirects()],
   rewrites: async () => ({ beforeFiles: worldLaunchRewrites(), afterFiles: [], fallback: [] }),
   outputFileTracingIncludes: {

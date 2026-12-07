@@ -1,0 +1,1368 @@
+{
+  "unit": 4,
+  "title": "Contextual Applications of Differentiation",
+  "overview": "A derivative turns a quantity into a rate. In this unit, you use that rate to describe motion, connect changing measurements, estimate nearby values, and evaluate certain limits. Start every applied problem by saying what the input and output measure. Keep the sign and units through the calculation, then explain what they mean in the situation.",
+  "synthesis": "Start with the question you are being asked.\n\n| If you need to find… | Start with… | Check before you finish |\n| --- | --- | --- |\n| The rate of one quantity at a given input | Differentiate its model or estimate a nearby slope | Give output units per input unit |\n| Motion and changes in speed | $v=s'$ and $a=v'$ | Use the sign of $v$ for direction and compare the signs of $v$ and $a$ for speed |\n| A time rate linked to other rates | An equation connecting the quantities | Differentiate first and substitute signed rates afterward |\n| A nearby function value | $f(a)+f'(a)(x-a)$ | Use concavity on the interval to justify the error direction |\n| The limit of an indeterminate quotient | Check for $0/0$ or $\\infty/\\infty$ | Differentiate numerator and denominator separately, then recheck |\n\nThe same derivative can answer different questions. A negative rate tells you the quantity is dropping. In motion, negative velocity tells you the direction, and you still need acceleration to decide how speed is changing.",
+  "sources": [
+    {
+      "title": "College Board AP Calculus AB and BC Course and Exam Description, Unit 4",
+      "url": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=84"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Derivatives as Rates of Change",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change"
+    },
+    {
+      "title": "OpenStax Calculus Volume 1, Applications of Derivatives",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-introduction"
+    },
+    {
+      "title": "FlippedMath Calculus Version 1 lesson index",
+      "url": "https://calculus.flippedmath.com/version-1.html"
+    }
+  ],
+  "topics": [
+    {
+      "id": "4.1",
+      "title": "Interpreting the Meaning of the Derivative in Context",
+      "sections": [
+        {
+          "id": "instantaneous-rate",
+          "title": "What a derivative says about a quantity",
+          "markdown": "If $Q(t)$ is a quantity at time $t$, then $Q'(a)$ is how fast $Q$ is changing **at the instant** $t=a$. Name the quantity, the instant, the direction of change, and the units. The units of $Q'$ are the units of $Q$ divided by the units of $t$.\n\n| Expression | Meaning | Example units |\n| --- | --- | --- |\n| $Q(5)$ | Amount at time $5$ | Liters |\n| $Q'(5)$ | Rate of change at time $5$ | Liters per minute |\n| $\\frac{Q(7)-Q(5)}{7-5}$ | Average rate from time $5$ to time $7$ | Liters per minute |\n\nA positive derivative means the quantity is increasing at that instant. A negative derivative means it is decreasing. A zero derivative gives a zero instantaneous rate. The quantity can still change just before or after that time."
+        },
+        {
+          "id": "tank-reading",
+          "title": "Calculate the rate and write the sentence",
+          "markdown": "A tank contains $Q(t)=160-4t-2t^2$ liters after $t$ minutes, for $0\\le t\\le7$. Differentiate to get $Q'(t)=-4-4t$. At $t=3$,\n\n$$Q'(3)=-4-4(3)=-16\\ \\text{liters per minute}.$$\n\nA useful interpretation is, “Three minutes after the start, the amount of water in the tank is decreasing at $16$ liters per minute.” The $16$ is a rate. The amount in the tank at that moment is $Q(3)=130$ liters. When you use the word “decreasing,” give the positive magnitude of the rate."
+        },
+        {
+          "id": "compare-two-slopes",
+          "title": "Same units, different questions",
+          "markdown": "On an amount-versus-time graph, a **secant** joins two points and tells you the average rate over that stretch. A **tangent** at one point tells you the instantaneous rate there.\n\nFor the tank above, $Q(1)=154$ and $Q(3)=130$. The amount drops by $24$ liters across those $2$ minutes, so the average rate is $-24/2=-12$ liters per minute. That describes the whole interval. At the end, the tangent slope is $Q'(3)=-16$ liters per minute. The last-instant rate is more negative because the tank is draining faster as time passes.\n\nIf the question asks for **total change**, use the difference $130-154=-24$ liters. The extra division by time is what turns that change into a rate.",
+          "figure": {
+            "caption": "Horizontal values are minutes and vertical values are liters. The secant from $(1,154)$ to $(3,130)$ has slope $-12$. The tangent at $(3,130)$ is steeper, with slope $-16$.",
+            "description": "A falling curve gets steeper as time passes. The secant joins two marked points at t equals 1 and 3. The tangent touches the second point and falls more steeply than the secant.",
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              112,
+              168
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    160.0
+                  ],
+                  [
+                    0.125,
+                    159.46875
+                  ],
+                  [
+                    0.25,
+                    158.875
+                  ],
+                  [
+                    0.375,
+                    158.21875
+                  ],
+                  [
+                    0.5,
+                    157.5
+                  ],
+                  [
+                    0.625,
+                    156.71875
+                  ],
+                  [
+                    0.75,
+                    155.875
+                  ],
+                  [
+                    0.875,
+                    154.96875
+                  ],
+                  [
+                    1.0,
+                    154.0
+                  ],
+                  [
+                    1.125,
+                    152.96875
+                  ],
+                  [
+                    1.25,
+                    151.875
+                  ],
+                  [
+                    1.375,
+                    150.71875
+                  ],
+                  [
+                    1.5,
+                    149.5
+                  ],
+                  [
+                    1.625,
+                    148.21875
+                  ],
+                  [
+                    1.75,
+                    146.875
+                  ],
+                  [
+                    1.875,
+                    145.46875
+                  ],
+                  [
+                    2.0,
+                    144.0
+                  ],
+                  [
+                    2.125,
+                    142.46875
+                  ],
+                  [
+                    2.25,
+                    140.875
+                  ],
+                  [
+                    2.375,
+                    139.21875
+                  ],
+                  [
+                    2.5,
+                    137.5
+                  ],
+                  [
+                    2.625,
+                    135.71875
+                  ],
+                  [
+                    2.75,
+                    133.875
+                  ],
+                  [
+                    2.875,
+                    131.96875
+                  ],
+                  [
+                    3.0,
+                    130.0
+                  ],
+                  [
+                    3.125,
+                    127.96875
+                  ],
+                  [
+                    3.25,
+                    125.875
+                  ],
+                  [
+                    3.375,
+                    123.71875
+                  ],
+                  [
+                    3.5,
+                    121.5
+                  ],
+                  [
+                    3.625,
+                    119.21875
+                  ],
+                  [
+                    3.75,
+                    116.875
+                  ],
+                  [
+                    3.875,
+                    114.46875
+                  ],
+                  [
+                    4.0,
+                    112.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    1,
+                    154
+                  ],
+                  [
+                    3,
+                    130
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    2.2,
+                    142.8
+                  ],
+                  [
+                    4,
+                    114
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 154
+              },
+              {
+                "x": 3,
+                "y": 130
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.1-interpret-mass",
+          "prompt": "At time $t=8$ minutes, a sample's mass satisfies $M'(8)=-0.75$ grams per minute. Write a sentence interpreting this value.",
+          "answer": "Eight minutes after the start, the sample's mass is decreasing at $0.75$ grams per minute. The derivative gives an instantaneous rate."
+        },
+        {
+          "id": "calc-ab-4.1-instant-rate",
+          "prompt": "A greenhouse temperature is $T(t)=18+2t-\\tfrac12t^2$ degrees Celsius after $t$ hours. Find the instantaneous rate of change at $t=3$ hours.",
+          "answer": "$T'(t)=2-t$, so $T'(3)=2-3=-1$. After three hours, the temperature is decreasing at $1$ degree Celsius per hour.",
+          "fields": [
+            {
+              "label": "Rate in °C per hour",
+              "accepted": [
+                "-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.1-table-tank",
+          "prompt": "The table shows how much water $W(t)$ remains in a tank. Use the readings immediately before and after 4 minutes to estimate $W'(4)$. In a sentence, say what the answer means and give its units.\n\n| Time $t$ (minutes) | 2 | 3 | 4 | 5 | 6 |\n| --- | --- | --- | --- | --- | --- |\n| Water $W(t)$ (liters) | 64 | 59 | 52 | 43 | 32 |",
+          "answer": "Use the readings at 3 and 5 minutes. The secant slope is $\\dfrac{43-59}{5-3}=-8$. At 4 minutes, the amount of water in the tank is decreasing at about 8 liters per minute."
+        },
+        {
+          "id": "calc-ab-4.1-read-tangent",
+          "prompt": "The curve shows $V(t)$, the volume of water in a tank in liters, $t$ minutes after the start. The straight line is tangent to the curve at $t=2$. Use the marked points on the tangent line to find $V'(2)$, then explain its meaning with units.",
+          "answer": "The tangent passes through $(1,48)$ and $(3,36)$, so its slope is $\\dfrac{36-48}{3-1}=-6$. Two minutes after the start, the amount of water in the tank is decreasing at 6 liters per minute.",
+          "figure": {
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              24,
+              54
+            ],
+            "description": "A falling water-volume curve and its straight tangent at (2, 42). The tangent passes through two marked points at (1, 48) and (3, 36).",
+            "caption": "The horizontal axis shows minutes and the vertical axis shows liters. The marked points $(1,48)$ and $(3,36)$ are on the straight tangent line.",
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    50.0
+                  ],
+                  [
+                    0.125,
+                    49.734375
+                  ],
+                  [
+                    0.25,
+                    49.4375
+                  ],
+                  [
+                    0.375,
+                    49.109375
+                  ],
+                  [
+                    0.5,
+                    48.75
+                  ],
+                  [
+                    0.625,
+                    48.359375
+                  ],
+                  [
+                    0.75,
+                    47.9375
+                  ],
+                  [
+                    0.875,
+                    47.484375
+                  ],
+                  [
+                    1.0,
+                    47.0
+                  ],
+                  [
+                    1.125,
+                    46.484375
+                  ],
+                  [
+                    1.25,
+                    45.9375
+                  ],
+                  [
+                    1.375,
+                    45.359375
+                  ],
+                  [
+                    1.5,
+                    44.75
+                  ],
+                  [
+                    1.625,
+                    44.109375
+                  ],
+                  [
+                    1.75,
+                    43.4375
+                  ],
+                  [
+                    1.875,
+                    42.734375
+                  ],
+                  [
+                    2.0,
+                    42.0
+                  ],
+                  [
+                    2.125,
+                    41.234375
+                  ],
+                  [
+                    2.25,
+                    40.4375
+                  ],
+                  [
+                    2.375,
+                    39.609375
+                  ],
+                  [
+                    2.5,
+                    38.75
+                  ],
+                  [
+                    2.625,
+                    37.859375
+                  ],
+                  [
+                    2.75,
+                    36.9375
+                  ],
+                  [
+                    2.875,
+                    35.984375
+                  ],
+                  [
+                    3.0,
+                    35.0
+                  ],
+                  [
+                    3.125,
+                    33.984375
+                  ],
+                  [
+                    3.25,
+                    32.9375
+                  ],
+                  [
+                    3.375,
+                    31.859375
+                  ],
+                  [
+                    3.5,
+                    30.75
+                  ],
+                  [
+                    3.625,
+                    29.609375
+                  ],
+                  [
+                    3.75,
+                    28.4375
+                  ],
+                  [
+                    3.875,
+                    27.234375
+                  ],
+                  [
+                    4.0,
+                    26.0
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    0.5,
+                    51
+                  ],
+                  [
+                    3.5,
+                    33
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 48
+              },
+              {
+                "x": 2,
+                "y": 42
+              },
+              {
+                "x": 3,
+                "y": 36
+              }
+            ]
+          }
+        },
+        {
+          "id": "calc-ab-4.1-formula-rain",
+          "prompt": "After $t$ hours, a gauge has collected $R(t)=2t+0.5t^2$ millimeters of rain. Find $R'(3)$ and explain its meaning. How does that answer differ from $R(3)$?",
+          "answer": "$R'(t)=2+t$, so $R'(3)=5$. Three hours after the start, rain is being collected at 5 millimeters per hour. $R(3)=10.5$ millimeters is the amount already collected by that time."
+        },
+        {
+          "id": "calc-ab-4.1-interpret-negative-flow",
+          "prompt": "Water enters a pool at a rate $r(t)=12+4\\cos(\\pi t/6)$ gallons per minute, where $t$ is minutes after the pump starts. Find $r'(3)$ and explain what its sign says about the inflow. Is the amount of water added by the pump increasing at that moment?",
+          "answer": "$r'(t)=-\\dfrac{2\\pi}{3}\\sin(\\pi t/6)$, so $r'(3)=-2\\pi/3$. At 3 minutes the inflow rate is falling by $2\\pi/3$ gallons per minute each minute. But $r(3)=12$ gallons per minute is positive, so the total amount added by the pump is still increasing."
+        },
+        {
+          "id": "calc-ab-4.1-table-rate-of-rate",
+          "prompt": "A toll plaza records its crossing rate $C(t)$ in vehicles per hour, where $t$ is hours after 7 a.m. Use the times that surround $t=3$ most closely to estimate $C'(3)$. Show your setup and explain what the sign and units say about traffic at 10 a.m.\n\n| Time $t$ (hours) | 1 | 2 | 4 | 6 |\n| --- | --- | --- | --- | --- |\n| Crossing rate $C(t)$ (vehicles per hour) | 420 | 480 | 360 | 290 |",
+          "answer": "Use $t=2$ and $t=4$. The estimate is $\\dfrac{C(4)-C(2)}{4-2}=\\dfrac{360-480}{2}=-60$. At 10 a.m., the crossing rate was decreasing by about 60 vehicles per hour each hour. The negative sign describes the change in that rate."
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Straight-Line Motion: Connecting Position, Velocity, and Acceleration",
+      "sections": [
+        {
+          "id": "motion-chain",
+          "title": "Use position, velocity, and acceleration together",
+          "markdown": "Choose a positive direction on the line. If position $s(t)$ is measured in meters and $t$ in seconds, then velocity $v(t)=s'(t)$ is in meters per second and acceleration $a(t)=v'(t)=s''(t)$ is in meters per second squared. **Speed** is $|v(t)|$. The sign of position tells you which side of the origin the object is on. The sign of velocity tells you which way it is moving.\n\n| Signs at a given instant | Direction | What speed is doing |\n| --- | --- | --- |\n| $v>0$, $a>0$ | Positive | Increasing |\n| $v>0$, $a<0$ | Positive | Decreasing |\n| $v<0$, $a>0$ | Negative | Decreasing |\n| $v<0$, $a<0$ | Negative | Increasing |\n\nWhen $v\\ne0$, speed increases if velocity and acceleration have the same sign. It decreases if they have opposite signs. At a nonzero velocity with zero acceleration, speed has zero instantaneous rate of change. On a **velocity graph**, height gives velocity and slope gives acceleration. A particle is at rest when $v=0$. To tell whether it reverses direction there, check whether $v$ changes sign."
+        },
+        {
+          "id": "motion-example",
+          "title": "Read the motion before and after a stop",
+          "markdown": "Let $s(t)=2+6t-t^2$ meters for $0\\le t\\le5$. Then $v(t)=6-2t$ and $a(t)=-2$. At $t=1$, $v(1)=6-2(1)=4$, so the object moves in the positive direction and slows down. At $t=4$, $v(4)=6-2(4)=-2$, so it moves in the negative direction and speeds up. Its speed at $t=4$ is $2$ meters per second.\n\nSolving $6-2t=0$ gives $t=3$. Velocity goes from positive to negative there, so the object reverses direction. It is still on the positive side of the origin at $t=4$, since $s(4)=2+24-16=10$ meters. That position is consistent with moving in the negative direction.",
+          "figure": {
+            "caption": "Velocity $v(t)=6-2t$ crosses the time axis at $t=3$. The same downward slope produces slowing to the left of that crossing and speeding up to the right.",
+            "description": "Velocity starts at 6 meters per second, crosses zero at 3 seconds, and reaches negative 4 meters per second at 5 seconds.",
+            "x": [
+              0,
+              5
+            ],
+            "y": [
+              -5,
+              7
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    5,
+                    -4
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 1,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": -2
+              }
+            ]
+          }
+        },
+        {
+          "id": "velocity-touches-zero",
+          "title": "A stop can happen without a turn",
+          "markdown": "A particle can come to rest for an instant and then keep moving in the same direction. Check velocity on **both sides** of the stop.\n\nSuppose $v(t)=(t-2)^2$ meters per second. At $t=2$ the velocity is zero, but $v(1)=1$ and $v(3)=1$ are both positive. In fact the squared expression is positive everywhere except at $2$. The particle keeps moving in the positive direction after it stops.\n\n| Time | What velocity does | What the particle does |\n| --- | --- | --- |\n| Just before $2$ s | Positive and falling toward $0$ | Moves in the positive direction and slows down |\n| At $2$ s | Zero | Is at rest at that instant |\n| Just after $2$ s | Positive and rising from $0$ | Moves in the same direction and speeds up |\n\nA velocity graph that **crosses** the axis gives a reversal. A graph that only **touches** the axis can show a stop without one."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.2-speed-from-position",
+          "prompt": "A particle has position $s(t)=t^2-8t+3$ meters for $t\\ge0$. Find its speed at $t=3$ seconds.",
+          "answer": "$v(t)=2t-8$, so $v(3)=6-8=-2$ meters per second. Speed is $|-2|=2$ meters per second.",
+          "fields": [
+            {
+              "label": "Speed in m/s",
+              "accepted": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.2-turning-or-stopping",
+          "prompt": "A particle has velocity $v(t)=(t-2)^2$ meters per second. Does it reverse at $t=2$? Is it speeding up or slowing down immediately before that time? Explain.",
+          "answer": "It is at rest at $t=2$, but moves in the positive direction on both sides because $(t-2)^2>0$ when $t\\ne2$. Just before $2$, $v>0$ and $a(t)=2(t-2)<0$, so it is slowing down."
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "Rates of Change in Applied Contexts Other Than Motion",
+      "sections": [
+        {
+          "id": "name-the-input",
+          "title": "Choose what you are differentiating with respect to",
+          "markdown": "A rate can be per hour, per degree, per meter, or per item produced. Ask which variable the question is changing. If a shop's cost is $C(q)$ dollars for $q$ cases, $C'(q)$ is the **marginal cost** in dollars per case. If production also depends on time, $C'(q)$ and the time rate of cost answer different questions.\n\nA small change in output can be estimated by multiplying the derivative by the change in input. Near $q=a$,\n\n$$C(a+h)-C(a)\\approx C'(a)h.$$\n\nFrom a table, use a nearby secant to estimate a derivative. Its calculation is exact for an average rate on that interval and generally approximate for the instantaneous rate. If the question gives the formula, differentiate to get the instantaneous rate directly."
+        },
+        {
+          "id": "stock-model",
+          "title": "Approximate a rate from a table",
+          "markdown": "A shelf holds $N(t)$ bags after $t$ hours. The stock count is $96$ bags at $t=4$ and $88$ bags at $t=6$. Use the readings on either side of $t=5$ to estimate its rate there.\n\n$$N'(5)\\approx\\frac{N(6)-N(4)}{6-4}=\\frac{88-96}{2}=-4\\ \\text{bags per hour}.$$\n\nThe stock is estimated to be falling at $4$ bags per hour at that instant. If deliveries and sales are both happening, this estimate describes the **net** effect on inventory. It gives no separate count of deliveries or sales."
+        },
+        {
+          "id": "output-per-input",
+          "title": "Convert a rate to the units the question asks for",
+          "markdown": "A print shop has produced $40$ posters by hour $2$. At that moment it is producing $6$ posters per hour. Its total cost $C(q)$ is measured in dollars after producing $q$ posters, and $C'(40)=9$ dollars per poster.\n\nThe question is how fast the **total cost** is changing per hour. Multiply the cost rise per poster by the number of posters being produced per hour.\n\n$$\\frac{dC}{dt}=\\frac{dC}{dq}\\cdot\\frac{dq}{dt}=9\\cdot6=54\\ \\text{dollars per hour}.$$\n\nOne factor has posters in the denominator and the other has posters in the numerator, so those units cancel. If the shop stopped printing at that instant and costs depended only on the number produced, $dq/dt$ would be zero. The time rate would be zero even though the next poster would still have a positive marginal cost."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.3-marginal-cost",
+          "prompt": "A model gives the cost of producing $q$ boxes as $C(q)=80+3q+\\frac{q^2}{20}$ dollars. Find the marginal cost at $q=40$ boxes.",
+          "answer": "$C'(q)=3+q/10$, so $C'(40)=3+40/10=7$ dollars per box. Near 40 boxes, producing one more box adds about $7$ dollars to the total cost.",
+          "fields": [
+            {
+              "label": "Marginal cost in dollars per box",
+              "accepted": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.3-estimate-from-water",
+          "prompt": "At $t=2$ hours, a tank has $84$ liters. At $t=4$ hours, it has $91$ liters. Estimate the instantaneous rate at $t=3$ using these readings. Explain whether the result is exact as an instantaneous rate.",
+          "answer": "The secant slope is $(91-84)/(4-2)=7/2$ liters per hour. It is the exact average rate from $t=2$ to $t=4$ and an estimate of the instantaneous rate at $t=3$. Different tank histories can have the same readings."
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Introduction to Related Rates",
+      "sections": [
+        {
+          "id": "relate-first",
+          "title": "Build an equation that stays true as time changes",
+          "markdown": "In a **related-rates** problem, two or more quantities depend on time. Write an equation connecting the quantities, then differentiate both sides with respect to $t$. The chain rule attaches a rate factor when you differentiate a varying quantity.\n\n| Quantity | Time derivative | Where it comes from |\n| --- | --- | --- |\n| $[r(t)]^2$ | $2r\\frac{dr}{dt}$ | Power rule and chain rule |\n| $x(t)y(t)$ | $y\\frac{dx}{dt}+x\\frac{dy}{dt}$ | Product rule |\n| Fixed length $k$ | $0$ | The length stays constant |\n\nA radius measured at a certain instant is a snapshot. Keep writing $r$ in the equation until after differentiating. Replacing it early by its current value would remove the change you are trying to calculate. A length fixed for the entire problem can be entered before differentiating."
+        },
+        {
+          "id": "circle-rate",
+          "title": "Follow the chain rule from radius to area",
+          "markdown": "A circular light spot has area $A=\\pi r^2$. At one instant the radius is $6$ centimeters and is growing at $2$ centimeters per second. Differentiate **before substituting** those values.\n\n$$\\frac{dA}{dt}=2\\pi r\\frac{dr}{dt}=2\\pi(6)(2)=24\\pi\\ \\text{cm}^2/\\text{s}.$$\n\nThe multiplier $2\\pi r$ is the rate of area change per centimeter of radius at the current radius. Multiplying by the radius change per second converts the result to area change per second. A different radius would give a different area rate even if the radius still grew at the same speed."
+        },
+        {
+          "id": "product-with-two-rates",
+          "title": "Track both changes in a product",
+          "markdown": "A rectangle is $10$ cm long and $4$ cm wide at an instant. Its length is growing at $3$ cm/s, and its width is shrinking at $1$ cm/s. To find the area rate, use $A=LW$ and differentiate with respect to time.\n\n$$\\frac{dA}{dt}=W\\frac{dL}{dt}+L\\frac{dW}{dt}.$$\n\n| Change at this instant | Contribution to the area rate |\n| --- | --- |\n| Length grows while width sets the scale | $4(3)=12$ square centimeters per second |\n| Width shrinks while length sets the scale | $10(-1)=-10$ square centimeters per second |\n\nThe net area rate is $12-10=2$ square centimeters per second. The area grows because the first effect is larger at this instant. One length increasing and the other decreasing leaves the overall sign to be determined."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.4-square-area",
+          "prompt": "A square has side length $s(t)$ centimeters. When $s=9$, its sides are shrinking at $\\frac13$ centimeter per second. Find $dA/dt$ at that instant.",
+          "answer": "$A=s^2$, so $dA/dt=2s\\,ds/dt=2(9)(-1/3)=-6$ square centimeters per second.",
+          "fields": [
+            {
+              "label": "Area rate in cm²/s",
+              "accepted": [
+                "-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.4-perimeter-constant",
+          "response": "expression",
+          "prompt": "A rectangle's perimeter stays at $40$ meters. Write an equation relating its length and width, then differentiate. If the length grows by $3$ meters per minute, describe how the width changes.",
+          "answer": "$2L+2W=40$ at every time. Differentiating gives $2L'+2W'=0$, so $W'=-L'=-3$ meters per minute. The width shrinks at $3$ meters per minute."
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "Solving Related Rates Problems",
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Set up the situation and keep rates signed",
+          "markdown": "Start by marking the changing quantities on a sketch. Write the known rate, the requested rate, and the snapshot values with units. If a measurement is decreasing, give its rate a negative sign. Connect the quantities with a geometry equation or a model. After differentiating, use the original equation to find any missing snapshot value.\n\nIf the model has an extra variable or rate, look for a second relation. In a cone with fixed shape, similar triangles can express the water surface radius in terms of depth. For a cone with height $15$ cm and top radius $5$ cm, $r/h=5/15$, so $V=\\frac13\\pi r^2h=\\frac{\\pi}{27}h^3$. A given $dV/dt$ can then be related directly to $dh/dt$."
+        },
+        {
+          "id": "two-changing-distances",
+          "title": "Find a rate from a right triangle",
+          "markdown": "A walker is directly east of a trail junction and a cyclist is directly north of it. Let $x$ and $y$ be their respective distances from the junction and $D$ the distance between them. At one instant, $x=6$ m and $y=8$ m. The walker is heading toward the junction at $1$ m/s while the cyclist is heading away at $2$ m/s.\n\nThe right triangle gives $D^2=x^2+y^2$ and $D=\\sqrt{6^2+8^2}=10$ m at this instant. Differentiating the relation gives $2DD'=2xx'+2yy'$. Substitute the signed rates $x'=-1$ and $y'=2$.\n\n$$D'=\\frac{6(-1)+8(2)}{10}=\\frac{-6+16}{10}=1\\ \\text{m/s}.$$\n\nTheir separation is increasing at $1$ meter per second. Their motions contribute in different directions to the distance rate, so the sign comes from the equation.",
+          "figure": {
+            "caption": "At the measured instant, the east and north legs are $x=6$ m and $y=8$ m. The diagonal between the walker and cyclist is $D=10$ m.",
+            "description": "A right triangle connects the junction at the origin, the walker at coordinates six, zero, and the cyclist at coordinates zero, eight.",
+            "x": [
+              -1,
+              8
+            ],
+            "y": [
+              -1,
+              10
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "water-depth-rate",
+          "title": "Use the cone shape to solve for the water level",
+          "markdown": "Use the cone from the setup above. Its full height is $15$ cm and its top radius is $5$ cm. Water enters at $8\\pi$ cubic centimeters per second. How quickly is the water level rising when its depth is $6$ cm?\n\nIn the cross-section, the full cone and the water form similar triangles. The radius at the water surface is always $r=h/3$, so the volume simplifies to $V=\\frac{\\pi}{27}h^3$. Now only the depth changes in the formula.\n\n$$8\\pi=\\frac{\\pi}{9}(6)^2\\frac{dh}{dt}=4\\pi\\frac{dh}{dt}.$$\n\nThe water level rises at $2$ centimeters per second. As the cone gets wider higher up, the same volume added per second spreads across a larger surface. The level rises more slowly at larger depths.",
+          "figure": {
+            "caption": "The full triangular cross-section has height $15$ cm and half-width $5$ cm. The smaller triangle below the water surface has depth $6$ cm and half-width $2$ cm.",
+            "description": "A vertical cross-section of a cone with its point at the bottom. The two straight sides extend from the point to height 15. A horizontal line at height 6 marks the water surface and reaches the cone walls at x equals negative 2 and positive 2.",
+            "x": [
+              -16,
+              16
+            ],
+            "y": [
+              0,
+              16
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    -5,
+                    15
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    15
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -5,
+                    15
+                  ],
+                  [
+                    5,
+                    15
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    -2,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 5,
+                "y": 15
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.5-crossing-distance",
+          "prompt": "Two robots leave a junction along perpendicular tracks. At an instant they are $9$ m and $12$ m from the junction. The first moves away at $2$ m/s and the second moves toward the junction at $1$ m/s. Find the rate at which the distance between them is changing.",
+          "answer": "$D=\\sqrt{9^2+12^2}=15$ m and $D'=(9\\cdot2+12(-1))/15=6/15=2/5$ m/s. Their separation is increasing.",
+          "fields": [
+            {
+              "label": "Distance rate in m/s",
+              "accepted": [
+                "2/5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.5-spherical-rate",
+          "prompt": "Air leaves a spherical balloon at $72\\pi$ cubic centimeters per second. When the radius is $3$ centimeters, how fast is the radius changing? Show the equation and explain the sign.",
+          "answer": "$V=\\frac43\\pi r^3$ gives $V'=4\\pi r^2r'$. With $V'=-72\\pi$ and $r=3$, $r'=(-72\\pi)/(36\\pi)=-2$ cm/s. The negative rate means the radius is shrinking.",
+          "fields": [
+            {
+              "label": "Radius rate in cm/s",
+              "accepted": [
+                "-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "title": "Approximating Values of a Function Using Local Linearity and Linearization",
+      "sections": [
+        {
+          "id": "tangent-formula",
+          "title": "Start at a nearby value you know",
+          "markdown": "Near an input $a$ where $f$ is differentiable, the graph looks like its tangent line if you zoom in. The **linearization** gives the nearby value as a starting height plus a slope times an input change.\n\n$$L(x)=f(a)+f'(a)(x-a),\\qquad f(x)\\approx L(x)\\text{ near }a.$$\n\nChoose a base point $a$ near the target where you can compute both $f(a)$ and $f'(a)$. The displacement $x-a$ can be negative. Concavity over the small interval between the base and target can tell you the direction of the error.\n\n| Shape on the interval | Position of tangent line | Estimate |\n| --- | --- | --- |\n| Concave up | Below the curve | Underestimate |\n| Concave down | Above the curve | Overestimate |\n\nKnowing $f'(a)$ alone does not tell you the direction of the error. You need information about how the slope changes between the two inputs."
+        },
+        {
+          "id": "root-estimate",
+          "title": "Estimate a square root and explain the error",
+          "markdown": "To estimate $\\sqrt{9.3}$, take $f(x)=\\sqrt{x}$ and $a=9$. Then $f(9)=3$ and $f'(9)=1/(2\\sqrt9)=1/6$. Plug in $x=9.3$.\n\n$$\\sqrt{9.3}\\approx L(9.3)=3+\\frac16(9.3-9)=3+0.05=3.05.$$\n\nSince $f''(x)=-1/(4x^{3/2})<0$ for positive $x$, the tangent lies above the curve from $9$ to $9.3$. The estimate $3.05$ is a little too high.",
+          "figure": {
+            "caption": "The curve $y=\\sqrt{x}$ and its tangent line at $(9,3)$ share a point and slope. Near $x=9$, the line lies above the concave-down curve.",
+            "description": "A concave-down square-root curve and a straight tangent line meet at x equals 9. The tangent is above the curve on either side.",
+            "x": [
+              5,
+              14
+            ],
+            "y": [
+              2.1,
+              3.9
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    5.0,
+                    2.236068
+                  ],
+                  [
+                    5.25,
+                    2.291288
+                  ],
+                  [
+                    5.5,
+                    2.345208
+                  ],
+                  [
+                    5.75,
+                    2.397916
+                  ],
+                  [
+                    6.0,
+                    2.44949
+                  ],
+                  [
+                    6.25,
+                    2.5
+                  ],
+                  [
+                    6.5,
+                    2.54951
+                  ],
+                  [
+                    6.75,
+                    2.598076
+                  ],
+                  [
+                    7.0,
+                    2.645751
+                  ],
+                  [
+                    7.25,
+                    2.692582
+                  ],
+                  [
+                    7.5,
+                    2.738613
+                  ],
+                  [
+                    7.75,
+                    2.783882
+                  ],
+                  [
+                    8.0,
+                    2.828427
+                  ],
+                  [
+                    8.25,
+                    2.872281
+                  ],
+                  [
+                    8.5,
+                    2.915476
+                  ],
+                  [
+                    8.75,
+                    2.95804
+                  ],
+                  [
+                    9.0,
+                    3.0
+                  ],
+                  [
+                    9.25,
+                    3.041381
+                  ],
+                  [
+                    9.5,
+                    3.082207
+                  ],
+                  [
+                    9.75,
+                    3.122499
+                  ],
+                  [
+                    10.0,
+                    3.162278
+                  ],
+                  [
+                    10.25,
+                    3.201562
+                  ],
+                  [
+                    10.5,
+                    3.24037
+                  ],
+                  [
+                    10.75,
+                    3.278719
+                  ],
+                  [
+                    11.0,
+                    3.316625
+                  ],
+                  [
+                    11.25,
+                    3.354102
+                  ],
+                  [
+                    11.5,
+                    3.391165
+                  ],
+                  [
+                    11.75,
+                    3.427827
+                  ],
+                  [
+                    12.0,
+                    3.464102
+                  ],
+                  [
+                    12.25,
+                    3.5
+                  ],
+                  [
+                    12.5,
+                    3.535534
+                  ],
+                  [
+                    12.75,
+                    3.570714
+                  ],
+                  [
+                    13.0,
+                    3.605551
+                  ],
+                  [
+                    13.25,
+                    3.640055
+                  ],
+                  [
+                    13.5,
+                    3.674235
+                  ],
+                  [
+                    13.75,
+                    3.708099
+                  ],
+                  [
+                    14.0,
+                    3.741657
+                  ]
+                ]
+              },
+              {
+                "points": [
+                  [
+                    5,
+                    2.3333333333333335
+                  ],
+                  [
+                    14,
+                    3.8333333333333335
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 9,
+                "y": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "estimate-to-the-left",
+          "title": "Use a negative change when the target is smaller",
+          "markdown": "Estimate $(1.98)^3$ using $f(x)=x^3$. The nearby value $a=2$ gives $f(2)=8$ and $f'(2)=12$. The target is to the left of $2$, so $x-a=1.98-2=-0.02$.\n\n$$L(1.98)=8+12(-0.02)=7.76.$$\n\nThe estimated **change** is $-0.24$. The estimated **new value** is $7.76$ because you add the change to the starting height. Since $f''(x)=6x>0$ between $1.98$ and $2$, the curve lies above its tangent throughout this stretch. The linearization gives a slight underestimate even though the target is to the left of the base point."
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.6-cube-root",
+          "prompt": "Use the tangent line to $f(x)=\\sqrt[3]{x}$ at $x=27$ to estimate $\\sqrt[3]{27.54}$.",
+          "answer": "$f(27)=3$ and $f'(27)=1/[3(27)^{2/3}]=1/27$. The estimate is $3+(1/27)(27.54-27)=3+0.02=3.02$.",
+          "fields": [
+            {
+              "label": "Linear estimate",
+              "accepted": [
+                "3.02",
+                "151/50"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.6-error-direction",
+          "prompt": "At $x=4$, $f(4)=7$ and $f'(4)=-\\tfrac32$. The function is concave up on $[3.8,4]$. Estimate $f(3.8)$ and explain whether the estimate is too high or too low.",
+          "answer": "$L(3.8)=7+(-3/2)(3.8-4)=7+0.3=7.3$. Concavity is up throughout the interval, so the tangent line is below the curve. The estimate is too low."
+        }
+      ]
+    },
+    {
+      "id": "4.7",
+      "title": "Using L’Hôpital’s Rule for Determining Limits of Indeterminate Forms",
+      "sections": [
+        {
+          "id": "decision",
+          "title": "Check the form before differentiating",
+          "markdown": "Start by checking what the numerator and denominator approach separately. The forms $0/0$ and $\\infty/\\infty$ are **indeterminate** because the information alone does not settle the limit. Any signs on the infinite limits are allowed. If the denominator approaches a nonzero number, use the ordinary quotient limit law when its hypotheses apply.\n\nFor an eligible quotient, L’Hôpital’s rule replaces the ratio with the **ratio of the derivatives**:\n\n$$\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}.$$\n\nFor the rule, the functions are differentiable near the target on the side or sides considered, outside the target itself, and $g'(x)\\ne0$ there near the target. The derivative-ratio limit must exist as a number or diverge to $+\\infty$ or $-\\infty$. The same kind of check applies as $x\\to\\pm\\infty$. If the derivative-ratio limit fails to exist, the rule is inconclusive."
+        },
+        {
+          "id": "worked-limits",
+          "title": "Recheck after each use",
+          "markdown": "For $\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$, the top and bottom both approach $0$. The derivative ratio is $(e^x-1)/(2x)$, which again approaches the form $0/0$. A second application gives\n\n$$\\lim_{x\\to0}\\frac{e^x}{2}=\\frac12.$$\n\nFor $\\lim_{x\\to\\infty}\\frac{5x^2+3x}{2x^2-8}$, both parts grow without bound. Differentiate the top and bottom to get $(10x+3)/(4x)$. This is still $\\infty/\\infty$, so a second application gives $10/4=5/2$.\n\nUse the regular quotient limit law or simplify when you can. For example, $\\lim_{x\\to2}(x^2+1)/(x+1)=5/3$ by substitution. When a nonzero numerator is divided by a denominator approaching $0$, examine one-sided signs of the denominator instead of applying L’Hôpital’s rule."
+        },
+        {
+          "id": "rewrite-a-product",
+          "title": "Rewrite a product before taking the limit",
+          "markdown": "Consider $\\lim_{x\\to0^+}x\\ln x$. The first factor approaches $0$, and the second becomes very negative. That leaves the product undecided. L’Hôpital’s rule applies to a **quotient**, so first rewrite the expression without changing its values for $x>0$.\n\n$$x\\ln x=\\frac{\\ln x}{1/x}.$$\n\nThe new form is $-\\infty/\\infty$. The numerator derivative is $1/x$, and the denominator derivative is $-1/x^2$. Their ratio is $-x$, which tends to $0$ from below as $x\\to0^+$. The original limit is therefore $0$.\n\nThe approach is from the right because $\\ln x$ requires $x>0$. The graph agrees with the limit and leaves the expression undefined at the origin.",
+          "figure": {
+            "caption": "The graph of $y=x\\ln x$ approaches the open point at the origin from below. The limit exists even though the expression is undefined at $x=0$.",
+            "description": "The curve starts just below zero near an open dot at the origin, dips to a low point around x equals 0.37, then rises back to zero at x equals 1.",
+            "x": [
+              -0.1,
+              1.1
+            ],
+            "y": [
+              -0.5,
+              0.3
+            ],
+            "curves": [
+              {
+                "points": [
+                  [
+                    6.103515625e-05,
+                    -0.00059229
+                  ],
+                  [
+                    0.0001220703125,
+                    -0.00109997
+                  ],
+                  [
+                    0.000244140625,
+                    -0.0020307
+                  ],
+                  [
+                    0.00048828125,
+                    -0.00372296
+                  ],
+                  [
+                    0.0009765625,
+                    -0.00676902
+                  ],
+                  [
+                    0.001953125,
+                    -0.01218423
+                  ],
+                  [
+                    0.00390625,
+                    -0.02166085
+                  ],
+                  [
+                    0.0078125,
+                    -0.03790649
+                  ],
+                  [
+                    0.015625,
+                    -0.06498255
+                  ],
+                  [
+                    0.03125,
+                    -0.10830425
+                  ],
+                  [
+                    0.046875,
+                    -0.14345019
+                  ],
+                  [
+                    0.0625,
+                    -0.1732868
+                  ],
+                  [
+                    0.078125,
+                    -0.1991754
+                  ],
+                  [
+                    0.09375,
+                    -0.22191784
+                  ],
+                  [
+                    0.109375,
+                    -0.24204391
+                  ],
+                  [
+                    0.125,
+                    -0.25993019
+                  ],
+                  [
+                    0.140625,
+                    -0.27585823
+                  ],
+                  [
+                    0.15625,
+                    -0.29004656
+                  ],
+                  [
+                    0.171875,
+                    -0.30266978
+                  ],
+                  [
+                    0.1875,
+                    -0.31387058
+                  ],
+                  [
+                    0.203125,
+                    -0.32376779
+                  ],
+                  [
+                    0.21875,
+                    -0.33246188
+                  ],
+                  [
+                    0.234375,
+                    -0.34003896
+                  ],
+                  [
+                    0.25,
+                    -0.34657359
+                  ],
+                  [
+                    0.265625,
+                    -0.35213102
+                  ],
+                  [
+                    0.28125,
+                    -0.35676881
+                  ],
+                  [
+                    0.296875,
+                    -0.36053809
+                  ],
+                  [
+                    0.3125,
+                    -0.36348463
+                  ],
+                  [
+                    0.328125,
+                    -0.36564959
+                  ],
+                  [
+                    0.34375,
+                    -0.36707022
+                  ],
+                  [
+                    0.359375,
+                    -0.36778037
+                  ],
+                  [
+                    0.375,
+                    -0.36781097
+                  ],
+                  [
+                    0.390625,
+                    -0.36719034
+                  ],
+                  [
+                    0.40625,
+                    -0.36594453
+                  ],
+                  [
+                    0.421875,
+                    -0.36409762
+                  ],
+                  [
+                    0.4375,
+                    -0.36167188
+                  ],
+                  [
+                    0.453125,
+                    -0.35868797
+                  ],
+                  [
+                    0.46875,
+                    -0.35516517
+                  ],
+                  [
+                    0.484375,
+                    -0.35112144
+                  ],
+                  [
+                    0.5,
+                    -0.34657359
+                  ],
+                  [
+                    0.515625,
+                    -0.34153738
+                  ],
+                  [
+                    0.53125,
+                    -0.33602761
+                  ],
+                  [
+                    0.546875,
+                    -0.33005822
+                  ],
+                  [
+                    0.5625,
+                    -0.32364233
+                  ],
+                  [
+                    0.578125,
+                    -0.31679236
+                  ],
+                  [
+                    0.59375,
+                    -0.30952005
+                  ],
+                  [
+                    0.609375,
+                    -0.3018365
+                  ],
+                  [
+                    0.625,
+                    -0.29375227
+                  ],
+                  [
+                    0.640625,
+                    -0.28527737
+                  ],
+                  [
+                    0.65625,
+                    -0.27642134
+                  ],
+                  [
+                    0.671875,
+                    -0.26719324
+                  ],
+                  [
+                    0.6875,
+                    -0.25760175
+                  ],
+                  [
+                    0.703125,
+                    -0.2476551
+                  ],
+                  [
+                    0.71875,
+                    -0.23736121
+                  ],
+                  [
+                    0.734375,
+                    -0.22672762
+                  ],
+                  [
+                    0.75,
+                    -0.21576155
+                  ],
+                  [
+                    0.765625,
+                    -0.20446994
+                  ],
+                  [
+                    0.78125,
+                    -0.19285944
+                  ],
+                  [
+                    0.796875,
+                    -0.18093641
+                  ],
+                  [
+                    0.8125,
+                    -0.16870698
+                  ],
+                  [
+                    0.828125,
+                    -0.15617706
+                  ],
+                  [
+                    0.84375,
+                    -0.14335231
+                  ],
+                  [
+                    0.859375,
+                    -0.13023819
+                  ],
+                  [
+                    0.875,
+                    -0.11683997
+                  ],
+                  [
+                    0.890625,
+                    -0.10316271
+                  ],
+                  [
+                    0.90625,
+                    -0.08921132
+                  ],
+                  [
+                    0.921875,
+                    -0.07499051
+                  ],
+                  [
+                    0.9375,
+                    -0.06050486
+                  ],
+                  [
+                    0.953125,
+                    -0.04575879
+                  ],
+                  [
+                    0.96875,
+                    -0.03075655
+                  ],
+                  [
+                    0.984375,
+                    -0.01550229
+                  ],
+                  [
+                    1.0,
+                    0.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "x": 0,
+                "y": 0,
+                "open": true
+              }
+            ]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "id": "calc-ab-4.7-finite-limit",
+          "prompt": "Evaluate $\\displaystyle\\lim_{x\\to2}\\frac{\\sin(x-2)}{x^2-4}$. If using L’Hôpital’s rule, give the indeterminate form.",
+          "answer": "Both numerator and denominator approach $0$. The derivative ratio is $\\cos(x-2)/(2x)$, which tends to $\\cos(0)/4=1/4$.",
+          "fields": [
+            {
+              "label": "Limit",
+              "accepted": [
+                "1/4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-4.7-infinite-sides",
+          "response": "expression",
+          "prompt": "Find the left- and right-hand limits of $(2x+1)/(x-3)$ at $x=3$. Explain whether L’Hôpital’s rule applies.",
+          "answer": "The numerator tends to $7$, so this is not $0/0$ or $\\infty/\\infty$. The denominator approaches $0$ through negative values from the left and positive values from the right. The left-hand limit is $-\\infty$, the right-hand limit is $+\\infty$, and the two-sided limit does not exist."
+        },
+        {
+          "id": "calc-ab-4.7-log-root-limit",
+          "prompt": "Evaluate $\\displaystyle\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}}$. Show why L’Hôpital’s Rule applies and explain how you evaluate the new limit.",
+          "answer": "Both $\\ln x$ and $\\sqrt{x}$ grow without bound, so the original quotient has form $\\infty/\\infty$. Differentiating the numerator and denominator gives $\\dfrac{1/x}{1/(2\\sqrt{x})}=\\dfrac{2}{\\sqrt{x}}$. This tends to $0$ as $x\\to\\infty$."
+        },
+        {
+          "id": "calc-ab-4.7-recheck-infinity",
+          "prompt": "Use L’Hôpital’s Rule to evaluate $\\displaystyle\\lim_{x\\to\\infty}\\frac{5x^2-3}{2x^2+4x}$. State the form before each time you apply the rule.",
+          "answer": "Both polynomials tend to $+\\infty$. The derivative ratio is $\\dfrac{10x}{4x+4}$, which is still $\\infty/\\infty$. Apply the rule again to get $10/4=5/2$."
+        }
+      ]
+    }
+  ]
+}

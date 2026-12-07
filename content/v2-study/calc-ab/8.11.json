@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.11",
+  "title": "Washer Method: Revolving Around the x- or y-Axis",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Subtract the small circle’s area",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "A strip that stays away from the rotation axis sweeps a ring, or **washer**. Measure both radii from the axis. The farther edge gives the outer radius $R$. The nearer edge gives the inner radius $r$. Then the area of one washer is $\\pi(R^2-r^2)$. Square each radius first. The difference $R-r$ is ring thickness, so squaring it does not give the ring’s area.\n\nUse vertical strips for rotation about the $x$-axis and horizontal strips for rotation about the $y$-axis. If the strip touches the axis, $r=0$ and the formula reduces to the disk formula. If the whole strip is below the horizontal axis or left of the vertical axis, identify the farther edge from distances to the axis rather than from which coordinate is larger."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "A washer between two curved boundaries",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The region lies between $y=x$ and $y=x^2$ on $[0,1]$. Rotate about the $x$-axis. For $0<x<1$, the line is farther from the axis, so $R=x$ and $r=x^2$. At $x=1/2$, these distances are $1/2$ and $1/4$. The area is $\\pi[(1/2)^2-(1/4)^2]=3\\pi/16$.\n\nFor the whole solid, $V=\\pi\\int_0^1(x^2-x^4)\\,dx=\\pi(1/3-1/5)=2\\pi/15$ cubic units. The slice area is zero at $x=1$ because both radii are then equal, even though the radii themselves are nonzero."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/5b45a7c6388a3a787eb5434bf8ff83bbffec8c2154ab373ff3e697295fc92f6f.png",
+              "alt": "The line y equals x and the parabola y equals x squared enclose a region from (0,0) to (1,1). At x one half, the vertical segment runs from one quarter to one half above the rotation axis.",
+              "caption": "The highlighted segment sits above the axis at $x=1/2$, leaving an inner hole when rotated."
+            }
+          ]
+        },
+        {
+          "id": "washer-left-of-axis",
+          "title": "Measure both radii on the left side",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $x=-4$ and $x=y-3$ for $0\\le y\\le2$ about the $y$-axis. The whole region lies left of the axis. At $y=1$, the endpoints are $-4$ and $-2$. Their distances to $x=0$ are $4$ and $2$. The left edge gives the outer radius.\n\nFor any $y$ in the interval, $R=4$ and $r=3-y$. The volume is\n\n$V=\\pi\\int_0^2[16-(3-y)^2],dy=\\pi\\left(32-\\frac{26}{3}\\right)=\\frac{70\\pi}{3}$.\n\nAs $y$ rises from $0$ to $2$, the outer radius stays fixed and the hole shrinks from radius $3$ to radius $1$. The cross-sectional area grows."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "dN7mS08yrc8"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.11-washer-volume",
+          "kind": "formula",
+          "prompt": "Write the washer formula and interpret $R$ and $r$.",
+          "answer": "For radii $0\\le r\\le R$, the slice area is $\\pi(R^2-r^2)$, outer disk area minus hole area. Integrate it over the slice direction's thickness variable. Radii $5$ and $2$ give area $21\\pi$."
+        },
+        {
+          "id": "calc-ab-card-8.11-square-both-radii",
+          "kind": "concept",
+          "prompt": "Why is a washer's area $\\pi(R^2-r^2)$ instead of $\\pi(R-r)^2$?",
+          "answer": "It comes from subtracting the inner disk's area from the outer disk's area. Squaring the radial thickness gives the area of a different disk."
+        },
+        {
+          "id": "calc-ab-card-8.11-inner-zero-at-endpoint",
+          "kind": "concept",
+          "prompt": "A washer has $r=0$ at one boundary point and $r>0$ throughout the interior. Which cross-section formula works across the interval?",
+          "answer": "Use $\\pi(R^2-r^2)$ throughout. At the endpoint the same formula gives a disk because the hole has radius zero."
+        },
+        {
+          "id": "calc-ab-card-8.11-negative-coordinates-radii",
+          "kind": "formula",
+          "prompt": "A horizontal strip runs from $x=-6$ to $x=-2$ and rotates about the $y$-axis. Identify both radii and the area.",
+          "answer": "The farther edge is six units from $x=0$, and the nearer one is two units away. So $R=6$, $r=2$, and the ring area is $\\pi(36-4)=32\\pi$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-11-x-axis-washer",
+          "prompt": "Rotate the region between $y=3$ and $y=1+x$ for $0\\le x\\le2$ about the $x$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The radii are $3$ and $1+x$. Thus $V=\\pi[8x-x^2-x^3/3]_0^2=28\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-11-y-axis-washer",
+          "prompt": "Rotate the region between $x=1$ and $x=y+2$ for $0\\le y\\le1$ about the $y$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "The radii are $y+2$ and $1$, with horizontal strips. The volume is $\\pi[y^3/3+2y^2+3y]_0^1=16\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-01",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2+4$, $x=-1$, $x=1$, and $y=3$. Revolve around the $x$-axis.",
+          "answer": "The outer radius is $x^2+4$ and the inner radius is $3$. The volume is $V=\\pi\\int_{-1}^1\\left[(x^2+4)^2-3^2\\right]\\,dx\\approx61.994$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-02",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=\\frac{2}{x}$, $x=4$, and $y=3$. Revolve around the $y$-axis.",
+          "answer": "Use horizontal slices. They run from $x=2/y$ to $x=4$, and the lower bound is $y=2/4$. The volume is $V=\\pi\\int_{1/2}^{3}\\left[4^2-\\left(\\frac2y\\right)^2\\right]\\,dy\\approx104.720$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-03",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2$ and $y=2x$. Revolve around the $x$-axis.",
+          "answer": "The intersections are $(0,0)$ and $(2,4)$. The line is above the parabola between these points. The volume is $V=\\pi\\int_0^2\\left[(2x)^2-(x^2)^2\\right]\\,dx\\approx13.404$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-fc5bbc3be959-p1-04",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=x^2$ and $y=2x$. Revolve around the $y$-axis.",
+          "answer": "For $0\\le y\\le4$ the outer radius is $\\sqrt y$ and the inner radius is $y/2$. The volume is $V=\\pi\\int_0^4\\left[(\\sqrt y)^2-\\left(\\frac y2\\right)^2\\right]\\,dy\\approx8.378$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-01",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=4-x^2$ and $y=2-x$. Revolve around the $x$-axis.",
+          "answer": "The curves meet at $x=-1$ and $x=2$. The parabola is farther from the axis throughout this region. The volume is $V=\\pi\\int_{-1}^2\\left[(4-x^2)^2-(2-x)^2\\right]\\,dx\\approx67.858$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-02",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$x=3-y^2$ and $x=2$. Revolve around the $y$-axis.",
+          "answer": "The horizontal slices run from $x=2$ to $x=3-y^2$. The curves meet at $y=\\pm1$. The volume is $V=\\pi\\int_{-1}^1\\left[(3-y^2)^2-2^2\\right]\\,dy\\approx20.106$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-03",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=(x-3)^2-5$ and $y=-1$. Revolve around the $x$-axis.",
+          "answer": "The entire region is below the axis. The parabola is farther from the axis, giving outer radius $5-(x-3)^2$ and inner radius $1$. The volume is $V=\\pi\\int_1^5\\left[(5-(x-3)^2)^2-1^2\\right]\\,dx\\approx174.254$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.11-b030d669bf7f-p1-04",
+          "prompt": "Sketch the bounded region, then revolve it around the axis indicated. Find the volume of the solid. Use a calculator and round to three decimal places.\n\n$y=(x-3)^2-5$ and $y=-1$. Revolve around the $y$-axis.",
+          "answer": "The two branches of the parabola bound the horizontal slices. The right branch gives the outer radius; the left branch gives the inner radius. The volume is $V=\\pi\\int_{-5}^{-1}\\left[(3+\\sqrt{y+5})^2-(3-\\sqrt{y+5})^2\\right]\\,dy\\approx201.062$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-11-x-axis-washer": [
+      [
+        "28/3"
+      ]
+    ],
+    "calc-ab-8-11-y-axis-washer": [
+      [
+        "16/3"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-01": [
+      [
+        "61.994"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-02": [
+      [
+        "104.720"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-03": [
+      [
+        "13.404"
+      ]
+    ],
+    "fm-ab-8.11-fc5bbc3be959-p1-04": [
+      [
+        "8.378"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-01": [
+      [
+        "67.858"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-02": [
+      [
+        "20.106"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-03": [
+      [
+        "174.254"
+      ]
+    ],
+    "fm-ab-8.11-b030d669bf7f-p1-04": [
+      [
+        "201.062"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.11-edeb65a0be73"
+}

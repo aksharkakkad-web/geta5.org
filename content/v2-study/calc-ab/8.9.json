@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "8.9",
+  "title": "Disc Method: Revolving Around the x- or y- Axis",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "idea",
+          "title": "Use a solid circular slice when the region reaches the axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "When a region rotates about a coordinate axis, a strip perpendicular to that axis sweeps a circular cross-section. If the strip starts on the axis of rotation, the circle has no hole and the slice is a **disk**. Find the distance from the axis to its outside edge. That distance is the radius $R$ and the slice area is $\\pi R^2$."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Axis of rotation",
+                "Slice",
+                "Radius from axis"
+              ],
+              "rows": [
+                [
+                  "$x$-axis, $y=0$",
+                  "Vertical, thickness $dx$",
+                  "Vertical distance $\\lvert y\\rvert$"
+                ],
+                [
+                  "$y$-axis, $x=0$",
+                  "Horizontal, thickness $dy$",
+                  "Horizontal distance $\\lvert x\\rvert$"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "The integration bounds match the thickness variable. Squaring the radius makes the slice area positive, including when a graph lies below or to the left of its axis."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Match each radius with its variable",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=x^2$ and $y=0$ for $0\\le x\\le2$ about the $x$-axis. A vertical strip touches the axis. Its length is $R=x^2$, so at $x=2$ the slice radius is $4$ and the slice area is $16\\pi$. Integrate $V=\\pi\\int_0^2(x^2)^2\\,dx=\\pi[x^5/5]_0^2=32\\pi/5$.\n\nFor a separate example about the $y$-axis, take the region from $x=0$ to $x=\\sqrt y$ for $0\\le y\\le4$. Now a horizontal strip touches the axis, and $R=\\sqrt y$. This gives $V=\\pi\\int_0^4 y\\,dy=8\\pi$ cubic units."
+            }
+          ],
+          "figures": [
+            {
+              "src": "/study-media/d782f4d5ea4c865cb2e7bacf8315d48dfdbc75c53f9d3a2310559fcf7dc38da3.png",
+              "alt": "The region lies under the parabola from x zero to two. A vertical sample segment from (1.5,0) to (1.5,2.25) touches the horizontal rotation axis.",
+              "caption": "When the highlighted segment rotates about the horizontal axis, its length becomes the disk radius."
+            }
+          ]
+        },
+        {
+          "id": "disk-below-the-axis",
+          "title": "Find a positive radius below the axis",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "Rotate the region between $y=-2-x$ and the $x$-axis for $0\\le x\\le1$. The region is below the axis, so each vertical strip begins at the axis and extends downward. The distance from the axis to the curve is $0-(-2-x)=2+x$.\n\nUse that positive distance as the disk radius. The volume is\n\n$V=\\pi\\int_0^1(2+x)^2\\,dx=\\pi\\left[\\frac{(2+x)^3}{3}\\right]_0^1=\\frac{19\\pi}{3}$.\n\nCheck the end disks. The radius grows from $2$ at $x=0$ to $3$ at $x=1$. The average cross-sectional area must therefore lie between $4\\pi$ and $9\\pi$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "bbqmCGWtcDM"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-8.9-disk-about-axis",
+          "kind": "formula",
+          "prompt": "What volume formula applies when perpendicular slices rotate into solid disks of radius $R$?",
+          "answer": "$V=\\pi\\int_a^b R(x)^2\\,dx$ for vertical disks about the $x$-axis, or the analogous $dy$ integral about the $y$-axis. For $R(x)=x$ on $[0,2]$, the volume is $8\\pi/3$."
+        },
+        {
+          "id": "calc-ab-card-8.9-perpendicular-disk-orientation",
+          "kind": "concept",
+          "prompt": "When rotating about the $y$-axis with solid disks, which way do you slice, and which variable do you integrate?",
+          "answer": "Use horizontal slices, perpendicular to the vertical axis. The disk thickness is $dy$ and the radius is a horizontal distance."
+        },
+        {
+          "id": "calc-ab-card-8.9-disc-radius-below-axis",
+          "kind": "formula",
+          "prompt": "A vertical slice extends from $y=-5$ to $y=0$ and rotates about the $x$-axis. What are the radius and area?",
+          "answer": "The radius is the distance $|{-5}-0|=5$. The region reaches the axis and fills the disk, whose area is $25\\pi$."
+        },
+        {
+          "id": "calc-ab-card-8.9-vertical-axis-horizontal-bounds",
+          "kind": "concept",
+          "prompt": "Disks about the $y$-axis fill a solid whose lowest and highest horizontal slices are at $y=-1$ and $y=4$. Which variable and bounds do you use?",
+          "answer": "Use $dy$ with bounds $-1$ and $4$. The horizontal slices are perpendicular to the $y$-axis and move vertically as $y$ changes."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-8-9-x-axis",
+          "prompt": "Rotate the region between $y=2x$ and $y=0$ for $0\\le x\\le1$ about the $x$-axis. Find the coefficient of $\\pi$ in its volume.",
+          "answer": "The radius is $2x$ and the slice thickness is $dx$. The volume is $\\pi\\int_0^1 4x^2\\,dx=4\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-8-9-y-axis",
+          "prompt": "Rotate the region between $x=0$ and $x=y+1$ for $0\\le y\\le2$ about the $y$-axis. Find the coefficient of $\\pi$ in the volume.",
+          "answer": "Horizontal disks have radii $y+1$. Integrating gives $\\pi[(y+1)^3/3]_0^2=26\\pi/3$ cubic units.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Coefficient of π"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.9-81e5e5a7138f-p1-03",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Use a calculator and round your answer to three decimal places.\n\n$y=2-x^2$, $x=0$, and $y=0$. Use the region to the right of the $y$-axis.",
+          "answer": "The parabola meets the axis at $x=\\sqrt2$ on this side. The radius is $2-x^2$, so $V=\\pi\\int_0^{\\sqrt2}(2-x^2)^2\\,dx=\\frac{32\\sqrt2}{15}\\pi\\approx9.478$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-03",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Use a calculator and round your answer to three decimal places.\n\n$y=x^3$, $y=0$, and $x=3$.",
+          "answer": "The radius is $x^3$ from $x=0$ to $x=3$. Integrate the disc areas to get $V=\\pi\\int_0^3x^6\\,dx=\\frac{2187\\pi}{7}\\approx981.523$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-04",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Use a calculator and round your answer to three decimal places.\n\n$y=\\sqrt{4-x^2}$ and $y=0$ in Quadrant I.",
+          "answer": "The upper quarter-circle runs from $x=0$ to $x=2$. Squaring the radius gives $4-x^2$, so $V=\\pi\\int_0^2(4-x^2)\\,dx=\\frac{16\\pi}{3}\\approx16.755$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Volume"
+            }
+          ]
+        },
+        {
+          "id": "fm-ab-8.9-81e5e5a7138f-p1-01",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=-x+4$, $x=1$, and $y=0$.",
+          "answer": "The line meets the $x$-axis at $x=4$. Vertical slices from $x=1$ to $x=4$ form discs of radius $4-x$. Thus $V=\\pi\\int_1^4(4-x)^2\\,dx=9\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-81e5e5a7138f-p1-02",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=-\\sqrt{x}$, $x=2$, and $x=3$. Use the region between the curve and the $x$-axis.",
+          "answer": "The curve lies below the axis. Its distance to the axis is $\\sqrt{x}$, so $V=\\pi\\int_2^3(\\sqrt{x})^2\\,dx=\\frac52\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-81e5e5a7138f-p1-05",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $y$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=\\sqrt{16-x^2}$ with $x\\ge 0$. Use the region bounded by this arc and the two coordinate axes.",
+          "answer": "The arc is a quarter-circle of radius $4$. Horizontal slices run from the $y$-axis to $x=\\sqrt{16-y^2}$ for $0\\le y\\le4$. Therefore $V=\\pi\\int_0^4(16-y^2)\\,dy=\\frac{128}{3}\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-81e5e5a7138f-p1-06",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $y$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=x^3$, $x=0$, and $y=8$.",
+          "answer": "Write the curve as $x=\\sqrt[3]{y}$. The horizontal radius is $\\sqrt[3]{y}$ for $0\\le y\\le8$. Then $V=\\pi\\int_0^8y^{2/3}\\,dy=\\frac{96}{5}\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-01",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=2x^2$, $x=2$, and $y=0$.",
+          "answer": "The parabola meets the axis at $x=0$. The radius is $2x^2$ from $0$ to $2$, so $V=\\pi\\int_0^2 4x^4\\,dx=\\frac{128}{5}\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-02",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $x$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=4-x$, $x=0$, and $y=0$.",
+          "answer": "The triangular region runs from $x=0$ to $x=4$. Thus $V=\\pi\\int_0^4(4-x)^2\\,dx=\\frac{64}{3}\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-05",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $y$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=2x^2$, $x=0$, and $y=2$. Use the bounded region to the right of the $y$-axis.",
+          "answer": "The horizontal radius is $\\sqrt{y/2}$ for $0\\le y\\le2$. Therefore $V=\\pi\\int_0^2\\frac y2\\,dy=\\pi$.",
+          "response": "self-check"
+        },
+        {
+          "id": "fm-ab-8.9-6283bbad0260-p1-06",
+          "prompt": "Sketch the area bounded by the equations and revolve it around the $y$-axis. Find the volume of the solid. Leave your answer in terms of $\\pi$.\n\n$y=3-\\frac16x$, $x=0$, and $y=0$.",
+          "answer": "Solve for the right edge $x=18-6y$. The discs have that radius for $0\\le y\\le3$, so $V=\\pi\\int_0^3(18-6y)^2\\,dy=324\\pi$.",
+          "response": "self-check"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-8-9-x-axis": [
+      [
+        "4/3"
+      ]
+    ],
+    "calc-ab-8-9-y-axis": [
+      [
+        "26/3"
+      ]
+    ],
+    "fm-ab-8.9-81e5e5a7138f-p1-03": [
+      [
+        "9.478"
+      ]
+    ],
+    "fm-ab-8.9-6283bbad0260-p1-03": [
+      [
+        "981.523"
+      ]
+    ],
+    "fm-ab-8.9-6283bbad0260-p1-04": [
+      [
+        "16.755"
+      ]
+    ]
+  },
+  "version": "calc-ab-8.9-56c780e38e1e"
+}

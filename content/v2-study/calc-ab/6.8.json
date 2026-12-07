@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "publicationApproved": true,
+  "course": "calc-ab",
+  "topic": "6.8",
+  "title": "Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+  "activities": {
+    "guide": {
+      "sections": [
+        {
+          "id": "rules",
+          "title": "Reverse familiar derivatives",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "An antiderivative $F$ of $f$ satisfies $F'=f$. On an interval, the indefinite integral represents the whole family $F(x)+C$. Derivatives remove constants, so you need an additional condition to choose a specific member of the family."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Integrand",
+                "One antiderivative"
+              ],
+              "rows": [
+                [
+                  "$x^n$ for $n\\ne-1$",
+                  "$x^{n+1}/(n+1)$ where defined"
+                ],
+                [
+                  "$1/x$",
+                  "$\\ln\\lvert x\\rvert$ on an interval avoiding zero"
+                ],
+                [
+                  "$e^x$",
+                  "$e^x$"
+                ],
+                [
+                  "$\\sin x$ or $\\cos x$",
+                  "$-\\cos x$ or $\\sin x$, respectively"
+                ],
+                [
+                  "$\\sec^2 x$ or $\\csc^2 x$",
+                  "$\\tan x$ or $-\\cot x$, respectively"
+                ],
+                [
+                  "$\\sec x\\tan x$ or $\\csc x\\cot x$",
+                  "$\\sec x$ or $-\\csc x$, respectively"
+                ]
+              ]
+            },
+            {
+              "type": "markdown",
+              "markdown": "Integrate sums and constant multiples term by term. Rewrite roots as powers when that makes the rule clear. The power rule for antiderivatives skips $n=-1$, since that formula would divide by zero. When you’re unsure of a sign or exponent, differentiate what you wrote.\n\nA continuous function can have an antiderivative even when familiar formulas do not express it. For example, $\\int_0^x e^{-t^2}\\,dt$ defines an antiderivative of $e^{-x^2}$ by the FTC."
+            }
+          ]
+        },
+        {
+          "id": "worked",
+          "title": "Use an initial value to find the constant",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "If $F'(x)=6x^2-2\\sin x$ and $F(0)=5$, integrate the two terms to get $F(x)=2x^3+2\\cos x+C$. Substitute $x=0$. Then $5=0+2(1)+C$, so $C=3$ and the particular antiderivative is $2x^3+2\\cos x+3$.\n\nA constant determined on one interval applies throughout that interval. For example, a condition for an antiderivative of $1/x$ at $x=1$ leaves the constant on the negative side of zero undetermined."
+            }
+          ]
+        },
+        {
+          "id": "bases-and-exponents",
+          "title": "Tell an exponential from a power",
+          "blocks": [
+            {
+              "type": "markdown",
+              "markdown": "The position of $x$ determines which rule to use. For $x^3$, the exponent is fixed, so adding one to the exponent gives $x^4/4$. For $3^x$, the **base** is fixed, and its derivative would multiply by $\\ln 3$. Undo that factor instead.\n\n$$\\int (x^3+3^x)\\,dx=\\frac{x^4}{4}+\\frac{3^x}{\\ln 3}+C.$$\n\nDifferentiate each term to confirm it. This also explains why $e^x$ is its own antiderivative up to a constant, since $\\ln e=1$."
+            }
+          ]
+        }
+      ],
+      "prompts": [],
+      "youtubeId": "Bl5H1DKCM90"
+    },
+    "vocab": {
+      "practiceIds": [],
+      "cards": [
+        {
+          "id": "calc-ab-card-6.8-power-antiderivative",
+          "kind": "formula",
+          "prompt": "Give the antiderivative of $x^n$ and the exceptional case $n=-1$.",
+          "answer": "On an interval where the rule applies, $\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ for $n\\ne-1$. For $n=-1$, use $\\ln\\lvert x\\rvert+C$ on intervals avoiding zero."
+        },
+        {
+          "id": "calc-ab-card-6.8-one-constant-per-interval",
+          "kind": "concept",
+          "prompt": "Why include $+C$ in an indefinite integral, and how can you check a candidate antiderivative?",
+          "answer": "Differentiation removes an additive constant, so a family of functions shares the same derivative on an interval. Differentiate your candidate to see whether you recover the integrand."
+        },
+        {
+          "id": "calc-ab-card-6.8-general-exponential-rule",
+          "kind": "formula",
+          "prompt": "What is $\\int 3^x\\,dx$?",
+          "answer": "$\\frac{3^x}{\\ln 3}+C$. Differentiation multiplies by $\\ln 3$, so the denominator undoes that factor."
+        },
+        {
+          "id": "calc-ab-card-6.8-find-the-constant",
+          "kind": "concept",
+          "prompt": "If $F'(x)=4x$ and $F(1)=5$, what is $F(x)$?",
+          "answer": "$F(x)=2x^2+3$. Integration gives $2x^2+C$, and the given value makes $2+C=5$."
+        }
+      ]
+    },
+    "numeric": {
+      "questions": [
+        {
+          "id": "calc-ab-6-8-constant-from-point",
+          "prompt": "$F'(x)=8x^3-2x$ and $F(1)=10$. Find $C$ in $F(x)=2x^4-x^2+C$.",
+          "answer": "Substituting $x=1$ gives $10=2(1)^4-(1)^2+C=1+C$, so $C=9$.",
+          "response": "numeric",
+          "fields": [
+            {
+              "label": "Constant"
+            }
+          ]
+        },
+        {
+          "id": "calc-ab-6-8-mixed-rules",
+          "prompt": "Find $\\displaystyle\\int(3\\sqrt{x}-2/x+4\\cos x)\\,dx$ for $x>0$. Check your result by differentiating.",
+          "answer": "The antiderivative is $2x^{3/2}-2\\ln x+4\\sin x+C$. Its derivative is $3x^{1/2}-2/x+4\\cos x$, as required.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-01",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(2x^2-\\frac3x+2^x\\right)\\,dx$",
+          "answer": "Integrate each term. For the exponential use the factor $1/\\ln 2$. The result is $\\frac23x^3-3\\ln|x|+\\frac{2^x}{\\ln 2}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-02",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac{x^7-2x}{x^2}\\right)\\,dx$",
+          "answer": "First simplify the quotient to $x^5-2/x$. The result is $\\frac16x^6-2\\ln|x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-03",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\sqrt x(x-\\sqrt[4]{x})\\,dx$",
+          "answer": "Distribute to get $x^{3/2}-x^{3/4}$ and use the power rule. The result is $\\frac25x^{5/2}-\\frac47x^{7/4}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-04",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac{8x^2+2x-3}{x}\\right)\\,dx$",
+          "answer": "First simplify the quotient to $8x+2-3/x$. The result is $4x^2+2x-3\\ln|x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-05",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac1x-e^x\\right)\\,dx$",
+          "answer": "Use the logarithm rule for $1/x$ and the exponential rule for $e^x$. The result is $\\ln|x|-e^x+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-06",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\frac1{x\\sqrt x}\\,dx$",
+          "answer": "Write the integrand as $x^{-3/2}$ and use the power rule. The result is $-\\frac2{\\sqrt x}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-01",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac1x-4^x\\right)\\,dx$",
+          "answer": "Use $\\ln|x|$ for $1/x$ and divide the exponential by $\\ln 4$. The result is $\\ln|x|-\\frac{4^x}{\\ln 4}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-02",
+          "prompt": "Find the indefinite integral.\n\n$\\int x(e^2-\\sqrt x)\\,dx$",
+          "answer": "Distribute $x$ and treat $e^2$ as a constant. The result is $\\frac{e^2}{2}x^2-\\frac25x^{5/2}+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-03",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac{x^2-2x+4}{x}\\right)\\,dx$",
+          "answer": "First simplify the quotient to $x-2+4/x$. The result is $\\frac12x^2-2x+4\\ln|x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-04",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac{x^3+x-7}{x}\\right)\\,dx$",
+          "answer": "First simplify the quotient to $x^2+1-7/x$. The result is $\\frac13x^3+x-7\\ln|x|+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-05",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\sqrt x\\left(x-\\frac3x\\right)\\,dx$",
+          "answer": "Distribute to get $x^{3/2}-3x^{-1/2}$. The result is $\\frac25x^{5/2}-6\\sqrt x+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-06",
+          "prompt": "Find the indefinite integral.\n\n$\\int \\left(\\frac8x-\\frac1{x^2}+e^x\\right)\\,dx$",
+          "answer": "Integrate each term. The derivative of $1/x$ is $-1/x^2$. The result is $8\\ln|x|+\\frac1x+e^x+C$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-07",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$s'(t)=8t^2+6t-1$ and $s(3)=50$.",
+          "answer": "Integrating gives $s(t)=\\frac83t^3+3t^2-t+C$. Substituting $t=3$ gives $96+C=50$, so $s(t)=\\frac83t^3+3t^2-t-46$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-08",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$\\frac{dy}{dx}=2e^x+\\sin x$ and $y(0)=2$.",
+          "answer": "Integrating gives $y=2e^x-\\cos x+C$. At $x=0$ the result before $C$ is $1$, so $y=2e^x-\\cos x+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-3e7ac0efb87e-p1-09",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$f''(x)=3x^2-8x$, $f'(-2)=-20$ and $f(1)=3$.",
+          "answer": "$f'(x)=x^3-4x^2+C_1$. At $-2$, this is $-24+C_1=-20$, so $C_1=4$. Now $f(x)=\\frac14x^4-\\frac43x^3+4x+C_2$. Using $f(1)=3$ gives $C_2=\\frac1{12}$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-07",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$h'(t)=6t^2-8t-7$ and $h(2)=-15$.",
+          "answer": "$h(t)=2t^3-4t^2-7t+C$. At $t=2$ this is $-14+C=-15$, giving $h(t)=2t^3-4t^2-7t-1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-08",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$\\frac{dy}{dx}=3e^x-\\cos x$ and $y(0)=4$.",
+          "answer": "$y=3e^x-\\sin x+C$. Evaluating at $0$ yields $3+C=4$, giving $y=3e^x-\\sin x+1$.",
+          "response": "expression"
+        },
+        {
+          "id": "fm-ab-6.8-0975465f691a-p1-09",
+          "prompt": "Find the function that satisfies the given conditions.\n\n$f''(x)=6x^2-\\sin x$, $f'(0)=0$ and $f(0)=2$.",
+          "answer": "$f'(x)=2x^3+\\cos x+C_1$, so $C_1=-1$. A second integration gives $f(x)=\\frac12x^4+\\sin x-x+C_2$. The value at $0$ fixes $C_2=2$.",
+          "response": "expression"
+        }
+      ]
+    }
+  },
+  "numericAnswers": {
+    "calc-ab-6-8-constant-from-point": [
+      [
+        "9"
+      ]
+    ]
+  },
+  "version": "calc-ab-6.8-b396229e378e"
+}

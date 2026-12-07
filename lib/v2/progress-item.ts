@@ -14,7 +14,7 @@ export async function evaluateProgressAnswer(request: Request, guest = false) {
   } catch {
     throw new ProgressError(400, 'invalid_answer')
   }
-  const objectivelyGraded = item.activity === 'mcq' || item.activity === 'vocab'
+  const objectivelyGraded = item.activity === 'mcq' || item.activity === 'vocab' || item.activity === 'numeric'
   if ((objectivelyGraded && typeof correct !== 'boolean') || (!objectivelyGraded && correct !== null)) {
     throw new ProgressError(400, 'invalid_answer')
   }

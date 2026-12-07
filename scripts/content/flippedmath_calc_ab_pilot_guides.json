@@ -1,0 +1,154 @@
+{
+  "5.4": {
+    "sections": [
+      {
+        "id": "overview",
+        "title": "What makes a point a local high or low?",
+        "markdown": "A **local maximum** occurs at an input where the function's value is at least as large as the other values nearby. A **local minimum** occurs where the function's value is at least as small as the nearby values. AP also calls these relative extrema. A hill can be a local high even if another hill farther away is taller.\n\nThe First Derivative Test locates and classifies these highs and lows. The sign of $f'$ tells you how $f$ moves on each side of a possible turning point. If $f$ rises toward the point and falls after it, you have a local maximum. A local minimum reverses that motion."
+      },
+      {
+        "id": "critical-numbers",
+        "title": "Where to look for a turning point",
+        "markdown": "A **critical number** is an input $c$ in the domain of $f$ where $f'(c)=0$ or $f'(c)$ is undefined. This lesson uses critical numbers in the interior of the interval so you can compare behavior on both sides.\n\n- Smooth points: At an interior local extremum where $f$ is differentiable, the tangent must be horizontal, so $f'(c)=0$.\n- Corners or cusps: The function can be continuous at a turning point even when the derivative is undefined there. For example, $h(x)=\\lvert x+4\\rvert$ decreases on the left of $-4$ and increases on the right, so it has a local minimum at $x=-4$.\n- Gaps: A break in the domain can split a sign chart. At $x=2$, the function $p(x)=1/(x-2)$ has no value, so it cannot have an extremum there.\n\nTo find candidates from a formula for $f$, start with its domain and calculate $f'$. From a graph of $f'$, look for intercepts and places where the derivative is undefined while $f$ is defined.",
+        "visuals": "critical-points"
+      },
+      {
+        "id": "sign-test",
+        "title": "Read the sign of the derivative on both sides",
+        "markdown": "For a point $c$ where $f$ is continuous and differentiable immediately to either side, read the signs from left to right. On an interval, $f'>0$ means $f$ increases and $f'<0$ means $f$ decreases.\n\n| $f'$ to the left | $f'$ to the right | What $f$ does | Conclusion at $c$ |\n|---|---|---|---|\n| Positive | Negative | Rises, then falls | Local maximum |\n| Negative | Positive | Falls, then rises | Local minimum |\n| Positive | Positive | Keeps rising | Neither |\n| Negative | Negative | Keeps falling | Neither |\n\n### Build the sign chart yourself\n\nSay $f'(x)=(x+1)(x-2)$ and $f$ is defined and continuous everywhere. You have a formula, so start with a blank number line.\n\n1. **Mark the breakpoints.** The derivative is zero at $-1$ and $2$. It is defined everywhere, so those are the only marks.\n2. **Test each interval.** Choose any convenient number to the left of $-1$, between $-1$ and $2$, and to the right of $2$. Replace every $x$ in $f'(x)$ with your test number. For the first interval, use $x=-2$: $f'(-2)=((-2)+1)((-2)-2)=(-1)(-4)=4$. Since $4$ is positive, write $+$ over that interval.\n3. **Read the changes.** Write $+$ or $-$ over each interval. At $x=-1$ the signs go $+$ to $-$, so $f$ has a local maximum there. At $x=2$ they go $-$ to $+$, so $f$ has a local minimum.\n\n| Interval | Test input | What you get from $f'$ | Sign |\n|---|---|---|---|\n| $(-\\infty,-1)$ | $-2$ | $f'(-2)=((-2)+1)((-2)-2)=4$ | $+$ |\n| $(-1,2)$ | $0$ | $f'(0)=(0+1)(0-2)=-2$ | $-$ |\n| $(2,\\infty)$ | $3$ | $f'(3)=(3+1)(3-2)=4$ | $+$ |\n\nIn another problem, also split the number line wherever $f'$ is undefined or $f$ has a break in its domain. Check that $f$ actually has a value at a candidate before calling it a high or low point.",
+        "visuals": "sign-chart-demo"
+      },
+      {
+        "id": "given-derivative",
+        "title": "If you already have a graph or table",
+        "markdown": "- **Graph of $f'$:** Above the horizontal axis means $+$. Below it means $-$. Copy those signs onto your number line.\n- **Table of signs on intervals:** Copy the signs the table gives you. A few sampled values only tell you the sign at those inputs.\n\nIf a calculator is allowed, it can help find a hard-to-solve zero. Use the zero to split your chart, then check the sign on each side."
+      },
+      {
+        "id": "worked-example",
+        "title": "Worked example: a crossing and a touch",
+        "markdown": "Suppose $f$ is differentiable everywhere and $f'(x)=(x+2)(x-1)^2(x-3)$. The zeros at $-2$, $1$, and $3$ divide the number line into four intervals. Inside each interval $(x-1)^2$ is positive, so the sign comes from the two remaining factors.\n\n| Interval | Example input | Sign of $f'$ | Motion of $f$ |\n|---|---|---|---|\n| $(-\\infty,-2)$ | $-3$ | Positive | Rising |\n| $(-2,1)$ | $0$ | Negative | Falling |\n| $(1,3)$ | $2$ | Negative | Falling |\n| $(3,\\infty)$ | $4$ | Positive | Rising |\n\n1. At $x=-2$, $f'$ changes from positive to negative, so $f$ has a local maximum.\n2. At $x=1$, $f'$ is negative on both sides. The squared factor reaches zero without changing sign. $f$ keeps decreasing through a horizontal tangent.\n3. At $x=3$, $f'$ changes from negative to positive, so $f$ has a local minimum.\n\nTry it in your notebook. Sketch one possible graph of $f$ with those three features. Give it a crest at $-2$, a brief flattening while descending at $1$, and a valley at $3$. Its vertical placement is free because the derivative gives slopes and the problem supplies no value of $f$.",
+        "figure": {
+          "type": "derivative-sign",
+          "caption": "The graph shows the derivative. It crosses zero at −2 and 3 and touches zero from below at 1."
+        }
+      },
+      {
+        "id": "justify",
+        "title": "Write the classification and the reason",
+        "markdown": "For a justification, state the location, classification, and sign change in a complete sentence. For example, “$f$ has a local minimum at $x=3$ because $f'(x)$ changes from negative to positive there.” If the question asks for the minimum value, evaluate $f(3)$ when you have enough information to do so. The location is an $x$-coordinate and the value is a $y$-coordinate.\n\nA horizontal tangent supplies a candidate. To finish the test, compare signs. For $f(x)=x^3$, $f'(0)=0$ and $f'$ is positive on both sides, so $f$ rises through $0$. Keep this example in mind when a graph of $f'$ touches the axis."
+      },
+      {
+        "id": "sources",
+        "title": "Sources and further reading",
+        "markdown": "- [College Board CED, Topic 5.4 and FUN-4.A.2](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=102)\n- [FlippedMath Version 1, Topic 5.4](https://calculus.flippedmath.com/54-using-the-first-derivative-test-to-determine-relative-local-extrema.html)\n- [OpenStax Calculus Volume 1, §4.5 Derivatives and the Shape of a Graph](https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph)"
+      }
+    ],
+    "cards": [
+      {
+        "id": "calc-ab-5.4-change-to-negative",
+        "prompt": "$f$ is continuous at $c$. Just to the left of $c$, $f'>0$. Just to the right, $f'<0$. What happens at $c$?",
+        "answer": "$f$ has a local maximum at $c$. It rises toward $c$ and falls after it.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.4-change-to-positive",
+        "prompt": "$f$ is continuous at $c$, and $f'$ changes from negative to positive there. Which local extremum occurs?",
+        "answer": "A local minimum. $f$ falls toward $c$ and rises after it.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.4-same-sign",
+        "prompt": "$f'(c)=0$, and $f'$ is positive immediately on both sides. What does $f$ do through $c$?",
+        "answer": "$f$ keeps increasing through $c$. It has a horizontal tangent there.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.4-corner",
+        "prompt": "Can a corner be a local minimum? Which evidence from $f'$ would show this?",
+        "answer": "Yes. For $f$ continuous at the corner, $f'<0$ on the left and $f'>0$ on the right gives a local minimum.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.4-read-derivative-graph",
+        "prompt": "The graph of $f'$ crosses from above the horizontal axis to below it at $x=4$. At which $x$-value does $f$ have a local maximum?",
+        "answer": "4",
+        "mode": "formula"
+      }
+    ]
+  },
+  "5.5": {
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Find the highest and lowest values on the interval",
+        "markdown": "An **absolute maximum** is the highest value a function actually reaches on the stated interval. An **absolute minimum** is the lowest. The word global means the same as absolute here. Every point in the interval matters, including the endpoints. A local hilltop from Topic 5.4 can have a smaller value than an endpoint that the graph is still climbing toward.\n\nThe **Candidates Test** reduces this comparison to a list of possible locations. Find those inputs with the derivative and the interval, then use the original function to compare their heights."
+      },
+      {
+        "id": "existence",
+        "title": "Check that an extremum is guaranteed",
+        "markdown": "The **Extreme Value Theorem** guarantees that a function continuous on a **closed interval** $[a,b]$ reaches both an absolute high and an absolute low. Continuity keeps the graph from jumping past a potential extreme value. A closed interval includes both endpoints.\n\nAn open endpoint or a discontinuity can leave a value unachieved, so examine the domain and actual outputs if the assumptions fail. For example, $k(x)=x+1$ on $[-1,2)$ takes values from $0$ up toward $3$. It reaches $0$ at the included endpoint $-1$. It has no absolute maximum because the endpoint that would give $3$ is excluded."
+      },
+      {
+        "id": "candidates",
+        "title": "Build the full candidate list",
+        "markdown": "On a typical closed-interval problem, write each candidate once. Include both endpoints and every **critical number** in the interior of the interval. An interior point where $f'$ exists and is nonzero is on a slope, so a nearby point beats it in the increasing direction and another beats it in the decreasing direction.\n\n| Candidate | What to add to your list | Why it matters |\n|---|---|---|\n| Left or right endpoint | $a$ and $b$ | The graph can keep rising or falling right up to the edge. |\n| Horizontal tangent | Each interior $c$ where $f'(c)=0$ | A smooth interior extremum must have zero derivative. |\n| Derivative undefined | Each interior $c$ where $f(c)$ exists and $f'(c)$ is undefined | A corner or cusp can be the highest or lowest point. |\n\n### Compare outputs\n\nEvaluate $f$ at every candidate and compare the resulting values. A value may be attained at multiple inputs. Report every location that ties if the question asks where it occurs. A candidate list can include stationary points that turn out to be neither maxima nor minima. The comparison handles those cases.\n\nFor a smooth example, take $h(x)=e^{-x^2}$ on $[-1,2]$. Its derivative is $-2xe^{-x^2}$, so $0$ is the sole interior candidate. Compare $h(-1)=e^{-1}$, $h(0)=1$, and $h(2)=e^{-4}$. The maximum occurs at the interior candidate $0$, and the minimum occurs at the right endpoint $2$."
+      },
+      {
+        "id": "worked-example",
+        "title": "Worked example: a corner against two endpoints",
+        "markdown": "Find the absolute extrema of $g(x)=\\lvert x-1\\rvert+\\frac{x}{2}$ on $[-2,3]$. The function is continuous. For $x<1$, the absolute value is $1-x$, so $g(x)=1-\\frac{x}{2}$ and the slope is $-\\frac12$. For $x>1$, the absolute value is $x-1$, so $g(x)=\\frac{3x}{2}-1$ and the slope is $\\frac32$. Neither slope is zero. At $x=1$, the slopes disagree, so $g'$ is undefined there and $g(1)$ exists.\n\n| Candidate input | Why it is included | Value of $g$ |\n|---|---|---|\n| $-2$ | Left endpoint | $3-1=2$ |\n| $1$ | Interior corner | $0+\\frac12=\\frac12$ |\n| $3$ | Right endpoint | $2+\\frac32=\\frac72$ |\n\nThe absolute minimum value is $\\frac12$, attained at $x=1$. The absolute maximum value is $\\frac72$, attained at $x=3$. The left endpoint is also higher than the corner, but the right endpoint is the highest after comparing all three values.\n\nTry it in your notebook. Plot the three points and connect the two segments. Then imagine looking only from $x=-2$ to $x=1$. On that smaller interval, the left endpoint gives the maximum. Absolute extrema depend on the interval specified in the question.",
+        "figure": {
+          "type": "candidate-values",
+          "caption": "The graph compares three candidate values. The corner at (1, 0.5) is lowest, and the right endpoint at (3, 3.5) is highest."
+        }
+      },
+      {
+        "id": "derivative-graph",
+        "title": "Work from a graph of the derivative",
+        "markdown": "First mark the endpoints and possible critical numbers of $f$. Then see what the graph actually lets you compare. For $f$ continuous on the closed interval, if $f'$ is positive throughout the interior, $f$ keeps rising, so the right endpoint gives the absolute maximum. If $f'$ changes from positive to negative just once and keeps those signs on the two sides, $f$ rises to that turning point and falls afterward, so the point gives the absolute maximum.\n\nA graph with several turns can identify several local highs and lows from the signs. To compare two local highs, you need evidence of how $f$ changes between them. Use given values of $f$ or enough information about the increases and decreases to compare their net effect. If the problem gives signed areas under $f'$, their sum from one candidate to another gives the change in $f$. A higher point on the graph of $f'$ represents a greater slope of $f$."
+      },
+      {
+        "id": "report",
+        "title": "Show what you compared and answer the question asked",
+        "markdown": "Give the candidate list, give the values of $f$ there, and state the corresponding locations. If a question asks for the **maximum value**, write an output such as $\\frac72$. If it asks **where the maximum occurs**, write the input, such as $x=3$.\n\nIn context, carry the units through the comparison. If $H(t)$ is height in meters and $t$ is measured in seconds, compare heights using $H$ and report the location as a time. The derivative $H'$ describes the rate of change of height and helps locate candidates."
+      },
+      {
+        "id": "sources",
+        "title": "Sources and further reading",
+        "markdown": "- [College Board CED, Topic 5.5 and FUN-4.A.3](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf#page=103)\n- [FlippedMath Version 1, Topic 5.5](https://calculus.flippedmath.com/55-using-the-candidates-test-to-determine-absolute-global-extrema.html)\n- [OpenStax Calculus Volume 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima)"
+      }
+    ],
+    "cards": [
+      {
+        "id": "calc-ab-5.5-existence",
+        "prompt": "What guarantees that $f$ attains both an absolute maximum and an absolute minimum on an interval?",
+        "answer": "$f$ is continuous on a closed interval $[a,b]$.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.5-inputs",
+        "prompt": "Which inputs go on a candidates list for a continuous function on $[a,b]$?",
+        "answer": "Include both endpoints and every interior critical number where $f$ is defined and $f'=0$ or $f'$ is undefined.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.5-compare-output",
+        "prompt": "Once you have a candidate $c$, which quantity do you compare with the other candidates to find the absolute extrema?",
+        "answer": "$f(c)$, the original function's output.",
+        "mode": "recall"
+      },
+      {
+        "id": "calc-ab-5.5-maximum-value",
+        "prompt": "Suppose the complete candidate list gives $f(-3)=7$, $f(0)=4$, and $f(2)=1$. What is the absolute maximum value?",
+        "answer": "7",
+        "mode": "formula"
+      },
+      {
+        "id": "calc-ab-5.5-minimum-location",
+        "prompt": "Suppose the complete candidate list gives $f(-4)=2$, $f(1)=-3$, and $f(5)=6$. At which $x$-value does the absolute minimum occur?",
+        "answer": "1",
+        "mode": "formula"
+      }
+    ]
+  }
+}
