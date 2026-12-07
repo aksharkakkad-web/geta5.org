@@ -3,10 +3,8 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { X } from 'lucide-react'
 import { lsGet, lsSet } from '@/utils/localStorage'
-import { findUnseen, type ChangelogEntry as Entry } from '@/utils/changelog'
+import { changelogStorageKey, findUnseen, type ChangelogEntry as Entry } from '@/utils/changelog'
 import { ChangelogEntry } from './ChangelogEntry'
-
-const STORAGE_KEY = 'ascendly_last_seen_changelog'
 
 export function ChangelogModal() {
   const [unseen, setUnseen] = useState<Entry[] | null>(null)
@@ -17,11 +15,11 @@ export function ChangelogModal() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data: Entry[] | null) => {
         if (cancelled || !Array.isArray(data) || data.length === 0) return
-        const stored = lsGet<string>(STORAGE_KEY, '')
+        const stored = lsGet<string>(changelogStorageKey, '')
         const result = findUnseen(data, stored || null)
         if (result === null) {
           // First-visit signal: silently mark latest as seen, render nothing.
-          lsSet(STORAGE_KEY, data[0].id)
+          lsSet(changelogStorageKey, data[0].id)
           return
         }
         if (result.length > 0) setUnseen(result)
@@ -36,7 +34,7 @@ export function ChangelogModal() {
 
   const close = useCallback(() => {
     if (unseen && unseen.length > 0) {
-      lsSet(STORAGE_KEY, unseen[0].id)
+      lsSet(changelogStorageKey, unseen[0].id)
     }
     setUnseen(null)
   }, [unseen])
