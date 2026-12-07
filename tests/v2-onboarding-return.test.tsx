@@ -55,7 +55,7 @@ test('new students and returning students explicitly editing courses can still s
     expect(host.querySelector('.v2-onboarding-dialog h1')?.textContent).toBe('Which AP classes are you taking?')
     mockProgress.courses = ['world']
     await render(true)
-    expect(host.querySelector('.v2-onboarding-dialog h1')?.textContent).toBe('Edit courses')
+    expect(host.querySelector('.v2-onboarding-dialog h1')?.textContent).toBe('Manage courses')
     expect(mockReplace).not.toHaveBeenCalled()
   })
 })

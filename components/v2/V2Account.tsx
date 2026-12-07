@@ -22,7 +22,7 @@ const errors: Record<string, string> = {
 export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllowed }: {
   mode?: string; returnTo: string; error?: string; notice?: string; hasRecovery: boolean; demoAllowed: boolean
 }) {
-  const { ready, configured, authenticated, demo, enableDemo, questionTotal } = useV2()
+  const { ready, configured, authenticated, demo, enableDemo, questionTotal, studyMetrics } = useV2()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
@@ -130,7 +130,16 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
       {message && !emailStepConfirmed && <p role="status">{notice === 'reset' && <V2ConfirmedMark animate={false} />} {message}</p>}
       {fault && <p className="v2-alert" role="alert">{fault}</p>}
       {!ready ? <V2Loading message="Loading account…" /> : settings ? <>
-        {questionTotal !== null && <p>{questionTotal.toLocaleString()} questions answered</p>}
+        {(questionTotal != null || studyMetrics) && <section className="v2-account-progress" aria-labelledby="v2-account-progress-title">
+          <h2 className="g5-heading" id="v2-account-progress-title">My study progress</h2>
+          <dl>
+            {questionTotal != null && <div><dt>Questions answered</dt><dd>{questionTotal.toLocaleString()}</dd></div>}
+            {studyMetrics && <>
+              <div><dt>Study minutes</dt><dd>{Math.floor(studyMetrics.activeSeconds / 60).toLocaleString()}</dd></div>
+              <div><dt>Streak (days)</dt><dd>{studyMetrics.streakDays.toLocaleString()}</dd></div>
+            </>}
+          </dl>
+        </section>}
         <div className="v2-actions">
           <Link className="g5-button g5-button--primary" href={returnTo}>Continue studying</Link>
           <Link className="g5-button" href={v2Route('/v2/history')}>Study history</Link>
