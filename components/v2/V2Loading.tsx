@@ -4,11 +4,8 @@ export function V2Loading({ message, layout = 'panel' }: {
 }) {
   return <>
     <span className="sr-only" role="status">{message}</span>
-    {layout === 'courses' ? <div className="v2-panel v2-world-study v2-course-skeleton" aria-hidden="true">
-      <div className="v2-world-study-copy">
-        <span className="v2-placeholder v2-placeholder--title" />
-        <span className="v2-placeholder v2-placeholder--button" />
-      </div>
+    {layout === 'courses' ? <div className="v2-panel v2-dashboard-course" aria-hidden="true">
+      <span className="v2-placeholder v2-placeholder--title" />
       <span className="v2-placeholder v2-placeholder--art" />
     </div> : layout === 'study' ? <div className="v2-panel v2-study-skeleton" aria-hidden="true">
       <div className="v2-study-skeleton-toolbar">

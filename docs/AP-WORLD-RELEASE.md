@@ -2,6 +2,8 @@
 
 The redesigned welcome and dashboard use the launch routes when `GETA5_V2_ENABLED=1` and `GETA5_V2_WORLD_LAUNCH=1`. The existing production settings keep the full switch and fixture content off. Students can select courses from the welcome screen, resume saved topic selections, and return from a study session to the same set of activities.
 
+My courses uses full-width cards for up to four courses and a two-column layout from five on wider screens. With one or two courses, the cards grow with viewport height up to a cap. Manage courses opens the saved course picker. Join a class and Send feedback are in the dashboard header. Feedback uses the existing categories and server-recorded submission date. Account holds personal study totals, minutes, and streak.
+
 The guide opens with a recap and highlighted terms. It offers a Heimler topic lesson or a labeled unit review, detailed reading, and expandable citations. Text, image, and table stimuli share a reading layout. Topic 6.1 uses the independently reviewed AMSCO-aligned revision. The previous exact package is archived so saved versioned links can still open it. MCQ and vocabulary records are carried unchanged.
 
 ## Released writing practice

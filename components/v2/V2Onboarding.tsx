@@ -95,7 +95,7 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
             />)}
           </span></span>
         </button>}
-        <h1 className="g5-heading" id="v2-picker-title">{edit ? 'Edit courses' : 'Which AP classes are you taking?'}</h1>
+        <h1 className="g5-heading" id="v2-picker-title">{edit ? 'Manage courses' : 'Which AP classes are you taking?'}</h1>
         {!edit && <p className="v2-status">Pick your classes to set up your dashboard.</p>}
         <form className="v2-form" onSubmit={continueToDashboard}>
           <V2CourseOptions picks={picks} disabled={!ready || pending} worldOnly={worldOnly} comparative={comparative}
