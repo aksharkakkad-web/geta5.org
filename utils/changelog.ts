@@ -9,6 +9,7 @@ export interface ChangelogEntry {
   type: ChangelogType
   title: string
   body: string
+  highlights?: string[]
 }
 
 /**

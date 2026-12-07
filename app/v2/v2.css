@@ -62,14 +62,104 @@
 .v2-dashboard-stats { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .v2-dashboard-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--g5-space-3); }
 .v2-dashboard-links .v2-release-trigger { padding-inline: 0; }
-.v2-release-dialog { max-inline-size: 34rem; }
-.v2-release-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--g5-space-3); }
-.v2-release-heading h2 { margin: 0; }
-.v2-release-entries article { display: grid; gap: var(--g5-space-2); padding-block: var(--g5-space-3); }
+.v2-release-dialog { max-inline-size: 36rem; }
+.v2-release-dialog .v2-release-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-block-size: 8.75rem;
+  padding-inline-end: 10rem;
+  overflow: hidden;
+  border-block-end: 1px solid var(--g5-color-line);
+  background: linear-gradient(112deg, var(--g5-color-canvas), var(--g5-color-selected));
+}
+.v2-release-heading::before {
+  position: absolute;
+  z-index: -1;
+  inset: -85% -25% auto 51%;
+  block-size: 18rem;
+  border: 1px solid var(--g5-color-line);
+  border-radius: 50%;
+  box-shadow: -14px 14px 0 -1px var(--g5-color-canvas), -15px 15px var(--g5-color-line);
+  transform: rotate(-24deg);
+  content: '';
+}
+.v2-release-heading-copy { position: relative; z-index: 1; }
+.v2-release-heading-copy time {
+  display: block;
+  margin-block-end: var(--g5-space-1);
+  color: var(--g5-color-muted);
+  font-size: var(--g5-type-caption-size);
+  font-weight: 650;
+}
+.v2-release-heading h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.3rem); outline: none; }
+.v2-release-mascot {
+  position: absolute;
+  inset-inline-end: clamp(2.65rem, 8vw, 4.25rem);
+  inset-block-end: .15rem;
+  inline-size: clamp(5.25rem, 18vw, 8.25rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.v2-release-mascot img { display: block; inline-size: 100%; block-size: auto; }
+.v2-release-dialog .v2-release-close {
+  position: absolute;
+  inset-block-start: var(--g5-space-2);
+  inset-inline-end: var(--g5-space-2);
+  box-shadow: none;
+}
+.v2-release-dialog .v2-release-entries { padding-block: var(--g5-space-2); }
+.v2-release-entries article {
+  display: grid;
+  --v2-release-icon-size: 2.25rem;
+  --v2-release-row-gap: var(--g5-space-3);
+  gap: var(--g5-space-1);
+  padding-block: var(--g5-space-4);
+}
 .v2-release-entries article + article { border-block-start: 1px solid var(--g5-color-line); }
-.v2-release-entries article :is(h3, p) { margin: 0; }
-.v2-release-entries article p { white-space: pre-line; }
-.v2-release-footer { justify-content: flex-end; }
+.v2-release-entry-title {
+  display: grid;
+  grid-template-columns: var(--v2-release-icon-size) minmax(0, 1fr);
+  gap: var(--v2-release-row-gap);
+  align-items: center;
+  margin: 0;
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.v2-release-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--v2-release-icon-size);
+  block-size: var(--v2-release-icon-size);
+  border-radius: var(--g5-radius-sm);
+  color: var(--g5-color-link);
+  background: var(--g5-color-selected);
+}
+.v2-release-entry-copy { margin-inline-start: calc(var(--v2-release-icon-size) + var(--v2-release-row-gap)); }
+.v2-release-entry-copy :is(p, ul) { margin: 0; color: var(--g5-color-muted); font-size: .95rem; }
+.v2-release-entry-copy p { white-space: pre-line; }
+.v2-release-entry-copy ul { display: grid; gap: 2px; padding-inline-start: 1rem; list-style: disc outside; }
+.v2-release-entry-copy li::marker { color: var(--g5-color-link); }
+.v2-release-dialog .v2-release-footer { justify-content: flex-end; background: var(--g5-color-canvas); }
+.v2-release-footer .g5-button { min-inline-size: 7rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .v2-release-dialog[open] { animation: v2-release-enter 220ms ease-out both; }
+  .v2-release-dialog[open] .v2-release-mascot { animation: v2-release-deliver 440ms 100ms cubic-bezier(.2,.7,.25,1) both; }
+  @keyframes v2-release-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes v2-release-deliver {
+    from { opacity: 0; transform: translateX(14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+@media (max-width: 480px) {
+  .v2-release-dialog .v2-release-heading { min-block-size: 7.125rem; padding-inline-end: 7rem; }
+  .v2-release-entries article { padding-block: var(--g5-space-3); }
+}
 
 .v2-course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr)); gap: 24px; }
 /* Locked v21 course card: course name and its Panda art only; the whole card is the action. */
