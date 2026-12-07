@@ -29,4 +29,13 @@ describe('findUnseen', () => {
   it('returns all entries when stored id is unknown (treats as fully unseen)', () => {
     expect(findUnseen(entries, 'unknown-id')).toEqual(entries)
   })
+
+  it.each([
+    '2026-12-05-returning-student-sign-in',
+    '2026-12-05-vocab-shuffle-and-topic-picker',
+  ])('only shows newer notes after retiring %s', (id) => {
+    const recent = { ...entries[0], id: 'new', date: '2026-12-07' }
+    expect(findUnseen([recent, ...entries], id)).toEqual([recent])
+    expect(findUnseen(entries, id)).toEqual([])
+  })
 })

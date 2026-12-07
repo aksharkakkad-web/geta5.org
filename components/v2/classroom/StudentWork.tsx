@@ -3,6 +3,7 @@
 import { v2Route } from '@/lib/v2/routes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { V2ConfirmedMark } from '@/components/v2/V2Interaction'
+import { V2Loading } from '@/components/v2/V2Loading'
 import { classroomError, classroomRequest, ClassroomRequestError, localDate } from '@/lib/v2/classroom-client'
 import { answerComplete, isWrittenQuestion, type Answers, type AssignmentWork, type WrittenAnswer } from '@/lib/v2/classroom-model'
 import ClassroomDocuments from './ClassroomDocuments'
@@ -99,10 +100,10 @@ export default function StudentWork({ id }: { id: string }) {
     return () => window.removeEventListener('beforeunload', keepUnsaved)
   }, [dirty, work?.receivedAt])
 
-  if (!work) return <section className="v2-panel">
-    <p role={loadError ? 'alert' : 'status'}>{loadError || 'Loading assignment…'}</p>
-    {loadError && <button className="g5-button" onClick={() => void reload()}>Try again</button>}
-  </section>
+  if (!work) return loadError ? <section className="v2-panel">
+    <p role="alert">{loadError}</p>
+    <button className="g5-button" onClick={() => void reload()}>Try again</button>
+  </section> : <V2Loading layout="study" message="Loading assignment…" />
 
   const question = work.questions[current]
   const late = !!work.receivedAt && new Date(work.receivedAt) > new Date(work.dueAt)

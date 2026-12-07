@@ -2,6 +2,7 @@
 
 import { v2Route } from '@/lib/v2/routes'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { V2Loading } from '@/components/v2/V2Loading'
 import { classroomError, classroomRequest, localDate, localInputValue, toInstant } from '@/lib/v2/classroom-client'
 
 type SettingsFields = {
@@ -110,7 +111,7 @@ export default function AssignmentEditor({ id }: { id: string }) {
       <p>{error}</p>
       <button className="g5-button" type="button" disabled={pending} onClick={() => void load()}>Load current settings</button>
     </div>}
-    {!settings && !error && <p className="v2-panel" role="status">Loading assignment settings…</p>}
+    {!settings && !error && <V2Loading message="Loading assignment settings…" />}
     {saved && <p className="v2-panel v2-classroom-confirmation" role="status">Assignment updated.</p>}
     {settings?.archivedAt && <p className="v2-panel" role="status">
       This assignment is archived for {settings.className}. Restore it from <a className="g5-link" href={v2Route(`/v2/classroom?teacher=1&report=${id}`)}>Assignment results</a> before editing.

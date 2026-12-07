@@ -57,7 +57,8 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
 
   function responseField(part: string, fieldLabel: string, rows = 4) {
     const response = responses[part] ?? ''
-    return <textarea className="g5-input calc-frq-response-field" aria-label={fieldLabel} rows={rows}
+    return <textarea className={'g5-input calc-frq-response-field' + (!ready && !saveError ? ' v2-response-loading' : '')}
+      aria-label={fieldLabel} rows={rows}
       maxLength={Math.max(0, responseLimit - totalLength + response.length)} disabled={!ready}
       value={response} onChange={event => edit(part, event.target.value)} />
   }
@@ -75,7 +76,7 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
         {sourceLinkLabel} <ExternalLink size={14} aria-hidden />
       </a>}
     </div> : null}
-    {!ready && !saveError && <p className="g5-caption g5-muted" role="status">Loading your response…</p>}
+    {!ready && !saveError && <span className="sr-only" role="status">Loading your response…</span>}
     {!combined ? <>
       {responses.previous && <details className="calc-released-prompt">
         <summary>Earlier combined draft</summary>

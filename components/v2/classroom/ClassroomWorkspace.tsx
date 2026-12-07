@@ -3,6 +3,7 @@
 import { v2Route } from '@/lib/v2/routes'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { useV2, V2AuthGate } from '@/components/v2/V2Provider'
+import { V2Loading } from '@/components/v2/V2Loading'
 import { openV2Dialog, useV2RejectionShake, V2ConfirmedMark } from '@/components/v2/V2Interaction'
 import { classroomError, classroomRequest, ClassroomRequestError, localDate } from '@/lib/v2/classroom-client'
 import type { ClassroomSnapshot, StudentRelease } from '@/lib/v2/classroom-model'
@@ -241,11 +242,11 @@ export default function ClassroomWorkspace(props: Props) {
       <a href={v2Route('/v2/classroom?teacher=1')} className="g5-link" aria-current="page">Teacher workspace</a>
       {ready && configured && authenticated && <a href={v2Route('/v2/efficacy')} className="g5-link">Pilot checks</a>}
     </nav>}
-    {!ready ? <p className="v2-panel" role="status">Loading classroom…</p>
+    {!ready ? <V2Loading message="Loading classroom…" />
     : !configured ? <section className="v2-panel"><h1>Classroom unavailable</h1><p>Account access is unavailable in this environment.</p><a className="g5-button" href={v2Route('/v2/dashboard')}>Back to dashboard</a></section>
     : !authenticated ? <V2AuthGate href={returnHref} />
     : loadError ? <div className="v2-panel"><p role="alert">{loadError}</p><button className="g5-button" type="button" onClick={() => void loadSnapshot()}>Try again</button></div>
-    : !snapshot ? <p className="v2-panel" role="status">Loading classroom…</p>
+    : !snapshot ? <V2Loading message="Loading classroom…" />
     : teacherMode && !snapshot.teacher ? <section className="v2-panel v2-classroom-form">
       <h1>Teacher workspace</h1>
       <p>Create a class, share its join code, and assign practice to your students.</p>
