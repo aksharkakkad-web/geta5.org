@@ -13,8 +13,10 @@ import StimulusImage from './StimulusImage'
 import { SourcePassage } from './PassageParts'
 import { choiceResult, mcqPrimaryAction, moveFocusIndex, questionStatus, type McqQuestionStatus } from './mcq-state'
 import { CalcBlocks, CalcMath } from './CalcMath'
+import { shufflePracticeQuestions, usePracticeQuestions } from './practice-order'
 
 type Draft = {
+  questionOrder?: string[] | null
   sessionId: string | null
   index: number
   choices: Record<string, string>
@@ -23,7 +25,7 @@ type Draft = {
   finished: boolean
 }
 
-const emptyDraft: Draft = { sessionId: null, index: 0, choices: {}, checked: {}, attemptIds: {}, finished: false }
+const emptyDraft: Draft = { questionOrder: null, sessionId: null, index: 0, choices: {}, checked: {}, attemptIds: {}, finished: false }
 
 function shuffledChoices(question: McqContent['questions'][number], version: string) {
   const sorted = [...question.choices]
@@ -41,11 +43,12 @@ function shuffledChoices(question: McqContent['questions'][number], version: str
 }
 
 export function McqStudy({ course, topics, href, activities, version, content }: StudyWorkspaceProps & { content: McqContent }) {
-  const { questions } = content
   const calc = course === 'calc-ab'
   const sourceId = useId()
   const { authenticated, remaining, submitAttempt } = useV2()
-  const { draft, setDraft, ready, saveError } = useStudyDraft({ activity: 'mcq', course, topics, version }, emptyDraft)
+  const studyDraft = useStudyDraft({ activity: 'mcq', course, topics, version }, emptyDraft)
+  const { draft, setDraft, ready, saveError } = studyDraft
+  const questions = usePracticeQuestions(content.questions, studyDraft)
   const [error, setError] = useState<string | null>(null)
   const [reviewing, setReviewing] = useState(false)
   const [gate, setGate] = useState(false)
@@ -129,7 +132,7 @@ export function McqStudy({ course, topics, href, activities, version, content }:
     setDraft((previous) => ({ ...previous, finished: true }))
   }
 
-  if (!ready) return <StudyLoading message="Loading your practice…" error={saveError} />
+  if (!ready || draft.questionOrder === null) return <StudyLoading message="Loading your practice…" error={saveError} />
   if ((gate || (isGuestBlocked && !checked && !reviewing && !pending)) && !authenticated && !draft.finished) return <section className="g5-stack">
     <V2AuthGate href={href} />
     {submitted > 0 && <button className="g5-button study-back-to-answer" onClick={() => {
@@ -146,7 +149,10 @@ export function McqStudy({ course, topics, href, activities, version, content }:
       focusTarget.current = 'question'
       setReviewing(true)
     } : undefined}
-    onRestart={isGuestBlocked ? undefined : () => { setRevealResults(false); setDraft(emptyDraft) }} />
+    onRestart={isGuestBlocked ? undefined : () => {
+      setRevealResults(false)
+      setDraft({ ...emptyDraft, questionOrder: shufflePracticeQuestions(content.questions) })
+    }} />
 
   const statuses = questions.map((item) => questionStatus(draft.checked, draft.choices, item.id))
   const last = index === questions.length - 1

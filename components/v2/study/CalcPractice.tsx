@@ -7,17 +7,20 @@ import { checkNumericAnswer, isNumericAnswer } from '@/lib/v2/numeric-answers'
 import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 import { CalcMathField } from './CalcMathField'
 import { playStudySound, StudyCompletion, StudyLoading, StudyProgress, StudyStatus, type StudyWorkspaceProps } from './StudyShared'
+import { shufflePracticeQuestions, usePracticeQuestions } from './practice-order'
 
 type Attempt = { id: string; answer: string[]; correct?: boolean }
-type Draft = { sessionId: string | null; index: number; attempts: Record<string, Attempt> }
-const emptyDraft: Draft = { sessionId: null, index: 0, attempts: {} }
+type Draft = { questionOrder?: string[] | null; sessionId: string | null; index: number; attempts: Record<string, Attempt> }
+const emptyDraft: Draft = { questionOrder: null, sessionId: null, index: 0, attempts: {} }
 
 export function CalcPractice({ course, topics, activities, version, content, localNumericKeys }: StudyWorkspaceProps & {
   content: NumericContent
   localNumericKeys?: StudyPackage['numericAnswers']
 }) {
   const { demo, submitAttempt } = useV2()
-  const { draft, setDraft, ready, saveError } = useStudyDraft({ activity: 'numeric', course, topics, version }, emptyDraft)
+  const studyDraft = useStudyDraft({ activity: 'numeric', course, topics, version }, emptyDraft)
+  const { draft, setDraft, ready, saveError } = studyDraft
+  const questions = usePracticeQuestions(content.questions, studyDraft)
   const [values, setValues] = useState<Record<string, Record<number, string>>>({})
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
   const [error, setError] = useState<string | null>(null)
@@ -25,16 +28,20 @@ export function CalcPractice({ course, topics, activities, version, content, loc
   const pendingRequest = useRef(false)
   const questionTitle = useRef<HTMLHeadingElement>(null)
   const answerId = useId()
-  if (!ready) return <StudyLoading message="Loading your practice…" error={saveError} />
+  if (!ready || draft.questionOrder === null) return <StudyLoading message="Loading your practice…" error={saveError} />
 
-  const questions = content.questions
   const index = Math.min(Math.max(0, draft.index), questions.length)
   const question = questions[index]
   const attempts = Object.values(draft.attempts).filter(entry => entry.correct !== undefined)
   if (!question) return <StudyCompletion
     summary={attempts.length ? attempts.filter(entry => entry.correct).length + ' out of ' + attempts.length + ' checked answers correct' : 'You can review the questions or start again.'}
     activities={activities} onReview={questions.length ? () => goTo(0) : undefined} reviewLabel="Review questions"
-    onRestart={() => { setDraft(emptyDraft); setValues({}); setRevealed({}); setError(null) }} />
+    onRestart={() => {
+      setDraft({ ...emptyDraft, questionOrder: shufflePracticeQuestions(content.questions) })
+      setValues({})
+      setRevealed({})
+      setError(null)
+    }} />
 
   const attempt = draft.attempts[question.id]
   const numeric = question.response === 'numeric'
