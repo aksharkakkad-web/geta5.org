@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import { Presentation, UsersRound } from 'lucide-react'
 import { V2Backdrop, V2Header } from './V2Chrome'
 import { V2CourseOptions } from './V2CourseOptions'
+import { V2Loading } from './V2Loading'
 import { useV2 } from './V2Provider'
 
 declare global {
@@ -80,7 +81,8 @@ export function V2Welcome() {
 
   if (!ready || returning) return <>
     <V2Backdrop />
-    <p className="v2-center g5-skeleton" role="status">Loading your courses…</p>
+    <V2Header href={v2Route('/v2')} />
+    <V2Loading layout="form" message="Loading your courses…" />
   </>
 
   return <>

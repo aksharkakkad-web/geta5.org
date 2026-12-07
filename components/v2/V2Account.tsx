@@ -7,6 +7,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { createClient } from '@/lib/supabase-browser'
 import { useV2 } from './V2Provider'
 import { V2Header } from './V2Chrome'
+import { V2Loading } from './V2Loading'
 import { useV2RejectionShake, V2ConfirmedMark, V2SceneBackdrop } from './V2Interaction'
 import { startV2GoogleSignIn, v2AccountCallbackUrl } from './v2-account-client'
 import { GoogleSignInButton } from './GoogleSignInButton'
@@ -128,7 +129,7 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
       <h1 className="g5-title">{title}</h1>
       {message && !emailStepConfirmed && <p role="status">{notice === 'reset' && <V2ConfirmedMark animate={false} />} {message}</p>}
       {fault && <p className="v2-alert" role="alert">{fault}</p>}
-      {!ready ? <p role="status">Loading account…</p> : settings ? <>
+      {!ready ? <V2Loading message="Loading account…" /> : settings ? <>
         {questionTotal !== null && <p>{questionTotal.toLocaleString()} questions answered</p>}
         <div className="v2-actions">
           <Link className="g5-button g5-button--primary" href={returnTo}>Continue studying</Link>

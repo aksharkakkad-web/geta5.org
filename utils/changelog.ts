@@ -1,6 +1,12 @@
 // utils/changelog.ts
 export const changelogStorageKey = 'ascendly_last_seen_changelog'
 
+// Keep previously saved acknowledgments valid after removing these entries.
+const retiredDecember5Ids = new Set([
+  '2026-12-05-returning-student-sign-in',
+  '2026-12-05-vocab-shuffle-and-topic-picker',
+])
+
 export type ChangelogType = 'fix' | 'feature' | 'content' | 'improvement'
 
 export interface ChangelogEntry {
@@ -20,8 +26,8 @@ export interface ChangelogEntry {
  * - []    → nothing new to show.
  * - [...] → unseen entries, newest-first.
  *
- * If stored id is not found among entries (e.g. data was edited or rolled back),
- * we treat the user as fully unseen.
+ * Retired IDs retain their release date as an acknowledgment cutoff.
+ * Unknown IDs treat the user as fully unseen.
  */
 export function findUnseen(
   entries: ChangelogEntry[],
@@ -30,6 +36,7 @@ export function findUnseen(
   if (!stored) return null
   if (entries.length === 0) return []
   const idx = entries.findIndex((e) => e.id === stored)
-  if (idx === -1) return entries
-  return entries.slice(0, idx)
+  if (idx >= 0) return entries.slice(0, idx)
+  if (retiredDecember5Ids.has(stored)) return entries.filter(entry => entry.date > '2026-12-05')
+  return entries
 }

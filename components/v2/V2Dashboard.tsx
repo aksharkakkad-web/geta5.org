@@ -10,6 +10,7 @@ import type { ChangelogEntry } from '@/utils/changelog'
 import { V2ReleaseUpdates } from './V2ReleaseUpdates'
 import { V2Header } from './V2Chrome'
 import { V2SceneBackdrop } from './V2Interaction'
+import { V2Loading } from './V2Loading'
 import { useV2 } from './V2Provider'
 
 const threeDays = 72 * 60 * 60 * 1000
@@ -124,7 +125,7 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
           <h1 className="g5-title" id="v2-courses-title">My courses</h1>
           {ready && selected.length > 0 && <Link className="g5-button g5-button--quiet" href={v2Route('/v2/onboarding?edit=1')}>Edit courses</Link>}
         </div>
-        {!ready ? <p className="g5-skeleton" role="status">Loading your courses…</p> : selected.length ? <>
+        {!ready ? <V2Loading layout="courses" message="Loading your courses…" /> : selected.length ? <>
           {world && <WorldStudyCard name={world.name} art={world.art} />}
           {otherCourses.length > 0 && <div className="v2-course-grid">
             {otherCourses.map(course => v2CourseComingSoon(course.id, worldOnly)

@@ -9,6 +9,7 @@ import { recordGuestAttempt, safeV2Return, TRIAL_LIMIT, type StudyAttempt } from
 import type { StudyMetrics } from '@/lib/v2/study-activity'
 import { studyActivitySaved, useStudyActivity, type StudyClock } from './useStudyActivity'
 import { V2SignInDialog } from './V2SignInDialog'
+import { V2Loading } from './V2Loading'
 
 type Progress = {
   configured: boolean
@@ -305,7 +306,7 @@ function EnsureCourseSetup({ children }: { children: ReactNode }) {
       router.replace(v2Route('/v2/onboarding?returnTo=' + encodeURIComponent(destination)))
     }
   }, [redirect, router])
-  return redirect ? <p className="v2-main" role="status">Loading course setup…</p> : children
+  return redirect ? <V2Loading layout="form" message="Loading course setup…" /> : children
 }
 
 export function V2AuthGate({ href }: { href: string }) {

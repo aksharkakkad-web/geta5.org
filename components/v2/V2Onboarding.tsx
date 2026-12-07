@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { safeV2Return, v2CourseComingSoon } from '@/lib/v2/shell'
 import { V2Backdrop, V2Header } from './V2Chrome'
 import { V2CourseOptions } from './V2CourseOptions'
+import { V2Loading } from './V2Loading'
 import { useV2 } from './V2Provider'
 
 declare global {
@@ -68,7 +69,8 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
 
   if (!ready || skipSetup) return <>
     <V2Backdrop />
-    <p className="v2-center g5-skeleton" role="status">Loading your courses…</p>
+    <V2Header href={v2Route('/v2')} />
+    <V2Loading layout="form" message="Loading your courses…" />
   </>
 
   return <>

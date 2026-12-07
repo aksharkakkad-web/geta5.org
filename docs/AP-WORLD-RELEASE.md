@@ -12,7 +12,7 @@ AP World SAQs are worth 3 points, DBQs 7 points, and LEQs 6 points. Scores are s
 
 ## Student release announcements
 
-For a student-facing production release, prepend a short entry to `public/data/changelog.json`. Give it a stable unique ID and an ISO release date. Entries are newest-first and can share a release date. Set optional `highlights` for a short bullet list on the dashboard and use `body` for the full text and legacy notice. Keep previously published IDs so saved acknowledgments still work. Internal deployments and redeploys use the same IDs and do not create a new announcement.
+Add student-facing announcements to `public/data/changelog.json` only when Akshar explicitly requests one. Give each entry a stable unique ID and an ISO release date. Entries are newest-first and can share a release date. Set optional `highlights` for a short bullet list on the dashboard and use `body` for the full text and legacy notice. Keep published IDs stable. When removing a published entry, preserve saved acknowledgments in `utils/changelog.ts` so older notes stay dismissed.
 
 The dashboard opens unseen notes and has a **What's new** link for the five most recent entries. It shares the existing browser acknowledgment with legacy pages. On a browser without an acknowledgment, the dashboard shows only the youngest release day if it is less than a week old. Announcements are checked when the dashboard loads, leaving active study screens uninterrupted.
 

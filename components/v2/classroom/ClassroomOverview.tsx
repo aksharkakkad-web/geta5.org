@@ -3,6 +3,7 @@
 import { v2Route } from '@/lib/v2/routes'
 import Link from 'next/link'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { V2Loading } from '@/components/v2/V2Loading'
 import { classroomError, classroomRequest, courseName, localDate } from '@/lib/v2/classroom-client'
 import type { ClassroomOverview as ClassOverviewData, OverviewMcq, OverviewRelease, OverviewStudent } from '@/lib/v2/classroom-model'
 import '@/app/v2/classroom/class-overview.css'
@@ -275,8 +276,10 @@ export default function ClassroomOverview({ classId, backHref }: {
 
   if (!data) return <section className="v2-overview" aria-label="Class overview">
     {back}
-    <p role={error ? 'alert' : 'status'}>{error || 'Loading class overview…'}</p>
-    {error && <button className="g5-button" type="button" onClick={() => { setError(''); setAttempt(value => value + 1) }}>Try again</button>}
+    {error ? <>
+      <p role="alert">{error}</p>
+      <button className="g5-button" type="button" onClick={() => { setError(''); setAttempt(value => value + 1) }}>Try again</button>
+    </> : <V2Loading message="Loading class overview…" />}
   </section>
 
   const { due, mcq } = data

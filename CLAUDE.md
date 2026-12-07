@@ -91,7 +91,7 @@ If session context contains `GSD AUTO-RESUME SIGNAL`, immediately invoke `/gsd:p
 When writing any file under `/data/`, the pipeline is: Researcher → Planner → Writer → Reviewer (subagent) → only then can Coder integrate it. No shortcuts.
 
 ### Changelog Discipline:
-Whenever a commit/push contains a user-visible change, append an entry to `public/data/changelog.json` BEFORE pushing. Entry format:
+Add an entry to `public/data/changelog.json` only when Akshar explicitly requests a student-facing announcement. Use this format.
 
 ~~~json
 {
@@ -109,8 +109,6 @@ Use these `type` values:
 - `content` — new questions, units, drills, study guides
 - `improvement` — UX polish, performance, clearer copy
 
-Skip the entry if the push only contains: refactors, dependency bumps, internal cleanup, tooling, planning docs, or work-in-progress code that is not user-visible.
-
 Entries are newest-first in the array. Each `id` must be unique.
 
 ## Critical Rules
@@ -124,7 +122,7 @@ Entries are newest-first in the array. Each `id` must be unique.
 8. Every MCQ must have per-choice explanations (correct + each distractor)
 9. Answer scrambling must be verified across 20+ renders — no positional bias
 10. Update this file immediately when any architectural decision is made
-11. After any user-visible push (fix, feature, or content add), append a new entry to `public/data/changelog.json` BEFORE pushing. Skip for: pure refactors, dependency bumps, internal cleanup, tooling changes, planning docs.
+11. Add changelog entries only at Akshar’s explicit request.
 
 ## Content Standards Summary
 - MCQ difficulty: 20% easy / 45% medium / 35% hard per unit

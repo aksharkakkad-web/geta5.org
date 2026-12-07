@@ -5,6 +5,7 @@ import { v2Route } from '@/lib/v2/routes'
 import { useEffect, useState } from 'react'
 import { V2Header } from './V2Chrome'
 import { V2SceneBackdrop } from './V2Interaction'
+import { V2Loading } from './V2Loading'
 import { useV2, V2AuthGate } from './V2Provider'
 import { v2AccountHeaders } from '@/lib/v2/account-context-client'
 import { v2Courses } from '@/lib/v2/shell'
@@ -42,13 +43,13 @@ export function V2History() {
     <V2SceneBackdrop variant="dashboard" />
     <V2Header><Link className="g5-button g5-button--quiet" href={v2Route('/v2/dashboard')}>My courses</Link></V2Header>
     <main className="v2-main v2-history">
-      {!ready ? <p role="status">Loading progress…</p> : !authenticated ? <V2AuthGate href={v2Route('/v2/history')} /> : <>
+      {!ready ? <V2Loading message="Loading progress…" /> : !authenticated ? <V2AuthGate href={v2Route('/v2/history')} /> : <>
         <h1 className="g5-title">Study history</h1>
         {questionTotal !== null && <p>{questionTotal.toLocaleString()} lifetime questions answered</p>}
         {studyMetrics && <p>{Math.floor(studyMetrics.activeSeconds / 60).toLocaleString()} study min · {studyMetrics.streakDays}-day streak</p>}
         {!configured ? <p>Local test work is saved on this browser.</p> : failed ?
           <p role="alert">Could not load your history. <button className="g5-button g5-button--quiet" onClick={() => location.reload()}>Retry</button></p>
-          : !record ? <p role="status">Loading history…</p> : <>
+          : !record ? <V2Loading message="Loading history…" /> : <>
           <section className="v2-panel">
             <h2 className="g5-heading">Saved study sessions</h2>
             {record.drafts === null ? <p>Saved sessions are unavailable.</p> : !record.drafts.length ? <p>No saved sessions yet.</p> : <ul>

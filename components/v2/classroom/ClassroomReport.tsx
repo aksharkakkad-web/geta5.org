@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { v2Route } from '@/lib/v2/routes'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { V2Loading } from '@/components/v2/V2Loading'
 import { classroomError, classroomRequest, courseName, localDate } from '@/lib/v2/classroom-client'
 import { csvCell, datedSlug } from './ClassroomOverview'
 import type { Answers, TeacherRelease, WrittenAnswer, classroomReport } from '@/lib/v2/classroom-model'
@@ -189,8 +190,10 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
 
   if (!report) return <section className="v2-teacher-results">
     {back}
-    <p role={error ? 'alert' : 'status'}>{error || 'Loading results…'}</p>
-    {error && <button className="g5-button" type="button" onClick={() => { setError(''); setRequest(value => value + 1) }}>Try again</button>}
+    {error ? <>
+      <p role="alert">{error}</p>
+      <button className="g5-button" type="button" onClick={() => { setError(''); setRequest(value => value + 1) }}>Try again</button>
+    </> : <V2Loading message="Loading results…" />}
   </section>
 
   const questions = report.questions
