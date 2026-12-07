@@ -29,20 +29,23 @@ const arrows = [
   ['Move cursor right', '→', 'moveToNextChar'],
 ] as const
 
-export function CalcMathField({ label, value, onChange, numeric = false, readOnly = false }: {
-  label: string; value: string; onChange: (value: string) => void; numeric?: boolean; readOnly?: boolean
+export function CalcMathField({ label, value, onChange, onCommit, numeric = false, readOnly = false, focusOnMount = false }: {
+  label: string; value: string; onChange: (value: string) => void; onCommit: () => void
+  numeric?: boolean; readOnly?: boolean; focusOnMount?: boolean
 }) {
   const id = useId()
   const host = useRef<HTMLDivElement>(null)
   const field = useRef<MathfieldElement | null>(null)
-  const latest = useRef({ value, onChange, readOnly })
-  useEffect(() => { latest.current = { value, onChange, readOnly } }, [value, onChange, readOnly])
+  const latest = useRef({ value, onChange, onCommit, readOnly })
+  useEffect(() => { latest.current = { value, onChange, onCommit, readOnly } }, [value, onChange, onCommit, readOnly])
+  const focusOrigin = useRef<Element | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
 
   useEffect(() => {
     let cancelled = false
     let mounted: MathfieldElement | undefined
     const target = host.current!
+    focusOrigin.current = focusOnMount ? document.activeElement : null
     void import('mathlive').then(({ MathfieldElement }) => {
       if (cancelled) return
       MathfieldElement.fontsDirectory = null
@@ -61,6 +64,13 @@ export function CalcMathField({ label, value, onChange, numeric = false, readOnl
       math.keybindings = math.keybindings.filter(({ command }) =>
         !Array.isArray(command) || command[0] !== 'switchMode' || command[1] !== 'latex')
       math.addEventListener('click', () => { if (!math.hasFocus()) math.focus() })
+      // MathLive's on-screen Return commits through beforeinput instead of keydown.
+      math.addEventListener('beforeinput', event => {
+        const input = event as InputEvent
+        if ((input.inputType || input.data) !== 'insertLineBreak' || input.isComposing) return
+        event.preventDefault()
+        latest.current.onCommit()
+      })
       math.addEventListener('input', () => {
         const limit = numeric ? 96 : 1500
         if (math.value.length > limit) math.setValue(latest.current.value, { silenceNotifications: true })
@@ -70,6 +80,7 @@ export function CalcMathField({ label, value, onChange, numeric = false, readOnl
         }
       })
       field.current = math
+      if (focusOrigin.current && focusOrigin.current === document.activeElement) math.focus()
       setStatus('ready')
     }).catch(() => {
       if (!cancelled) {
@@ -82,7 +93,7 @@ export function CalcMathField({ label, value, onChange, numeric = false, readOnl
       mounted?.remove()
       if (field.current === mounted) field.current = null
     }
-  }, [id, label, numeric])
+  }, [id, label, numeric, focusOnMount])
 
   useEffect(() => {
     if (!field.current) return
@@ -96,7 +107,8 @@ export function CalcMathField({ label, value, onChange, numeric = false, readOnl
     <div ref={host} />
     {status === 'loading' && <p className="g5-caption g5-muted" role="status">Loading math editor…</p>}
     {status === 'unavailable' && (numeric
-      ? <input id={id} className="g5-input" inputMode="decimal" value={value} readOnly={readOnly} maxLength={96}
+      ? <input id={id} className="g5-input" inputMode="decimal" enterKeyHint="go" value={value} readOnly={readOnly} maxLength={96}
+        ref={input => { if (focusOrigin.current && focusOrigin.current === document.activeElement) input?.focus() }}
         onChange={event => onChange(event.currentTarget.value)} />
       : <p className="g5-caption" role="status">The math editor couldn’t load. Work it out on paper, then check the solution.</p>)}
     {status === 'ready' && !readOnly && <>

@@ -1,11 +1,12 @@
 'use client'
 
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useStudyDraft, useV2 } from '@/components/v2/V2Provider'
 import type { NumericContent, StudyPackage } from '@/lib/v2/study-types'
 import { checkNumericAnswer, isNumericAnswer } from '@/lib/v2/numeric-answers'
 import { CalcBlocks, CalcFigure, CalcMath } from './CalcMath'
 import { CalcMathField } from './CalcMathField'
+import { handlePracticeEnter } from './practice-enter'
 import { playStudySound, StudyCompletion, StudyLoading, StudyProgress, StudyStatus, type StudyWorkspaceProps } from './StudyShared'
 import { shufflePracticeQuestions, usePracticeQuestions } from './practice-order'
 
@@ -27,11 +28,27 @@ export function CalcPractice({ course, topics, activities, version, content, loc
   const [pending, setPending] = useState(false)
   const pendingRequest = useRef(false)
   const questionTitle = useRef<HTMLHeadingElement>(null)
+  const feedbackTitle = useRef<HTMLHeadingElement>(null)
+  const primary = useRef<HTMLButtonElement>(null)
+  const keyboardSubmit = useRef(false)
+  const focusNextField = useRef(false)
+  const focusFeedback = useRef(false)
   const answerId = useId()
-  if (!ready || draft.questionOrder === null) return <StudyLoading message="Loading your practice…" error={saveError} />
 
   const index = Math.min(Math.max(0, draft.index), questions.length)
   const question = questions[index]
+  const attempt = question && draft.attempts[question.id]
+  const checked = typeof attempt?.correct === 'boolean'
+  const showAnswer = Boolean(question && (checked || revealed[question.id]))
+
+  useLayoutEffect(() => {
+    if (!showAnswer || !focusFeedback.current) return
+    focusFeedback.current = false
+    feedbackTitle.current?.focus()
+  }, [showAnswer])
+
+  if (!ready || draft.questionOrder === null) return <StudyLoading message="Loading your practice…" error={saveError} />
+
   const attempts = Object.values(draft.attempts).filter(entry => entry.correct !== undefined)
   if (!question) return <StudyCompletion
     summary={attempts.length ? attempts.filter(entry => entry.correct).length + ' out of ' + attempts.length + ' checked answers correct' : 'You can review the questions or start again.'}
@@ -43,25 +60,26 @@ export function CalcPractice({ course, topics, activities, version, content, loc
       setError(null)
     }} />
 
-  const attempt = draft.attempts[question.id]
   const numeric = question.response === 'numeric'
   const fields = question.fields ?? []
   const response = attempt?.answer ?? fields.map((_, i) => values[question.id]?.[i] ?? '')
-  const checked = typeof attempt?.correct === 'boolean'
-  const showAnswer = checked || Boolean(revealed[question.id])
   const explanation = showAnswer && <section className="calc-study-feedback" id={answerId} aria-label="Worked solution">
     {checked && <p role="status" className="calc-study-result" data-correct={attempt.correct}>
       {attempt.correct ? 'Correct' : 'Incorrect'}
     </p>}
-    <h3 className="g5-heading">Worked solution</h3>
+    <h3 className="g5-heading" ref={feedbackTitle} tabIndex={-1}>Worked solution</h3>
     <CalcMath>{question.answer}</CalcMath>
   </section>
 
-  function goTo(nextIndex: number) {
+  function goTo(nextIndex: number, focusField = false) {
     if (pendingRequest.current) return
+    const next = questions[nextIndex]
+    focusNextField.current = Boolean(focusField && next && (
+      (next.response === 'numeric' && !draft.attempts[next.id]) || next.response === 'expression'
+    ))
     setError(null)
     setDraft(previous => ({ ...previous, index: nextIndex }))
-    if (nextIndex < questions.length) requestAnimationFrame(() => questionTitle.current?.focus())
+    if (next && !focusNextField.current) requestAnimationFrame(() => questionTitle.current?.focus())
   }
 
   function enterValue(value: string, i = 0) {
@@ -69,8 +87,7 @@ export function CalcPractice({ course, topics, activities, version, content, loc
     setValues(previous => ({ ...previous, [question.id]: { ...previous[question.id], [i]: value } }))
   }
 
-  async function check(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function check() {
     if (pendingRequest.current || checked) return
     if (!response.length || response.some(value => !isNumericAnswer(value))) {
       setError('Enter a number, decimal, or fraction in each blank.')
@@ -91,6 +108,7 @@ export function CalcPractice({ course, topics, activities, version, content, loc
       })
       if (typeof receipt.correct !== 'boolean') throw new Error('Missing result')
       const correct = receipt.correct
+      focusFeedback.current = true
       setDraft(previous => ({ ...previous, attempts: { ...previous.attempts, [question.id]: { ...submission, correct } } }))
       playStudySound(correct ? 'correct' : 'incorrect')
     } catch {
@@ -102,44 +120,58 @@ export function CalcPractice({ course, topics, activities, version, content, loc
   }
 
   const nextLabel = index === questions.length - 1 ? 'View results' : 'Next'
-  return <section className="g5-card calc-study-practice g5-stack" aria-label="Calc practice">
+  const expression = question.response === 'expression'
+  function submitPrimary() {
+    keyboardSubmit.current = true
+    try {
+      primary.current?.click()
+    } finally {
+      keyboardSubmit.current = false
+    }
+  }
+
+  return <section className="g5-card calc-study-practice g5-stack" aria-label="Calc practice" onKeyDownCapture={event => {
+    const target = event.target
+    if (target === questionTitle.current || target === feedbackTitle.current || target === primary.current ||
+        (target instanceof HTMLElement && target.matches('math-field, .calc-study-math-entry input'))) {
+      handlePracticeEnter(event, submitPrimary)
+    }
+  }}>
     <h2 className="g5-caption" ref={questionTitle} tabIndex={-1}>Question {index + 1} of {questions.length}</h2>
     <StudyProgress value={index + 1} total={questions.length} label="Question position" />
     <div className="calc-study-prompt">
       {question.promptBlocks ? <CalcBlocks blocks={question.promptBlocks} /> : <CalcMath>{question.prompt}</CalcMath>}
     </div>
     {question.figure && <CalcFigure figure={question.figure} />}
-    {numeric ? <form className="g5-stack" key={question.id} onSubmit={check}>
-      <div className="calc-study-fields">
+    <form className="g5-stack" key={question.id} onSubmit={event => {
+      event.preventDefault()
+      if (pendingRequest.current) return
+      if (showAnswer) goTo(index + 1, keyboardSubmit.current)
+      else if (numeric) void check()
+      else {
+        focusFeedback.current = true
+        setRevealed(previous => ({ ...previous, [question.id]: true }))
+      }
+    }}>
+      {numeric ? <div className="calc-study-fields">
         {fields.map(({ label }, i) => <CalcMathField key={i} label={label} value={response[i]} numeric
-          readOnly={Boolean(attempt)} onChange={value => enterValue(value, i)} />)}
-      </div>
+          readOnly={Boolean(attempt)} focusOnMount={i === 0 && focusNextField.current} onChange={value => enterValue(value, i)} onCommit={submitPrimary} />)}
+      </div> : expression ? <>
+        <CalcMathField label="Your expression" value={values[question.id]?.[0] ?? ''} focusOnMount={focusNextField.current} onChange={enterValue} onCommit={submitPrimary} />
+        <p className="g5-caption g5-muted">Compare your expression with the worked solution.</p>
+      </> : <p className="g5-caption g5-muted">Work it out on paper, then compare with the worked solution.</p>}
       <StudyStatus error={error ?? saveError} />
       {explanation}
       <footer className="calc-study-actions">
         {index > 0 && <button type="button" className="g5-button g5-button--quiet" disabled={pending}
           onClick={() => goTo(index - 1)}>Previous</button>}
-        {!checked && <button type="button" className="g5-button" disabled={pending}
+        {!showAnswer && <button type="button" className="g5-button" disabled={pending}
           onClick={() => goTo(index + 1)}>Skip</button>}
-        {checked ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
-          : <button type="submit" className="g5-button g5-button--primary" disabled={pending || response.some(value => !value.trim())}
-            aria-busy={pending || undefined}>{pending ? 'Checking…' : error && attempt ? 'Check again' : 'Check answer'}</button>}
+        <button ref={primary} type="submit" className="g5-button g5-button--primary"
+          disabled={pending || (numeric && !showAnswer && response.some(value => !value.trim()))} aria-busy={pending || undefined}>
+          {pending ? 'Checking…' : showAnswer ? nextLabel : !numeric ? 'View worked solution' : error && attempt ? 'Check again' : 'Check answer'}
+        </button>
       </footer>
-    </form> : <div className="g5-stack" key={question.id}>
-      {question.response === 'expression' ? <>
-        <CalcMathField label="Your expression" value={values[question.id]?.[0] ?? ''} onChange={enterValue} />
-        <p className="g5-caption g5-muted">Compare your expression with the worked solution.</p>
-      </> : <p className="g5-caption g5-muted">Work it out on paper, then compare with the worked solution.</p>}
-      <StudyStatus error={saveError} />
-      {explanation}
-      <footer className="calc-study-actions">
-        {index > 0 && <button type="button" className="g5-button g5-button--quiet" onClick={() => goTo(index - 1)}>Previous</button>}
-        {!showAnswer && <button type="button" className="g5-button" onClick={() => goTo(index + 1)}>Skip</button>}
-        {showAnswer ? <button type="button" className="g5-button g5-button--primary" onClick={() => goTo(index + 1)}>{nextLabel}</button>
-          : <button type="button" className="g5-button g5-button--primary" onClick={() => {
-            setRevealed(previous => ({ ...previous, [question.id]: true }))
-          }}>View worked solution</button>}
-      </footer>
-    </div>}
+    </form>
   </section>
 }

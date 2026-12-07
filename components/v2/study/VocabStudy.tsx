@@ -7,6 +7,7 @@ import { checkRecall, type MixedVocab, type VocabContent } from '@/lib/v2/study-
 import { scramble } from '@/utils/scramble'
 import { playStudySound, StudyCompletion, StudyProgress, StudyStatus, StudyLoading, type StudyWorkspaceProps } from './StudyShared'
 import { CalcMath } from './CalcMath'
+import { handlePracticeEnter } from './practice-enter'
 
 const modes = { recall: 'Typed recall', flashcards: 'Flashcards', bank: 'Word bank' } as const
 type Mode = keyof typeof modes
@@ -46,6 +47,9 @@ export function VocabStudy({ course, topics, href, activities, version, content,
   const [gate, setGate] = useState(false)
   const [pending, setPending] = useState(false)
   const request = useRef(false)
+  const recallInput = useRef<HTMLInputElement>(null)
+  const recallPrimary = useRef<HTMLButtonElement>(null)
+  const moveRecallFocus = useRef(false)
   const flashFront = useRef<HTMLButtonElement>(null)
   const flashBack = useRef<HTMLButtonElement>(null)
   const moveFlashFocus = useRef(false)
@@ -96,7 +100,10 @@ export function VocabStudy({ course, topics, href, activities, version, content,
     if (review) {
       const index = practice.findIndex((entry, i) => i > draft.index && Object.hasOwn(draft.checked, entry.id))
       if (index < 0) setReview(false)
-      else setDraft((previous) => ({ ...previous, index }))
+      else {
+        moveRecallFocus.current = true
+        setDraft((previous) => ({ ...previous, index }))
+      }
       return
     }
     if (draft.index === practice.length - 1) {
@@ -106,6 +113,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
     }
     const nextCard = practice[draft.index + 1]
     if (isGuestBlocked && !Object.hasOwn(draft.checked, nextCard.id)) { setGate(true); return }
+    moveRecallFocus.current = true
     setDraft((previous) => ({ ...previous, index: previous.index + 1 }))
     playStudySound('next')
   }
@@ -140,6 +148,12 @@ export function VocabStudy({ course, topics, href, activities, version, content,
     const target = flipped ? flashBack : flashFront
     target.current?.focus({ preventScroll: true })
   }, [flipped, flashIndex])
+
+  useLayoutEffect(() => {
+    if (!moveRecallFocus.current) return
+    moveRecallFocus.current = false
+    recallInput.current?.focus()
+  }, [draft.index])
 
   function flipCard() {
     moveFlashFocus.current = true
@@ -205,15 +219,25 @@ export function VocabStudy({ course, topics, href, activities, version, content,
       : <section className="g5-card vocab-workspace" aria-label="Typed recall">
         <header className="vocab-progress-row"><p>Term {draft.index + 1} of {practice.length}</p><p className="g5-caption"><V2ChangingCount value={total} /> checked</p></header>
         <StudyProgress value={total} total={practice.length} label="Terms checked" />
-        <form onSubmit={(event) => { event.preventDefault(); if (checked) next(); else void check() }}>
+        <form onKeyDown={event => {
+          if (event.target === recallInput.current || event.target === recallPrimary.current) {
+            handlePracticeEnter(event, () => recallPrimary.current?.click())
+          }
+        }} onSubmit={event => {
+          event.preventDefault()
+          if (request.current) return
+          if (checked) next()
+          else void check()
+        }}>
           {/* Keyed per term: the field mounts in its final state, so only a confirmed check animates its colour. */}
           <div className="study-recall-question" key={card.id}>
             <div className="vocab-recall-content">
               <p className="vocab-recall-definition" id="study-recall-prompt">{card.prompt}</p>
               <div>
-                <label className="g5-label">Your answer<input className="g5-input" value={answer} aria-describedby="study-recall-prompt"
+                <label className="g5-label">Your answer<input ref={recallInput} className="g5-input" value={answer} aria-describedby="study-recall-prompt"
                   data-result={checked ? incorrect ? 'incorrect' : 'correct' : undefined}
                   readOnly={checked || pending || !!draft.attemptIds[card.id]} maxLength={240} autoComplete="off" spellCheck={false}
+                  enterKeyHint={checked ? 'next' : 'go'}
                   onChange={(event) => setDraft((previous) => ({ ...previous, inputs: { ...previous.inputs, [card.id]: event.target.value } }))} /></label>
                 <div className="course-sr-only" role="status">{incorrect ? 'Incorrect answer. Correct term: ' + card.answer : checked ? 'Correct answer' : ''}</div>
                 <V2Reveal open={incorrect}>{incorrect && <p className="study-vocab-correction">
@@ -227,7 +251,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
             {incorrect && !review && <button type="button" className="g5-button" aria-pressed={!!draft.selfKnown[card.id]}
               onClick={() => setDraft((previous) => ({ ...previous, selfKnown: { ...previous.selfKnown, [card.id]: !previous.selfKnown[card.id] } }))}>I knew this</button>}
             {review && <button type="button" className="g5-button" onClick={() => setReview(false)}>Back to results</button>}
-            <button type="submit" className={checked ? 'g5-button' : 'g5-button g5-button--primary'} disabled={pending || !answer.trim()} aria-busy={pending || undefined}>
+            <button ref={recallPrimary} type="submit" className={checked ? 'g5-button' : 'g5-button g5-button--primary'} disabled={pending || !answer.trim()} aria-busy={pending || undefined}>
               {pending ? 'Checking…' : checked ? (draft.index === practice.length - 1 ? 'View results' : 'Next') : error ? 'Check again' : 'Check answer'}
             </button>
           </div>

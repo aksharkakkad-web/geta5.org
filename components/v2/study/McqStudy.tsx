@@ -14,6 +14,7 @@ import { SourcePassage } from './PassageParts'
 import { choiceResult, mcqPrimaryAction, moveFocusIndex, questionStatus, type McqQuestionStatus } from './mcq-state'
 import { CalcBlocks, CalcMath } from './CalcMath'
 import { shufflePracticeQuestions, usePracticeQuestions } from './practice-order'
+import { handlePracticeEnter } from './practice-enter'
 
 type Draft = {
   questionOrder?: string[] | null
@@ -57,7 +58,8 @@ export function McqStudy({ course, topics, href, activities, version, content }:
   const pendingRequest = useRef(false)
   const questionRef = useRef<HTMLLegendElement>(null)
   const feedbackRef = useRef<HTMLHeadingElement>(null)
-  const focusTarget = useRef<'question' | 'feedback' | null>(null)
+  const primaryRef = useRef<HTMLButtonElement>(null)
+  const focusTarget = useRef<'question' | 'feedback' | 'retry' | null>(null)
   const index = Math.min(Math.max(0, draft.index), questions.length - 1)
   const question = questions[index]
   const chosen = draft.choices[question.id]
@@ -78,12 +80,13 @@ export function McqStudy({ course, topics, href, activities, version, content }:
 
   useEffect(() => {
     const node = focusTarget.current === 'feedback' ? feedbackRef.current :
-      focusTarget.current === 'question' ? questionRef.current : null
+      focusTarget.current === 'question' ? questionRef.current :
+        focusTarget.current === 'retry' && !pending ? primaryRef.current : null
     if (node) {
       focusTarget.current = null
       node.focus()
     }
-  }, [draft.index, checked, reviewing])
+  }, [draft.index, checked, reviewing, pending])
 
   async function check() {
     if (!currentChoice || checked || pendingRequest.current || draft.finished) return
@@ -103,6 +106,7 @@ export function McqStudy({ course, topics, href, activities, version, content }:
       if (course === 'world' && authenticated && submitted === questions.length - 1) refreshWorldTopicProgress()
       playStudySound(correct ? 'correct' : 'incorrect')
     } catch {
+      focusTarget.current = 'retry'
       setError('Your answer wasn’t recorded. Try checking it again.')
     } finally {
       setPending(false)
@@ -162,13 +166,20 @@ export function McqStudy({ course, topics, href, activities, version, content }:
   const previousIndex = reviewing ? reviewPrevious : index - 1
 
   function runPrimary() {
+    if (primary.disabled) return
     if (primary.kind === 'back') { setRevealResults(false); setReviewing(false) }
     else if (primary.kind === 'check') void check()
     else if (primary.kind === 'continue') next()
     else finishPractice()
   }
 
-  return <section className="g5-card mcq-workspace" aria-label="Question workspace">
+  return <section className="g5-card mcq-workspace" aria-label="Question workspace" onKeyDown={event => {
+    const target = event.target
+    if (target === questionRef.current || target === feedbackRef.current || target === primaryRef.current ||
+        (target instanceof HTMLInputElement && target.type === 'radio')) {
+      handlePracticeEnter(event, runPrimary)
+    }
+  }}>
     <header className="mcq-toolbar study-mcq-toolbar">
       <StudyProgress className="study-mcq-progress" value={submitted} total={questions.length} label="Questions submitted" />
       <QuestionMenu index={index} statuses={statuses} submitted={submitted} reviewing={reviewing} pending={pending}
@@ -218,7 +229,7 @@ export function McqStudy({ course, topics, href, activities, version, content }:
       {previousIndex >= 0 && <button className="g5-button g5-button--quiet" disabled={pending} onClick={() => openQuestion(previousIndex)}>Previous</button>}
       <div className="g5-cluster">
         {reviewing && reviewNext >= 0 && <button className="g5-button g5-button--quiet" onClick={() => openQuestion(reviewNext)}>Next answer</button>}
-        <button className="g5-button g5-button--primary" disabled={primary.disabled} aria-busy={pending || undefined} onClick={runPrimary}>{primary.label}</button>
+        <button ref={primaryRef} className="g5-button g5-button--primary" disabled={primary.disabled} aria-busy={pending || undefined} onClick={runPrimary}>{primary.label}</button>
       </div>
     </footer>
   </section>
