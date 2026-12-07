@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react'
 import { v2AccountHeaders } from '@/lib/v2/account-context-client'
 import type { ClassroomSnapshot } from '@/lib/v2/classroom-model'
 import { v2Art, v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
+import type { ChangelogEntry } from '@/utils/changelog'
+import { V2ReleaseUpdates } from './V2ReleaseUpdates'
 import { V2Header } from './V2Chrome'
 import { V2SceneBackdrop } from './V2Interaction'
 import { useV2 } from './V2Provider'
@@ -30,7 +32,7 @@ function WorldStudyCard({ name, art }: { name: string; art: string }) {
   </article>
 }
 
-export function V2Dashboard({ worldOnly = false }: { worldOnly?: boolean }) {
+export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: boolean; updates?: ChangelogEntry[] }) {
   const { courses, authenticated, configured, ready, accountError, questionTotal, studyMetrics, openSignIn } = useV2()
   const [snapshot, setSnapshot] = useState<ClassroomSnapshot | null>(null)
   const [classFilter, setClassFilter] = useState('all')
@@ -134,8 +136,11 @@ export function V2Dashboard({ worldOnly = false }: { worldOnly?: boolean }) {
               </Link>)}
           </div>}
         </> : <section className="v2-panel"><h2 className="g5-heading">No courses selected</h2><Link href={v2Route('/v2/onboarding')} className="g5-button g5-button--primary">Choose my courses</Link></section>}
-        {(usesCleanV2Routes() || questionTotal !== null) && <div className="v2-dashboard-meta">
-          {usesCleanV2Routes() && <p><Link className="g5-link" href="/courses">Browse all AP courses</Link></p>}
+        {(usesCleanV2Routes() || questionTotal !== null || (ready && updates.length > 0)) && <div className="v2-dashboard-meta">
+          <div className="v2-dashboard-links">
+            {usesCleanV2Routes() && <Link className="g5-link" href="/courses">Browse all AP courses</Link>}
+            {ready && <V2ReleaseUpdates entries={updates} />}
+          </div>
           <div className="v2-dashboard-stats g5-caption g5-muted">
             {questionTotal !== null && <span>{questionTotal.toLocaleString()} lifetime questions answered</span>}
             {studyMetrics && <>

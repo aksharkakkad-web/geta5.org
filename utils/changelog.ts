@@ -1,4 +1,6 @@
 // utils/changelog.ts
+export const changelogStorageKey = 'ascendly_last_seen_changelog'
+
 export type ChangelogType = 'fix' | 'feature' | 'content' | 'improvement'
 
 export interface ChangelogEntry {

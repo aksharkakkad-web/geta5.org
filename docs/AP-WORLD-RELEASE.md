@@ -10,6 +10,12 @@ The reviewed unit-written manifest in the private release catalog determines whi
 
 AP World SAQs are worth 3 points, DBQs 7 points, and LEQs 6 points. Scores are student-reported and saved with the unit’s existing completion marks. A score of zero and a completed question without a score stay distinct.
 
+## Student release announcements
+
+For a student-facing production release, prepend a short entry to `public/data/changelog.json`. Give it a stable unique ID and an ISO release date. Entries are newest-first and can share a release date. Keep previously published IDs so saved acknowledgments still work. Internal deployments and redeploys use the same IDs and do not create a new announcement.
+
+The dashboard opens unseen notes and has a **What's new** link for the five most recent entries. It shares the existing browser acknowledgment with legacy pages. On a browser without an acknowledgment, the dashboard shows only the youngest release day if it is less than a week old. Announcements are checked when the dashboard loads, leaving active study screens uninterrupted.
+
 ## Production inputs
 
 Build from the release commit plus the separately managed, reviewed `content/v2-study` catalog, its `content/v2-study-archive` revisions, and the approved `public/study-media` assets. The account-gated catalog and its answer keys belong in the production build input. Stage a production build with Vercel domain assignment skipped, verify it, and then promote it. The writing changes use the existing draft schema. Follow [the study activity rollout](V2-STUDY-ACTIVITY.md) before enabling minutes and streaks.
