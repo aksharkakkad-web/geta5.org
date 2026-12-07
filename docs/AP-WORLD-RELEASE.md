@@ -4,9 +4,15 @@ The redesigned welcome and dashboard use the launch routes when `GETA5_V2_ENABLE
 
 The guide opens with a recap and highlighted terms. It offers a Heimler topic lesson or a labeled unit review, detailed reading, and expandable citations. Text, image, and table stimuli share a reading layout. Topic 6.1 uses the independently reviewed AMSCO-aligned revision. The previous exact package is archived so saved versioned links can still open it. MCQ and vocabulary records are carried unchanged.
 
+## Released writing practice
+
+The reviewed unit-written manifest in the private release catalog determines which AP World tasks are available. The in-app prompt bank in `docs/content/ap-world-history/released-questions.json` covers its 25 released tasks from 2023–2026. Each paraphrased prompt was checked against its official question and scoring pages. When a task needs an excerpt, poster, or documents, students open the original material from the writing screen. A prompt is displayed inline only when its approved question ID, source URL, and page match. Otherwise students can open the official question and write in GetA5. [College Board released exams and scoring guidelines](https://apcentral.collegeboard.org/courses/ap-world-history/exam/past-exam-questions)
+
+AP World SAQs are worth 3 points, DBQs 7 points, and LEQs 6 points. Scores are student-reported and saved with the unit’s existing completion marks. A score of zero and a completed question without a score stay distinct.
+
 ## Production inputs
 
-Build from the release commit plus the separately managed, reviewed `content/v2-study` catalog, its `content/v2-study-archive` revisions, and the approved `public/study-media` assets. The account-gated catalog and its answer keys belong in the production build input. Stage a production build with Vercel domain assignment skipped, verify it, and then promote it. The release requires no additional database migration on the existing production schema.
+Build from the release commit plus the separately managed, reviewed `content/v2-study` catalog, its `content/v2-study-archive` revisions, and the approved `public/study-media` assets. The account-gated catalog and its answer keys belong in the production build input. Stage a production build with Vercel domain assignment skipped, verify it, and then promote it. The writing changes use the existing draft schema. Follow [the study activity rollout](V2-STUDY-ACTIVITY.md) before enabling minutes and streaks.
 
 ### Git-connected production builds
 

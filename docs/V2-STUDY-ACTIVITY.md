@@ -1,0 +1,11 @@
+# Study minutes and streaks
+
+The signed-in dashboard, Study history, and the owner `public.user_dashboard` export use the same database summary. Website minutes are rounded down to a whole minute. The export keeps its existing columns and shows minutes to two decimal places.
+
+- The new site measures visible, focused time on its study screens. It sends short intervals and pauses after two minutes without interaction, when the tab loses focus, or when the student leaves. Reading for up to the inactivity cutoff is included. Background tabs, unrelated pages, and long periods when the browser was suspended do not add time. The metric is an estimate of active browser study and omits offline work and extended passive reading.
+- The database accepts only recent, bounded intervals. It merges overlapping ranges for the same account and UTC day, so multiple devices and retried requests cannot count the same time twice.
+- A streak day requires at least 60 seconds of recorded study or an accepted answer. Answer dates are read from the existing receipts, including classroom receipts. Yesterday's streak remains visible until the student misses a UTC day. An existing legacy streak can extend into V2 when its archived dates are consecutive.
+- Historical legacy minutes are included as previously recorded. Their source is an aggregate from the old tracker, so exact past sessions and idle gaps cannot be reconstructed. The existing legacy totals are preserved against stale snapshots, and no activity is estimated from sign-in dates, answer counts, or drafts. The old tracker now pauses when its tab loses focus. Its historical aggregate cannot be deduplicated across devices.
+- The CSV's `last_active` continues to include the legacy timestamp and accepted-answer timestamp, along with the newest recorded study interval.
+
+For rollout, apply `supabase/migrations/20261207140000_v2_study_activity.sql` before enabling tracking. Apply `supabase/rollout/user_dashboard_study_activity.sql` only on the deployment that already has the owner CSV view. It keeps the view owner and the service-role-only access model. Validate against a local or staging database that has the legacy schema with `tests/v2-study-activity.sql` and compare the owner export with the server summary for test accounts.

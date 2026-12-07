@@ -18,6 +18,8 @@ The launch is opt-in with `GETA5_V2_ENABLED=1` and `GETA5_V2_CALC_AB_LAUNCH=1` a
 
 Apply [the additive numeric receipt migration](../supabase/migrations/20261205185449_v2_calc_numeric.sql) before exposing Calc. It only extends the supported practice activity values and answer check. Existing Auth users, drafts and attempts keep their data. A signed-in graded response uses the existing transaction and increments the lifetime counter once. The owner activity breakdown includes numeric receipts under Numeric practice. The legacy `user_dashboard` CSV includes them in its lifetime counter and latest practice timestamp and retains its existing columns.
 
+Follow [the study activity rollout](V2-STUDY-ACTIVITY.md) for shared study minutes, streaks, and the owner CSV.
+
 Stage the exact release bundle with Vercel domain assignment skipped. Verify the Calc entry, scoped guide and embedded video, flashcards, recorded MCQ and numeric answers, and official FRQ links and completion marks. Verify the current AP World route and previously saved progress on the same build. Use an authorized test account when validating against the hosted database.
 
 If rollback is needed, turn off the Calc launch flag in the replacement build or promote the previous production deployment. Keep the additive migration so accepted Calc attempts and drafts remain valid.

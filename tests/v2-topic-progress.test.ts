@@ -51,7 +51,7 @@ test('counts distinct current MCQs and only exact-version original writing in th
   ])
   jest.mocked(loadUnitWrittenPractice).mockResolvedValue({ staging: false, units: [{ unit: '1', entries: [
     { kind: 'original', id: 'original-saq', activity: 'saq', label: 'Original', topic: '1.2', revision: 'world-1.2:v2' },
-    { kind: 'released', id: 'released-saq', activity: 'saq', label: 'Released', questionUrl: '', rubricUrl: '' },
+    { kind: 'released', id: 'released-saq', activity: 'saq', label: 'Released', maxPoints: 3, questionUrl: '', rubricUrl: '' },
   ] }] })
   databaseFetch.mockResolvedValueOnce(Response.json([
     receipt('east-asia:one', 'world-1.1:v2'), receipt('east-asia:one', 'world-1.1:v2'),

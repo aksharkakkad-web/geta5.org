@@ -1,5 +1,7 @@
 import { v2RequestOrigin } from '@/lib/v2/http'
+import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
 import { v2Courses } from './shell'
+import { isReleasedScore, releasedQuestionPoints, type ReleasedScoreLimits } from './released-frq-score'
 
 const COURSES = new Set<string>(v2Courses.map(course => course.id))
 const ACTIVITIES = new Set(['mcq', 'vocab', 'saq', 'dbq', 'leq', 'guide', 'numeric'])
@@ -8,6 +10,7 @@ const ITEM_ID = /^[a-z0-9][a-z0-9._:-]{0,119}$/i
 const VERSION = /^[a-z0-9][a-z0-9._-]{0,119}$/i
 const TOPIC = /^[1-9]\d?\.[1-9]\d?$/
 const MAX_REQUEST_BYTES = 64 * 1024
+export const calcReleasedScoreLimits: ReleasedScoreLimits = Object.fromEntries(calcReleased.items.map(({ id }) => [id, releasedQuestionPoints.frq]))
 
 export class ProgressError extends Error {
   constructor(readonly status: number, readonly code: string) {
@@ -90,9 +93,12 @@ export function parseDraftScope(params: URLSearchParams) {
   if (course && COURSES.has(course) && activity === 'material' && rawTopics === 'selection' && version === null) {
     return { course, activity, topics: rawTopics }
   }
-  if (activity === 'material' && version === null && rawTopics &&
-      ((course === 'world' && /^written:[1-9]$/.test(rawTopics)) || (course === 'calc-ab' && rawTopics === 'written:all'))) {
-    return { course, activity, topics: rawTopics }
+  if (activity === 'material' && version === null && rawTopics) {
+    const releasedId = rawTopics.startsWith('released:') ? rawTopics.slice('released:'.length) : null
+    if ((course === 'world' && (/^written:[1-9]$/.test(rawTopics) || (releasedId?.startsWith('world-') && ITEM_ID.test(releasedId)))) ||
+        (course === 'calc-ab' && (rawTopics === 'written:all' || (releasedId && Object.hasOwn(calcReleasedScoreLimits, releasedId))))) {
+      return { course, activity, topics: rawTopics }
+    }
   }
   const topics = rawTopics?.split(',').map((topic) => topic.trim()) ?? []
   if (!course || !COURSES.has(course) || !activity || !ACTIVITIES.has(activity) ||
@@ -112,4 +118,15 @@ export function parseDraft(value: unknown) {
     throw new ProgressError(400, 'invalid_draft')
   }
   return { draft, revision }
+}
+
+export function validateReleasedMarks(draft: unknown, limits: ReleasedScoreLimits) {
+  const entries = Array.isArray(draft)
+    ? draft.map(id => [id, null])
+    : Object.entries(objectPayload(draft))
+  if (entries.length > Object.keys(limits).length || entries.some(([id, score]) =>
+    typeof id !== 'string' || !Object.hasOwn(limits, id) ||
+    (score !== null && !isReleasedScore(score, limits[id])))) {
+    throw new ProgressError(400, 'invalid_released_marks')
+  }
 }

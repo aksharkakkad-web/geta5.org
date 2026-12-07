@@ -4,6 +4,7 @@ import {
   anonymousProgress, getProgressSession, progressJson, progressTotal,
   requireProgressSession, respondToProgress,
 } from '@/lib/v2/progress-server'
+import { readStudyMetrics } from '@/lib/v2/study-activity'
 import { parseCourses, ProgressError, readProgressJson } from '@/lib/v2/progress-validation'
 
 export async function GET(request: Request) {
@@ -22,13 +23,18 @@ export async function GET(request: Request) {
       return progressJson({ configured: true, ...anonymousProgress, guestRemaining: guestRemaining(data) })
     }
 
-    const { data, error } = await session.db.rpc('v2_get_progress', { p_user_id: session.userId })
+    const [{ data, error }, studyMetrics] = await Promise.all([
+      session.db.rpc('v2_get_progress', { p_user_id: session.userId }),
+      readStudyMetrics(session.db.rpc('v2_study_activity_summary', { p_user_id: session.userId })),
+    ])
     if (error || !data) throw new ProgressError(503, 'persistence_unavailable')
     return progressJson({
       configured: true,
       authenticated: true,
       questionTotal: progressTotal(data.questionTotal),
       courses: data.courses,
+      studyMetrics,
+      serverTime: Date.now(),
       accountContext: accountContext(session.userId),
     })
   })

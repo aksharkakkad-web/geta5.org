@@ -2,13 +2,15 @@ import { lstat, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { getServerStudyPackages, stagingContentRoot } from './study-server'
 import { isHttpsUrl, isOfficialReferenceUrl, topicKey, type StudyPackage, type WrittenActivity } from './study-types'
+import { releasedQuestionPoints } from './released-frq-score'
 import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
 
-type ReleasedEntry = {
+export type ReleasedEntry = {
   kind: 'released'
   id: string
   activity: WrittenActivity | 'frq'
   label: string
+  maxPoints: number
   formatNote?: string
   questionUrl: string
   rubricUrl: string
@@ -45,7 +47,7 @@ function parseReleased(entry: Record<string, unknown>, activity: ReleasedEntry['
     (formatNote !== undefined && (typeof formatNote !== 'string' || !formatNote.trim() || formatNote.length > 400)) ||
     !validUrl(questionUrl) || !validUrl(rubricUrl) ||
     (questionPage !== undefined && !isPage(questionPage)) || (rubricPage !== undefined && !isPage(rubricPage))) return null
-  return { kind: 'released', id, activity, label, formatNote, questionUrl, rubricUrl, questionPage, rubricPage }
+  return { kind: 'released', id, activity, label, maxPoints: releasedQuestionPoints[activity], formatNote, questionUrl, rubricUrl, questionPage, rubricPage }
 }
 
 async function parseUnits(raw: unknown, staging: boolean): Promise<UnitWrittenPractice | null> {
@@ -57,14 +59,17 @@ async function parseUnits(raw: unknown, staging: boolean): Promise<UnitWrittenPr
   const identifiers = new Set<string>()
   for (const unit of unitIds) {
     const source = raw.units[unit]
-    if (!record(source) || !Array.isArray(source.saqs) || source.saqs.length !== 2) return null
+    if (!record(source) || !Array.isArray(source.saqs)) return null
+    if (Object.hasOwn(source, 'essays') && (!Array.isArray(source.essays) || Object.hasOwn(source, 'essay'))) return null
+    const essays: unknown[] = Array.isArray(source.essays) ? source.essays : [source.essay]
+    if (source.saqs.length === 0 || essays.length === 0) return null
 
     const entries: UnitWrittenEntry[] = []
-    for (const [index, entry] of [...source.saqs, source.essay].entries()) {
+    for (const [index, entry] of [...source.saqs, ...essays].entries()) {
       if (!record(entry) || !identifier(entry.id) || identifiers.has(entry.id)) return null
       const { id, activity, origin, topic, revision } = entry
       if ((activity !== 'saq' && activity !== 'dbq' && activity !== 'leq') ||
-        (index < 2) !== (activity === 'saq')) return null
+        (index < source.saqs.length) !== (activity === 'saq')) return null
 
       if (origin === 'college_board_released') {
         const released = parseReleased(entry, activity, id)
@@ -120,8 +125,13 @@ export function loadCalcReleasedPractice(): UnitWrittenPractice {
 }
 
 /** Reads released links only alongside version-pinned originals from the matching study catalog. */
+let publishedWritten: Promise<UnitWrittenPractice | null> | undefined
+
 export async function loadUnitWrittenPractice(): Promise<UnitWrittenPractice | null> {
-  const approved = await readManifest(path.join(process.cwd(), 'content', 'v2-study'), false)
+  const publishedRoot = path.join(process.cwd(), 'content', 'v2-study')
+  const approved = await (process.env.NODE_ENV === 'production'
+    ? (publishedWritten ??= readManifest(publishedRoot, false))
+    : readManifest(publishedRoot, false))
   if (approved) return approved
   const stagingRoot = stagingContentRoot()
   return stagingRoot ? readManifest(stagingRoot, true) : null

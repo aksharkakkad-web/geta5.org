@@ -6,6 +6,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { setAccountContext, v2AccountHeaders } from '@/lib/v2/account-context-client'
 import { recordGuestAttempt, safeV2Return, TRIAL_LIMIT, type StudyAttempt } from '@/lib/v2/shell'
+import type { StudyMetrics } from '@/lib/v2/study-activity'
+import { studyActivitySaved, useStudyActivity, type StudyClock } from './useStudyActivity'
 import { V2SignInDialog } from './V2SignInDialog'
 
 type Progress = {
@@ -15,6 +17,8 @@ type Progress = {
   courses: string[] | null
   guestRemaining?: number
   accountContext?: string
+  studyMetrics?: StudyMetrics | null
+  serverTime?: number
 }
 type Receipt = { correct: boolean | null; questionTotal: number | null }
 type StudyKey = { activity: string; course: string; topics: string; version?: string }
@@ -78,6 +82,9 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
   const [guestCount, setGuestCount] = useState(0)
   const [draftCache] = useState(() => new Map<string, DraftCache>())
   const [signIn, setSignIn] = useState<{ destination: string; trigger?: HTMLElement } | null>(null)
+  const pathname = usePathname()
+  const studyClock = useRef<StudyClock | null>(null)
+  useStudyActivity(ready && !demo && progress.authenticated && progress.studyMetrics ? progress.accountContext : undefined, studyClock)
 
   useEffect(() => {
     const initialCourses = getLocal<string[] | null>(guestCoursesKey, null)
@@ -98,6 +105,7 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
         const info: Progress = await progressRequest('/api/v2/progress')
         if (!mounted) return
         setAccountContext(info.accountContext)
+        if (typeof info.serverTime === 'number') studyClock.current = { serverTime: info.serverTime, receivedAt: performance.now() }
         setProgress(info)
         if (info.authenticated && info.courses === null && initialCourses?.length) {
           await progressRequest('/api/v2/progress', 'PUT', { courses: initialCourses })
@@ -136,26 +144,43 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
     if (!configured || !ready || demo || !progress.accountContext) return
     const account = progress.accountContext
     let refresh = false
+    let queued = false
     let active = true
+    const internalPath = v2InternalPathname(pathname)
+    const showsMetrics = internalPath === '/v2/dashboard' || internalPath === '/v2/history'
     const update = () => {
-      if (document.hidden || refresh) return
+      if (!active || document.hidden) return
+      if (refresh) { queued = true; return }
       refresh = true
       void fetch('/api/v2/progress', { cache: 'no-store' }).then(async response => {
         if (!response.ok || !active) return
         const current: Progress = await response.json()
         if (!active) return
         if (current.accountContext !== account) window.location.reload()
-        else if (current.authenticated) setProgress(previous => higherTotal(previous, account, current.questionTotal))
-      }).catch(() => undefined).finally(() => { refresh = false })
+        else if (current.authenticated) setProgress(previous => {
+          const next = higherTotal(previous, account, current.questionTotal)
+          return current.studyMetrics && next.accountContext === account ? { ...next, studyMetrics: current.studyMetrics } : next
+        })
+      }).catch(() => undefined).finally(() => {
+        refresh = false
+        if (queued) { queued = false; update() }
+      })
+    }
+    const interval = showsMetrics ? window.setInterval(update, 60_000) : undefined
+    if (showsMetrics) {
+      window.addEventListener(studyActivitySaved, update)
+      update()
     }
     window.addEventListener('focus', update)
     document.addEventListener('visibilitychange', update)
     return () => {
       active = false
+      window.clearInterval(interval)
+      window.removeEventListener(studyActivitySaved, update)
       window.removeEventListener('focus', update)
       document.removeEventListener('visibilitychange', update)
     }
-  }, [configured, ready, demo, progress.accountContext])
+  }, [configured, ready, demo, progress.accountContext, pathname])
 
   const rememberGuestReturn = useCallback((destination: string) => {
     if (!progress.authenticated) {

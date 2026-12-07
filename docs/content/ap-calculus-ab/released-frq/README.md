@@ -4,6 +4,7 @@ The December 4, 2026 source audit verified **138 questions across 23 College Boa
 
 ## Files and local commands
 
+- `native-questions.json` contains the in-app prompts reviewed against their official PDF pages. It covers the complete 2025 and 2026 releases plus 2023 question 4. Use catalog IDs and check the context, every lettered part, math, tables and figure crops before adding an entry. The other catalog questions use their official question link with a saved response field.
 - `sources.json` records publisher URLs, SHA-256 hashes, PDF page numbers, calculator evidence, and source gaps.
 - `catalog.json` is the deterministic integration payload. Append `#page=` and the matching page number to each URL when displaying it. Entries are sorted from newest to oldest, then by form and question number.
 - `reviewed-unit-tags.json` records the topics directly tested by 60 questions, grouped by the matching official question and scoring-guide URLs.
@@ -22,7 +23,7 @@ On macOS with Swift and PDFKit, recheck source headers, expected PDF hashes, pag
 python3 scripts/content/calc_ab_released_frq.py --verify --cache /tmp/geta5-calc-ab-released-pdfs
 ```
 
-`calculator` comes from the original PDF directions, so older releases can have a different calculator split from the current exam. The 78 inherited mappings carry `unitMapping: "legacy"`. The 60 mappings reviewed from the official questions and scoring guides cover 2026, 2004 standard, and Form B from 2004 through 2011. The offline catalog build validates their source URLs and topic codes, derives their unit assignments, and labels them `unitMapping: "reviewed"`. Both student views use this same link-only catalog.
+`calculator` comes from the original PDF directions, so older releases can have a different calculator split from the current exam. The 78 inherited mappings carry `unitMapping: "legacy"`. The 60 mappings reviewed from the official questions and scoring guides cover 2026, 2004 standard, and Form B from 2004 through 2011. The offline catalog build validates their source URLs and topic codes, derives their unit assignments, and labels them `unitMapping: "reviewed"`. Both student views use this catalog for release metadata and PDF links.
 
 ## Source gaps
 
