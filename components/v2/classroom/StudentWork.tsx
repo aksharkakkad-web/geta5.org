@@ -4,6 +4,7 @@ import { v2Route } from '@/lib/v2/routes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { V2ConfirmedMark } from '@/components/v2/V2Interaction'
 import { V2Loading } from '@/components/v2/V2Loading'
+import { handlePracticeEnter } from '@/components/v2/study/practice-enter'
 import { classroomError, classroomRequest, ClassroomRequestError, localDate } from '@/lib/v2/classroom-client'
 import { answerComplete, isWrittenQuestion, type Answers, type AssignmentWork, type WrittenAnswer } from '@/lib/v2/classroom-model'
 import ClassroomDocuments from './ClassroomDocuments'
@@ -30,8 +31,17 @@ export default function StudentWork({ id }: { id: string }) {
   const [recoveryText, setRecoveryText] = useState('')
   const [freshReceipt, setFreshReceipt] = useState(false)
   const receiptHeading = useRef<HTMLHeadingElement>(null)
+  const questionHeading = useRef<HTMLLegendElement>(null)
+  const answerInput = useRef<HTMLInputElement>(null)
+  const focusNext = useRef(false)
 
   useEffect(() => { if (freshReceipt) receiptHeading.current?.focus({ preventScroll: true }) }, [freshReceipt])
+  useEffect(() => {
+    if (!focusNext.current) return
+    focusNext.current = false
+    const target = answerInput.current ?? questionHeading.current
+    target?.focus()
+  }, [current])
 
   const reload = useCallback(async () => {
     setLoadError('')
@@ -195,8 +205,18 @@ export default function StudentWork({ id }: { id: string }) {
               : isWrittenQuestion(question) && question.passage ? <ClassroomPassage key={question.id} passage={question.passage} />
                 : 'stimulus' in question && question.stimulus && <p>{question.stimulus}</p>}</div>}
           {isWrittenQuestion(question) && <ClassroomDocuments documents={question.documents} />}
-          <fieldset>
-            <legend>{question.prompt}</legend>
+          <fieldset onKeyDown={event => {
+            const target = event.target
+            if (!(target instanceof HTMLInputElement) && target !== questionHeading.current) return
+            handlePracticeEnter(event, () => {
+              if (!answerComplete(question, answers[question.id]) || refreshRequired || closed) return
+              if (current < work.questions.length - 1) {
+                focusNext.current = true
+                setCurrent(current + 1)
+              } else if (selectedCount === work.questions.length && !pending) setReview(true)
+            })
+          }}>
+            <legend ref={questionHeading} tabIndex={-1}>{question.prompt}</legend>
             {isWrittenQuestion(question)
               ? question.parts.map(part => <label className="v2-classroom-written-part" key={part.id}>
                 <span>{question.activity === 'saq' ? `${part.id.toUpperCase()}. ${part.prompt}`
@@ -216,7 +236,7 @@ export default function StudentWork({ id }: { id: string }) {
                   }} />
               </label>)
               : question.activity === 'vocab' ? <label className="v2-classroom-field">Your answer
-                <input className="g5-input" autoComplete="off" maxLength={240}
+                <input ref={answerInput} className="g5-input" autoComplete="off" maxLength={240} enterKeyHint="next"
                   value={typeof answers[question.id] === 'string' ? answers[question.id] as string : ''}
                   onChange={event => setAnswers(existing => {
                     const next = { ...existing }
