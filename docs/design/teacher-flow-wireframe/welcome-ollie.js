@@ -3,7 +3,7 @@
   'use strict';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let current=null;
-  function mount(root,onReveal=()=>{}) {
+  function mount(root,onReveal=()=>{},playEntrance=true) {
     current?.destroy(); current=null;
     const host=root.querySelector('[data-welcome-ollie]');
     if(!host)return;
@@ -28,7 +28,7 @@
     current={destroy(){dead=true;entrance?.cancel();clear();events.abort()}};
     resume();
     const zipline=window.GetA5Zipline;
-    if(zipline)entrance=zipline.start(host,root,()=>blink(),onReveal);
+    if(zipline&&playEntrance)entrance=zipline.start(host,root,()=>blink(),onReveal);
     else onReveal();
   }
   window.GetA5WelcomeOllie=Object.freeze({mount});

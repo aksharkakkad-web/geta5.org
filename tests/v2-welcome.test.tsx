@@ -5,12 +5,22 @@ import { V2Welcome } from '@/components/v2/V2Welcome'
 
 const mockReplace = jest.fn()
 const mockSaveCourses = jest.fn()
+const mockScriptLoaded = jest.fn()
 let mockCourses: string[] | null
 let mockReady: boolean
 let reducedMotion: boolean
 
 jest.mock('next/navigation', () => ({ useRouter: () => ({ replace: mockReplace }) }))
-jest.mock('next/script', () => () => null)
+jest.mock('next/script', () => {
+  const { useEffect } = jest.requireActual<typeof import('react')>('react')
+  return function MockScript({ src, onReady }: { src: string; onReady?: () => void }) {
+    useEffect(() => {
+      mockScriptLoaded(src)
+      onReady?.()
+    }, [src])
+    return null
+  }
+})
 jest.mock('@/components/v2/V2Provider', () => ({
   useV2: () => ({ ready: mockReady, authenticated: false, courses: mockCourses, saveCourses: mockSaveCourses }),
 }))
@@ -23,6 +33,7 @@ beforeEach(() => {
   })) as unknown as typeof window.matchMedia
   mockReplace.mockReset()
   mockSaveCourses.mockReset().mockResolvedValue(undefined)
+  mockScriptLoaded.mockReset()
   mockCourses = null
   mockReady = true
   reducedMotion = false
@@ -31,6 +42,7 @@ beforeEach(() => {
 
 afterEach(() => {
   delete window.GetA5WelcomeOllie
+  delete window.GetA5Zipline
   jest.restoreAllMocks()
 })
 
@@ -57,6 +69,28 @@ test('the homepage shows the course picker immediately without waiting for an in
   })
 })
 
+test('the first welcome plays the zipline without blocking course selection and cleans up on leave', async () => {
+  const cancel = jest.fn()
+  const start = jest.fn((_ollie: HTMLElement, _view: HTMLElement) => ({ cancel }))
+  const mount = jest.fn()
+  window.GetA5Zipline = { start }
+  window.GetA5WelcomeOllie = { mount }
+
+  await withWelcome(async host => {
+    const view = host.querySelector('.entry-view')!
+    const ollie = view.querySelector('[data-welcome-ollie]')
+    expect(start).toHaveBeenCalledTimes(1)
+    expect(start.mock.calls[0].slice(0, 2)).toEqual([ollie, view])
+    expect(view.classList.contains('is-entering')).toBe(true)
+    expect(mount).toHaveBeenCalledWith(view, undefined, false)
+    expect(view.querySelector('input[type="checkbox"]')?.matches(':enabled')).toBe(true)
+  })
+  expect(cancel).toHaveBeenCalledTimes(1)
+  await withWelcome(async () => {
+    expect(start).toHaveBeenCalledTimes(1)
+  })
+})
+
 test('a returning student never sees the welcome picker while saved courses load', async () => {
   mockReady = false
   await withWelcome(async (host, rerender) => {
@@ -67,6 +101,7 @@ test('a returning student never sees the welcome picker while saved courses load
     await rerender()
     expect(host.querySelector('.v2-welcome-form')).toBeNull()
     expect(mockReplace).toHaveBeenCalledWith('/dashboard')
+    expect(mockScriptLoaded).not.toHaveBeenCalled()
   })
 })
 
@@ -74,6 +109,7 @@ test('reduced motion shows the original checkbox picker and Continue saves the s
   reducedMotion = true
   await withWelcome(async (host, rerender) => {
     expect(host.querySelector('.v2-splash')).toBeNull()
+    expect(mockScriptLoaded.mock.calls.flat().some(src => src.includes('zipline-entry'))).toBe(false)
     expect(host.querySelectorAll('.v2-picker-unavailable')).toHaveLength(8)
     const upcoming = host.querySelector<HTMLButtonElement>('.v2-picker-unavailable')!
     expect(upcoming.getAttribute('aria-disabled')).toBe('true')

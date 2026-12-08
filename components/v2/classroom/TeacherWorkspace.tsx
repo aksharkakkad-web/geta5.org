@@ -5,6 +5,7 @@ import { v2Route } from '@/lib/v2/routes'
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { classroomError, classroomRequest, courseName, localDate } from '@/lib/v2/classroom-client'
 import { v2Courses } from '@/lib/v2/shell'
+import { V2Loading, V2LoadingLine } from '@/components/v2/V2Loading'
 import type {
   ClassPeriod, ClassRoster, ClassroomOverview as ClassOverviewData, ClassroomSnapshot, OverviewRelease, RosterStudent, TeacherRelease,
 } from '@/lib/v2/classroom-model'
@@ -292,7 +293,7 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
             <button className="g5-button" type="button" onClick={onReloadRequests}>Reload requests</button>
           </div>}
           {decisionError && <p className="v2-classroom-alert g5-caption" role="alert">{decisionError}</p>}
-          {!requestError && !requests && <p className="g5-caption g5-muted" role="status">Loading join requests…</p>}
+          {!requestError && !requests && <V2Loading layout="rows" message="Loading join requests…" />}
           {!requestError && requests?.length === 0 && <p className="g5-caption g5-muted">No pending join requests.</p>}
           {!!requests?.length && <ul className="v2-teacher-roster">
             {requests.map(request => <li key={request.id}>
@@ -309,7 +310,7 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
           </ul>}
         </section>
         {error && <><p role="alert">{error}</p><button className="g5-button" type="button" onClick={() => { setError(''); setRetry(value => value + 1) }}>Try again</button></>}
-        {!roster && !error && <p role="status">Loading roster…</p>}
+        {!roster && !error && <V2Loading layout="rows" message="Loading roster…" />}
         {roster && !roster.students.length && <p className="g5-muted">Students appear here after you approve their request.</p>}
         {!!roster?.students.length && <ul className="v2-teacher-roster">
           {roster.students.map(student => <li key={student.id}>
@@ -411,11 +412,18 @@ function freshRelease(accuracy: AccuracyState, item: TeacherRelease, classId: st
 }
 
 function AccuracyCell({ accuracy, row, status }: { accuracy: AccuracyState; row: OverviewRelease | undefined; status: string }) {
+  if (accuracy.status === 'loading' && status !== 'Scheduled' && status !== 'Archived') {
+    return <td className="v2-teacher-numeric">
+      <span className="v2-teacher-mobile-label" aria-hidden="true">MCQ accuracy</span>
+      <span className="sr-only">Loading accuracy…</span>
+      <V2LoadingLine />
+    </td>
+  }
   let value = '–'
   let caption: string
   if (status === 'Scheduled') caption = 'Not open yet'
   else if (status === 'Archived') caption = 'Not counted while archived'
-  else if (accuracy.status !== 'ready') caption = accuracy.status === 'loading' ? 'Loading…' : 'Unavailable'
+  else if (accuracy.status !== 'ready') caption = 'Unavailable'
   else {
     if (!row) caption = 'Unavailable'
     else if (!row.mcqCount) caption = 'No MCQs'

@@ -9,6 +9,7 @@ import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
+import { V2Loading } from '@/components/v2/V2Loading'
 
 type ScheduleDraft = { release: string; due: string; dashboard: string }
 type Request = {
@@ -189,7 +190,7 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
         <fieldset>
           <legend>Material</legend>
           {inventoryError && <p role="alert">{inventoryError}</p>}
-          {!inventory && !inventoryError && <p role="status">Loading available material…</p>}
+          {!inventory && !inventoryError && <V2Loading layout="rows" message="Loading available material…" />}
           {inventory && !inventory.units.length && <p className="g5-muted">There are no assignable questions for this course yet.</p>}
           {inventory?.units.map(unit => {
             const ids = unit.topics.map(topic => topic.id)

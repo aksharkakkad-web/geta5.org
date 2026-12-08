@@ -35,6 +35,7 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
   const [snapshot, setSnapshot] = useState<ClassroomSnapshot | null>(null)
   const [classFilter, setClassFilter] = useState('all')
   const [classError, setClassError] = useState(false)
+  const [classLoaded, setClassLoaded] = useState(false)
   const [now, setNow] = useState(0)
   const [load, setLoad] = useState(0)
 
@@ -54,6 +55,8 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
       setSnapshot(await response.json())
     }).catch(() => {
       if (!controller.signal.aborted) setClassError(true)
+    }).finally(() => {
+      if (!controller.signal.aborted) setClassLoaded(true)
     })
     return () => controller.abort()
   }, [ready, configured, authenticated, load])
@@ -103,6 +106,9 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
           </div>
           : <p className="v2-panel v2-dashboard-empty">Use Manage courses to add your first AP course.</p>}
       </section>
+      {ready && authenticated && configured && !classLoaded && <div className="v2-panel v2-todo">
+        <V2Loading layout="rows" message="Loading your assignments…" />
+      </div>}
       {memberships.length > 0 && <section className="v2-panel v2-todo" aria-labelledby="v2-todo-title">
         <h2 className="g5-heading" id="v2-todo-title">To do</h2>
         {memberships.length > 1 && <div className="v2-actions v2-todo-filters" role="group" aria-label="Filter assignments by class">

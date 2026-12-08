@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, type MouseEventHandler } from 'react'
 import { ArrowLeft, Check } from 'lucide-react'
-import { V2Loading } from '@/components/v2/V2Loading'
+import { V2Loading, type V2LoadingLayout } from '@/components/v2/V2Loading'
 import { progressRatio } from './mcq-state'
 
 export const asset = (path: string) => '/v2-assets/' + path
@@ -83,8 +83,10 @@ export function StudyStatus({ error, saved }: { error?: string | null; saved?: s
   return null
 }
 
-export function StudyLoading({ message, error }: { message: string; error?: string | null }) {
-  if (!error) return <V2Loading layout="study" message={message} />
+export function StudyLoading({ message, error, layout = 'study' }: {
+  message: string; error?: string | null; layout?: V2LoadingLayout
+}) {
+  if (!error) return <V2Loading layout={layout} message={message} />
   return <div className="g5-card study-message" role="alert">
     {error}
     <button className="g5-button" onClick={() => window.location.reload()}>Retry</button>

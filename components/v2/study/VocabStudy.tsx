@@ -161,7 +161,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
     playStudySound('flip')
   }
 
-  if (!ready || (mixed && !draft.order)) return <StudyLoading message="Loading your practice…" error={saveError} />
+  if (!ready || (mixed && !draft.order)) return <StudyLoading layout="recall" message="Loading your practice…" error={saveError} />
 
   return <div>
     <div className="study-vocab-toolbar">

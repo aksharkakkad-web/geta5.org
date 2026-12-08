@@ -10,14 +10,23 @@ import { V2Backdrop, V2Header } from './V2Chrome'
 import { V2CourseOptions } from './V2CourseOptions'
 import { V2Loading } from './V2Loading'
 import { useV2 } from './V2Provider'
+import '@/docs/design/teacher-flow-wireframe/onboarding-theme.css'
 
 declare global {
   interface Window {
-    GetA5WelcomeOllie?: { mount: (root: ParentNode) => void }
+    GetA5WelcomeOllie?: { mount: (root: ParentNode, onReveal?: () => void, playEntrance?: boolean) => void }
+    GetA5Zipline?: {
+      start: (host: HTMLElement, root: HTMLElement, onSettled?: () => void, onReveal?: () => void) => { cancel: () => void }
+    }
   }
 }
 
 const faceAsset = '/v2-assets/teacher-flow-wireframe/assets/ollie-welcome-sign-smooth-v4.png'
+const ziplineSeenKey = 'geta5-welcome-zipline-seen'
+
+function ziplineSeen() {
+  try { return sessionStorage.getItem(ziplineSeenKey) === '1' } catch { return false }
+}
 
 function WelcomeOllie() {
   const id = useId()
@@ -48,10 +57,13 @@ export function V2Welcome() {
   const { courses, ready, authenticated, saveCourses } = useV2()
   const router = useRouter()
   const [eyesReady, setEyesReady] = useState(false)
+  const [loadZipline, setLoadZipline] = useState(false)
+  const [ziplineReady, setZiplineReady] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState(false)
   const [picks, setPicks] = useState<string[]>([])
   const root = useRef<HTMLElement>(null)
+  const ziplineStarted = useRef(false)
   const returning = ready && courses !== null
   const worldLaunch = usesCleanV2Routes()
 
@@ -59,12 +71,31 @@ export function V2Welcome() {
     if (returning) router.replace(v2Route('/v2/dashboard'))
   }, [returning, router])
 
+  useEffect(() => {
+    if (ready && !returning && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !ziplineSeen()) {
+      setLoadZipline(true)
+    }
+  }, [ready, returning])
+
   useLayoutEffect(() => {
     const ollie = window.GetA5WelcomeOllie
     if (!eyesReady || returning || !root.current || !ollie) return
-    ollie.mount(root.current)
+    ollie.mount(root.current, undefined, false)
     return () => ollie.mount(document.createDocumentFragment())
   }, [returning, eyesReady])
+
+  useEffect(() => {
+    const view = root.current
+    const host = view?.querySelector<HTMLElement>('[data-welcome-ollie]')
+    const zipline = window.GetA5Zipline
+    if (!ready || !ziplineReady || returning || !view || !host || !zipline || ziplineStarted.current || ziplineSeen()) return
+    if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    ziplineStarted.current = true
+    try { sessionStorage.setItem(ziplineSeenKey, '1') } catch { /* The mounted screen still plays once. */ }
+    view.classList.add('is-entering')
+    const entrance = zipline.start(host, view, undefined, () => view.classList.remove('is-entering'))
+    return () => entrance.cancel()
+  }, [ready, ziplineReady, returning])
 
   async function continueToDashboard(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -82,11 +113,10 @@ export function V2Welcome() {
   if (!ready || returning) return <>
     <V2Backdrop />
     <V2Header href={v2Route('/v2')} />
-    <V2Loading layout="form" message="Loading your courses…" />
+    <V2Loading layout={returning ? 'form' : 'welcome'} message="Loading your courses…" />
   </>
 
   return <>
-    <link rel="stylesheet" href="/v2-assets/teacher-flow-wireframe/onboarding-theme.css" />
     <V2Backdrop />
     <div className="v2-entry-body">
       <V2Header href={v2Route('/v2')}><Link className="g5-button" href={v2Route('/v2/account')}>{authenticated ? 'Account' : 'Sign in'}</Link></V2Header>
@@ -116,6 +146,7 @@ export function V2Welcome() {
         </section>
       </main>
     </div>
-    <Script src="/v2-assets/teacher-flow-wireframe/welcome-ollie.js" onReady={() => setEyesReady(true)} />
+    {loadZipline && <Script src="/v2-assets/teacher-flow-wireframe/zipline-entry.js?v=2" onReady={() => setZiplineReady(true)} />}
+    <Script src="/v2-assets/teacher-flow-wireframe/welcome-ollie.js?v=3" onReady={() => setEyesReady(true)} />
   </>
 }
