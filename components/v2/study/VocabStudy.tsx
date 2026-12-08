@@ -26,7 +26,7 @@ type Draft = {
 }
 const emptyDraft: Draft = { sessionId: null, index: 0, inputs: {}, checked: {}, attemptIds: {}, selfKnown: {}, finished: false, flashIndex: 0, flashRatings: {} }
 
-export function VocabStudy({ course, topics, href, activities, version, content, initialMode = 'recall', mixed, onModeChange, topicMenu }: StudyWorkspaceProps & {
+export function VocabStudy({ course, topics, href, activities, version, milestone, content, initialMode = 'recall', mixed, onModeChange, topicMenu }: StudyWorkspaceProps & {
   content: VocabContent; initialMode?: Mode; mixed?: MixedVocab; onModeChange?: (mode: Mode) => void; topicMenu?: ReactNode
 }) {
   const { cards, practiceIds } = content
@@ -60,6 +60,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
   const flashRatings = draft.flashRatings ?? {}
   const [review, setReview] = useState(false)
   const [revealResults, setRevealResults] = useState(false)
+  const [revealFlashResults, setRevealFlashResults] = useState(false)
   const card = practice[draft.index] ?? practice[0]
   const flashCards = calc ? cards : practice
   const flashCard = flashCards[flashIndex]
@@ -120,7 +121,9 @@ export function VocabStudy({ course, topics, href, activities, version, content,
 
   function rateCard(known: boolean) {
     if (!flipped || !flashCard) return
-    moveFlashFocus.current = true
+    const last = flashIndex === flashCards.length - 1
+    moveFlashFocus.current = !last
+    setRevealFlashResults(last)
     setFlipped(false)
     setDraft((previous) => ({
       ...previous,
@@ -133,6 +136,8 @@ export function VocabStudy({ course, topics, href, activities, version, content,
 
   function chooseMode(next: Mode) {
     setMode(next)
+    setRevealFlashResults(false)
+    setRevealResults(false)
     onModeChange?.(next)
     setGate(false)
     // Keep the mode across refresh and sign-in return without adding a history entry.
@@ -195,7 +200,11 @@ export function VocabStudy({ course, topics, href, activities, version, content,
         </div>
       </div></div>
     </section> : <StudyCompletion summary={Object.values(flashRatings).filter(Boolean).length + ' of ' + flashCards.length + ' marked as known'} activities={activities}
-      onRestart={() => setDraft((previous) => ({ ...previous, flashIndex: 0, flashRatings: {} }))} />
+      animate={revealFlashResults} milestone={flashCards.length > 0 && flashCards.every(item => Object.hasOwn(flashRatings, item.id)) ? milestone : undefined}
+      onRestart={() => {
+        setRevealFlashResults(false)
+        setDraft((previous) => ({ ...previous, flashIndex: 0, flashRatings: {} }))
+      }} />
     : (gate || (isGuestBlocked && !checked && !review && !pending)) && !authenticated && !draft.finished
       ? <section className="g5-stack"><V2AuthGate href={href} />
         {total > 0 && <button className="g5-button study-back-to-answer" onClick={() => {
@@ -206,6 +215,7 @@ export function VocabStudy({ course, topics, href, activities, version, content,
       </section>
     : draft.finished && !review
       ? <StudyCompletion summary={total ? Object.values(draft.checked).filter(Boolean).length + ' out of ' + total + ' correct' : 'Choose a term to get started.'} empty={!total} activities={activities} animate={revealResults}
+        milestone={practice.length > 0 && practice.every(item => Object.hasOwn(draft.checked, item.id)) ? milestone : undefined}
         onReview={total ? () => {
           const index = practice.findIndex((entry) => Object.hasOwn(draft.checked, entry.id))
           setDraft((previous) => ({ ...previous, index }))
