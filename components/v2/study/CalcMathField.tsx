@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MathfieldElement } from 'mathlive'
+import { V2LoadingLine } from '@/components/v2/V2Loading'
 import { CalcMath } from './CalcMath'
 import 'mathlive/fonts.css'
 
@@ -105,7 +106,7 @@ export function CalcMathField({ label, value, onChange, onCommit, numeric = fals
     <label id={id + '-label'} className="g5-label" htmlFor={status === 'unavailable' && numeric ? id : undefined}
       onClick={() => field.current?.focus()}>{label}</label>
     <div ref={host} />
-    {status === 'loading' && <p className="g5-caption g5-muted" role="status">Loading math editor…</p>}
+    {status === 'loading' && <V2LoadingLine field message="Loading math editor…" />}
     {status === 'unavailable' && (numeric
       ? <input id={id} className="g5-input" inputMode="decimal" enterKeyHint="go" value={value} readOnly={readOnly} maxLength={96}
         ref={input => { if (focusOrigin.current && focusOrigin.current === document.activeElement) input?.focus() }}

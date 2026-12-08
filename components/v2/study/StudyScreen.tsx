@@ -177,7 +177,8 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
         <h1 className="g5-heading">{revisionUnavailable ? 'Saved material unavailable' : scope ? 'Material unavailable' : 'Choose your material'}</h1>
         <p className="g5-body g5-muted">{revisionUnavailable ? 'The original version of this material isn’t available.' : scope ? 'There is no practice for this selection yet.' : 'Select units and topics before starting an activity.'}</p>
         <Link className="g5-button g5-button--primary" href={change}>Choose material</Link>
-      </section> : !ready ? <StudyLoading message="Loading your study session…" />
+      </section> : !ready ? <StudyLoading message="Loading your study session…"
+        layout={activity === 'guide' ? 'guide' : written ? 'writing' : vocab || activity === 'numeric' ? 'recall' : 'study'} />
       : authOnly && !authenticated ? <V2AuthGate href={guideReturnHref ?? href} />
       : activity === 'mcq' && content.mcq ? <McqStudy {...props} content={content.mcq} />
       : activity === 'numeric' && content.numeric ? <CalcPractice {...props} content={content.numeric} localNumericKeys={localNumericKeys} />

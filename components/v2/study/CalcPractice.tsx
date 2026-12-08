@@ -47,7 +47,7 @@ export function CalcPractice({ course, topics, activities, version, content, loc
     feedbackTitle.current?.focus()
   }, [showAnswer])
 
-  if (!ready || draft.questionOrder === null) return <StudyLoading message="Loading your practice…" error={saveError} />
+  if (!ready || draft.questionOrder === null) return <StudyLoading layout="recall" message="Loading your practice…" error={saveError} />
 
   const attempts = Object.values(draft.attempts).filter(entry => entry.correct !== undefined)
   if (!question) return <StudyCompletion

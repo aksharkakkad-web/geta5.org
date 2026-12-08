@@ -57,10 +57,13 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
 
   function responseField(part: string, fieldLabel: string, rows = 4) {
     const response = responses[part] ?? ''
-    return <textarea className={'g5-input calc-frq-response-field' + (!ready && !saveError ? ' v2-response-loading' : '')}
-      aria-label={fieldLabel} rows={rows}
-      maxLength={Math.max(0, responseLimit - totalLength + response.length)} disabled={!ready}
-      value={response} onChange={event => edit(part, event.target.value)} />
+    const loading = !ready && !saveError
+    return <div className="v2-response-field">
+      <textarea className="g5-input calc-frq-response-field" aria-label={fieldLabel} rows={rows}
+        aria-hidden={loading || undefined} maxLength={Math.max(0, responseLimit - totalLength + response.length)}
+        disabled={!ready} value={response} onChange={event => edit(part, event.target.value)} />
+      {loading && <span className="v2-placeholder v2-response-loading" aria-hidden="true" />}
+    </div>
   }
 
   return <section className="v2-panel calc-released-workspace g5-learning" aria-label={typeLabel + " workspace"}>

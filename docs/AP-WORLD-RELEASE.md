@@ -18,6 +18,12 @@ Add student-facing announcements to `public/data/changelog.json` only when Aksha
 
 The dashboard opens unseen notes and has a **What's new** link for the five most recent entries. It shares the existing browser acknowledgment with legacy pages. On a browser without an acknowledgment, the dashboard shows only the youngest release day if it is less than a week old. Announcements are checked when the dashboard loads, leaving active study screens uninterrupted.
 
+## Loading states
+
+GetA5 V2 routes use shared skeletons during navigation and while restoring client data. The placeholders match the upcoming screen, including the welcome picker, course cards, topics, activities, practice, guides, writing, and classroom lists. Screen readers receive a short loading status. Shimmer runs for three passes and reduced motion uses static placeholders. Forms retain their pending button labels during actions such as saving or submitting.
+
+On the first eligible welcome in a browser tab, Ollie makes one silent zipline entrance above the course picker. The picker stays usable during the animation. Reduced motion skips the entrance, and returning students with saved courses go directly to their dashboard.
+
 ## Production inputs
 
 Build from the release commit plus the separately managed, reviewed `content/v2-study` catalog, its `content/v2-study-archive` revisions, and the approved `public/study-media` assets. The account-gated catalog and its answer keys belong in the production build input. Stage a production build with Vercel domain assignment skipped, verify it, and then promote it. The writing changes use the existing draft schema. Follow [the study activity rollout](V2-STUDY-ACTIVITY.md) before enabling minutes and streaks.

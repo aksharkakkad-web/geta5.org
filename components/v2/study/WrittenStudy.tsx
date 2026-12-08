@@ -175,7 +175,7 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
     openV2Dialog(detailDialog.current, trigger)
   }
 
-  if (!ready) return <StudyLoading message="Loading your writing…" error={saveError} />
+  if (!ready) return <StudyLoading layout="writing" message="Loading your writing…" error={saveError} />
   const done = draft.stage === 'done' ? <StudyCompletion summary={draft.score ? draft.score.source + ': ' + draft.score.points + ' out of ' + max : 'Response saved'} activities={activities}
     animate={revealResults} reviewLabel="Review response" onReview={event => showDetail('response', event.currentTarget)} onRestart={() => {
       setCopied(false)

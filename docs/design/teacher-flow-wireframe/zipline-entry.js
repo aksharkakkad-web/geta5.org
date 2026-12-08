@@ -1,12 +1,12 @@
 /* Finite onboarding entrance. Uniform sprite transforms preserve the artwork's proportions. */
 (() => {
   'use strict';
-  const asset=new URL('assets/ollie-zipline-hanging-v1.png',document.currentScript.src).href;
+  const asset=new URL('assets/ollie-zipline-hanging-v1.webp',document.currentScript.src).href;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function path(rect,width) {
     const size=rect.width,grip={x:.752*size,y:.26*size};
-    const release={x:rect.left+size*.5+Math.min(size*.48,width*.13),y:rect.top-110};
-    const slope=Math.min(.28,Math.max(.12,(release.y+110)/(release.x+size)));
+    const release={x:rect.left+size*.5+Math.min(size*.48,width*.13),y:Math.max(28,rect.top-Math.min(110,size*.3))};
+    const slope=Math.min(.28,Math.max(.025,(release.y-8)/Math.max(1,release.x)));
     const start={x:-size,y:release.y-slope*(release.x+size)};
     const end={x:width+size,y:release.y+slope*(width+size-release.x)};
     const sprite=p=>({x:p.x-grip.x,y:p.y+34-grip.y});
@@ -29,7 +29,6 @@
       if(dead)throw new Error('cancelled');const a=el.animate(frames,{fill:'forwards',...options});animations.add(a);
       await a.finished;if(dead)throw new Error('cancelled');return a;
     };
-    host.style.visibility='hidden';host.dataset.entering='true';
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()},{signal:events.signal});
     window.addEventListener('keydown',event=>{if(event.key==='Escape')cancel()},{signal:events.signal});
     window.addEventListener('resize',cancel,{signal:events.signal});
@@ -43,7 +42,9 @@
       const flight=scene.querySelector('.ollie-flight'),trolley=scene.querySelector('.ollie-trolley'),puff=scene.querySelector('.ollie-landing-puff');
       flight.append(image);Object.assign(flight.style,{width:p.size+'px',height:p.size+'px',transformOrigin:`${p.grip.x}px ${p.grip.y}px`});
       Object.assign(puff.style,{left:r.left+r.width*.5+'px',top:r.top+r.height*.94+'px'});
-      document.body.append(scene);
+      host.style.visibility='hidden';host.dataset.entering='true';
+      const stage=root.closest('.v2-entry-body')||document.body;
+      stage.append(scene);
       const tr=(point,angle=0)=>`translate(${point.x}px,${point.y}px) rotate(${angle}deg)`;
       const trolleyFrames=[{transform:tr(p.start)},{transform:tr(p.release)}];
       animate(trolley,trolleyFrames,{duration:1150,easing:'cubic-bezier(.35,.04,.72,1)'}).catch(()=>{});
