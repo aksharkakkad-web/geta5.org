@@ -43,7 +43,7 @@ function shuffledChoices(question: McqContent['questions'][number], version: str
   return sorted
 }
 
-export function McqStudy({ course, topics, href, activities, version, content }: StudyWorkspaceProps & { content: McqContent }) {
+export function McqStudy({ course, topics, href, activities, version, milestone, content }: StudyWorkspaceProps & { content: McqContent }) {
   const calc = course === 'calc-ab'
   const sourceId = useId()
   const { authenticated, remaining, submitAttempt } = useV2()
@@ -65,6 +65,7 @@ export function McqStudy({ course, topics, href, activities, version, content }:
   const chosen = draft.choices[question.id]
   const checked = Object.hasOwn(draft.checked, question.id)
   const submitted = Object.keys(draft.checked).length
+  const complete = questions.every(item => Object.hasOwn(draft.checked, item.id))
   const result = Object.values(draft.checked).filter(Boolean).length
   const isGuestBlocked = !authenticated && remaining <= 0
   const currentChoice = question.choices.find((option) => option.id === chosen)
@@ -146,6 +147,7 @@ export function McqStudy({ course, topics, href, activities, version, content }:
     }}>Back to my answers</button>}
   </section>
   if (draft.finished && !reviewing) return <StudyCompletion summary={submitted ? result + ' out of ' + submitted + ' correct' : 'You can start a new practice session.'} empty={!submitted} activities={activities} animate={revealResults}
+    title={complete ? undefined : 'Practice results'} milestone={complete ? milestone : undefined}
     onReview={submitted ? () => {
       const index = questions.findIndex((item) => Object.hasOwn(draft.checked, item.id))
       setDraft((previous) => ({ ...previous, index }))

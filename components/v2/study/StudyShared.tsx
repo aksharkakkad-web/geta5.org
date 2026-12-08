@@ -2,11 +2,16 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, type MouseEventHandler } from 'react'
-import { ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { V2Loading, type V2LoadingLayout } from '@/components/v2/V2Loading'
 import { progressRatio } from './mcq-state'
 
 export const asset = (path: string) => '/v2-assets/' + path
+
+export type TopicMilestone = {
+  topic: string
+  next?: { topic: string; title: string; href: string }
+}
 
 export type StudyWorkspaceProps = {
   course: string
@@ -14,6 +19,7 @@ export type StudyWorkspaceProps = {
   href: string
   activities: string
   version: string
+  milestone?: TopicMilestone
 }
 
 export function StudyBackLink({ href, label = 'Back to activities' }: { href: string; label?: string }) {
@@ -51,6 +57,8 @@ export function StudyCompletion({
   onRestart,
   empty,
   animate = false,
+  title,
+  milestone,
 }: {
   summary: string
   activities: string
@@ -59,13 +67,43 @@ export function StudyCompletion({
   onRestart?: () => void
   empty?: boolean
   animate?: boolean
+  title?: string
+  milestone?: TopicMilestone
 }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (animate) heading.current?.focus() }, [animate])
 
+  if (milestone && !empty) {
+    const { topic, next } = milestone
+    return <section className="mcq-results completion-milestone" aria-label="Practice results" data-celebrate={animate}>
+      <div className="g5-card completion-card">
+        <div className="completion-copy">
+          <h2 className="g5-title completion-title" ref={heading} tabIndex={-1}>Nice work! You finished {topic}.</h2>
+          <p className="completion-summary">{summary}</p>
+          <div className="completion-next">
+            {next
+              ? <><p className="completion-next-title">{next.title}</p><Link className="g5-button g5-button--primary" href={next.href}>
+                Continue to {next.topic}<ArrowRight size={18} aria-hidden />
+              </Link></>
+              : <Link className="g5-button g5-button--primary" href={activities}>Back to activities</Link>}
+          </div>
+          {(onReview || onRestart || next) && <div className="completion-actions">
+            {onReview && <button className="g5-button g5-button--quiet" onClick={onReview}>{reviewLabel}</button>}
+            {onRestart && <button className="g5-button g5-button--quiet" onClick={onRestart}>Practice again</button>}
+            {next && <Link className="g5-button g5-button--quiet" href={activities}>Back to activities</Link>}
+          </div>}
+        </div>
+        <div className="completion-scene" aria-hidden="true">
+          <img className="completion-art" src={asset('system/panda-scenes/completion-pose-studies/trophy-v3-clean.png')} width={320} height={300} alt="" />
+          {animate && <span className="completion-sparks"><i /><i /><i /><i /><i /><i /></span>}
+        </div>
+      </div>
+    </section>
+  }
+
   return <section className="mcq-results" aria-label="Practice results" data-reveal={animate && !empty}>
     <div className="g5-card completion-card">
-      <h2 className="g5-title completion-title" ref={heading} tabIndex={-1}>{empty ? 'No answers submitted' : 'Practice complete'}</h2>
+      <h2 className="g5-title completion-title" ref={heading} tabIndex={-1}>{empty ? 'No answers submitted' : title ?? 'Practice complete'}</h2>
       <p className="completion-summary">{summary}</p>
       <img className="completion-art" src={asset(empty ? 'system/panda-scenes/static-states/images/empty-state-v1.png' : 'system/panda-scenes/completion-pose-studies/trophy-v3-clean.png')} width={320} height={300} alt="" />
       <div className="completion-actions">

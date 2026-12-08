@@ -89,7 +89,17 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
   const written = activity === 'saq' || activity === 'dbq' || activity === 'leq'
   const progress = useWorldTopicProgress(course === 'world' && (activity === 'mcq' || written) ? currentTopic?.topic.split('.')[0] : null)
   const authOnly = activity !== 'mcq' && (activity !== 'vocab' || calc)
-  const props = { course, topics: currentTopic?.topic ?? topics, href, activities, version: currentTopic?.version ?? '' }
+  const topicIndex = availableTopics.findIndex(entry => entry.topic === currentTopic?.topic)
+  const nextTopic = topicIndex >= 0 ? availableTopics[topicIndex + 1] : undefined
+  const milestone = currentTopic && !mixedVocab && !archived ? {
+    topic: currentTopic.topic,
+    next: nextTopic ? {
+      topic: nextTopic.topic,
+      title: nextTopic.title.replace(/^(?:Topic\s+)?\d+\.\d+\s*[:·–—-]?\s+/i, ''),
+      href: studyLink(nextTopic.topic),
+    } : undefined,
+  } : undefined
+  const props = { course, topics: currentTopic?.topic ?? topics, href, activities, version: currentTopic?.version ?? '', milestone }
   const vocabTopicMenu = vocab && currentTopic && <details className="study-vocab-topic-menu"
     onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
