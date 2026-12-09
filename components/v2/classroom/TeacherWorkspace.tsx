@@ -589,7 +589,7 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
       <AssignmentList key={selected.id} period={selected} releases={snapshot.teacherReleases} />
     </>
 
-  return <div className="v2-teacher">
+  return <><div className="v2-teacher">
     <aside className="v2-teacher-rail" aria-labelledby="v2-teacher-rail-title">
       <h2 className="v2-teacher-rail-title" id="v2-teacher-rail-title">My classes</h2>
       {groups.length > 0 && <Link className="v2-teacher-rail-overview" href={overviewHref('all')}
@@ -612,4 +612,8 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
     {adding && <AddClassDialog dialog={addDialog} classes={snapshot.classes} defaultCourse={selected?.course ?? v2Courses[0].id}
       onClosed={() => { setAdding(false); addButton.current?.focus() }} />}
   </div>
+    {!reportId && !overviewClass && !allClasses && <footer>
+      <Link className="g5-button g5-button--quiet" href={v2Route('/v2/classroom')}>My student assignments</Link>
+    </footer>}
+  </>
 }

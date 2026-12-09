@@ -26,11 +26,16 @@ export function V2SignInDialog({ destination, configured, onClose, onEmail, reme
 }) {
   const titleId = useId()
   const descriptionId = useId()
+  const emailHelpId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const initialFocus = useRef<HTMLButtonElement>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
-  const path = v2InternalPathname(new URL(destination, 'https://geta5.invalid').pathname)
+  const target = new URL(destination, 'https://geta5.invalid')
+  const path = v2InternalPathname(target.pathname)
+  const intent = path === '/v2/classroom' && target.searchParams.get('teacher') === '1'
+    ? 'Sign in to manage your classes and assignments.'
+    : intentCopy[path] ?? 'Sign in to continue and keep your place.'
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -77,13 +82,15 @@ export function V2SignInDialog({ destination, configured, onClose, onEmail, reme
     <div className="v2-signin-copy">
       <h2 className="g5-title" id={titleId}>Sign in to GetA5</h2>
       <p className="g5-muted" id={descriptionId}>{configured
-        ? intentCopy[path] ?? 'Sign in to continue and keep your place.'
+        ? intent
         : onDemo ? 'Use a local test account. Your work stays in this browser.' : 'Account access is unavailable in this environment.'}</p>
     </div>
     <div className="v2-signin-actions">
       {configured ? <>
         <GoogleSignInButton buttonRef={initialFocus} pending={pending} onClick={google} />
-        <button type="button" className="g5-button g5-button--block" disabled={pending} onClick={onEmail}>Use email</button>
+        <button type="button" className="g5-button g5-button--block" aria-describedby={emailHelpId}
+          disabled={pending} onClick={onEmail}>Sign in with email</button>
+        <p className="g5-caption g5-muted" id={emailHelpId}>If your school blocks Google sign-in, use your school email here.</p>
       </> : onDemo && <button type="button" ref={initialFocus} className="g5-button g5-button--primary g5-button--block" onClick={onDemo}>Use local test account</button>}
       <button type="button" ref={!configured && !onDemo ? initialFocus : undefined} className="g5-button g5-button--quiet g5-button--block"
         disabled={pending} onClick={dismiss}>Keep browsing</button>

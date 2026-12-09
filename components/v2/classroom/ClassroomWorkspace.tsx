@@ -237,14 +237,11 @@ export default function ClassroomWorkspace(props: Props) {
   const returnHref = v2Route('/v2/classroom' + (returnQuery.size ? '?' + returnQuery : ''))
 
   return <div className="v2-main v2-classroom">
-    {teacherMode && <nav className="v2-classroom-tabs" aria-label="Classroom">
-      <a href={v2Route('/v2/classroom')} className="g5-link">Assignments</a>
-      <a href={v2Route('/v2/classroom?teacher=1')} className="g5-link" aria-current="page">Teacher workspace</a>
-      {ready && configured && authenticated && <a href={v2Route('/v2/efficacy')} className="g5-link">Pilot checks</a>}
-    </nav>}
     {!ready ? <V2Loading message="Loading classroom…" />
     : !configured ? <section className="v2-panel"><h1>Classroom unavailable</h1><p>Account access is unavailable in this environment.</p><a className="g5-button" href={v2Route('/v2/dashboard')}>Back to dashboard</a></section>
-    : !authenticated ? <V2AuthGate href={returnHref} />
+    : !authenticated ? teacherMode
+      ? <V2AuthGate href={returnHref} heading="Teacher workspace" description="Sign in or create an account to manage your classes and assignments." />
+      : <V2AuthGate href={returnHref} />
     : loadError ? <div className="v2-panel"><p role="alert">{loadError}</p><button className="g5-button" type="button" onClick={() => void loadSnapshot()}>Try again</button></div>
     : !snapshot ? <V2Loading message="Loading classroom…" />
     : teacherMode && !snapshot.teacher ? <section className="v2-panel v2-classroom-form">
@@ -262,7 +259,10 @@ export default function ClassroomWorkspace(props: Props) {
     : <>
       <header className="v2-classroom-heading">
         <div><a className="g5-link" href={v2Route('/v2/dashboard')}>My courses</a><h1 ref={studentHeading} tabIndex={-1}>Assignments</h1></div>
-        <button ref={joinButton} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => setShowJoin(true)}>Join a class</button>
+        <div className="v2-actions">
+          {snapshot.teacher && <a className="g5-button g5-button--quiet" href={v2Route('/v2/classroom?teacher=1')}>Teacher workspace</a>}
+          <button ref={joinButton} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => setShowJoin(true)}>Join a class</button>
+        </div>
       </header>
       {joined && !joined.pending && <p ref={joinReceipt} role="status" tabIndex={-1} className="v2-panel v2-classroom-confirmation v2-classroom-success">
         <V2ConfirmedMark key={joined.sequence} /> <span>Joined {joined.name}.</span>
