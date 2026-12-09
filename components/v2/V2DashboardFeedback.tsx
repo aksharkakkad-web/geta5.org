@@ -30,6 +30,8 @@ const prompts: Record<FeedbackType, { label: string; details: string; context?: 
 export function V2DashboardFeedback() {
   const titleId = useId()
   const hintId = useId()
+  const contactId = useId()
+  const contactHintId = `${contactId}-hint`
   const trigger = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -59,6 +61,7 @@ export function V2DashboardFeedback() {
     const form = new FormData(event.currentTarget)
     const details = String(form.get('details') ?? '').trim()
     const context = String(form.get('context') ?? '').trim()
+    const contactEmail = String(form.get('contact_email') ?? '').trim()
     if (details.length < 10) {
       setError('Please enter at least 10 characters in Details.')
       return
@@ -78,6 +81,7 @@ export function V2DashboardFeedback() {
         body: JSON.stringify({
           category,
           message,
+          contact_email: contactEmail || undefined,
           page_url: window.location.origin + window.location.pathname,
         }),
       })
@@ -127,6 +131,13 @@ export function V2DashboardFeedback() {
                 required readOnly={pending} aria-describedby={hintId} />
               <span className="g5-help" id={hintId}>{prompt.details}</span>
             </label>
+            <div className="g5-field">
+              <label className="g5-label" htmlFor={contactId}>Contact email (optional)</label>
+              <input className="g5-input" id={contactId} name="contact_email" type="email" autoComplete="email" maxLength={254}
+                pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, like you@example.com."
+                readOnly={pending} aria-describedby={contactHintId} />
+              <span className="g5-help" id={contactHintId}>Leave your email if you’d like a reply.</span>
+            </div>
             {error && <p className="v2-alert g5-body" role="alert">{error}</p>}
           </div>}
         <footer className={'g5-dialog-footer ' + styles.actions}>
