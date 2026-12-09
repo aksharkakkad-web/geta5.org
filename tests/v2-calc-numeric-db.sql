@@ -54,6 +54,64 @@ end
 $$;
 reset role;
 
+\ir ../supabase/migrations/20261209150000_v2_calc_self_check.sql
+
+set role service_role;
+do $$
+declare
+  learner constant uuid := '00000000-0000-4000-8000-000000000001';
+  first_attempt constant uuid := '00000000-0000-4000-8000-000000000014';
+  retry_attempt constant uuid := '00000000-0000-4000-8000-000000000015';
+  next_attempt constant uuid := '00000000-0000-4000-8000-000000000016';
+  invalid_attempt constant uuid := '00000000-0000-4000-8000-000000000017';
+  another_attempt constant uuid := '00000000-0000-4000-8000-000000000018';
+  first_session constant uuid := '00000000-0000-4000-8000-000000000020';
+  next_session constant uuid := '00000000-0000-4000-8000-000000000021';
+  completion constant jsonb := '{"completed":true}';
+  marked_right constant jsonb := '{"completed":true,"selfGrade":"right"}';
+  marked_wrong constant jsonb := '{"completed":true,"selfGrade":"wrong"}';
+  result jsonb;
+begin
+  assert public.v2_get_progress(learner)->>'questionTotal' = '130';
+  result := public.v2_record_attempt(learner, first_attempt, first_session, 'calc-self-check',
+    'calc-v1', 'calc_self_check', completion, null);
+  assert result = '{"status":"accepted","questionTotal":131,"correct":null}'::jsonb;
+  result := public.v2_record_attempt(learner, first_attempt, first_session, 'calc-self-check',
+    'calc-v1', 'calc_self_check', marked_right, null);
+  assert result = '{"status":"replayed","questionTotal":131,"correct":null}'::jsonb;
+  result := public.v2_record_attempt(learner, retry_attempt, first_session, 'calc-self-check',
+    'calc-v1', 'calc_self_check', marked_wrong, null);
+  assert result = '{"status":"replayed","questionTotal":131,"correct":null}'::jsonb;
+  result := public.v2_record_attempt(learner, next_attempt, next_session, 'calc-self-check',
+    'calc-v1', 'calc_self_check', marked_right, null);
+  assert result = '{"status":"accepted","questionTotal":132,"correct":null}'::jsonb;
+  result := public.v2_record_attempt(learner, retry_attempt, next_session, 'calc-self-check',
+    'calc-v1', 'calc_self_check', marked_wrong, null);
+  assert result = '{"status":"replayed","questionTotal":132,"correct":null}'::jsonb;
+  assert (select answer->>'selfGrade' from public.v2_practice_attempts where user_id = learner
+    and session_id = next_session and item_id = 'calc-self-check'
+    and source = 'practice' and activity = 'calc_self_check') = 'right';
+  result := public.v2_record_attempt(learner, another_attempt, next_session, 'calc-another-self-check',
+    'calc-v1', 'calc_self_check', marked_wrong, null);
+  assert result = '{"status":"accepted","questionTotal":133,"correct":null}'::jsonb;
+  begin
+    perform public.v2_record_attempt(learner, invalid_attempt, first_session, 'calc-invalid-completion',
+      'calc-v1', 'calc_self_check', marked_right, true);
+    raise exception 'A self-check attempt accepted a score';
+  exception when check_violation then null;
+  end;
+  assert public.v2_get_progress(learner)->>'questionTotal' = '133';
+  assert (select count(*) from public.v2_practice_attempts where user_id = learner) = 5;
+  assert (select answer from public.v2_practice_attempts where user_id = learner
+    and attempt_id = first_attempt and activity = 'calc_self_check' and is_correct is null) = completion;
+  assert (select answer from public.v2_practice_attempts where user_id = learner
+    and attempt_id = next_attempt and activity = 'calc_self_check' and is_correct is null) = marked_right;
+  assert (select answer from public.v2_practice_attempts where user_id = learner
+    and attempt_id = another_attempt and activity = 'calc_self_check' and is_correct is null) = marked_wrong;
+end
+$$;
+reset role;
+
 set role authenticated;
 do $$
 begin

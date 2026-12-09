@@ -5,7 +5,7 @@ import { checkNumericAnswer, isNumericAnswer } from '@/lib/v2/numeric-answers'
 import { evaluateProgressAnswer } from '@/lib/v2/progress-item'
 import { requireProgressSession } from '@/lib/v2/progress-server'
 import { getServerStudyItem, readApprovedStudyPackages } from '@/lib/v2/study-server'
-import { assignableMcqs } from '@/lib/v2/study-types'
+import { assignableMcqs, findStudyItem } from '@/lib/v2/study-types'
 
 jest.mock('@/lib/v2/progress-server', () => ({
   ...jest.requireActual('@/lib/v2/progress-server'),
@@ -15,15 +15,16 @@ jest.mock('@/lib/v2/progress-server', () => ({
 const topic = '1.4'
 const itemId = 'fm-ab-1.4-packet-001'
 const owner = '00000000-0000-4000-8000-000000000001'
+const sessionId = '00000000-0000-4000-8000-000000000020'
 
-function submission(version: string, answer: unknown) {
+function submission(version: string, answer: unknown, submittedItemId = itemId) {
   return new Request('https://geta5.org/api/v2/progress/attempts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       id: '00000000-0000-4000-8000-000000000011',
-      sessionId: '00000000-0000-4000-8000-000000000020',
-      itemId, itemVersion: version, answer, correct: true,
+      sessionId,
+      itemId: submittedItemId, itemVersion: version, answer, correct: true,
     }),
   })
 }
@@ -61,7 +62,10 @@ test('the production loader accepts all Calc topics and their reviewed activity 
   expect(questionsIn('2.5').filter(question => question.id.startsWith('fm-ab-') && question.response === 'expression')).toHaveLength(13)
   expect(JSON.stringify(practice)).not.toContain('"accepted"')
   expect(practice.some(question => question.promptBlocks?.some(block => block.type === 'table'))).toBe(true)
-  expect(await getServerStudyItem(practice.find(question => question.response === 'expression')!.id)).toBeUndefined()
+  const completions = catalog.flatMap(packet => packet.activities.numeric!.questions.flatMap(question =>
+    question.response === 'numeric' ? [] : [findStudyItem(packet, question.id)?.activity],
+  ))
+  expect(completions.every(activity => activity === 'calc_self_check')).toBe(true)
   const diagrams = catalog.flatMap(({ activities }) => [
     ...activities.guide!.sections.flatMap(section => section.figures ?? []),
     ...activities.numeric!.questions.flatMap(question => question.figure ? [question.figure] : []),
@@ -117,4 +121,97 @@ test('the signed-in endpoint submits server correctness and never writes malform
 
   process.env.GETA5_V2_CALC_AB_ROUTES = '0'
   expect(await getServerStudyItem(itemId, packet.version)).toBeUndefined()
+})
+
+test('the signed-in endpoint counts approved Calc self-checks without a correctness score', async () => {
+  const catalog = (await readApprovedStudyPackages()).filter(packet => packet.course === 'calc-ab')
+  const expressionPacket = catalog.find(packet => packet.activities.numeric?.questions.some(question => question.response === 'expression'))!
+  const notebookPacket = catalog.find(packet => packet.activities.numeric?.questions.some(question => question.response === 'self-check'))!
+  const expression = expressionPacket.activities.numeric!.questions.find(question => question.response === 'expression')!
+  const notebook = notebookPacket.activities.numeric!.questions.find(question => question.response === 'self-check')!
+  const rpc = jest.fn().mockResolvedValue({ data: { status: 'accepted', questionTotal: 129, correct: null }, error: null })
+  const db = { rpc } as unknown as Awaited<ReturnType<typeof requireProgressSession>>['db']
+  jest.mocked(requireProgressSession).mockResolvedValue({ db, userId: owner })
+
+  const completions = [
+    { completed: true },
+    { completed: true, selfGrade: 'right' },
+    { completed: true, selfGrade: 'wrong' },
+  ] as const
+  for (const [packet, question] of [
+    [expressionPacket, expression],
+    [notebookPacket, notebook],
+  ] as const) {
+    for (const completion of completions) {
+      const response = await submitAttempt(submission(packet.version, completion, question.id))
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({
+        questionTotal: 129, correct: null,
+        selfGrade: 'selfGrade' in completion ? completion.selfGrade : null,
+      })
+      expect(rpc).toHaveBeenLastCalledWith('v2_record_attempt', expect.objectContaining({
+        p_user_id: owner, p_activity: 'calc_self_check', p_item_id: question.id,
+        p_item_version: packet.version, p_answer: completion, p_correct: null,
+      }))
+    }
+  }
+
+  for (const answer of [null, [], 'x', {}, { completed: false }, { completed: 'true' },
+    { selfGrade: 'right' }, { completed: false, selfGrade: 'right' },
+    { completed: true, selfGrade: '' }, { completed: true, selfGrade: 'Choose a grade' },
+    { completed: true, selfGrade: null }, { completed: true, selfGrade: true },
+    { completed: true, selfGrade: 'Right' }, { completed: true, selfGrade: 'wrong ' },
+    { completed: true, correct: true }, { completed: true, expression: 'x' },
+    { completed: true, selfGrade: 'right', expression: 'x' }]) {
+    const response = await submitAttempt(submission(expressionPacket.version, answer, expression.id))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'invalid_answer' })
+  }
+  expect((await submitAttempt(submission(notebookPacket.version, { completed: true, expression: 'x' }, notebook.id))).status).toBe(400)
+  await expect(evaluateProgressAnswer(submission(notebookPacket.version, { completed: true }, notebook.id), true))
+    .rejects.toMatchObject({ status: 403, code: 'sign_in_required' })
+  expect(findStudyItem({ ...expressionPacket, staging: true }, expression.id)).toBeUndefined()
+  expect(findStudyItem({ ...expressionPacket, course: 'world' }, expression.id)).toBeUndefined()
+  expect((await submitAttempt(submission('unknown-version', { completed: true }, expression.id))).status).toBe(404)
+  process.env.GETA5_V2_CALC_AB_ROUTES = '0'
+  expect((await submitAttempt(submission(expressionPacket.version, { completed: true }, expression.id))).status).toBe(404)
+  expect(rpc).toHaveBeenCalledTimes(6)
+})
+
+test('replaying a Calc self-check returns the first saved grade for that session and item', async () => {
+  const catalog = (await readApprovedStudyPackages()).filter(packet => packet.course === 'calc-ab')
+  const packet = catalog.find(packet => packet.activities.numeric?.questions.some(question => question.response === 'self-check'))!
+  const question = packet.activities.numeric!.questions.find(question => question.response === 'self-check')!
+  const rpc = jest.fn().mockResolvedValue({ data: { status: 'replayed', questionTotal: 131, correct: null }, error: null })
+  const maybeSingle = jest.fn()
+  const eq = jest.fn()
+  eq.mockReturnValue({ eq, maybeSingle })
+  const select = jest.fn().mockReturnValue({ eq })
+  const from = jest.fn().mockReturnValue({ select })
+  const db = { rpc, from } as unknown as Awaited<ReturnType<typeof requireProgressSession>>['db']
+  jest.mocked(requireProgressSession).mockResolvedValue({ db, userId: owner })
+
+  maybeSingle.mockResolvedValueOnce({ data: { self_grade: 'right' }, error: null })
+  const submitWrong = () => submitAttempt(submission(packet.version, { completed: true, selfGrade: 'wrong' }, question.id))
+  const contested = await submitWrong()
+  expect(contested.status).toBe(200)
+  expect(await contested.json()).toEqual({ questionTotal: 131, correct: null, selfGrade: 'right' })
+  expect(from).toHaveBeenCalledWith('v2_practice_attempts')
+  expect(select).toHaveBeenCalledWith('self_grade:answer->>selfGrade')
+  expect(eq.mock.calls).toEqual([
+    ['user_id', owner], ['session_id', sessionId], ['item_id', question.id],
+    ['source', 'practice'], ['activity', 'calc_self_check'],
+  ])
+
+  maybeSingle.mockResolvedValueOnce({ data: { self_grade: null }, error: null })
+  const legacy = await submitWrong()
+  expect(legacy.status).toBe(200)
+  expect(await legacy.json()).toEqual({ questionTotal: 131, correct: null, selfGrade: null })
+
+  for (const error of [null, { message: 'Read failed' }]) {
+    maybeSingle.mockResolvedValueOnce({ data: null, error })
+    const unavailable = await submitWrong()
+    expect(unavailable.status).toBe(503)
+    expect(await unavailable.json()).toEqual({ error: 'persistence_unavailable' })
+  }
 })

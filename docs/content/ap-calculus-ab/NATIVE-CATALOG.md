@@ -29,8 +29,16 @@ The build keeps IDs stable and versions change with the topic payload. Flashcard
 
 The offline topic scripts in `scripts/content/flippedmath_calc_ab_topic_*.py` regenerate the 1.2, 1.16, 2.5, 6.2 corrective and 6.6 manifests. Each accepts the pinned `--cache`. The 6.2 and 6.6 scripts also take `--bank` with the extracted candidate index. Use `--help` for their output paths. These scripts independently check the worksheet answers against the graph, interval crossings, derivative rules or integral calculations. The other reviewed source manifests are checked in directly.
 
-## Numeric progress
+## Practice progress
 
-Migration `20261205185449_v2_calc_numeric.sql` adds the numeric activity to the signed-in receipt and draft checks before Calc is enabled. Signed-in students submit one string per blank to the existing attempts endpoint. It accepts exact rational numeric forms and any explicit decimal equivalents in the reviewed key. The server checks all blanks, and a valid answered question adds one receipt to the lifetime total using the existing retry and session/item deduplication. Symbolic expressions, notebook work and flashcard self-checks do not create numeric receipts. Other courses keep their existing storage behavior.
+Migration `20261205185449_v2_calc_numeric.sql` adds the numeric activity to the signed-in receipt and draft checks. Signed-in students submit one string per blank to the existing attempts endpoint. It accepts exact rational numeric forms and any explicit decimal equivalents in the reviewed key. The server checks all blanks, and a valid submission adds one receipt to the lifetime total.
 
-Review locally with `npm test -- --runInBand tests/v2-calc-catalog.test.ts`. Run `psql -X -f tests/v2-calc-numeric-db.sql` only on a fresh disposable PostgreSQL database. The database check uses a synthetic account and covers the existing lifetime baseline, receipt retries, rejection of a missing numeric grade, draft storage and client-role restrictions. This check passed on PostgreSQL 17.
+Migration `20261209150000_v2_calc_self_check.sql` lets students count the 357 expression questions and 352 notebook questions. After reviewing the worked solution, students select **I got it right** or **I got it wrong**. Either choice records one completion per question per session. The attempt stores the self-grade with a null automatic score, and study history labels it as self-graded. Opening a solution or skipping does not submit a completion. Older completion receipts display as completed. The migration adds credit going forward.
+
+Review locally with `npm test -- --runInBand tests/v2-calc-catalog.test.ts tests/v2-calc-practice.test.tsx`. Run `psql -X -f tests/v2-calc-numeric-db.sql` only on a fresh disposable PostgreSQL database. The database check uses a synthetic account and covers the existing lifetime baseline, receipt retries, numeric grades, self-check completions, draft storage and client-role restrictions.
+
+## Grading more practice
+
+- For a single derivative or other expression, review a separate server-side key with the allowed variables and domain. Accept algebraically equivalent forms with the intended domain. Include tests for changes to signs, exponents, and excluded points. For an indefinite integral, require the constant of integration when the question asks for the general family, and check that differentiating the submitted antiderivative gives the integrand on its domain.
+- For a problem with several checkable parts, give each part its own field. For example, in 5.4 students can enter the signs of the derivative on four intervals and select local maximum, local minimum or neither at each critical number.
+- For a sketch or proof, give students a worked solution and a rubric. Where the question has specific graph features or reasoning steps that can be checked objectively, those can become separately graded fields.
