@@ -1,9 +1,9 @@
 'use client'
 
 import { v2Route } from '@/lib/v2/routes'
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { classroomError, classroomRequest, courseName, localDate, localInputValue, toInstant } from '@/lib/v2/classroom-client'
-import { classroomFormats, classroomFormatLimits, classroomLabels, dashboardStart, isWrittenQuestion, type AssignmentDraftQuestion, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassPeriod, type Schedule } from '@/lib/v2/classroom-model'
+import { classroomFormats, classroomFormatLimits, classroomLabels, isWrittenQuestion, type AssignmentDraftQuestion, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassPeriod, type Schedule } from '@/lib/v2/classroom-model'
 import AssignmentQuestionEditor from './AssignmentQuestionEditor'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
@@ -11,8 +11,9 @@ import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 import { V2Loading } from '@/components/v2/V2Loading'
+import { V2UnitPickerRow } from '@/components/v2/V2UnitPickerRow'
 
-type ScheduleDraft = { release: string; due: string; dashboard: string }
+type ScheduleDraft = { release: string; due: string }
 type Request = {
   title: string
   instructions: string
@@ -43,7 +44,6 @@ function initialSchedule(): ScheduleDraft {
   return {
     release: localInputValue(new Date()),
     due: localInputValue(new Date(Date.now() + 3 * 86_400_000)),
-    dashboard: '',
   }
 }
 
@@ -71,6 +71,7 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
   const [title, setTitle] = useState('')
   const [instructions, setInstructions] = useState('')
   const [topics, setTopics] = useState<string[]>([])
+  const [openUnits, setOpenUnits] = useState<Record<number, boolean>>({})
   const [inventory, setInventory] = useState<ClassroomInventory | null>(null)
   const [inventoryError, setInventoryError] = useState('')
   const [counts, setCounts] = useState<Record<ClassroomFormat, string>>({ mcq: '0', vocab: '0', saq: '0', dbq: '0', leq: '0' })
@@ -82,7 +83,6 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
   const [pending, setPending] = useState<'setup' | 'questions' | 'publish' | null>(null)
   const [error, setError] = useState('')
   const questionsHeading = useRef<HTMLHeadingElement>(null)
-  const materialId = useId()
   const periods = classes.filter(period => period.course === course)
   const courses = Array.from(new Set(classes.map(period => period.course)))
   const available = (inventory?.units.flatMap(unit => unit.topics) || []).filter(topic => topics.includes(topic.id))
@@ -128,7 +128,6 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
         leqCount: Number(counts.leq),
         schedules: Object.entries(schedules).map(([classId, dates]) => ({
           classId, releaseAt: toInstant(dates.release), dueAt: toInstant(dates.due),
-          ...(dates.dashboard ? { dashboardFrom: toInstant(dates.dashboard) } : {}),
         })),
       }
       if (!input.schedules.length || !input.topics.length) {
@@ -206,6 +205,7 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
             setCourse(event.target.value)
             setSchedules({})
             setTopics([])
+            setOpenUnits({})
             setCounts({ mcq: '0', vocab: '0', saq: '0', dbq: '0', leq: '0' })
             setInventory(null)
             setInventoryError('')
@@ -223,26 +223,17 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
           {inventoryError && <p role="alert">{inventoryError}</p>}
           {!inventory && !inventoryError && <V2Loading layout="rows" message="Loading available material…" />}
           {inventory && !inventory.units.length && <p className="g5-muted">There are no assignable questions for this course yet.</p>}
-          {!!inventory?.units.length && <p className="g5-caption g5-muted v2-classroom-material-help">Check a unit to select it all, or open it to choose topics.</p>}
-          {inventory?.units.map(unit => {
-            const ids = unit.topics.map(topic => topic.id)
-            const selected = ids.filter(id => topics.includes(id)).length
-            const unitId = materialId + '-unit-' + unit.id
-            const title = `Unit ${unit.id}: ${unit.title}`
-            return <div className="v2-classroom-material-unit" key={unit.id}>
-              <label className="sr-only" htmlFor={unitId}>{title}</label>
-              <input id={unitId} type="checkbox" checked={selected === ids.length}
-                ref={input => { if (input) input.indeterminate = selected > 0 && selected < ids.length }}
-                onChange={event => selectTopics(ids, event.target.checked)} />
-              <details>
-                <summary>{title}</summary>
-                {unit.topics.map(topic => <label key={topic.id} className="v2-classroom-check v2-classroom-subunit">
-                  <input type="checkbox" checked={topics.includes(topic.id)} onChange={event => selectTopics([topic.id], event.target.checked)} />
-                  {' '}{topic.id.endsWith('.0') ? topic.title : topic.id + ' ' + topic.title}
-                </label>)}
-              </details>
+          {!!inventory?.units.length && <div className="v2-classroom-material-picker">
+            <div className="v2-section-title v2-units-header">
+              <p className="g5-caption g5-muted">Select a unit or individual topics.</p>
+              <button className="g5-button g5-button--quiet" type="button" disabled={!topics.length}
+                onClick={() => selectTopics(topics, false)}>Clear</button>
             </div>
-          })}
+            {inventory.units.map((unit, index) => <V2UnitPickerRow key={unit.id}
+              unit={{ ...unit, topics: unit.topics.map(topic => ({ ...topic, hideCode: topic.id.endsWith('.0') })) }}
+              selected={topics} onToggle={selectTopics} open={openUnits[unit.id] ?? index === 0}
+              onOpenChange={open => setOpenUnits(current => ({ ...current, [unit.id]: open }))} />)}
+          </div>}
         </fieldset>
         <fieldset>
           <legend>Workload</legend>
@@ -283,10 +274,6 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
               <label>Due <span className="v2-classroom-sr">for {period.name}</span>
                 <input className="g5-input" type="datetime-local" required value={dates.due} onChange={event => setSchedules(current => ({ ...current, [period.id]: { ...dates, due: event.target.value } }))} />
               </label>
-              <label>Show in To do earlier <span className="v2-classroom-sr">for {period.name}</span>
-                <input className="g5-input" type="datetime-local" value={dates.dashboard} onChange={event => setSchedules(current => ({ ...current, [period.id]: { ...dates, dashboard: event.target.value } }))} />
-                <small className="g5-muted">Optional. To do normally shows the assignment within 3 days of its due time once released.</small>
-              </label>
             </div>}
           </div>
         })}
@@ -301,7 +288,7 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
       <section className="v2-classroom-list" aria-label="Period schedules">
         {visibleReview.data.schedules.map(schedule => <div className="v2-classroom-row" key={schedule.classId}>
           <strong>{classes.find(period => period.id === schedule.classId)?.name}</strong>
-          <div><span>Visible {localDate(schedule.releaseAt)}</span><br /><span>Due {localDate(schedule.dueAt)}</span>{schedule.dashboardFrom && <><br /><span>Show in To do from {localDate(new Date(dashboardStart(schedule)).toISOString())}</span></>}</div>
+          <div><span>Visible {localDate(schedule.releaseAt)}</span><br /><span>Due {localDate(schedule.dueAt)}</span></div>
         </div>)}
       </section>
       <div className="v2-classroom-row">

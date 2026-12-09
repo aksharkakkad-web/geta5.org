@@ -2,13 +2,13 @@
 
 import Link from 'next/link'
 import { v2Route } from '@/lib/v2/routes'
-import { useEffect, useRef, useState, type FocusEvent } from 'react'
+import { useRef, useState, type FocusEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { ChevronDown } from 'lucide-react'
 import type { Unit } from '@/lib/v2/course-outline'
 import { v2Art, v2Courses } from '@/lib/v2/shell'
 import { V2Header } from './V2Chrome'
-import { V2ChangingCount, V2Reveal, V2SceneBackdrop } from './V2Interaction'
+import { V2ChangingCount, V2SceneBackdrop } from './V2Interaction'
+import { V2UnitPickerRow } from './V2UnitPickerRow'
 import { useWorldTopicProgress } from './useWorldTopicProgress'
 
 function UnitRow({ unit, selected, defaultOpen, world, preferredTopic, onChange }: {
@@ -17,52 +17,23 @@ function UnitRow({ unit, selected, defaultOpen, world, preferredTopic, onChange 
   const [expanded, setExpanded] = useState<boolean | null>(null)
   const open = expanded ?? defaultOpen
   const progress = useWorldTopicProgress(open && world ? String(unit.id) : null)
-  const box = useRef<HTMLInputElement>(null)
-  const ids = unit.topics.map(topic => topic.id)
-  const count = ids.filter(id => selected.includes(id)).length
-  const all = count === ids.length
-  useEffect(() => { if (box.current) box.current.indeterminate = count > 0 && count < ids.length }, [count, ids.length])
-
-  function toggleUnit() {
-    if (all) {
-      onChange(selected.filter(id => !ids.includes(id)))
-      return
-    }
-    onChange([...new Set([...selected, ...ids])])
-    setExpanded(true)
-  }
-
-  return <section className="v2-unit">
-    <div className="v2-unit-main">
-      <label>
-        <input ref={box} type="checkbox" checked={all} onChange={toggleUnit} />
-        <span><strong>Unit {unit.id}</strong> · {unit.title}</span>
-      </label>
-      <button className="g5-icon-button v2-unit-toggle" type="button" aria-expanded={open} aria-controls={`unit-${unit.id}-topics`}
-        aria-label={`${open ? 'Hide' : 'Show'} topics for Unit ${unit.id}`} onClick={() => setExpanded(!open)}>
-        <ChevronDown aria-hidden />
-      </button>
-    </div>
-    <V2Reveal id={`unit-${unit.id}-topics`} open={open}>
-      <div className="v2-topics">
-        {unit.topics.map(topic => {
-          const mcq = progress[topic.id]?.mcq
-          const mcqsDone = Boolean(mcq && mcq.total > 0 && mcq.answered >= mcq.total)
-          const frqDone = progress[topic.id]?.written === 'completed'
-          const current = topic.id === preferredTopic
-          return <label key={topic.id} data-topic-done={mcqsDone || frqDone} data-topic-current={current}>
-            <input type="checkbox" checked={selected.includes(topic.id)} onChange={event => onChange(event.target.checked ? [...selected, topic.id] : selected.filter(id => id !== topic.id))} />
-            <span className="v2-topic-copy"><span className="v2-topic-code">{topic.id}</span> {topic.title}</span>
-            {(current || mcqsDone || frqDone) && <span className="v2-topic-statuses">
-              {current && <span className="v2-topic-current">Current topic</span>}
-              {mcqsDone && <span>MCQs done</span>}
-              {frqDone && <span>FRQ done</span>}
-            </span>}
-          </label>
-        })}
-      </div>
-    </V2Reveal>
-  </section>
+  return <V2UnitPickerRow unit={unit} selected={selected} open={open} onOpenChange={setExpanded}
+    onToggle={(ids, checked) => onChange(checked ? [...new Set([...selected, ...ids])] : selected.filter(id => !ids.includes(id)))}
+    topicStatus={id => {
+      const mcq = progress[id]?.mcq
+      const mcqsDone = Boolean(mcq && mcq.total > 0 && mcq.answered >= mcq.total)
+      const frqDone = progress[id]?.written === 'completed'
+      const current = id === preferredTopic
+      return {
+        done: mcqsDone || frqDone,
+        current,
+        content: (current || mcqsDone || frqDone) && <span className="v2-topic-statuses">
+          {current && <span className="v2-topic-current">Current topic</span>}
+          {mcqsDone && <span>MCQs done</span>}
+          {frqDone && <span>FRQ done</span>}
+        </span>,
+      }
+    }} />
 }
 
 export function V2Course({ courseId, units, initial, fromActivity, preferredTopic, fullSwitch = false }: {

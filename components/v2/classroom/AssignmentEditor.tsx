@@ -44,7 +44,6 @@ export default function AssignmentEditor({ id }: { id: string }) {
   const [instructions, setInstructions] = useState('')
   const [release, setRelease] = useState('')
   const [due, setDue] = useState('')
-  const [dashboard, setDashboard] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
@@ -60,7 +59,6 @@ export default function AssignmentEditor({ id }: { id: string }) {
       setInstructions(data.instructions)
       setRelease(localInput(data.releaseAt))
       setDue(localInput(data.dueAt))
-      setDashboard(localInput(data.dashboardFrom))
     } catch (cause) {
       setError(classroomError(cause))
     } finally {
@@ -80,9 +78,7 @@ export default function AssignmentEditor({ id }: { id: string }) {
       // Preserve seconds and the original UTC offset for unchanged fields.
       const releaseAt = release === localInput(settings.releaseAt) ? new Date(settings.releaseAt).toISOString() : toInstant(release)
       const dueAt = due === localInput(settings.dueAt) ? new Date(settings.dueAt).toISOString() : toInstant(due)
-      const dashboardFrom = dashboard === localInput(settings.dashboardFrom)
-        ? settings.dashboardFrom && new Date(settings.dashboardFrom).toISOString()
-        : dashboard ? toInstant(dashboard) : null
+      const dashboardFrom = settings.dashboardFrom && new Date(settings.dashboardFrom).toISOString()
       const data = await classroomRequest<Settings>('', {
         action: 'edit-assignment', releaseId: id, title, instructions,
         releaseAt, dueAt, dashboardFrom,
@@ -131,7 +127,6 @@ export default function AssignmentEditor({ id }: { id: string }) {
             {!settings.canEditRelease && <small className="g5-muted">Students already have access.</small>}
           </label>
           <label>Due<input type="datetime-local" className="g5-input" required value={due} onChange={event => setDue(event.target.value)} /></label>
-          <label>Show in To do earlier<input type="datetime-local" className="g5-input" value={dashboard} onChange={event => setDashboard(event.target.value)} /></label>
         </div>
       </section>
       <p className="g5-muted">Students who already submitted keep their original receipt.</p>

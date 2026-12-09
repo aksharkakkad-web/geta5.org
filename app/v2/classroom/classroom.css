@@ -59,7 +59,7 @@
   gap: 18px;
 }
 
-.v2-classroom-form label:not(.v2-classroom-check,.v2-classroom-choice),
+.v2-classroom-form label:not(.v2-classroom-check,.v2-classroom-choice,.v2-unit label),
 .v2-classroom-field {
   display: grid;
   gap: 6px;
@@ -67,17 +67,14 @@
   font-weight: 600;
 }
 
-.v2-classroom .v2-classroom-material-help { margin-block: 4px 10px; }
-.v2-classroom-material-unit {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: start;
-  column-gap: 10px;
-  border-top: 1px solid var(--g5-color-line);
+.v2-classroom-material-picker {
+  border: 1px solid var(--g5-color-line);
+  border-radius: var(--g5-radius-md);
+  overflow: clip;
 }
-.v2-classroom-material-unit > input { width: 16px; height: 16px; margin: 13px 0 0; }
-.v2-classroom-material-unit summary { padding-block: 9px; min-height: 42px; cursor: pointer; }
-.v2-classroom-material-unit .v2-classroom-subunit { margin-inline-start: 0; }
+.v2-classroom-material-picker :is(.v2-unit-main, .v2-units-header) { padding-inline: 14px; }
+.v2-classroom-material-picker .v2-topics { padding-inline: 16px; }
+.v2-classroom-material-picker input[type="checkbox"] { accent-color: var(--g5-color-link); }
 
 .v2-classroom :is(input,select,textarea) { max-width: 100%; min-width: 0; }
 .v2-classroom input[type="checkbox"],
@@ -112,7 +109,6 @@
 
 .v2-classroom fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
 .v2-classroom-check { display: flex; align-items: center; gap: 9px; min-height: 36px; }
-.v2-classroom-subunit { margin-left: 20px; }
 .v2-classroom-schedule { padding: 10px 0; border-top: 1px solid var(--g5-color-line); }
 
 .v2-classroom-list > :is(h2,p):first-child { margin-bottom: 8px; }

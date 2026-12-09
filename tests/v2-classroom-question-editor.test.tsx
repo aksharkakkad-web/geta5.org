@@ -2,6 +2,7 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import AssignmentBuilder from '@/components/v2/classroom/AssignmentBuilder'
+import AssignmentEditor from '@/components/v2/classroom/AssignmentEditor'
 import type { AssignmentDraftQuestion, AssignmentQuestion } from '@/lib/v2/classroom-model'
 
 const mockRequest = jest.fn()
@@ -98,8 +99,32 @@ test('new assignment opens with the chosen class and course selected', async () 
     await act(async () => root.render(<AssignmentBuilder classes={[...classes, calc]} periodId={calc.id} />))
     expect(control(host, 'Course').value).toBe(calc.course)
     expect((control(host, 'Calculus period') as HTMLInputElement).checked).toBe(true)
+    expect(host.querySelectorAll('input[type="datetime-local"]')).toHaveLength(2)
     expect(host.querySelector('a')?.href).toContain('period=period-2')
     expect(mockRequest).toHaveBeenCalledWith('?view=catalog&course=calc-ab')
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
+
+test('editing an assignment preserves a saved early To do time without showing the field', async () => {
+  const settings = {
+    id: 'release-1', className: 'Target period', title: 'Topic homework', instructions: '',
+    releaseAt: '2026-12-09T14:00:00Z', dueAt: '2026-12-16T14:00:00Z',
+    dashboardFrom: '2026-12-10T14:00:00Z', assignmentRevision: 1, releaseRevision: 1, canEditRelease: true, history: [],
+  }
+  mockRequest.mockResolvedValue(settings)
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  try {
+    await act(async () => root.render(<AssignmentEditor id={settings.id} />))
+    expect(host.querySelectorAll('input[type="datetime-local"]')).toHaveLength(2)
+    await submit(host.querySelector('form')!)
+    expect(mockRequest).toHaveBeenLastCalledWith('', expect.objectContaining({
+      action: 'edit-assignment', dashboardFrom: '2026-12-10T14:00:00.000Z',
+    }))
   } finally {
     await act(async () => root.unmount())
     host.remove()
@@ -119,11 +144,13 @@ test('workload appears after selecting material and counts overlapping vocab onl
     await act(async () => root.render(<AssignmentBuilder classes={classes} />))
     expect(host.textContent).toContain('Select a unit or topic under Material')
     expect(host.textContent).not.toContain('0 available')
-    await act(async () => control(host, 'Unit 1: First unit').click())
+    const unit = control(host, 'Unit 1 · First unit') as HTMLInputElement
+    await act(async () => unit.click())
     expect((control(host, 'Vocab terms') as HTMLInputElement).max).toBe('3')
     expect((control(host, 'DBQs') as HTMLInputElement).max).toBe('1')
     await set(control(host, 'Vocab terms'), '3')
     await act(async () => control(host, '1.2 Second topic').click())
+    expect(unit.indeterminate).toBe(true)
     expect(control(host, 'Vocab terms').value).toBe('2')
   } finally {
     await act(async () => root.unmount())
