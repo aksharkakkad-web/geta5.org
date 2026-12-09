@@ -79,9 +79,30 @@ test('reduced motion keeps the field error and pending email verification has it
     const action = host.querySelector('form button.g5-button--primary')
     expect(action?.querySelector('svg.v2-confirmed-mark')).not.toBeNull()
     expect(action?.textContent).toBe('Request received')
-    expect(host.querySelector('[role="status"]')?.textContent).toContain('If this email is new to GetA5')
+    expect(host.querySelector('[role="status"]')?.textContent).toContain('Check your inbox for a confirmation link')
     expect(host.querySelector('a[href*="mode=login"]')).not.toBeNull()
     expect(host.querySelector('a[href*="mode=forgot"]')).not.toBeNull()
     expect(new URL(mockSignUp.mock.calls[0][0].options.emailRedirectTo).searchParams.get('mode')).toBe('confirm')
+  }, 'signup')
+})
+
+test.each(['user_already_exists', 'email_exists'])('signup gives the same next steps for %s as for email confirmation', async code => {
+  await renderAccount(async host => {
+    mockSignUp.mockResolvedValue({ data: { session: null }, error: null })
+    await submit(host)
+    const message = host.querySelector('[role="status"]')?.textContent
+    expect(message).toContain('Already have an account? Sign in or reset your password below.')
+    expect(host.querySelector('input[type="email"]')?.getAttribute('aria-describedby')).toBe('v2-account-email-help')
+    expect(host.querySelector('#v2-account-email-help')?.textContent).toContain('enter your school email below')
+    mockSignUp.mockResolvedValue({ data: { session: null }, error: { code } })
+    await submit(host)
+    expect(host.querySelector('[role="status"]')?.textContent).toBe(message)
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(host.querySelector('a[href*="mode=login"]')?.textContent).toBe('Sign in instead')
+    expect(host.querySelector('a[href*="mode=forgot"]')).not.toBeNull()
+
+    mockSignUp.mockResolvedValue({ data: { session: null }, error: { code: 'unexpected_failure' } })
+    await submit(host)
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('Could not create the account')
   }, 'signup')
 })

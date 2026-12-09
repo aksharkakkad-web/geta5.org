@@ -3,6 +3,7 @@
 - Student assignments: `/v2/classroom`.
 - Join with a class code: `/v2/classroom?join=1` opens a code-only dialog after sign-in. The request appears for the teacher in the class roster. Students can choose **Check approval** or return to the tab to refresh their status. Approval enables access to the class and its assignments.
 - Teacher workspace: `/v2/classroom?teacher=1`.
+- The teacher workspace opens on class management. **My student assignments** opens the signed-in user's own assignment list, with a **Teacher workspace** link for users who have enabled it. **Study pilot checks** is in Account. Existing pilot enrollment and report permissions still apply.
 - The dashboard can read `GET /api/v2/classroom` and link to `/v2/classroom?work=<release-id>` for an authorized, released assignment.
 
 Apply the progress and classroom migrations in order in an isolated Supabase environment. Signed-in users can select **Open teacher workspace**. The classroom endpoint enables the tools for that account using its existing Auth user ID, so users can create and manage their own classes immediately. Consented pilot reports retain their separate manual approval. The route uses the existing Supabase session and server-only key. An unconfigured environment displays a classroom unavailable state.

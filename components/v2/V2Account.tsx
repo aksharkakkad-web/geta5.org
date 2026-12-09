@@ -19,6 +19,8 @@ const errors: Record<string, string> = {
   unavailable: 'Account access is unavailable in this environment.',
 }
 
+const signupMessage = 'Check your inbox for a confirmation link if you’re new to GetA5. Already have an account? Sign in or reset your password below.'
+
 export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllowed }: {
   mode?: string; returnTo: string; error?: string; notice?: string; hasRecovery: boolean; demoAllowed: boolean
 }) {
@@ -73,9 +75,12 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
         setMessage('If an account uses that email, a reset link is on its way.')
       } else if (signup) {
         const result = await client.auth.signUp({ email, password, options: { emailRedirectTo: v2AccountCallbackUrl(returnTo, 'confirm') } })
-        if (result.error) throw new Error('Could not create the account. Try again or sign in.')
-        if (result.data.session) location.assign(returnTo)
-        else setMessage('If this email is new to GetA5, a confirmation link will be sent to your inbox.')
+        // Match Auth's email-confirmation response for both new and existing accounts.
+        if (result.error && result.error.code !== 'user_already_exists' && result.error.code !== 'email_exists') {
+          throw new Error('Could not create the account. Try again or sign in.')
+        }
+        if (result.data?.session) location.assign(returnTo)
+        else setMessage(signupMessage)
       } else {
         const result = await client.auth.signInWithPassword({ email, password })
         if (result.error?.code === 'invalid_credentials') {
@@ -157,16 +162,21 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
       </> : reset && !hasRecovery ? <p>This reset link expired. <Link href={href('forgot')}>Request a new one</Link>.</p> : <>
         {!forgot && !reset && <>
           <GoogleSignInButton pending={pending} onClick={google} />
-          <p className="g5-caption g5-muted">If your school blocks Google sign-in, use email and a GetA5 password below.</p>
+          <p className="g5-caption g5-muted" id="v2-account-email-help">
+            <strong>Using a school email?</strong> {signup
+              ? 'If Google sign-in is blocked, enter your school email below and create a GetA5 password.'
+              : 'If Google sign-in is blocked, enter your school email and your GetA5 password below.'}
+          </p>
         </>}
         <form className="v2-form" onSubmit={submit}>
-          {!reset && <label>Email<input type="email" autoComplete="email" required readOnly={pending} maxLength={254} value={email} onChange={event => {
+          {!reset && <label>Email<input type="email" autoComplete="email" aria-describedby={forgot ? undefined : 'v2-account-email-help'}
+            required readOnly={pending} maxLength={254} value={email} onChange={event => {
             setEmail(event.target.value)
             setCredentialRejection(null)
             setMessage('')
           }} /></label>}
           {!forgot && <div className="v2-password">
-            <label htmlFor="v2-account-password">{reset ? 'New password' : 'Password'}</label>
+            <label htmlFor="v2-account-password">{reset ? 'New password' : 'GetA5 password'}</label>
             <div className="v2-password-control">
               <input id="v2-account-password" ref={passwordField} type={showPassword ? 'text' : 'password'}
                 className={credentialRejection ? 'v2-invalid-field' : undefined}
@@ -192,13 +202,14 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
           {emailStepConfirmed && forgot && <button className="g5-button g5-button--quiet" type="submit">Send again</button>}
         </form>
         <div className="v2-actions">
-          {!forgot && !reset && <Link href={href(signup ? 'login' : 'signup')}>{signup ? 'Already have an account? Sign in' : 'Create an account'}</Link>}
+          {!forgot && !reset && <Link href={href(signup ? 'login' : 'signup')}>{signup ? 'Sign in instead' : 'Create an account'}</Link>}
           {!forgot && !reset && (!signup || emailStepConfirmed) && <Link href={href('forgot')}>Forgot password?</Link>}
           {(forgot || reset) && <Link href={href('login')}>Back to sign in</Link>}
         </div>
       </>}
       {ready && settings && <nav aria-label="GetA5 resources" className="v2-actions v2-account-links">
         <a href="/feedback">Send feedback</a><a href="/score-report">Report an AP score</a><a href="/founder">About GetA5</a>
+        {!demo && <Link href={v2Route('/v2/efficacy')}>Study pilot checks</Link>}
       </nav>}
     </main>
   </>

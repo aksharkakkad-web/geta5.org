@@ -6,6 +6,10 @@ My courses uses full-width cards for up to four courses and a two-column layout 
 
 The guide opens with a recap and highlighted terms. It offers a Heimler topic lesson or a labeled unit review, detailed reading, and expandable citations. Text, image, and table stimuli share a reading layout. Topic 6.1 uses the independently reviewed AMSCO-aligned revision. The previous exact package is archived so saved versioned links can still open it. MCQ and vocabulary records are carried unchanged.
 
+## Account access
+
+Email sign-in is the fallback when a school blocks Google sign-in. New users create a GetA5 password with an inbox they can access. When email signup requires confirmation, the page offers the same inbox, sign-in, and password-reset steps for both new and already-registered addresses. Supabase Auth owns account creation and duplicate handling.
+
 ## Released writing practice
 
 The reviewed unit-written manifest in the private release catalog determines which AP World tasks are available. The in-app prompt bank in `docs/content/ap-world-history/released-questions.json` covers 67 released tasks from 2021–2026, including all 42 questions restored from the legacy bank. Two original SAQs bring the total to 69. Each paraphrased prompt was checked against its official question and scoring pages. When a task needs an excerpt, poster, or documents, students open the original material from the writing screen. A prompt is displayed inline only when its approved question ID, source URL, and page match. Otherwise students can open the official question and write in GetA5. The 2021 and 2022 sources use verified archived copies of the College Board PDFs. See the [written bank audit and rebuild instructions](content/ap-world-history/README.md) before packing the private release catalog. [College Board released exams and scoring guidelines](https://apcentral.collegeboard.org/courses/ap-world-history/exam/past-exam-questions)

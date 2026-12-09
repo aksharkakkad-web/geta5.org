@@ -309,11 +309,13 @@ function EnsureCourseSetup({ children }: { children: ReactNode }) {
   return redirect ? <V2Loading layout="form" message="Loading course setup…" /> : children
 }
 
-export function V2AuthGate({ href }: { href: string }) {
+export function V2AuthGate({
+  href, heading = 'Keep studying', description = 'Sign in or create an account to continue. We’ll save your place.',
+}: { href: string; heading?: string; description?: string }) {
   const { openSignIn } = useV2()
   return <section className="v2-panel v2-gate">
-    <h1>Keep studying</h1>
-    <p>Sign in or create an account to continue. We’ll save your place.</p>
+    <h1>{heading}</h1>
+    <p>{description}</p>
     <div className="v2-actions">
       <button type="button" className="g5-button g5-button--primary" aria-haspopup={usesCleanV2Routes() ? 'dialog' : undefined}
         onClick={event => openSignIn(href, event.currentTarget)}>Continue to sign in</button>
