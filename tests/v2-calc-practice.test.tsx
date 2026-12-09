@@ -8,7 +8,9 @@ import { CalcPractice } from '@/components/v2/study/CalcPractice'
 jest.mock('@/components/v2/V2Provider', () => ({ useStudyDraft: jest.fn(), useV2: jest.fn() }))
 jest.mock('@/components/v2/study/CalcMath', () => ({ CalcMath: ({ children }: { children: ReactNode }) => <>{children}</> }))
 jest.mock('@/components/v2/study/CalcMathField', () => ({
-  CalcMathField: () => <div className="calc-study-math-entry"><input aria-label="Your expression" /></div>,
+  CalcMathField: ({ value, onChange, readOnly }: { value: string; onChange: (value: string) => void; readOnly?: boolean }) =>
+    <div className="calc-study-math-entry"><input aria-label="Your expression" value={value} readOnly={readOnly}
+      onChange={event => onChange(event.currentTarget.value)} /></div>,
 }))
 
 const submitAttempt = jest.fn()
@@ -55,6 +57,26 @@ async function click(label: string) {
 
 async function enter(target: HTMLElement) {
   await act(async () => target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })))
+}
+
+async function typeExpression(value: string) {
+  const input = host.querySelector<HTMLInputElement>('input')!
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  return input
+}
+
+const keyedPractice = {
+  ...props,
+  content: { questions: [question] },
+  expressionQuestionIds: [question.id],
+  localExpressionKeys: { [question.id]: { variable: 'x', expression: '3x^2' } },
+}
+
+function useServerReceipts() {
+  jest.mocked(useV2).mockReturnValue({ ...jest.mocked(useV2).getMockImplementation()!(), demo: false })
 }
 
 it('requires an explicit self-grade after revealing via Enter, then advances on Enter', async () => {
@@ -151,4 +173,62 @@ it('reports self-grades separately from numeric accuracy', async () => {
   }
   await act(async () => root.render(<CalcPractice {...props} content={{ questions: [question, notebook, numeric] }} />))
   expect(host.textContent).toContain('1 out of 1 checked answers correct · Self-graded (1 right, 1 wrong)')
+})
+
+it('checks equivalent expressions on Enter in demo and advances on a fresh Enter', async () => {
+  submitAttempt.mockResolvedValueOnce({ correct: true, questionTotal: 1 })
+  await act(async () => root.render(<CalcPractice {...keyedPractice} />))
+  expect(button('Check answer').disabled).toBe(true)
+  expect(button('View worked solution').disabled).toBe(false)
+  await enter(await typeExpression('x^2+x^2+x^2'))
+
+  expect(submitAttempt).toHaveBeenCalledWith(expect.objectContaining({ answer: { expression: 'x^2+x^2+x^2' }, correct: true }))
+  expect(host.querySelector('[role=status]')?.textContent).toBe('Correct')
+  expect(document.activeElement?.textContent).toBe('Worked solution')
+  await enter(document.activeElement as HTMLElement)
+  expect(host.textContent).toContain('1 out of 1 checked answers correct')
+})
+
+it('leaves an unsupported response editable and lets the student self-grade', async () => {
+  useServerReceipts()
+  submitAttempt.mockRejectedValueOnce(Object.assign(new Error('unsupported'), { code: 'expression_not_supported' }))
+  await act(async () => root.render(<CalcPractice {...keyedPractice} localExpressionKeys={undefined} />))
+  const input = await typeExpression('sin(x)')
+  await click('Check answer')
+
+  expect(host.querySelector('[role=alert]')?.textContent).toContain('This expression couldn’t be checked')
+  expect(host.querySelector('[role=status]')).toBeNull()
+  expect(input.readOnly).toBe(false)
+  expect(input.value).toBe('sin(x)')
+  await click('View worked solution')
+  await click('I got it wrong')
+  expect(submitAttempt.mock.calls.map(([entry]) => entry.answer)).toEqual([{ expression: 'sin(x)' }, { completed: true, selfGrade: 'wrong' }])
+  expect(submitAttempt.mock.calls[0][0].id).not.toBe(submitAttempt.mock.calls[1][0].id)
+  expect(host.querySelector('[role=status]')?.textContent).toBe('Self-graded as wrong')
+})
+
+it('retries the same expression after a lost response and shows the saved self-grade', async () => {
+  useServerReceipts()
+  submitAttempt.mockRejectedValueOnce(new Error('network'))
+    .mockResolvedValueOnce({ correct: null, questionTotal: 1, selfGrade: 'right' })
+  await act(async () => root.render(<CalcPractice key="first" {...keyedPractice} />))
+  await typeExpression('3x^2')
+  await click('Check answer')
+
+  await act(async () => root.render(<CalcPractice key="reloaded" {...keyedPractice} />))
+  expect(host.querySelector<HTMLInputElement>('input')?.readOnly).toBe(true)
+  expect(host.querySelector<HTMLInputElement>('input')?.value).toBe('3x^2')
+  await click('Check again')
+  expect(submitAttempt.mock.calls[1][0]).toEqual(submitAttempt.mock.calls[0][0])
+  expect(host.querySelector('[role=status]')?.textContent).toBe('Self-graded as right')
+})
+
+it('shows a saved automatic result when a self-grade replays it', async () => {
+  submitAttempt.mockResolvedValueOnce({ correct: false, questionTotal: 1 })
+  await act(async () => root.render(<CalcPractice {...keyedPractice} />))
+  await click('View worked solution')
+  await click('I got it right')
+  expect(host.querySelector('[role=status]')?.textContent).toBe('Incorrect')
+  await click('View results')
+  expect(host.textContent).toContain('0 out of 1 checked answers correct')
 })

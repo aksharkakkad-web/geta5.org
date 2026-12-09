@@ -6,7 +6,7 @@ import { readCalcSelfGrade } from '@/lib/v2/study-types'
 export async function POST(request: Request) {
   return respondToProgress(async () => {
     const { db, userId } = await requireProgressSession(request)
-    const { attempt, item, correct } = await evaluateProgressAnswer(request)
+    const { attempt, item, correct, isExpression } = await evaluateProgressAnswer(request)
     const { data, error } = await db.rpc('v2_record_attempt', {
       p_user_id: userId,
       p_attempt_id: attempt.id,
@@ -20,16 +20,19 @@ export async function POST(request: Request) {
     if (error || !data) throw new ProgressError(503, 'persistence_unavailable')
     if (data.status === 'attempt_conflict') throw new ProgressError(409, 'attempt_conflict')
     const result = { questionTotal: progressTotal(data.questionTotal), correct: data.correct }
-    if (item.activity !== 'calc_self_check') return progressJson(result)
+    if (typeof data.correct === 'boolean' || (item.activity !== 'calc_self_check' && !isExpression)) {
+      return progressJson(result)
+    }
 
     if (data.status === 'replayed') {
-      // A retry may submit a different grade for the same session and item.
+      // Either mode may replay an earlier self-check for the same session and item.
       const receipt = await db.from('v2_practice_attempts').select('self_grade:answer->>selfGrade')
         .eq('user_id', userId).eq('session_id', attempt.sessionId).eq('item_id', item.id)
         .eq('source', 'practice').eq('activity', 'calc_self_check').maybeSingle()
       if (receipt.error || !receipt.data) throw new ProgressError(503, 'persistence_unavailable')
       return progressJson({ ...result, selfGrade: readCalcSelfGrade(receipt.data.self_grade) })
     }
+    if (isExpression) throw new ProgressError(503, 'persistence_unavailable')
     return progressJson({ ...result, selfGrade: readCalcSelfGrade((attempt.answer as { selfGrade?: unknown }).selfGrade) })
   })
 }

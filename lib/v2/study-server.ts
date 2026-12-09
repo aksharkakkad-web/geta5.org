@@ -1,6 +1,8 @@
 import { lstat, readdir, readFile, stat } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
+import calcExpressionCatalog from '@/content/v2-study-keys/calc-ab-expressions.json'
+import type { AlgebraicAnswerKey } from './algebraic-answers'
 import { stagingStudyPackage } from './study-catalog'
 import { isNumericAnswer } from './numeric-answers'
 import { usesCalcAbCourse } from './routes'
@@ -10,12 +12,35 @@ const contentRoot = path.join(process.cwd(), 'content', 'v2-study')
 const archiveRoot = path.join(process.cwd(), 'content', 'v2-study-archive')
 const itemKey = /^[a-z0-9][a-z0-9._:-]{0,119}$/i
 type RecordValue = Record<string, unknown>
+type ServerStudyItem = NonNullable<ReturnType<typeof findStudyItem>> & { calcExpressionKey?: AlgebraicAnswerKey }
 const object = (value: unknown): value is RecordValue => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const text = (value: unknown, max = 40000): value is string => typeof value === 'string' && !!value.trim() && value.length <= max
 const id = (value: unknown): value is string => text(value, 120) && itemKey.test(value)
 const integer = (value: unknown, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= max
 const list = (value: unknown, max = 150): value is unknown[] => Array.isArray(value) && value.length > 0 && value.length <= max
 const distinct = (values: unknown[]) => new Set(values).size === values.length
+
+/** Keys stay on the server. Study screens can project the eligible question IDs. */
+export function calcExpressionKeys(packet: StudyPackage): Record<string, AlgebraicAnswerKey> {
+  const catalog: unknown = calcExpressionCatalog
+  if (packet.course !== 'calc-ab' || packet.staging || !object(catalog)) return {}
+
+  return Object.fromEntries((packet.activities.numeric?.questions ?? []).flatMap(question => {
+    if (question.response !== 'expression' || !Object.hasOwn(catalog, question.id)) return []
+    const key = catalog[question.id]
+    if (!object(key) || key.version !== packet.version || !text(key.variable, 1) ||
+        !/^[a-z]$/i.test(key.variable) || !text(key.expression, 1500)) return []
+    return [[question.id, { variable: key.variable, expression: key.expression }]]
+  }))
+}
+
+function findServerStudyItem(packet: StudyPackage, itemId: string): ServerStudyItem | undefined {
+  const item = findStudyItem(packet, itemId)
+  if (item?.activity !== 'calc_self_check') return item
+
+  const expressionKeys = calcExpressionKeys(packet)
+  return Object.hasOwn(expressionKeys, itemId) ? { ...item, calcExpressionKey: expressionKeys[itemId] } : item
+}
 
 const optionalHttps = (value: unknown) => value === undefined || value === null || isHttpsUrl(value)
 const approvedStimulus = (value: unknown, allowImageOnly: boolean) => object(value) &&
@@ -305,7 +330,7 @@ export async function resolveVersionedStudyItem(
   if (version !== undefined && !itemKey.test(version)) return undefined
   const matches = active.flatMap((packet) => {
     if (!courseEnabled(packet.course) || (version !== undefined && packet.version !== version)) return []
-    const item = findStudyItem(packet, itemId)
+    const item = findServerStudyItem(packet, itemId)
     return item ? [{ item, key: sharedVocabKey(packet, itemId) }] : []
   })
   // Identical shared vocab grades the same everywhere; any other repeat is ambiguous.
@@ -318,7 +343,7 @@ export async function resolveVersionedStudyItem(
     const topics = await readdir(path.join(directory, course), { withFileTypes: true }).catch(() => [])
     return Promise.all(topics.filter((entry) => entry.isDirectory() && topicKey.test(entry.name)).map(async ({ name: topic }) => {
       const packet = await readApprovedStudyRevision(course, topic, version, directory)
-      return packet ? findStudyItem(packet, itemId) : undefined
+      return packet ? findServerStudyItem(packet, itemId) : undefined
     }))
   }))
   const items = nested.flat().filter((item) => item !== undefined)
