@@ -2,6 +2,8 @@ import { checkNumericAnswer } from './numeric-answers'
 
 export type StudyActivity = 'guide' | 'vocab' | 'mcq' | 'numeric' | 'saq' | 'dbq' | 'leq'
 export type ScoredActivity = Exclude<StudyActivity, 'guide'>
+type PracticeReceiptActivity = ScoredActivity | 'calc_self_check'
+export type CalcSelfGrade = 'right' | 'wrong'
 export type WrittenActivity = 'saq' | 'dbq' | 'leq'
 export type StudyScope = { course: string; topics: string[] }
 
@@ -221,14 +223,33 @@ function requireText(value: unknown, max: number) {
   return value.trim()
 }
 
+export function readCalcSelfGrade(value: unknown): CalcSelfGrade | null {
+  return value === 'right' || value === 'wrong' ? value : null
+}
+
 export function findStudyItem(packet: StudyPackage, id: string): {
-  id: string; version: string; activity: ScoredActivity; check: (answer: unknown) => boolean | null
+  id: string; version: string; activity: PracticeReceiptActivity; check: (answer: unknown) => boolean | null
 } | undefined {
   const base = { id, version: packet.version }
   const numeric = packet.activities.numeric?.questions.find(question => question.id === id)
   const keys = packet.numericAnswers?.[id]
   if (numeric?.response === 'numeric' && keys) {
     return { ...base, activity: 'numeric', check: answer => checkNumericAnswer(answer, keys) }
+  }
+  if (packet.course === 'calc-ab' && !packet.staging &&
+      (numeric?.response === 'expression' || numeric?.response === 'self-check')) {
+    return { ...base, activity: 'calc_self_check', check(answer) {
+      if (!answer || typeof answer !== 'object' || Array.isArray(answer)) throw new Error('Invalid response')
+      const completion = answer as Record<string, unknown>
+      if (completion.completed !== true || !Object.hasOwn(completion, 'completed') ||
+          Object.keys(completion).some(key => key !== 'completed' && key !== 'selfGrade')) {
+        throw new Error('Invalid response')
+      }
+      if (Object.hasOwn(completion, 'selfGrade') && readCalcSelfGrade(completion.selfGrade) === null) {
+        throw new Error('Invalid response')
+      }
+      return null
+    } }
   }
   const mcq = packet.activities.mcq?.questions.find((question) => question.id === id)
   if (mcq) return { ...base, activity: 'mcq', check(answer) {

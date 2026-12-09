@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { setAccountContext, v2AccountHeaders } from '@/lib/v2/account-context-client'
 import { recordGuestAttempt, safeV2Return, TRIAL_LIMIT, type StudyAttempt } from '@/lib/v2/shell'
+import { readCalcSelfGrade, type CalcSelfGrade } from '@/lib/v2/study-types'
 import type { StudyMetrics } from '@/lib/v2/study-activity'
 import { studyActivitySaved, useStudyActivity, type StudyClock } from './useStudyActivity'
 import { V2SignInDialog } from './V2SignInDialog'
@@ -21,7 +22,7 @@ type Progress = {
   studyMetrics?: StudyMetrics | null
   serverTime?: number
 }
-type Receipt = { correct: boolean | null; questionTotal: number | null }
+type Receipt = { correct: boolean | null; questionTotal: number | null; selfGrade?: CalcSelfGrade | null }
 type StudyKey = { activity: string; course: string; topics: string; version?: string }
 type DraftCache = { draft: unknown; revision: number }
 type V2Context = Omit<Progress, 'courses'> & {
@@ -231,7 +232,12 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
       const updated = existing ? entries : [...entries, attempt]
       putLocal('geta5-v2-local-test-attempts', updated)
       setProgress(previous => ({ ...previous, questionTotal: updated.length }))
-      return { questionTotal: updated.length, correct: (existing ?? attempt).correct ?? null }
+      const saved = existing ?? attempt
+      const receipt: Receipt = { questionTotal: updated.length, correct: saved.correct ?? null }
+      if (saved.answer && typeof saved.answer === 'object' && 'completed' in saved.answer && saved.answer.completed === true) {
+        receipt.selfGrade = readCalcSelfGrade('selfGrade' in saved.answer ? saved.answer.selfGrade : null)
+      }
+      return receipt
     }
     if (progress.authenticated) {
       const { id, itemId, itemVersion, sessionId, answer } = attempt

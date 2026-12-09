@@ -17,7 +17,7 @@ type History = {
     id: string; subject: string; question_id: string; responses: Record<string, string>;
     grading_status: string; created_at: string; frq_results: { total_score: number; max_score: number } | null
   }[] | null
-  practice: { item_id: string; activity: string; is_correct: boolean | null; accepted_at: string; source: string }[] | null
+  practice: { item_id: string; activity: string; is_correct: boolean | null; accepted_at: string; source: string; self_grade?: string | null }[] | null
 }
 const courseName = (subject: string) => v2Courses.find(course => course.legacy === subject)?.name ?? subject
 const formatDate = (date: string) => new Date(date).toLocaleDateString()
@@ -67,7 +67,16 @@ export function V2History() {
           <section className="v2-panel">
             <h2 className="g5-heading">Recent V2 practice</h2>
             {record.practice === null ? <p>Practice history is unavailable.</p> : record.practice.length === 0 ? <p>No submitted V2 practice yet.</p> : <ul>
-              {record.practice.map((attempt, index) => <li key={attempt.item_id + index}>{attempt.activity.toUpperCase()} · {formatDate(attempt.accepted_at)} · {attempt.is_correct === null ? 'Response saved' : attempt.is_correct ? 'Correct' : 'Incorrect'}</li>)}
+              {record.practice.map((attempt, index) => {
+                const selfCheck = attempt.activity === 'calc_self_check'
+                const activity = selfCheck ? 'Calc self-check' : attempt.activity.toUpperCase()
+                let result = attempt.is_correct === null ? 'Response saved' : attempt.is_correct ? 'Correct' : 'Incorrect'
+                if (selfCheck) {
+                  result = attempt.self_grade === 'right' ? 'Self-graded right'
+                    : attempt.self_grade === 'wrong' ? 'Self-graded wrong' : 'Completed'
+                }
+                return <li key={attempt.item_id + index}>{activity} · {formatDate(attempt.accepted_at)} · {result}</li>
+              })}
             </ul>}
           </section>
           <section className="v2-panel">
