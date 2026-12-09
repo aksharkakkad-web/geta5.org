@@ -10,6 +10,7 @@ import type { ClassroomSnapshot, StudentRelease } from '@/lib/v2/classroom-model
 import AssignmentBuilder from './AssignmentBuilder'
 import AssignmentEditor from './AssignmentEditor'
 import StudentWork from './StudentWork'
+import TeacherOnboarding from './TeacherOnboarding'
 import TeacherWorkspace from './TeacherWorkspace'
 
 type Props = {
@@ -148,6 +149,7 @@ export default function ClassroomWorkspace(props: Props) {
   const [classFilter, setClassFilter] = useState('')
   const teacherMode = props.teacherView || !!props.period || props.builder || !!props.report || !!props.edit || !!props.overview
   const studentAssignments = !teacherMode && !props.work
+  const teacherHome = props.teacherView && !props.period && !props.builder && !props.report && !props.edit && !props.overview && !props.work
 
   const loadSnapshot = useCallback(async () => {
     setLoadError('')
@@ -225,6 +227,28 @@ export default function ClassroomWorkspace(props: Props) {
     }
   }
 
+  async function createFirstClass(course: string, name: string) {
+    if (!snapshot?.teacher) await classroomRequest('', { action: 'enable-teacher' })
+    try {
+      const created = await classroomRequest<{ id: string }>('', { action: 'create-class', course, name })
+      return created.id
+    } catch (cause) {
+      // A retry after a lost response can recover the class without creating another.
+      if (!(cause instanceof ClassroomRequestError) || cause.code !== 'duplicate_class') throw cause
+      const current = await classroomRequest<ClassroomSnapshot>()
+      const existing = current.classes.find(period => period.course === course && period.name.toLowerCase() === name.toLowerCase())
+      if (!existing) throw cause
+      return existing.id
+    }
+  }
+
+  async function loadFirstClass(classId: string) {
+    const current = await classroomRequest<ClassroomSnapshot>()
+    const period = current.classes.find(item => item.id === classId)
+    if (!period?.code) throw new ClassroomRequestError('Could not load the class code. Try again or open your class.', 'class_code_unavailable')
+    return period
+  }
+
   const returnQuery = new URLSearchParams()
   if (teacherMode) returnQuery.set('teacher', '1')
   if (props.builder) returnQuery.set('new', '1')
@@ -244,6 +268,8 @@ export default function ClassroomWorkspace(props: Props) {
       : <V2AuthGate href={returnHref} />
     : loadError ? <div className="v2-panel"><p role="alert">{loadError}</p><button className="g5-button" type="button" onClick={() => void loadSnapshot()}>Try again</button></div>
     : !snapshot ? <V2Loading message="Loading classroom…" />
+    : teacherHome && (!snapshot.teacher || !snapshot.classes.length)
+      ? <TeacherOnboarding onCreate={createFirstClass} onLoadClass={loadFirstClass} />
     : teacherMode && !snapshot.teacher ? <section className="v2-panel v2-classroom-form">
       <h1>Teacher workspace</h1>
       <p>Create a class, share its join code, and assign practice to your students.</p>

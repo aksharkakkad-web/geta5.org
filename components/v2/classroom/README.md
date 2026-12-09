@@ -3,10 +3,12 @@
 - Student assignments: `/v2/classroom`.
 - Join with a class code: `/v2/classroom?join=1` opens a code-only dialog after sign-in. The request appears for the teacher in the class roster. Students can choose **Check approval** or return to the tab to refresh their status. Approval enables access to the class and its assignments.
 - Teacher workspace: `/v2/classroom?teacher=1`.
-- The teacher workspace opens on class management. **My student assignments** opens the signed-in user's own assignment list, with a **Teacher workspace** link for users who have enabled it. **Study pilot checks** is in Account. Existing pilot enrollment and report permissions still apply.
+- Teachers with classes open class management. **My student assignments** opens the signed-in user's own assignment list, with a **Teacher workspace** link for users who have enabled it. **Study pilot checks** is in Account. Existing pilot enrollment and report permissions still apply.
 - The dashboard can read `GET /api/v2/classroom` and link to `/v2/classroom?work=<release-id>` for an authorized, released assignment.
 
-Apply the progress and classroom migrations in order in an isolated Supabase environment. Signed-in users can select **Open teacher workspace**. The classroom endpoint enables the tools for that account using its existing Auth user ID, so users can create and manage their own classes immediately. Consented pilot reports retain their separate manual approval. The route uses the existing Supabase session and server-only key. An unconfigured environment displays a classroom unavailable state.
+Signed-in users without classes choose a course, name their first class, and then get its join code. They can go back from the name screen without losing the draft. The last screen explains how students request to join and links to the new class. Class creation uses the existing authenticated enable and create actions. The code comes from the teacher's classroom snapshot. If the code lookup fails, the teacher can retry or continue to the class. The existing duplicate-class constraint lets a retry recover a class created before a lost response.
+
+Apply the progress and classroom migrations in order in an isolated Supabase environment. The classroom endpoint enables the tools for the signed-in account using its existing Auth user ID. Consented pilot reports retain their separate manual approval. The route uses the existing Supabase session and server-only key. An unconfigured environment displays a classroom unavailable state.
 
 For an existing deployment, apply `20261205183829_v2_classroom_self_service.sql` and `20261205185536_v2_classroom_join_requests.sql` in that order before releasing the app that calls the new RPCs. Existing memberships continue to open their assignments. Rehearse teacher access, a student's pending request, teacher approval, and the student's assignment list with separate test accounts.
 
