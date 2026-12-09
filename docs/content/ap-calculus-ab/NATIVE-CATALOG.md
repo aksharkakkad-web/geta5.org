@@ -39,6 +39,13 @@ Review locally with `npm test -- --runInBand tests/v2-calc-catalog.test.ts tests
 
 ## Grading more practice
 
+The expression pilot enables **Check answer** on 15 version-pinned questions in 2.5, 2.6, 6.4 and 6.8. The server compares polynomials exactly. Equivalent factored and expanded forms count as correct, including fractions and common MathLive notation. Versioned answer keys stay server-side except in the local development demo. If the checker cannot interpret an expression, students can revise their input or view the solution and self-grade. A saved attempt keeps its first result when a retry switches between automatic checking and self-grading.
+
+- The pilot accepts single-variable polynomials with nonnegative integer powers and rational coefficients, and can represent exact multiples of π. Inputs with variable denominators, roots, trigonometric functions or an arbitrary constant of integration use the self-check flow. The pilot's three antiderivative items each give an initial condition that uniquely determines the constant.
+- The separate key map `content/v2-study-keys/calc-ab-expressions.json` pins each key to the topic package version. Verify the expected polynomial and the prompt's domain before adding a key. `npm test -- --runInBand tests/v2-algebraic-answers.test.ts tests/v2-calc-expression-receipts.test.ts tests/v2-calc-practice.test.tsx` covers equivalent forms, rejected inputs and the mixed practice flow.
+
+For future grading work:
+
 - For a single derivative or other expression, review a separate server-side key with the allowed variables and domain. Accept algebraically equivalent forms with the intended domain. Include tests for changes to signs, exponents, and excluded points. For an indefinite integral, require the constant of integration when the question asks for the general family, and check that differentiating the submitted antiderivative gives the integrand on its domain.
 - For a problem with several checkable parts, give each part its own field. For example, in 5.4 students can enter the signs of the derivative on four intervals and select local maximum, local minimum or neither at each critical number.
 - For a sketch or proof, give students a worked solution and a rubric. Where the question has specific graph features or reasoning steps that can be checked objectively, those can become separately graded fields.

@@ -63,7 +63,15 @@ async function progressRequest(url: string, method = 'GET', value?: unknown) {
     headers: v2AccountHeaders(value === undefined ? undefined : { 'Content-Type': 'application/json' }),
     ...(value === undefined ? {} : { body: JSON.stringify(value) }),
   })
-  if (!response.ok) throw new Error('Could not save or load your work. Try again.')
+  if (!response.ok) {
+    if (url === '/api/v2/progress/attempts' && response.status === 400) {
+      const result = await response.json().catch(() => null)
+      if (result?.error === 'expression_not_supported') {
+        throw Object.assign(new Error('This expression could not be checked.'), { code: 'expression_not_supported' })
+      }
+    }
+    throw new Error('Could not save or load your work. Try again.')
+  }
   return await response.json()
 }
 
