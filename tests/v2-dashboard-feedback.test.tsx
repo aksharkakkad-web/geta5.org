@@ -36,6 +36,14 @@ test('keeps the report on failure and sends its category and context without URL
     })
     expect(dialog.textContent).toContain('Course, topic, or question (optional)')
     const context = dialog.querySelector<HTMLInputElement>('input[name="context"]')!
+    const contact = dialog.querySelector<HTMLInputElement>('input[name="contact_email"]')!
+    expect(contact.labels?.[0].textContent).toContain('Contact email (optional)')
+    expect(contact.value).toBe('')
+    expect(contact.required).toBe(false)
+    contact.value = 'student@example'
+    expect(contact.checkValidity()).toBe(false)
+    contact.value = 'student@example.test'
+    expect(contact.checkValidity()).toBe(true)
     const details = dialog.querySelector('textarea')!
     const report = 'The dates in this question seem to disagree.'
     context.value = 'AP World 2.1, question 3'
@@ -53,6 +61,7 @@ test('keeps the report on failure and sends its category and context without URL
     expect(dialog.querySelector('[role="alert"]')?.textContent).toContain('Try again')
     expect(details.value).toBe(report)
     expect(context.value).toBe('AP World 2.1, question 3')
+    expect(contact.value).toBe('student@example.test')
     await submit()
     expect(fetchMock).toHaveBeenCalledTimes(2)
     const [endpoint, request] = fetchMock.mock.calls[1]
@@ -61,6 +70,7 @@ test('keeps the report on failure and sends its category and context without URL
     expect(JSON.parse(request.body)).toEqual({
       category: 'content',
       message: 'Course, topic, or question: AP World 2.1, question 3\n\n' + report,
+      contact_email: 'student@example.test',
       page_url: location.origin + '/dashboard',
     })
     expect(dialog.querySelector('h2')?.textContent).toBe('Feedback sent')
@@ -68,6 +78,20 @@ test('keeps the report on failure and sends its category and context without URL
     act(() => dialog.querySelector<HTMLButtonElement>('footer button')!.click())
     expect(dialog.open).toBe(false)
     expect(document.activeElement).toBe(trigger)
+
+    fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true }) })
+    act(() => trigger.click())
+    const reopenedContact = dialog.querySelector<HTMLInputElement>('input[name="contact_email"]')!
+    expect(reopenedContact.value).toBe('')
+    const reopenedCategory = dialog.querySelector('select')!
+    act(() => {
+      reopenedCategory.value = 'other'
+      reopenedCategory.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    dialog.querySelector('textarea')!.value = 'Feedback without a reply address.'
+    await submit()
+    expect(JSON.parse(fetchMock.mock.calls[2][1].body)).not.toHaveProperty('contact_email')
+    expect(dialog.querySelector('h2')?.textContent).toBe('Feedback sent')
   } finally {
     act(() => root.unmount())
     host.remove()
