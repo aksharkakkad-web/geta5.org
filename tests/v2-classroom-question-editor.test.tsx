@@ -89,6 +89,23 @@ function lastInput(): Input {
   return mockRequest.mock.calls.at(-1)?.[1]
 }
 
+test('new assignment opens with the chosen class and course selected', async () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  try {
+    const calc = { id: 'period-2', name: 'Calculus period', course: 'calc-ab' }
+    await act(async () => root.render(<AssignmentBuilder classes={[...classes, calc]} periodId={calc.id} />))
+    expect(control(host, 'Course').value).toBe(calc.course)
+    expect((control(host, 'Calculus period') as HTMLInputElement).checked).toBe(true)
+    expect(host.querySelector('a')?.href).toContain('period=period-2')
+    expect(mockRequest).toHaveBeenCalledWith('?view=catalog&course=calc-ab')
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
+
 test('assignment review publishes the exact restaged list after editing and removing bank questions', async () => {
   await runBuilder('2', async host => {
     await act(async () => button(host, 'Edit question 1').click())

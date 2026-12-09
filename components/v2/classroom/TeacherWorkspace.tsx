@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowLeft, ChevronDown, Plus, Settings2, UsersRound } from 'lucide-react'
 import { v2Route } from '@/lib/v2/routes'
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { classroomError, classroomRequest, courseName, localDate } from '@/lib/v2/classroom-client'
 import { v2Courses } from '@/lib/v2/shell'
+import { V2Backdrop, Wordmark } from '@/components/v2/V2Chrome'
 import { V2Loading, V2LoadingLine } from '@/components/v2/V2Loading'
 import type {
   ClassPeriod, ClassRoster, ClassroomOverview as ClassOverviewData, ClassroomSnapshot, OverviewRelease, RosterStudent, TeacherRelease,
@@ -17,6 +19,7 @@ import {
   statusFilters, takeListState, type ListState,
 } from './teacher-list'
 
+const teacherHome = () => v2Route('/v2/classroom?teacher=1')
 const periodHref = (id: string) => v2Route(`/v2/classroom?teacher=1&period=${encodeURIComponent(id)}`)
 const reportHref = (id: string) => v2Route(`/v2/classroom?teacher=1&report=${encodeURIComponent(id)}`)
 const dayLabel = (instant: string) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(instant))
@@ -33,6 +36,31 @@ function closeDialog(dialog: HTMLDialogElement | null) {
   if (!dialog) return
   if (typeof dialog.close === 'function') dialog.close()
   else dialog.removeAttribute('open')
+}
+
+function ClassDisclosure({ className, label, icon, children }: {
+  className: string; label: string; icon?: ReactNode; children: ReactNode
+}) {
+  const details = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    function dismiss(event: PointerEvent) {
+      const element = details.current
+      if (element?.open && event.target instanceof Node && !element.contains(event.target)) element.open = false
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [])
+
+  return <details className={className} ref={details} onKeyDown={event => {
+    if (event.key !== 'Escape' || !event.currentTarget.open) return
+    event.preventDefault()
+    event.currentTarget.open = false
+    event.currentTarget.querySelector('summary')?.focus()
+  }}>
+    <summary className="g5-button">{icon}{label}<ChevronDown size={16} aria-hidden /></summary>
+    {children}
+  </details>
 }
 
 function ClassCode({ period, code, onCode }: { period: ClassPeriod; code: string; onCode: (code: string) => void }) {
@@ -199,8 +227,11 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
   useEffect(() => {
     let ignore = false
     classroomRequest<ClassRoster>(`?view=roster&id=${encodeURIComponent(period.id)}`)
-      .then(data => { if (!ignore) setRoster({ ...data, removed: data.removed ?? [] }) })
-      .catch(cause => { if (!ignore) setError(classroomError(cause)) })
+      .then(data => {
+        if (!Array.isArray(data.students)) throw new Error('Missing class roster')
+        if (!ignore) setRoster({ ...data, removed: data.removed ?? [] })
+      })
+      .catch(() => { if (!ignore) setError('Couldn’t load enrolled students.') })
     return () => { ignore = true }
   }, [period.id, retry])
 
@@ -281,8 +312,8 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
   return <dialog ref={dialog} className="g5-dialog v2-teacher-dialog" aria-labelledby={titleId} onClose={onClosed}>
     <div className="g5-dialog-shell">
       <header className="g5-dialog-header v2-teacher-dialog-header">
-        <div><h2 className="g5-heading" id={titleId}>Roster</h2><p className="g5-caption g5-muted">{period.name} — {courseName(period.course)}</p></div>
-        <button className="g5-icon-button" type="button" aria-label="Close roster" onClick={() => closeDialog(dialog.current)}>×</button>
+        <div><h2 className="g5-heading" id={titleId}>Students</h2><p className="g5-caption g5-muted">{period.name} · {courseName(period.course)}</p></div>
+        <button className="g5-icon-button" type="button" aria-label="Close student roster" onClick={() => closeDialog(dialog.current)}>×</button>
       </header>
       <div className="g5-dialog-body" ref={list}>
         <p className="g5-caption g5-muted" role="status">{status}</p>
@@ -290,7 +321,7 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
           <h3 ref={requestHeading} tabIndex={-1} id={`${titleId}-requests`}>Join requests</h3>
           {requestError && <div className="v2-teacher-roster-error">
             <p className="v2-classroom-alert g5-caption" role="alert">{requestError}</p>
-            <button className="g5-button" type="button" onClick={onReloadRequests}>Reload requests</button>
+            <button className="g5-button" type="button" onClick={onReloadRequests}>Retry requests</button>
           </div>}
           {decisionError && <p className="v2-classroom-alert g5-caption" role="alert">{decisionError}</p>}
           {!requestError && !requests && <V2Loading layout="rows" message="Loading join requests…" />}
@@ -309,31 +340,37 @@ function RosterDialog({ dialog, period, requests, requestError, onReloadRequests
             </li>)}
           </ul>}
         </section>
-        {error && <><p role="alert">{error}</p><button className="g5-button" type="button" onClick={() => { setError(''); setRetry(value => value + 1) }}>Try again</button></>}
-        {!roster && !error && <V2Loading layout="rows" message="Loading roster…" />}
-        {roster && !roster.students.length && <p className="g5-muted">Students appear here after you approve their request.</p>}
-        {!!roster?.students.length && <ul className="v2-teacher-roster">
-          {roster.students.map(student => <li key={student.id}>
-            <div className="v2-teacher-roster-person">
-              <strong>{student.name}</strong><span className="g5-caption g5-muted">Joined {localDate(student.joinedAt)}</span>
-            </div>
-            {confirming === student.id
-              ? <div className="v2-teacher-roster-confirm">
-                <p className="g5-caption">Remove {student.name} from {period.name}? They lose access to this class’s open work and can’t rejoin with the code. Submitted work and grades stay in your reports, and you can restore them.</p>
-                <div className="v2-teacher-code-actions">
-                  <button className="g5-button" type="button" disabled={!!pending || !!deciding} data-roster-focus={`cancel-${student.id}`}
-                    onClick={() => { focusAfter.current = `remove-${student.id}`; setConfirming(''); setFailed(null) }}>Cancel</button>
-                  <button className="g5-button g5-button--danger" type="button" disabled={!!pending || !!deciding}
-                    onClick={() => void change({ studentId: student.id, action: 'remove-student' })}>
-                    {pending?.studentId === student.id ? 'Removing…' : 'Remove student'}</button>
-                </div>
-                {failure(student.id, 'remove-student')}
+        <section className="v2-teacher-enrolled" aria-labelledby={`${titleId}-enrolled`}>
+          <h3 id={`${titleId}-enrolled`}>Enrolled students</h3>
+          {error && <div className="v2-teacher-roster-error">
+            <p className="v2-classroom-alert g5-caption" role="alert">{error}</p>
+            <button className="g5-button" type="button" onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry roster</button>
+          </div>}
+          {!roster && !error && <V2Loading layout="rows" message="Loading enrolled students…" />}
+          {roster && !roster.students.length && <p className="g5-caption g5-muted">Students appear here after you approve their request.</p>}
+          {!!roster?.students.length && <ul className="v2-teacher-roster">
+            {roster.students.map(student => <li key={student.id}>
+              <div className="v2-teacher-roster-person">
+                <strong>{student.name}</strong><span className="g5-caption g5-muted">Joined {localDate(student.joinedAt)}</span>
               </div>
-              : <button className="g5-button g5-button--quiet" type="button" data-roster-focus={`remove-${student.id}`}
-                aria-label={`Remove ${student.name}`} disabled={!!pending || !!deciding}
-                onClick={() => { focusAfter.current = `cancel-${student.id}`; setConfirming(student.id); setFailed(null) }}>Remove</button>}
-          </li>)}
-        </ul>}
+              {confirming === student.id
+                ? <div className="v2-teacher-roster-confirm">
+                  <p className="g5-caption">Remove {student.name} from {period.name}? They lose access to this class’s open work and can’t rejoin with the code. Submitted work and grades stay in your reports, and you can restore them.</p>
+                  <div className="v2-teacher-code-actions">
+                    <button className="g5-button" type="button" disabled={!!pending || !!deciding} data-roster-focus={`cancel-${student.id}`}
+                      onClick={() => { focusAfter.current = `remove-${student.id}`; setConfirming(''); setFailed(null) }}>Cancel</button>
+                    <button className="g5-button g5-button--danger" type="button" disabled={!!pending || !!deciding}
+                      onClick={() => void change({ studentId: student.id, action: 'remove-student' })}>
+                      {pending?.studentId === student.id ? 'Removing…' : 'Remove student'}</button>
+                  </div>
+                  {failure(student.id, 'remove-student')}
+                </div>
+                : <button className="g5-button g5-button--quiet" type="button" data-roster-focus={`remove-${student.id}`}
+                  aria-label={`Remove ${student.name}`} disabled={!!pending || !!deciding}
+                  onClick={() => { focusAfter.current = `cancel-${student.id}`; setConfirming(student.id); setFailed(null) }}>Remove</button>}
+            </li>)}
+          </ul>}
+        </section>
         {!!roster?.removed?.length && <section className="v2-teacher-roster-removed" aria-labelledby={`${titleId}-removed`}>
           <h3 className="g5-caption" id={`${titleId}-removed`}>Removed students</h3>
           <ul className="v2-teacher-roster">
@@ -365,8 +402,11 @@ function RosterControl({ period, onChanged }: { period: ClassPeriod; onChanged?:
   useEffect(() => {
     let ignore = false
     classroomRequest<{ requests: JoinRequest[] }>(`?view=join-requests&classId=${encodeURIComponent(period.id)}`)
-      .then(data => { if (!ignore) setRequests(data.requests) })
-      .catch(cause => { if (!ignore) setRequestError(classroomError(cause)) })
+      .then(data => {
+        if (!Array.isArray(data.requests)) throw new Error('Missing join requests')
+        if (!ignore) setRequests(data.requests)
+      })
+      .catch(() => { if (!ignore) setRequestError('Couldn’t load join requests.') })
     return () => { ignore = true }
   }, [period.id, retry])
 
@@ -376,12 +416,13 @@ function RosterControl({ period, onChanged }: { period: ClassPeriod; onChanged?:
     setRequestError('')
     setRetry(value => value + 1)
   }
+  const requestCount = requests?.length ?? 0
 
   return <>
-    <button ref={button} className="g5-button g5-button--quiet" type="button" aria-haspopup="dialog" onClick={() => {
+    <button ref={button} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => {
       reloadRequests()
       setShowRoster(true)
-    }}>Roster &amp; requests{requests?.length ? ` (${requests.length})` : ''}</button>
+    }}><UsersRound size={16} aria-hidden />Students{requestCount > 0 && <span className="v2-teacher-request-count"> · {plural(requestCount, 'request')}</span>}</button>
     {showRoster && <RosterDialog dialog={dialog} period={period} requests={requests} requestError={requestError}
       onReloadRequests={reloadRequests} onDecided={id => {
         setRequests(current => current?.filter(request => request.id !== id) ?? null)
@@ -393,16 +434,17 @@ function RosterControl({ period, onChanged }: { period: ClassPeriod; onChanged?:
 type AccuracyState = { status: 'loading' | 'error' } | { status: 'ready'; byRelease: Map<string, OverviewRelease> }
 
 /** Per-assignment MCQ accuracy comes from the authorized class overview, never the snapshot. */
-function useReleaseAccuracy(classId: string): AccuracyState {
+function useReleaseAccuracy(classId: string, hasOpenRelease: boolean): AccuracyState {
   const [state, setState] = useState<AccuracyState>({ status: 'loading' })
   useEffect(() => {
+    if (!hasOpenRelease) return
     let ignore = false
     setState({ status: 'loading' })
     classroomRequest<ClassOverviewData>(`?view=overview&id=${encodeURIComponent(classId)}`)
       .then(data => { if (!ignore) setState({ status: 'ready', byRelease: new Map(data.releases.map(item => [item.id, item])) }) })
       .catch(() => { if (!ignore) setState({ status: 'error' }) })
     return () => { ignore = true }
-  }, [classId])
+  }, [classId, hasOpenRelease])
   return state
 }
 
@@ -440,10 +482,11 @@ function AccuracyCell({ accuracy, row, status }: { accuracy: AccuracyState; row:
 }
 
 function AssignmentList({ period, releases }: { period: ClassPeriod; releases: TeacherRelease[] }) {
-  const accuracy = useReleaseAccuracy(period.id)
   const [restored] = useState(() => typeof window === 'undefined' ? null : takeListState(period.id))
   const [state, setState] = useState<ListState>(restored?.state ?? defaultListState)
   const [now] = useState(() => Date.now())
+  const hasOpenRelease = releases.some(item => item.classId === period.id && !item.archivedAt && Date.parse(item.releaseAt) <= now)
+  const accuracy = useReleaseAccuracy(period.id, hasOpenRelease)
   const list = useRef<HTMLDivElement>(null)
   const previous = useRef<HTMLButtonElement>(null)
   const next = useRef<HTMLButtonElement>(null)
@@ -469,9 +512,15 @@ function AssignmentList({ period, releases }: { period: ClassPeriod; releases: T
     pendingFocus.current = null
   }, [result.page])
 
-  return <section className="v2-teacher-assignments" aria-labelledby="v2-teacher-assignments-title" ref={list}>
+  return <section className="v2-panel v2-teacher-assignments" aria-labelledby="v2-teacher-assignments-title" ref={list}>
     <div className="v2-teacher-toolbar">
-      <h2 id="v2-teacher-assignments-title">Assignments</h2>
+      <div className="v2-teacher-assignment-heading">
+        <h2 id="v2-teacher-assignments-title">Assignments</h2>
+        <Link className="g5-button g5-button--primary"
+          href={v2Route(`/v2/classroom?teacher=1&new=1&period=${encodeURIComponent(period.id)}`)}>
+          <Plus size={18} aria-hidden />New assignment
+        </Link>
+      </div>
       {result.scopedCount > 0 && <div className="v2-teacher-filters">
         <div className="v2-teacher-tabs" role="group" aria-label="Filter assignments by status">
           {statusFilters.map(status => <button key={status} className="g5-button" type="button" aria-pressed={state.status === status}
@@ -527,10 +576,10 @@ function AssignmentList({ period, releases }: { period: ClassPeriod; releases: T
       </div>}
     {result.total > 0 && <footer className="v2-teacher-pagination">
       <span className="g5-caption g5-muted" role="status">{result.offset + 1}–{result.offset + result.visible.length} of {plural(result.total, 'assignment')}</span>
-      <div className="v2-teacher-page-actions">
+      {result.pages > 1 && <div className="v2-teacher-page-actions">
         <button ref={previous} className="g5-button" type="button" disabled={result.page === 0} onClick={() => turn(-1)}>Previous</button>
         <button ref={next} className="g5-button" type="button" disabled={result.page >= result.pages - 1} onClick={() => turn(1)}>Next</button>
-      </div>
+      </div>}
     </footer>}
   </section>
 }
@@ -560,60 +609,72 @@ export default function TeacherWorkspace({ snapshot, periodId, reportId, overvie
 
   useEffect(() => { if (adding) openDialog(addDialog.current) }, [adding])
 
+  const unavailable = <section className="v2-panel v2-teacher-unavailable">
+    <h1 className="g5-title">Class unavailable</h1>
+    <p className="g5-muted" role="alert">This class is no longer in your classroom list.</p>
+    <Link className="g5-button" href={teacherHome()}><ArrowLeft size={16} aria-hidden />Back to my classes</Link>
+  </section>
+
   const main = reportId
     ? <ClassroomReport key={reportId} id={reportId} release={release} onArchiveChange={onRefresh}
-      backHref={release ? periodHref(release.classId) : v2Route('/v2/classroom?teacher=1')} />
+      backHref={release ? periodHref(release.classId) : teacherHome()} />
     : allClasses ? <ClassOverviewIndex classes={snapshot.classes} releases={snapshot.teacherReleases} />
     : overviewClass ? selected
       ? <ClassroomOverview key={overviewClass} classId={overviewClass} backHref={overviewHref('all')} />
-      : <p className="v2-teacher-empty" role="alert">This class is unavailable.</p>
-    : periodId && !selected ? <p className="v2-teacher-empty" role="alert">This class is unavailable.</p>
-    : !selected ? <div className="v2-teacher-heading">
-      <div><h1 className="g5-title">My classes</h1><p className="g5-muted">Add a class to get a class code students can join with.</p></div>
-      <button className="g5-button g5-button--primary" type="button" onClick={() => setAdding(true)}>Add class</button>
-    </div>
-    : <>
-      <header className="v2-teacher-heading">
-        <div>
+      : unavailable
+    : periodId && !selected ? unavailable
+    : !selected ? <p className="v2-panel g5-muted">Add a class to get a class code students can join with.</p>
+    : <Fragment key={selected.id}>
+      <header className="v2-panel v2-teacher-class-card">
+        <div className="v2-teacher-class-header">
           <p className="g5-caption g5-muted">{courseName(selected.course)}</p>
           <h1 className="g5-title">{selected.name}</h1>
-          <div className="v2-teacher-roster-line">
-            <span className="g5-caption g5-muted">{plural(selected.studentCount || 0, 'student')}</span>
-            <RosterControl key={selected.id} period={selected} onChanged={onRefresh} />
-            <Link className="g5-button g5-button--quiet" href={overviewHref(selected.id)}>Class overview</Link>
-          </div>
+          <p className="g5-caption g5-muted">{plural(selected.studentCount || 0, 'student')} enrolled</p>
         </div>
-        <a className="g5-button g5-button--primary" href={v2Route('/v2/classroom?teacher=1&new=1')}>New assignment</a>
+        <div className="v2-teacher-class-actions">
+          <RosterControl period={selected} onChanged={onRefresh} />
+          <ClassDisclosure className="v2-teacher-class-tools" label="Class tools" icon={<Settings2 size={16} aria-hidden />}>
+            <div className="v2-teacher-tools-panel">
+              <ClassCode period={selected} code={codes[selected.id] ?? selected.code ?? ''}
+                onCode={code => setCodes(current => ({ ...current, [selected.id]: code }))} />
+              <nav className="v2-teacher-overview-links" aria-label="Class reports">
+                <Link className="g5-button g5-button--quiet" href={overviewHref(selected.id)}>Class overview</Link>
+                {snapshot.classes.length > 1 && <Link className="g5-button g5-button--quiet" href={overviewHref('all')}>All classes overview</Link>}
+              </nav>
+            </div>
+          </ClassDisclosure>
+        </div>
       </header>
       {published && <p role="status" className="v2-classroom-confirmation">Assignment published.</p>}
-      <AssignmentList key={selected.id} period={selected} releases={snapshot.teacherReleases} />
-    </>
+      <AssignmentList period={selected} releases={snapshot.teacherReleases} />
+    </Fragment>
 
-  return <><div className="v2-teacher">
-    <aside className="v2-teacher-rail" aria-labelledby="v2-teacher-rail-title">
-      <h2 className="v2-teacher-rail-title" id="v2-teacher-rail-title">My classes</h2>
-      {groups.length > 0 && <Link className="v2-teacher-rail-overview" href={overviewHref('all')}
-        aria-current={allClasses ? 'page' : undefined}>All classes overview</Link>}
-      <nav aria-label="Classes">
-        {!groups.length && <p className="g5-caption g5-muted">No classes yet.</p>}
-        {groups.map(([course, periods]) => <section className="v2-teacher-group" key={course}>
-          <h3 className="g5-caption g5-muted">{courseName(course)}</h3>
-          {periods.map(period => <Link key={period.id} href={periodHref(period.id)} className="v2-teacher-class"
-            aria-label={`${courseName(course)}, ${period.name}`} aria-current={period.id === selectedId ? (reportId || overviewClass ? 'true' : 'page') : undefined}>{period.name}</Link>)}
-        </section>)}
-      </nav>
-      <div className="v2-teacher-rail-tools">
-        <button ref={addButton} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => setAdding(true)}>Add class</button>
-        {selected && <ClassCode key={selected.id} period={selected} code={codes[selected.id] ?? selected.code ?? ''}
-          onCode={code => setCodes(current => ({ ...current, [selected.id]: code }))} />}
+  return <div className="v2-teacher">
+    <V2Backdrop />
+    <header className="v2-teacher-classbar">
+      <div className="v2-teacher-classbar-brand">
+        <Wordmark href="/v2/classroom?teacher=1" />
+        <span>My classes</span>
       </div>
-    </aside>
+      <div className="v2-teacher-classbar-actions">
+        {snapshot.classes.length > 1 && <ClassDisclosure label="Switch class"
+          className="v2-teacher-switcher" key={JSON.stringify([selectedId, reportId, overviewId])}>
+          <nav className="v2-teacher-class-options" aria-label="Classes">
+            {groups.map(([course, periods]) => <section className="v2-teacher-group" key={course}>
+              <h3 className="g5-caption g5-muted">{courseName(course)}</h3>
+              {periods.map(period => <Link key={period.id} href={periodHref(period.id)} className="v2-teacher-class"
+                onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}
+                aria-label={`${courseName(course)}, ${period.name}`} aria-current={period.id === selectedId ? 'true' : undefined}>{period.name}</Link>)}
+            </section>)}
+          </nav>
+        </ClassDisclosure>}
+        <button ref={addButton} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => setAdding(true)}>
+          <Plus size={16} aria-hidden />Add class
+        </button>
+      </div>
+    </header>
     <section className="v2-teacher-main" aria-label="Class workspace">{main}</section>
     {adding && <AddClassDialog dialog={addDialog} classes={snapshot.classes} defaultCourse={selected?.course ?? v2Courses[0].id}
       onClosed={() => { setAdding(false); addButton.current?.focus() }} />}
   </div>
-    {!reportId && !overviewClass && !allClasses && <footer>
-      <Link className="g5-button g5-button--quiet" href={v2Route('/v2/classroom')}>My student assignments</Link>
-    </footer>}
-  </>
 }

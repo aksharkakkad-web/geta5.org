@@ -130,11 +130,13 @@ function JoinClass({ trigger, onClosed, onJoined }: {
 }
 
 export default function ClassroomWorkspace(props: Props) {
-  const { authenticated, configured, ready } = useV2()
+  const { authenticated, configured, ready, accountContext } = useV2()
   const [snapshot, setSnapshot] = useState<ClassroomSnapshot | null>(null)
   const [loadError, setLoadError] = useState('')
   const [enablingTeacher, setEnablingTeacher] = useState(false)
   const [teacherError, setTeacherError] = useState('')
+  const teacherEnabled = useRef<{ account: typeof accountContext } | null>(null)
+  const onboardingSnapshot = useRef<Promise<ClassroomSnapshot> | null>(null)
   const [joined, setJoined] = useState<(JoinResult & { sequence: number }) | null>(null)
   const [pendingJoins, setPendingJoins] = useState<PendingJoin[]>([])
   const [refreshingJoins, setRefreshingJoins] = useState(false)
@@ -228,7 +230,11 @@ export default function ClassroomWorkspace(props: Props) {
   }
 
   async function createFirstClass(course: string, name: string) {
-    if (!snapshot?.teacher) await classroomRequest('', { action: 'enable-teacher' })
+    const enabledHere = teacherEnabled.current && teacherEnabled.current.account === accountContext
+    if (!snapshot?.teacher && !enabledHere) {
+      await classroomRequest('', { action: 'enable-teacher' })
+      teacherEnabled.current = { account: accountContext }
+    }
     try {
       const created = await classroomRequest<{ id: string }>('', { action: 'create-class', course, name })
       return created.id
@@ -243,10 +249,15 @@ export default function ClassroomWorkspace(props: Props) {
   }
 
   async function loadFirstClass(classId: string) {
-    const current = await classroomRequest<ClassroomSnapshot>()
-    const period = current.classes.find(item => item.id === classId)
-    if (!period?.code) throw new ClassroomRequestError('Could not load the class code. Try again or open your class.', 'class_code_unavailable')
-    return period
+    const request = onboardingSnapshot.current ??= classroomRequest<ClassroomSnapshot>()
+    try {
+      const current = await request
+      const period = current.classes.find(item => item.id === classId)
+      if (!period?.code) throw new ClassroomRequestError('Could not load the class code. Try again or open your class.', 'class_code_unavailable')
+      return period
+    } finally {
+      if (onboardingSnapshot.current === request) onboardingSnapshot.current = null
+    }
   }
 
   const returnQuery = new URLSearchParams()
@@ -280,7 +291,7 @@ export default function ClassroomWorkspace(props: Props) {
     : props.edit ? <AssignmentEditor key={props.edit} id={props.edit} />
     : props.report ? <TeacherWorkspace snapshot={snapshot} reportId={props.report} onRefresh={refreshSnapshot} />
     : props.work ? <StudentWork key={props.work} id={props.work} />
-    : props.builder ? <AssignmentBuilder classes={snapshot.classes} />
+    : props.builder ? <AssignmentBuilder key={props.period} classes={snapshot.classes} periodId={props.period} />
     : teacherMode ? <TeacherWorkspace snapshot={snapshot} periodId={props.period} reportId={props.report} overviewId={props.overview} published={props.published} onRefresh={refreshSnapshot} />
     : <>
       <header className="v2-classroom-heading">

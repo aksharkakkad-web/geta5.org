@@ -46,15 +46,19 @@ function initialSchedule(): ScheduleDraft {
   }
 }
 
-export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] }) {
-  const [course, setCourse] = useState(classes[0]?.course ?? 'world')
+export default function AssignmentBuilder({ classes, periodId }: { classes: ClassPeriod[]; periodId?: string }) {
+  const selectedPeriod = classes.find(period => period.id === periodId)
+  const classPath = '/v2/classroom?teacher=1'
+  const backHref = v2Route(classPath + (selectedPeriod ? '&period=' + encodeURIComponent(selectedPeriod.id) : ''))
+  const [course, setCourse] = useState(selectedPeriod?.course ?? classes[0]?.course ?? 'world')
   const [title, setTitle] = useState('')
   const [instructions, setInstructions] = useState('')
   const [topics, setTopics] = useState<string[]>([])
   const [inventory, setInventory] = useState<ClassroomInventory | null>(null)
   const [inventoryError, setInventoryError] = useState('')
   const [counts, setCounts] = useState<Record<ClassroomFormat, string>>({ mcq: '0', vocab: '0', saq: '0', dbq: '0', leq: '0' })
-  const [schedules, setSchedules] = useState<Record<string, ScheduleDraft>>({})
+  const [schedules, setSchedules] = useState<Record<string, ScheduleDraft>>(() =>
+    selectedPeriod ? { [selectedPeriod.id]: initialSchedule() } : {})
   const [review, setReview] = useState<Review | null>(null)
   const [editingSetup, setEditingSetup] = useState(true)
   const [editor, setEditor] = useState<{ index: number | null } | null>(null)
@@ -148,7 +152,8 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
     setError('')
     try {
       await classroomRequest('', { action: 'publish', ...review.input, version: review.data.version, publishKey: review.publishKey })
-      window.location.assign(v2Route('/v2/classroom?teacher=1&published=1'))
+      const publishedPeriod = review.input.schedules.find(schedule => schedule.classId === selectedPeriod?.id) ?? review.input.schedules[0]
+      window.location.assign(v2Route(classPath + '&published=1' + (publishedPeriod ? '&period=' + encodeURIComponent(publishedPeriod.classId) : '')))
     } catch (cause) {
       setError(classroomError(cause))
     } finally {
@@ -159,7 +164,7 @@ export default function AssignmentBuilder({ classes }: { classes: ClassPeriod[] 
   return <>
     <div className="v2-classroom-heading">
       <div>
-        <a className="g5-link" href={v2Route('/v2/classroom?teacher=1')}>My classes</a>
+        <a className="g5-link" href={backHref}>{selectedPeriod ? 'Back to class' : 'My classes'}</a>
         <h1>{visibleReview ? 'Review assignment' : 'New assignment'}</h1>
       </div>
     </div>
