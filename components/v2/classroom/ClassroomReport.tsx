@@ -9,6 +9,7 @@ import { csvCell, datedSlug } from './ClassroomOverview'
 import type { Answers, TeacherRelease, WrittenAnswer, classroomReport } from '@/lib/v2/classroom-model'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
+import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 import { submissionLabels, submissionState } from './teacher-list'
@@ -352,6 +353,7 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
           {item.passage
             ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>
             : item.stimulus && <p className="v2-classroom-stimulus">{item.stimulus}</p>}
+          <ClassroomQuestionSource source={item.source} />
           <ClassroomDocuments documents={item.documents} />
           {item.parts.map(part => {
             const text = (student.answers[item.id] as WrittenAnswer | undefined)?.[part.id]

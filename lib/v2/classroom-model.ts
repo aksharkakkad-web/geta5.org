@@ -23,6 +23,8 @@ export type WrittenQuestion = {
   prompt: string
   stimulus: string | null
   activity: 'saq' | 'dbq' | 'leq'
+  /** Official question PDF for released writing, frozen with the assignment. */
+  source?: { url: string; label: string }
   /** Frozen SAQ source with a title, table, image, note or references; rendered instead of the raw `stimulus` text. */
   passage?: WrittenPassage
   parts: { id: string; prompt: string; reviewIfShort: boolean }[]
@@ -52,10 +54,12 @@ export const classroomLabels: Record<ClassroomFormat, string> = {
   mcq: 'MCQs', vocab: 'Vocab terms', saq: 'SAQs', dbq: 'DBQs', leq: 'LEQs',
 }
 export const classroomFormatLimits: Record<ClassroomFormat, number> = {
-  mcq: 100, vocab: 100, saq: 1, dbq: 1, leq: 1,
+  mcq: 100, vocab: 100, saq: 100, dbq: 100, leq: 100,
 }
 export type ClassroomInventory = {
-  units: { id: number; title: string; topics: { id: string; title: string; counts: Record<ClassroomFormat, number> }[] }[]
+  units: { id: number; title: string; topics: {
+    id: string; title: string; counts: Record<ClassroomFormat, number>; sharedVocabIds?: string[]
+  }[] }[]
 }
 export function isWrittenQuestion(question: WorkQuestion): question is WrittenQuestion {
   return question.activity === 'saq' || question.activity === 'dbq' || question.activity === 'leq'
@@ -164,7 +168,7 @@ export function readSchedule(value: unknown): Schedule {
 }
 
 export function readTopics(value: unknown): string[] {
-  if (!Array.isArray(value) || !value.length || value.length > 64
+  if (!Array.isArray(value) || !value.length || value.length > 100
     || value.some(topic => typeof topic !== 'string' || !/^\d{1,2}\.\d{1,2}$/.test(topic))) {
     throw new ClassroomInputError('Choose at least one available subunit.')
   }
@@ -284,8 +288,11 @@ export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQues
     mcq: data.count ?? 0, vocab: data.vocabCount ?? 0,
     saq: data.saqCount ?? data.writtenCount ?? 0, dbq: data.dbqCount ?? 0, leq: data.leqCount ?? 0,
   }
+  // A reused vocabulary card stays selectable in either topic and appears once in the assignment.
+  const unique = new Map<string, ClassroomQuestion>()
+  for (const question of eligible) if (!unique.has(question.id)) unique.set(question.id, question)
   const questions = classroomFormats.flatMap(activity => {
-    const items = eligible.filter(question => (question.activity ?? 'mcq') === activity)
+    const items = [...unique.values()].filter(question => (question.activity ?? 'mcq') === activity)
     const count = requests[activity]
     const max = Math.min(items.length, classroomFormatLimits[activity])
     if (typeof count !== 'number' || !Number.isInteger(count) || count < 0 || count > max) {

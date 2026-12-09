@@ -1,12 +1,13 @@
 'use client'
 
 import { v2Route } from '@/lib/v2/routes'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { classroomError, classroomRequest, courseName, localDate, localInputValue, toInstant } from '@/lib/v2/classroom-client'
 import { classroomFormats, classroomFormatLimits, classroomLabels, dashboardStart, isWrittenQuestion, type AssignmentDraftQuestion, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassPeriod, type Schedule } from '@/lib/v2/classroom-model'
 import AssignmentQuestionEditor from './AssignmentQuestionEditor'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
+import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 import { V2Loading } from '@/components/v2/V2Loading'
@@ -46,6 +47,22 @@ function initialSchedule(): ScheduleDraft {
   }
 }
 
+function countAvailable(topics: string[], inventory: ClassroomInventory | null) {
+  const counts = { mcq: 0, vocab: 0, saq: 0, dbq: 0, leq: 0 }
+  const sharedVocab = new Set<string>()
+  for (const unit of inventory?.units ?? []) {
+    for (const topic of unit.topics) {
+      if (!topics.includes(topic.id)) continue
+      for (const format of classroomFormats) counts[format] += topic.counts[format]
+      for (const id of topic.sharedVocabIds ?? []) {
+        if (sharedVocab.has(id)) counts.vocab -= 1
+        sharedVocab.add(id)
+      }
+    }
+  }
+  return counts
+}
+
 export default function AssignmentBuilder({ classes, periodId }: { classes: ClassPeriod[]; periodId?: string }) {
   const selectedPeriod = classes.find(period => period.id === periodId)
   const classPath = '/v2/classroom?teacher=1'
@@ -65,11 +82,11 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
   const [pending, setPending] = useState<'setup' | 'questions' | 'publish' | null>(null)
   const [error, setError] = useState('')
   const questionsHeading = useRef<HTMLHeadingElement>(null)
+  const materialId = useId()
   const periods = classes.filter(period => period.course === course)
   const courses = Array.from(new Set(classes.map(period => period.course)))
   const available = (inventory?.units.flatMap(unit => unit.topics) || []).filter(topic => topics.includes(topic.id))
-  const maxFor = (format: ClassroomFormat) =>
-    Math.min(classroomFormatLimits[format], available.reduce((sum, topic) => sum + topic.counts[format], 0))
+  const availableCounts = countAvailable(topics, inventory)
   const visibleReview = editingSetup ? null : review
   const editingIndex = editor?.index
   const questionBeingEdited = visibleReview && editingIndex != null ? visibleReview.data.questions[editingIndex] : undefined
@@ -83,7 +100,16 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
   }, [course])
 
   function selectTopics(ids: string[], selected: boolean) {
-    setTopics(current => selected ? [...new Set([...current, ...ids])] : current.filter(id => !ids.includes(id)))
+    const next = selected ? [...new Set([...topics, ...ids])] : topics.filter(id => !ids.includes(id))
+    setTopics(next)
+    const nextCounts = countAvailable(next, inventory)
+    setCounts(current => {
+      const updated = { ...current }
+      for (const format of classroomFormats) {
+        if (Number(current[format]) > nextCounts[format]) updated[format] = String(nextCounts[format])
+      }
+      return updated
+    })
   }
 
   async function preview(event: FormEvent<HTMLFormElement>) {
@@ -197,30 +223,43 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
           {inventoryError && <p role="alert">{inventoryError}</p>}
           {!inventory && !inventoryError && <V2Loading layout="rows" message="Loading available material…" />}
           {inventory && !inventory.units.length && <p className="g5-muted">There are no assignable questions for this course yet.</p>}
+          {!!inventory?.units.length && <p className="g5-caption g5-muted v2-classroom-material-help">Check a unit to select it all, or open it to choose topics.</p>}
           {inventory?.units.map(unit => {
             const ids = unit.topics.map(topic => topic.id)
             const selected = ids.filter(id => topics.includes(id)).length
-            return <div key={unit.id}>
-              <label className="v2-classroom-check"><input type="checkbox" checked={selected === ids.length}
+            const unitId = materialId + '-unit-' + unit.id
+            const title = `Unit ${unit.id}: ${unit.title}`
+            return <div className="v2-classroom-material-unit" key={unit.id}>
+              <label className="sr-only" htmlFor={unitId}>{title}</label>
+              <input id={unitId} type="checkbox" checked={selected === ids.length}
                 ref={input => { if (input) input.indeterminate = selected > 0 && selected < ids.length }}
-                onChange={event => selectTopics(ids, event.target.checked)} /> Unit {unit.id}: {unit.title}</label>
-              {unit.topics.map(topic => <label key={topic.id} className="v2-classroom-check v2-classroom-subunit">
-                <input type="checkbox" checked={topics.includes(topic.id)} onChange={event => selectTopics([topic.id], event.target.checked)} /> {topic.id} {topic.title}
-              </label>)}
+                onChange={event => selectTopics(ids, event.target.checked)} />
+              <details>
+                <summary>{title}</summary>
+                {unit.topics.map(topic => <label key={topic.id} className="v2-classroom-check v2-classroom-subunit">
+                  <input type="checkbox" checked={topics.includes(topic.id)} onChange={event => selectTopics([topic.id], event.target.checked)} />
+                  {' '}{topic.id.endsWith('.0') ? topic.title : topic.id + ' ' + topic.title}
+                </label>)}
+              </details>
             </div>
           })}
         </fieldset>
         <fieldset>
           <legend>Workload</legend>
-          <p className="g5-muted">Choose questions from GetA5 or keep the counts at zero to add your own.</p>
-          {review?.input.questionDraft?.length ? <p className="g5-muted">Changing the material or workload starts a new question list.</p> : null}
-          <div className="v2-classroom-fields">
-            {classroomFormats.map(format => <label key={format}>{classroomLabels[format]}
-              <input className="g5-input" type="number" min={0} max={maxFor(format)} required
-                value={counts[format]} onChange={event => setCounts(current => ({ ...current, [format]: event.target.value }))} />
-              <small className="g5-muted">{maxFor(format)} available</small>
-            </label>)}
-          </div>
+          {!topics.length ? <p className="g5-muted" role="status">Select a unit or topic under Material to see what you can assign.</p> : <>
+            <p className="g5-muted">Choose how many questions to assign. Leave the counts at zero to add your own on the review screen.</p>
+            {review?.input.questionDraft?.length ? <p className="g5-muted">Changing the material or workload starts a new question list.</p> : null}
+            <div className="v2-classroom-fields">
+              {classroomFormats.filter(format => availableCounts[format] > 0).map(format => {
+                const limit = Math.min(classroomFormatLimits[format], availableCounts[format])
+                return <label key={format}>{classroomLabels[format]}
+                  <input className="g5-input" type="number" min={0} max={limit} required
+                    value={counts[format]} onChange={event => setCounts(current => ({ ...current, [format]: event.target.value }))} />
+                  <small className="g5-muted">{availableCounts[format]} available{limit < availableCounts[format] && ` · up to ${limit} per assignment`}</small>
+                </label>
+              })}
+            </div>
+          </>}
         </fieldset>
       </section>
       <fieldset>
@@ -283,7 +322,7 @@ export default function AssignmentBuilder({ classes, periodId }: { classes: Clas
               ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={question.passage} /></div>
               : 'stimulus' in question && question.stimulus && <p className="v2-classroom-stimulus">{question.stimulus}</p>}
           {isWrittenQuestion(question)
-            ? <><ClassroomDocuments documents={question.documents} />
+            ? <><ClassroomQuestionSource source={question.source} /><ClassroomDocuments documents={question.documents} />
               {(question.activity === 'saq' || question.parts.length !== 1 || question.parts[0].prompt !== question.prompt)
                 && <ol>{question.parts.map(part => <li key={part.id}>{part.prompt}</li>)}</ol>}</>
             : question.activity === 'vocab'

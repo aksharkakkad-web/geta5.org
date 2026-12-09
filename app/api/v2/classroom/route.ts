@@ -3,13 +3,12 @@ import { ProgressError } from '@/lib/v2/progress-validation'
 import { createHash } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { getProgressSession } from '@/lib/v2/progress-server'
-import { getServerStudyPackages } from '@/lib/v2/study-server'
-import { assignableMcqs, classroomPassage } from '@/lib/v2/study-types'
+import { classroomCatalog, classroomInventory } from '@/lib/v2/classroom-catalog'
 import { getV2CourseOutline } from '@/lib/v2/course-outline'
 import {
-  buildAssignmentSnapshot, classroomFormats, classroomOverview, classroomReport, ClassroomInputError, readAnswers,
+  buildAssignmentSnapshot, classroomOverview, classroomReport, ClassroomInputError, readAnswers,
   readCourse, readId, readRevision, readSchedule, readText, readTopics, record,
-  type Answers, type ClassroomFormat, type ClassroomInventory, type ClassroomQuestion, type ClassroomSnapshot,
+  type Answers, type ClassroomQuestion, type ClassroomSnapshot,
 } from '@/lib/v2/classroom-model'
 
 export const dynamic = 'force-dynamic'
@@ -125,41 +124,6 @@ function snapshotVersion(snapshot: ReturnType<typeof buildAssignmentSnapshot>) {
   return createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')
 }
 
-async function classroomCatalog(course: string, topics: string[]): Promise<ClassroomQuestion[]> {
-  const packets = (await getServerStudyPackages()).filter(packet => packet.course === course && topics.includes(packet.topic))
-  return packets.flatMap((packet): ClassroomQuestion[] => {
-    const questions: ClassroomQuestion[] = assignableMcqs(packet)
-    const vocab = packet.activities.vocab
-    if (vocab) {
-      const practiceIds = new Set(vocab.practiceIds)
-      for (const card of vocab.cards) {
-        if (practiceIds.has(card.id)) questions.push({
-          id: card.id, version: packet.version, topic: packet.topic,
-          activity: 'vocab', prompt: card.prompt, correctTerm: card.answer,
-        })
-      }
-    }
-    for (const activity of ['saq', 'dbq', 'leq'] as const) {
-      const writing = packet.activities[activity]
-      if (!writing || (packet.staging && activity !== 'saq')) continue
-      const passage = activity === 'saq' ? classroomPassage(writing.passage) : undefined
-      questions.push({
-        id: writing.id, version: packet.version, topic: packet.topic,
-        activity, prompt: writing.label,
-        ...(passage ? { passage } : {}),
-        stimulus: activity === 'saq'
-          ? [writing.passage?.text, writing.passage?.attribution].filter(Boolean).join('\n\n') || null
-          : null,
-        parts: writing.parts.map(({ letter, prompt }) => ({
-          id: letter, prompt, reviewIfShort: activity !== 'saq' || !/^(identify|name)\b/i.test(prompt.trim()),
-        })),
-        ...(activity === 'dbq' && writing.documents ? { documents: writing.documents } : {}),
-      })
-    }
-    return questions
-  })
-}
-
 export async function GET(request: NextRequest) {
   try {
     const ctx = await context(request)
@@ -184,22 +148,7 @@ export async function GET(request: NextRequest) {
       const actor = access.data as ClassroomSnapshot
       if (!actor.teacher) return errorResponse('teacher_required', ...errors.teacher_required)
       const course = readCourse(params.get('course'))
-      const outline = await getV2CourseOutline(course)
-      const items = await classroomCatalog(course, outline.flatMap(unit => unit.topics.map(topic => topic.id)))
-      const catalog: ClassroomInventory = {
-        units: outline.map(unit => ({
-          id: unit.id,
-          title: unit.title,
-          topics: unit.topics.map(topic => ({
-            id: topic.id,
-            title: topic.title,
-            counts: Object.fromEntries(classroomFormats.map(activity => [
-              activity, items.filter(item => (item.activity ?? 'mcq') === activity && item.topic === topic.id).length,
-            ])) as Record<ClassroomFormat, number>,
-          })).filter(topic => Object.values(topic.counts).some(Boolean)),
-        })).filter(unit => unit.topics.length),
-      }
-      return NextResponse.json(catalog, { headers })
+      return NextResponse.json(await classroomInventory(course), { headers })
     }
     if (action !== 'report') return errorResponse('invalid_action', ...errors.invalid_action)
 

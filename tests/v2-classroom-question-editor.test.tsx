@@ -106,6 +106,31 @@ test('new assignment opens with the chosen class and course selected', async () 
   }
 })
 
+test('workload appears after selecting material and counts overlapping vocab only once', async () => {
+  mockRequest.mockResolvedValueOnce({ units: [{ id: 1, title: 'First unit', topics: [
+    { id: '1.1', title: 'First topic', counts: { mcq: 2, vocab: 2, saq: 0, dbq: 0, leq: 0 }, sharedVocabIds: ['shared'] },
+    { id: '1.2', title: 'Second topic', counts: { mcq: 2, vocab: 2, saq: 0, dbq: 0, leq: 0 }, sharedVocabIds: ['shared'] },
+    { id: '1.0', title: 'Released writing', counts: { mcq: 0, vocab: 0, saq: 0, dbq: 1, leq: 0 } },
+  ] }] })
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  try {
+    await act(async () => root.render(<AssignmentBuilder classes={classes} />))
+    expect(host.textContent).toContain('Select a unit or topic under Material')
+    expect(host.textContent).not.toContain('0 available')
+    await act(async () => control(host, 'Unit 1: First unit').click())
+    expect((control(host, 'Vocab terms') as HTMLInputElement).max).toBe('3')
+    expect((control(host, 'DBQs') as HTMLInputElement).max).toBe('1')
+    await set(control(host, 'Vocab terms'), '3')
+    await act(async () => control(host, '1.2 Second topic').click())
+    expect(control(host, 'Vocab terms').value).toBe('2')
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
+
 test('assignment review publishes the exact restaged list after editing and removing bank questions', async () => {
   await runBuilder('2', async host => {
     await act(async () => button(host, 'Edit question 1').click())

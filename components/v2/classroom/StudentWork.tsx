@@ -9,6 +9,7 @@ import { classroomError, classroomRequest, ClassroomRequestError, localDate } fr
 import { answerComplete, isWrittenQuestion, type Answers, type AssignmentWork, type WrittenAnswer } from '@/lib/v2/classroom-model'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
+import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 
@@ -134,6 +135,7 @@ export default function StudentWork({ id }: { id: string }) {
           {isWrittenQuestion(item)
             ? <>{item.passage ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>
               : item.stimulus && <p className="v2-classroom-stimulus">{item.stimulus}</p>}
+              <ClassroomQuestionSource source={item.source} />
               <ClassroomDocuments documents={item.documents} />{item.parts.map(part => <div key={part.id} className="v2-classroom-written-part">
                 {item.activity === 'saq' || item.parts.length !== 1 || part.prompt !== item.prompt
                   ? <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</strong> : null}
@@ -197,14 +199,17 @@ export default function StudentWork({ id }: { id: string }) {
             onClick={() => setCurrent(index)}
           >{index + 1}</button>)}
         </div>
-        <div className="v2-classroom-question" data-with-source={('stimulus' in question && !!question.stimulus) || ('stimulusImage' in question && !!question.stimulusImage) || (isWrittenQuestion(question) && !!question.documents?.length)}>
+        <div className="v2-classroom-question" data-with-source={('stimulus' in question && !!question.stimulus) || ('stimulusImage' in question && !!question.stimulusImage) || (isWrittenQuestion(question) && (!!question.documents?.length || !!question.source))}>
           {(('stimulus' in question && question.stimulus) || ('stimulusImage' in question && question.stimulusImage)) && <div className="v2-classroom-stimulus">
             {'stimulusImage' in question && question.stimulusImage && <StimulusImage key={question.id} image={question.stimulusImage} />}
             {'stimulusTable' in question && question.stimulusTable
               ? <StimulusTable key={question.id} table={question.stimulusTable} />
               : isWrittenQuestion(question) && question.passage ? <ClassroomPassage key={question.id} passage={question.passage} />
                 : 'stimulus' in question && question.stimulus && <p>{question.stimulus}</p>}</div>}
-          {isWrittenQuestion(question) && <ClassroomDocuments documents={question.documents} />}
+          {isWrittenQuestion(question) && <>
+            <ClassroomQuestionSource source={question.source} />
+            <ClassroomDocuments documents={question.documents} />
+          </>}
           <fieldset onKeyDown={event => {
             const target = event.target
             if (!(target instanceof HTMLInputElement) && target !== questionHeading.current) return
