@@ -9,18 +9,19 @@ import './v2-sign-in-dialog.css'
 
 const intentCopy: Record<string, string> = {
   '/v2/dashboard': 'Save your progress and pick up where you left off.',
-  '/v2/study/guide': 'Sign in to open the study guide and keep your place.',
-  '/v2/study/saq': 'Sign in to open written practice and keep your place.',
-  '/v2/study/dbq': 'Sign in to open written practice and keep your place.',
-  '/v2/study/leq': 'Sign in to open written practice and keep your place.',
-  '/v2/study/written': 'Sign in to open written practice and keep your place.',
+  '/v2/study/guide': 'Log in to open the study guide and keep your place.',
+  '/v2/study/saq': 'Log in to open written practice and keep your place.',
+  '/v2/study/dbq': 'Log in to open written practice and keep your place.',
+  '/v2/study/leq': 'Log in to open written practice and keep your place.',
+  '/v2/study/written': 'Log in to open written practice and keep your place.',
 }
 
-export function V2SignInDialog({ destination, configured, onClose, onEmail, rememberReturn, onDemo }: {
+export function V2SignInDialog({ destination, configured, onClose, onEmail, onCreateAccount, rememberReturn, onDemo }: {
   destination: string
   configured: boolean
   onClose: () => void
   onEmail: () => void
+  onCreateAccount: () => void
   rememberReturn: () => void
   onDemo?: () => void
 }) {
@@ -34,8 +35,8 @@ export function V2SignInDialog({ destination, configured, onClose, onEmail, reme
   const target = new URL(destination, 'https://geta5.invalid')
   const path = v2InternalPathname(target.pathname)
   const intent = path === '/v2/classroom' && target.searchParams.get('teacher') === '1'
-    ? 'Sign in to manage your classes and assignments.'
-    : intentCopy[path] ?? 'Sign in to continue and keep your place.'
+    ? 'Log in to manage your classes and assignments.'
+    : intentCopy[path] ?? 'Log in to continue and keep your place.'
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -75,12 +76,12 @@ export function V2SignInDialog({ destination, configured, onClose, onEmail, reme
     onClose={onClose} onCancel={event => { if (pending) event.preventDefault() }}>
     <div className="v2-signin-top">
       <img src="/v2-assets/class-picker/assets/panda-idle.webp" alt="" width={66} height={66} draggable={false} />
-      <button type="button" className="g5-icon-button" aria-label="Close sign-in dialog" disabled={pending} onClick={dismiss}>
+      <button type="button" className="g5-icon-button" aria-label="Close login dialog" disabled={pending} onClick={dismiss}>
         <X aria-hidden />
       </button>
     </div>
     <div className="v2-signin-copy">
-      <h2 className="g5-title" id={titleId}>Sign in to GetA5</h2>
+      <h2 className="g5-title" id={titleId}>Log in to GetA5</h2>
       <p className="g5-muted" id={descriptionId}>{configured
         ? intent
         : onDemo ? 'Use a local test account. Your work stays in this browser.' : 'Account access is unavailable in this environment.'}</p>
@@ -89,7 +90,8 @@ export function V2SignInDialog({ destination, configured, onClose, onEmail, reme
       {configured ? <>
         <GoogleSignInButton buttonRef={initialFocus} pending={pending} onClick={google} />
         <button type="button" className="g5-button g5-button--block" aria-describedby={emailHelpId}
-          disabled={pending} onClick={onEmail}>Sign in with email</button>
+          disabled={pending} onClick={onEmail}>Log in with email</button>
+        <button type="button" className="g5-button g5-button--block" disabled={pending} onClick={onCreateAccount}>Create an account</button>
         <p className="g5-caption g5-muted" id={emailHelpId}>If your school blocks Google sign-in, use your school email here.</p>
       </> : onDemo && <button type="button" ref={initialFocus} className="g5-button g5-button--primary g5-button--block" onClick={onDemo}>Use local test account</button>}
       <button type="button" ref={!configured && !onDemo ? initialFocus : undefined} className="g5-button g5-button--quiet g5-button--block"

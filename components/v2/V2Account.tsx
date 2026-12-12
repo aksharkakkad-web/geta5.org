@@ -14,12 +14,10 @@ import { GoogleSignInButton } from './GoogleSignInButton'
 
 const errors: Record<string, string> = {
   expired: 'That reset link is unavailable. Request a fresh link below.',
-  callback: 'Sign-in didn’t finish. Try again.',
-  confirmation: 'This email link couldn’t sign you in. If you’ve already confirmed your email, sign in with your email and password.',
+  callback: 'Login didn’t finish. Try again.',
+  confirmation: 'This email link couldn’t log you in. If you’ve already confirmed your email, log in with your email and password.',
   unavailable: 'Account access is unavailable in this environment.',
 }
-
-const signupMessage = 'Check your inbox for a confirmation link if you’re new to GetA5. Already have an account? Sign in or reset your password below.'
 
 export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllowed }: {
   mode?: string; returnTo: string; error?: string; notice?: string; hasRecovery: boolean; demoAllowed: boolean
@@ -75,12 +73,17 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
         setMessage('If an account uses that email, a reset link is on its way.')
       } else if (signup) {
         const result = await client.auth.signUp({ email, password, options: { emailRedirectTo: v2AccountCallbackUrl(returnTo, 'confirm') } })
-        // Match Auth's email-confirmation response for both new and existing accounts.
-        if (result.error && result.error.code !== 'user_already_exists' && result.error.code !== 'email_exists') {
-          throw new Error('Could not create the account. Try again or sign in.')
+        const code = result.error?.code
+        // Auth can return a user without identities for a repeated registration.
+        // Invitations can also omit identities, so avoid claiming the account is active.
+        if (code === 'user_already_exists' || code === 'email_exists' ||
+          (!result.error && !result.data.session && result.data.user?.identities?.length === 0)) {
+          setFault('This email may already have an account. Try logging in or resetting your password.')
+          return
         }
-        if (result.data?.session) location.assign(returnTo)
-        else setMessage(signupMessage)
+        if (result.error) throw new Error('Could not create the account. Try again or log in.')
+        if (result.data.session) location.assign(returnTo)
+        else setMessage('Check your inbox for a link to confirm your email. If you already have an account, you can log in instead.')
       } else {
         const result = await client.auth.signInWithPassword({ email, password })
         if (result.error?.code === 'invalid_credentials') {
@@ -88,7 +91,7 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
           return
         }
         if (result.error?.status === 429) throw new Error('Too many attempts. Wait a moment and try again.')
-        if (result.error) throw new Error('Could not sign in. Try again or reset your password.')
+        if (result.error) throw new Error('Could not log in. Try again or reset your password.')
         location.assign(returnTo)
       }
     } catch (failure) {
@@ -125,7 +128,7 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
     }
   }
 
-  const title = settings ? 'Your account' : reset ? 'Set a new password' : forgot ? 'Reset your password' : signup ? 'Create an account' : 'Sign in'
+  const title = settings ? 'Your account' : reset ? 'Set a new password' : forgot ? 'Reset your password' : signup ? 'Create an account' : 'Log in'
   const emailStepConfirmed = Boolean(message && (forgot || signup))
   return <>
     <V2SceneBackdrop variant="dashboard" />
@@ -202,9 +205,9 @@ export function V2Account({ mode, returnTo, error, notice, hasRecovery, demoAllo
           {emailStepConfirmed && forgot && <button className="g5-button g5-button--quiet" type="submit">Send again</button>}
         </form>
         <div className="v2-actions">
-          {!forgot && !reset && <Link href={href(signup ? 'login' : 'signup')}>{signup ? 'Sign in instead' : 'Create an account'}</Link>}
-          {!forgot && !reset && (!signup || emailStepConfirmed) && <Link href={href('forgot')}>Forgot password?</Link>}
-          {(forgot || reset) && <Link href={href('login')}>Back to sign in</Link>}
+          {!forgot && !reset && <Link href={href(signup ? 'login' : 'signup')}>{signup ? 'Log in instead' : 'Create an account'}</Link>}
+          {!forgot && !reset && <Link href={href('forgot')}>Forgot password?</Link>}
+          {(forgot || reset) && <Link href={href('login')}>Back to log in</Link>}
         </div>
       </>}
       {ready && settings && <nav aria-label="GetA5 resources" className="v2-actions v2-account-links">

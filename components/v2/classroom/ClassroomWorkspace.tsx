@@ -240,7 +240,7 @@ export default function ClassroomWorkspace(props: Props) {
     {!ready ? <V2Loading message="Loading classroom…" />
     : !configured ? <section className="v2-panel"><h1>Classroom unavailable</h1><p>Account access is unavailable in this environment.</p><a className="g5-button" href={v2Route('/v2/dashboard')}>Back to dashboard</a></section>
     : !authenticated ? teacherMode
-      ? <V2AuthGate href={returnHref} heading="Teacher workspace" description="Sign in or create an account to manage your classes and assignments." />
+      ? <V2AuthGate href={returnHref} heading="Teacher workspace" description="Log in or create an account to manage your classes and assignments." />
       : <V2AuthGate href={returnHref} />
     : loadError ? <div className="v2-panel"><p role="alert">{loadError}</p><button className="g5-button" type="button" onClick={() => void loadSnapshot()}>Try again</button></div>
     : !snapshot ? <V2Loading message="Loading classroom…" />

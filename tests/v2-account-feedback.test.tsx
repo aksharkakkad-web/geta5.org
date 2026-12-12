@@ -74,35 +74,46 @@ test('reduced motion keeps the field error and pending email verification has it
   }, undefined, true)
 
   await renderAccount(async host => {
-    mockSignUp.mockResolvedValue({ data: { session: null }, error: null })
+    mockSignUp.mockResolvedValue({ data: { session: null, user: { identities: [{ provider: 'email' }] } }, error: null })
     await submit(host)
     const action = host.querySelector('form button.g5-button--primary')
     expect(action?.querySelector('svg.v2-confirmed-mark')).not.toBeNull()
     expect(action?.textContent).toBe('Request received')
-    expect(host.querySelector('[role="status"]')?.textContent).toContain('Check your inbox for a confirmation link')
+    expect(host.querySelector('[role="status"]')?.textContent).toContain('Check your inbox for a link to confirm your email')
     expect(host.querySelector('a[href*="mode=login"]')).not.toBeNull()
     expect(host.querySelector('a[href*="mode=forgot"]')).not.toBeNull()
     expect(new URL(mockSignUp.mock.calls[0][0].options.emailRedirectTo).searchParams.get('mode')).toBe('confirm')
   }, 'signup')
 })
 
-test.each(['user_already_exists', 'email_exists'])('signup gives the same next steps for %s as for email confirmation', async code => {
+test.each([
+  ['user_already_exists', { data: { session: null, user: null }, error: { code: 'user_already_exists' } }],
+  ['email_exists', { data: { session: null, user: null }, error: { code: 'email_exists' } }],
+  ['a user without identities', { data: { session: null, user: { identities: [] } }, error: null }],
+])('account creation directs the student to log in after %s', async (_case, signupResult) => {
   await renderAccount(async host => {
-    mockSignUp.mockResolvedValue({ data: { session: null }, error: null })
-    await submit(host)
-    const message = host.querySelector('[role="status"]')?.textContent
-    expect(message).toContain('Already have an account? Sign in or reset your password below.')
+    expect(host.querySelector('h1')?.textContent).toBe('Create an account')
     expect(host.querySelector('input[type="email"]')?.getAttribute('aria-describedby')).toBe('v2-account-email-help')
     expect(host.querySelector('#v2-account-email-help')?.textContent).toContain('enter your school email below')
-    mockSignUp.mockResolvedValue({ data: { session: null }, error: { code } })
+    mockSignUp.mockResolvedValue(signupResult)
     await submit(host)
-    expect(host.querySelector('[role="status"]')?.textContent).toBe(message)
-    expect(host.querySelector('[role="alert"]')).toBeNull()
-    expect(host.querySelector('a[href*="mode=login"]')?.textContent).toBe('Sign in instead')
+    expect(host.querySelector('[role="status"]')).toBeNull()
+    expect(host.querySelector('form button.g5-button--primary')?.textContent).toBe('Create an account')
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('This email may already have an account. Try logging in or resetting your password.')
+    expect(host.querySelector('a[href*="mode=login"]')?.textContent).toBe('Log in instead')
     expect(host.querySelector('a[href*="mode=forgot"]')).not.toBeNull()
 
     mockSignUp.mockResolvedValue({ data: { session: null }, error: { code: 'unexpected_failure' } })
     await submit(host)
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('Could not create the account')
   }, 'signup')
+})
+
+test('the login page offers account creation with the same return destination', async () => {
+  await renderAccount(async host => {
+    expect(host.querySelector('h1')?.textContent).toBe('Log in')
+    const create = host.querySelector<HTMLAnchorElement>('a[href*="mode=signup"]')!
+    expect(create.textContent).toBe('Create an account')
+    expect(new URL(create.href).searchParams.get('returnTo')).toBe('/v2')
+  }, 'login')
 })

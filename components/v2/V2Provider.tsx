@@ -201,10 +201,12 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
     }
   }, [progress.authenticated])
 
-  const beginSignIn = useCallback((href: string) => {
+  const beginSignIn = useCallback((href: string, mode?: 'signup') => {
     const destination = safeV2Return(href)
     rememberGuestReturn(destination)
-    window.location.assign(v2Route('/v2/account?returnTo=' + encodeURIComponent(destination)))
+    const query = new URLSearchParams({ returnTo: destination })
+    if (mode) query.set('mode', mode)
+    window.location.assign(v2Route('/v2/account?' + query))
   }, [rememberGuestReturn])
 
   const openSignIn = useCallback((href: string, trigger?: HTMLElement) => {
@@ -292,6 +294,7 @@ export function V2Provider({ children, configured, demoAllowed }: { children: Re
         if (signIn.trigger?.isConnected) signIn.trigger.focus({ preventScroll: true })
       }}
       onEmail={() => beginSignIn(signIn.destination)}
+      onCreateAccount={() => beginSignIn(signIn.destination, 'signup')}
       rememberReturn={() => rememberGuestReturn(signIn.destination)}
       onDemo={demoAllowed ? () => {
         enableDemo()
@@ -324,7 +327,7 @@ function EnsureCourseSetup({ children }: { children: ReactNode }) {
 }
 
 export function V2AuthGate({
-  href, heading = 'Keep studying', description = 'Sign in or create an account to continue. We’ll save your place.',
+  href, heading = 'Keep studying', description = 'Log in or create an account to continue. We’ll save your place.',
 }: { href: string; heading?: string; description?: string }) {
   const { openSignIn } = useV2()
   return <section className="v2-panel v2-gate">
@@ -332,7 +335,7 @@ export function V2AuthGate({
     <p>{description}</p>
     <div className="v2-actions">
       <button type="button" className="g5-button g5-button--primary" aria-haspopup={usesCleanV2Routes() ? 'dialog' : undefined}
-        onClick={event => openSignIn(href, event.currentTarget)}>Continue to sign in</button>
+        onClick={event => openSignIn(href, event.currentTarget)}>Continue to log in</button>
       <Link className="g5-button" href={v2Route('/v2/dashboard')}>My courses</Link>
     </div>
   </section>

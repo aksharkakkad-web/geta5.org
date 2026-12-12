@@ -87,7 +87,7 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
       <V2DashboardFeedback />
       {usesCleanV2Routes() && ready && configured && !authenticated
         ? <button className="g5-button" type="button" aria-haspopup="dialog"
-          onClick={event => openSignIn(v2Route('/v2/dashboard'), event.currentTarget)}>Sign in</button>
+          onClick={event => openSignIn(v2Route('/v2/dashboard'), event.currentTarget)}>Log in</button>
         : <Link className="v2-dashboard-avatar" href={v2Route('/v2/account')} aria-label="Account">
           <img src="/icon.png" width={38} height={38} alt="" />
         </Link>}
