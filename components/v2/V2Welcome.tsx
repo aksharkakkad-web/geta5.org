@@ -119,7 +119,7 @@ export function V2Welcome() {
   return <>
     <V2Backdrop />
     <div className="v2-entry-body">
-      <V2Header href={v2Route('/v2')}><Link className="g5-button" href={v2Route('/v2/account')}>{authenticated ? 'Account' : 'Sign in'}</Link></V2Header>
+      <V2Header href={v2Route('/v2')}><Link className="g5-button" href={v2Route('/v2/account')}>{authenticated ? 'Account' : 'Log in'}</Link></V2Header>
       <main ref={root} className={`entry-view entry-view--welcome${worldLaunch ? ' v2-welcome-picker' : ''}`}>
         <section className="entry-panel">
           <WelcomeOllie />

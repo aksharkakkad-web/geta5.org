@@ -83,7 +83,7 @@ export function V2Onboarding({ edit, returnTo, comparative = false, worldOnly = 
         <button className="g5-button" type="button" disabled={!ready || pending} onClick={async () => {
           if (hasAvailablePick) await saveCourses(picks)
           beginSignIn(hasAvailablePick ? destination : signInReturn)
-        }}>Sign in</button>}
+        }}>Log in</button>}
     </V2Header>
     <main className="v2-center v2-picker-shell">
       <dialog open ref={dialog} className="v2-onboarding-dialog v2-panel" aria-labelledby="v2-picker-title">
