@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStudyDraft, useV2, V2AuthGate } from '@/components/v2/V2Provider'
 import { V2ChangingCount, V2Reveal } from '@/components/v2/V2Interaction'
-import { checkRecall, type MixedVocab, type VocabContent } from '@/lib/v2/study-types'
+import { checkVocabCard, type MixedVocab, type VocabContent } from '@/lib/v2/study-types'
 import { scramble } from '@/utils/scramble'
 import { playStudySound, StudyCompletion, StudyProgress, StudyStatus, StudyLoading, type StudyWorkspaceProps } from './StudyShared'
 import { CalcMath } from './CalcMath'
@@ -83,7 +83,7 @@ export function VocabStudy({ course, topics, href, activities, version, mileston
     try {
       const receipt = await submitAttempt({
         id, itemId: card.id, sessionId, itemVersion: mixed?.sources[card.id]?.version ?? version,
-        answer, correct: checkRecall(answer, card.answer),
+        answer, correct: checkVocabCard(course, answer, card),
       })
       if (typeof receipt.correct !== 'boolean') throw new Error('No recall result')
       const correct = receipt.correct

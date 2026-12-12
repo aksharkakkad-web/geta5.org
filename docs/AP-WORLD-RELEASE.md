@@ -6,6 +6,10 @@ My courses uses full-width cards for up to four courses and a two-column layout 
 
 The guide opens with a recap and highlighted terms. It offers a Heimler topic lesson or a labeled unit review, detailed reading, and expandable citations. Text, image, and table stimuli share a reading layout. Topic 6.1 uses the independently reviewed AMSCO-aligned revision. The previous exact package is archived so saved versioned links can still open it. MCQ and vocabulary records are carried unchanged.
 
+## Typed recall
+
+Typed recall uses the same answer check in the browser and on the server. It accepts common spellings, reviewed alternate names, and a small typo in a word while keeping dates, numbered terms, and short acronyms distinct.
+
 ## Account access
 
 Email sign-in is the fallback when a school blocks Google sign-in. New users create a GetA5 password with an inbox they can access. When email signup requires confirmation, the page offers the same inbox, sign-in, and password-reset steps for both new and already-registered addresses. Supabase Auth owns account creation and duplicate handling.

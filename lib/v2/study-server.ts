@@ -132,7 +132,9 @@ function approvedActivity(activity: StudyActivity, value: unknown, course: strin
       (formulas ? practiceIds.length !== 0 : !list(practiceIds)) || !distinct(practiceIds)) return false
     const cardIds = value.cards.map((card) => object(card) && id(card.id) && text(card.prompt, 4000) &&
       text(card.answer, formulas ? 4000 : 240) &&
-      (formulas ? card.kind === 'formula' || card.kind === 'concept' : card.kind === undefined) ? card.id : null)
+      (formulas ? card.kind === 'formula' || card.kind === 'concept' : card.kind === undefined) &&
+      (card.aliases === undefined || (Array.isArray(card.aliases) && card.aliases.length <= 20 &&
+        card.aliases.every(alias => text(alias, 240)) && distinct(card.aliases))) ? card.id : null)
     return !cardIds.includes(null) && distinct(cardIds) && practiceIds.every((key) => id(key) && cardIds.includes(key))
   }
   if (activity === 'numeric') {
@@ -180,7 +182,7 @@ function packageIds(packet: StudyPackage): string[] {
 // are identical. Every other repeated ID is a collision with no safe grading owner.
 function sharedVocabKey(packet: StudyPackage, key: string): string | null {
   const card = packet.activities.vocab?.cards.find((entry) => entry.id === key)
-  return card ? JSON.stringify([packet.course, card.prompt, card.answer]) : null
+  return card ? JSON.stringify([packet.course, card.prompt, card.answer, [...(card.aliases ?? [])].sort()]) : null
 }
 
 function consistentOwners(keys: (string | null)[]) {
