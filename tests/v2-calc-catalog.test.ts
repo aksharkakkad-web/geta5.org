@@ -5,6 +5,8 @@ import { checkNumericAnswer, isNumericAnswer } from '@/lib/v2/numeric-answers'
 import { evaluateProgressAnswer } from '@/lib/v2/progress-item'
 import { requireProgressSession } from '@/lib/v2/progress-server'
 import { getServerStudyItem, readApprovedStudyPackages } from '@/lib/v2/study-server'
+import { classroomCatalog, classroomInventory } from '@/lib/v2/classroom-catalog'
+import { isWrittenQuestion } from '@/lib/v2/classroom-model'
 import { assignableMcqs, findStudyItem } from '@/lib/v2/study-types'
 
 jest.mock('@/lib/v2/progress-server', () => ({
@@ -47,7 +49,9 @@ test('the production loader accepts all Calc topics and their reviewed activity 
   expect(catalog.filter(({ activities }) => (activities.guide?.sections.length ?? 0) < 3).map(packet => packet.topic)).toEqual([])
   expect(catalog.filter(({ activities }) => (activities.vocab?.cards.length ?? 0) < 4).map(packet => packet.topic)).toEqual([])
   expect(catalog.flatMap(({ activities }) => activities.mcq?.questions ?? []).length).toBeGreaterThanOrEqual(30)
-  expect(catalog.flatMap(assignableMcqs)).toEqual([])
+  const mcqs = catalog.flatMap(assignableMcqs)
+  expect(mcqs).toHaveLength(30)
+  expect(mcqs.some(question => question.choices.some(choice => choice.image?.alt))).toBe(true)
   const calcMcqPacket = catalog.find(({ activities }) => activities.mcq)!
   expect(assignableMcqs({ ...calcMcqPacket, course: 'world' })).toHaveLength(calcMcqPacket.activities.mcq!.questions.length)
   const practice = catalog.flatMap(({ activities }) => activities.numeric!.questions)
@@ -214,4 +218,16 @@ test('replaying a Calc self-check returns the first saved grade for that session
     expect(unavailable.status).toBe(503)
     expect(await unavailable.json()).toEqual({ error: 'persistence_unavailable' })
   }
+})
+
+test('every Calculus AB topic and released FRQ is available for teacher assignment', async () => {
+  const bank = await classroomCatalog('calc-ab')
+  const inventory = await classroomInventory('calc-ab')
+  const math = bank.filter(item => isWrittenQuestion(item) && item.mathPractice)
+  expect(math).toHaveLength(1456)
+  expect(new Set(math.map(item => item.topic)).size).toBe(81)
+  expect(inventory.units).toHaveLength(8)
+  expect(inventory.units.every(unit => unit.topics.some(item => item.title === 'Released FRQs'))).toBe(true)
+  expect(new Set(bank.filter(item => isWrittenQuestion(item) && item.source).map(item => item.id)).size).toBe(138)
+  expect(math.every(item => !Object.hasOwn(item, 'answer') && !Object.hasOwn(item, 'numericAnswers'))).toBe(true)
 })

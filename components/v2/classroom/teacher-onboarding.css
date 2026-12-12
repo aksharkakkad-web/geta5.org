@@ -1,0 +1,468 @@
+.v2-classroom:has(> .v2-teacher-setup) {
+  padding-block: 22px 48px;
+}
+
+.v2-teacher-setup {
+  --teacher-ink: #182f1b;
+  --teacher-line: #dddfd4;
+  --teacher-paper: #fdfcf8;
+  display: grid;
+  justify-items: center;
+  gap: 25px;
+  min-width: 0;
+  color: var(--teacher-ink);
+}
+
+.v2-teacher-onboarding-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url('/v2-assets/screens/teacher/assets/onboarding-bamboo.webp') center top / cover no-repeat,
+    radial-gradient(ellipse at 86% 13%, #dbe7d5 0, transparent 40%),
+    radial-gradient(ellipse at 13% 93%, #dce6d0 0, transparent 37%),
+    #f6f7ef;
+}
+
+.v2-teacher-setup .v2-teacher-onboarding-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, .6vw, 9px);
+  color: #14331d;
+  font-size: clamp(1.85rem, 2.9vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-decoration: none;
+}
+
+.v2-teacher-onboarding-brand img {
+  display: block;
+  width: clamp(47px, 4.8vw, 69px);
+  height: auto;
+}
+
+.v2-classroom .v2-teacher-onboarding {
+  width: min(100%, 960px);
+  padding: clamp(18px, 3.2vw, 46px);
+  padding-block-start: clamp(18px, 2vw, 25px);
+  border: 1px solid #fff;
+  border-radius: clamp(22px, 3vw, 40px);
+  background: linear-gradient(145deg, #fbfaf6, var(--teacher-paper) 52%, #faf9f4);
+  box-shadow: 0 3px 0 #fff8, 0 22px 46px #27421918;
+}
+
+.v2-teacher-onboarding-step {
+  display: grid;
+  gap: clamp(18px, 3vw, 26px);
+}
+
+.v2-teacher-onboarding:not(.v2-teacher-onboarding-courses) .v2-teacher-onboarding-step {
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+.v2-teacher-onboarding-progress {
+  --progress-circle: clamp(29px, 3vw, 42px);
+  position: relative;
+  width: min(100%, 668px);
+  margin: 0 auto clamp(18px, 3vw, 28px);
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-onboarding-progress {
+  margin-block-end: 8px;
+}
+
+.v2-teacher-onboarding-progress ol {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-teacher-onboarding-progress li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  padding-inline: 3px;
+  color: #525c4e;
+  font-size: clamp(.68rem, 1.4vw, 1.125rem);
+  line-height: 1.25;
+  text-align: center;
+  transition: color 200ms ease-out;
+}
+
+.v2-teacher-progress-track {
+  position: absolute;
+  inset-block-start: calc((var(--progress-circle) - 3px) / 2);
+  block-size: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #cfd3c6;
+}
+
+.v2-teacher-progress-track > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: #609024;
+  transition: inline-size 380ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.v2-teacher-progress-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--progress-circle);
+  height: var(--progress-circle);
+  border: 1.5px solid #cbd1c1;
+  border-radius: 50%;
+  background: var(--teacher-paper);
+  font-weight: 700;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+}
+
+.v2-teacher-onboarding-progress li[aria-current=step] {
+  color: #194b15;
+  font-weight: 700;
+}
+
+.v2-teacher-onboarding-progress :is([aria-current=step], [data-completed=true]) .v2-teacher-progress-number {
+  border-color: #77a048;
+  background: #366021;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-teacher-onboarding-progress :is(li, .v2-teacher-progress-track > span, .v2-teacher-progress-number) {
+    transition: none;
+  }
+}
+
+.v2-classroom :is(.v2-picker-options, .v2-teacher-course-options) label:has(input:disabled) {
+  background: var(--g5-color-disabled);
+  color: var(--g5-color-disabled-ink);
+  cursor: default;
+}
+
+.v2-classroom .v2-teacher-onboarding-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 1.1vw, 16px);
+  margin: 0;
+}
+
+.v2-teacher-onboarding-options label {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.5vw, 20px);
+  min-height: clamp(62px, 6vw, 88px);
+  padding: 9px clamp(12px, 1.8vw, 25px);
+  border-color: var(--teacher-line);
+  border-radius: clamp(12px, 1.5vw, 18px);
+  background: #fff;
+  box-shadow: 0 2px 4px #20310c09;
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+  line-height: 1.17;
+}
+
+.v2-classroom .v2-teacher-onboarding-options input[type=checkbox] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: clamp(20px, 2vw, 29px);
+  height: clamp(20px, 2vw, 29px);
+  margin: 0;
+  border: 1.5px solid #777e71;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.v2-classroom .v2-teacher-onboarding-options input:disabled {
+  border-color: #aeb6a3;
+  background: transparent;
+}
+
+.v2-classroom .v2-teacher-onboarding-options input:checked {
+  border-color: #326f24;
+  background: #326f24;
+}
+
+.v2-teacher-onboarding-options input:checked::after {
+  content: '';
+  width: 11px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+@media (forced-colors: active) {
+  .v2-classroom .v2-teacher-onboarding-options input[type=checkbox] { appearance: auto; }
+  .v2-teacher-onboarding-options input:checked::after { content: none; }
+}
+
+.v2-classroom .v2-teacher-onboarding-options label:has(input:disabled) {
+  border-color: transparent;
+  background: linear-gradient(115deg, #eff1e7, #e9eddf);
+  color: #555e4f;
+  box-shadow: none;
+}
+
+.v2-classroom .v2-teacher-onboarding-options label:has(input:checked) {
+  border-color: #356c25;
+  background: linear-gradient(120deg, #f5faed, #e8f2dd);
+}
+
+.v2-teacher-onboarding-options svg {
+  width: clamp(16px, 1.5vw, 20px);
+  height: auto;
+  color: #778369;
+}
+
+.v2-teacher-course-name { font-weight: 700; }
+
+.v2-teacher-course-status {
+  display: block;
+  margin-block-start: 4px;
+  font-size: .81em;
+  font-weight: 500;
+}
+
+.v2-teacher-onboarding-heading,
+.v2-teacher-onboarding-form {
+  display: grid;
+  gap: var(--g5-space-3);
+  min-width: 0;
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-onboarding-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+  align-items: center;
+  padding-inline: clamp(0px, 1vw, 11px);
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-onboarding-heading > div:first-child {
+  display: grid;
+  gap: clamp(6px, .75vw, 12px);
+}
+
+.v2-classroom .v2-teacher-onboarding-courses .g5-title {
+  font-size: clamp(1.65rem, 3.7vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-onboarding-heading p {
+  font-size: clamp(.94rem, 1.7vw, 1.5rem);
+}
+
+.v2-teacher-onboarding-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.v2-teacher-onboarding-heading p,
+.v2-teacher-onboarding-code-card h2 {
+  overflow-wrap: anywhere;
+}
+
+.v2-teacher-onboarding .g5-input {
+  width: 100%;
+  min-height: 46px;
+}
+
+.v2-teacher-onboarding-actions,
+.v2-teacher-onboarding-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--g5-space-3);
+}
+
+.v2-teacher-onboarding-actions {
+  justify-content: flex-end;
+}
+
+.v2-teacher-onboarding-actions .g5-button--quiet {
+  margin-inline-end: auto;
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-onboarding-actions {
+  margin-block-start: clamp(10px, 1.8vw, 24px);
+  padding-block-start: clamp(12px, 1.65vw, 24px);
+  border-block-start: 1px solid #e7e8e0;
+}
+
+.v2-teacher-onboarding-courses .g5-button--quiet {
+  color: #194617;
+  font-size: clamp(.87rem, 1.58vw, 1.375rem);
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-course-continue {
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 22px);
+  width: min(100%, clamp(130px, 21vw, 278px));
+  min-height: clamp(44px, 4.8vw, 68px);
+  border-radius: 999px;
+  font-size: clamp(1rem, 1.9vw, 1.65rem);
+  font-weight: 700;
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-course-continue:enabled {
+  border-color: #2a6125;
+  background: linear-gradient(155deg, #346a32, #0e3909 78%);
+  box-shadow: 0 6px 14px #29491a34, inset 0 1px 0 #ffffff35;
+  color: #fff;
+}
+
+.v2-teacher-onboarding-courses .v2-teacher-course-continue:enabled:hover {
+  background: #164a11;
+}
+
+.v2-teacher-onboarding-courses .g5-button {
+  transition: none;
+}
+
+.v2-teacher-onboarding-courses .g5-button:active {
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .v2-teacher-setup { gap: 16px; }
+  .v2-classroom .v2-teacher-onboarding-options { grid-template-columns: 1fr; }
+  .v2-teacher-onboarding-options label { min-height: 56px; }
+  .v2-teacher-onboarding-courses .v2-teacher-onboarding-actions { justify-content: space-between; }
+}
+
+@media (min-width: 1040px) {
+  .v2-teacher-onboarding-options label:nth-child(-n+2) { min-height: 98px; }
+}
+
+.v2-teacher-onboarding-codes {
+  display: grid;
+  gap: var(--g5-space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.v2-teacher-onboarding-code-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--g5-space-3);
+  min-width: 0;
+  padding: var(--g5-space-4);
+  border: 1px solid var(--g5-color-line);
+  border-radius: var(--g5-radius-lg);
+  background: var(--g5-color-canvas);
+}
+
+.v2-teacher-onboarding-code-card h2 {
+  margin: 0;
+}
+
+.v2-teacher-onboarding-code {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--g5-space-3);
+  border: 1px solid var(--g5-color-selected-border);
+  border-radius: var(--g5-radius-md);
+  background: var(--g5-color-selected);
+}
+
+.v2-teacher-onboarding-code code {
+  position: relative;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.v2-teacher-onboarding-code .g5-button {
+  position: relative;
+  min-inline-size: 132px;
+}
+
+.v2-teacher-onboarding-code-shimmer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 18%, white 50%, transparent 82%);
+  opacity: .65;
+  animation: v2-teacher-code-shimmer 620ms var(--g5-motion-ease-out) both;
+}
+
+@keyframes v2-teacher-code-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-teacher-onboarding-code-shimmer { display: none; }
+}
+
+@media (max-width: 480px) {
+  .v2-teacher-onboarding:not(.v2-teacher-onboarding-courses) .v2-teacher-onboarding-actions .g5-button--primary,
+  .v2-teacher-onboarding-code .g5-button {
+    width: 100%;
+  }
+}
+
+.v2-classroom .v2-teacher-onboarding-account .g5-title {
+  font-size: clamp(1.5rem, 4vw, 1.8rem);
+  font-weight: 700;
+}
+
+.v2-teacher-account,
+.v2-teacher-account-form {
+  display: grid;
+  gap: var(--g5-space-4);
+}
+
+.v2-teacher-account-form .g5-field { gap: 5px; }
+.v2-teacher-account-form .g5-button--primary { width: 100%; min-height: 46px; }
+.v2-teacher-account-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--g5-space-3);
+  color: var(--g5-color-muted);
+  font-size: var(--g5-type-caption-size);
+}
+
+.v2-teacher-account-divider::before,
+.v2-teacher-account-divider::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid var(--g5-color-line);
+}
+
+.v2-teacher-account-links {
+  display: grid;
+  justify-items: start;
+  gap: var(--g5-space-1);
+}
+
+.v2-teacher-account .g5-link {
+  width: fit-content;
+  padding: 6px 0;
+  min-height: 32px;
+  font-size: var(--g5-type-caption-size);
+  color: var(--g5-color-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v2-teacher-sign-in-back { justify-self: start; }

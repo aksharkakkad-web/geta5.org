@@ -67,7 +67,9 @@ export default function AssignmentQuestionEditor({ editing, topics, pending, err
             <option value="written">Written response</option>
           </select></label>
           <label>Topic<select className="g5-input" value={topic} required onChange={event => setTopic(event.target.value)}>
-            {topics.map(item => <option key={item.id} value={item.id}>{item.id} {item.title}</option>)}
+            {topics.map(item => <option key={item.id} value={item.id}>
+              {item.id.endsWith('.0') ? `Unit ${item.id.split('.')[0]} · ${item.title}` : `${item.id} ${item.title}`}
+            </option>)}
           </select></label>
         </div>}
         <label>{bank && written ? 'Question heading' : 'Question prompt'}

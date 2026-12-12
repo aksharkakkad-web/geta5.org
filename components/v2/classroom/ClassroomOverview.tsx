@@ -246,10 +246,12 @@ function StudentSummary({ data }: { data: ClassOverviewData }) {
 
 // ── Overview ──────────────────────────────────────────────────────────────────
 
-export default function ClassroomOverview({ classId, backHref }: {
+export default function ClassroomOverview({ classId, backHref, backLabel = 'All classes', embedded = false }: {
   classId: string
   /** Optional link back to the all-classes index. */
   backHref?: string
+  backLabel?: string
+  embedded?: boolean
 }) {
   const [data, setData] = useState<ClassOverviewData | null>(null)
   const [error, setError] = useState('')
@@ -272,14 +274,15 @@ export default function ClassroomOverview({ classId, backHref }: {
 
   useEffect(() => { if (loaded) title.current?.focus({ preventScroll: true }) }, [loaded])
 
-  const back = backHref ? <Link className="g5-button g5-button--quiet v2-teacher-back" href={backHref}>← All classes</Link> : null
+  const back = backHref ? <Link className="g5-button g5-button--quiet v2-teacher-back" href={backHref}>← {backLabel}</Link> : null
 
   if (!data) return <section className="v2-overview" aria-label="Class overview">
     {back}
     {error ? <>
       <p role="alert">{error}</p>
       <button className="g5-button" type="button" onClick={() => { setError(''); setAttempt(value => value + 1) }}>Try again</button>
-    </> : <V2Loading message="Loading class overview…" />}
+    </> : embedded ? <p className="v2-teacher-dashboard-loading" role="status">Loading class progress…</p>
+      : <V2Loading message="Loading class overview…" />}
   </section>
 
   const { due, mcq } = data
@@ -313,8 +316,10 @@ export default function ClassroomOverview({ classId, backHref }: {
     {back}
     <header className="v2-teacher-result-heading">
       <div>
-        <p className="g5-caption g5-muted">{courseName(data.class.course)}</p>
-        <h1 className="g5-title" id="v2-overview-title" ref={title} tabIndex={-1}>{data.class.name}</h1>
+        {embedded ? <h2 className="g5-title" id="v2-overview-title" ref={title} tabIndex={-1}>Class progress</h2> : <>
+          <p className="g5-caption g5-muted">{courseName(data.class.course)}</p>
+          <h1 className="g5-title" id="v2-overview-title" ref={title} tabIndex={-1}>{data.class.name}</h1>
+        </>}
         <p className="g5-caption g5-muted v2-teacher-meta">
           <span>{plural(data.class.studentCount, 'student')}</span>
           <span>As of {localDate(data.generatedAt)}</span>
@@ -324,7 +329,7 @@ export default function ClassroomOverview({ classId, backHref }: {
         </p>
       </div>
       <div className="v2-actions">
-        <a className="g5-button" href={periodHref(data.class.id)}>View assignments</a>
+        {!embedded && <Link className="g5-button" href={periodHref(data.class.id)}>View assignments</Link>}
         <button className="g5-button" type="button" onClick={() => download(data)}>Export CSV</button>
       </div>
     </header>

@@ -9,6 +9,7 @@ export default async function ClassroomPage({
   const single = (name: string) => typeof params[name] === 'string' ? params[name] : undefined
   return <ClassroomWorkspace
     teacherView={params.teacher === '1'}
+    setup={single('setup')}
     join={params.join === '1'}
     builder={params.new === '1'}
     published={params.published === '1'}

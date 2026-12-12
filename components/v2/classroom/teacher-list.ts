@@ -3,13 +3,11 @@ import type { ClassPeriod, TeacherRelease } from '@/lib/v2/classroom-model'
 export const ASSIGNMENT_PAGE_SIZE = 6
 
 export type AssignmentStatus = 'Scheduled' | 'Open' | 'Past due' | 'Archived'
-export type StatusFilter = 'all' | AssignmentStatus
-/** `all` means all active work; archived releases appear only under Archived. */
-export const statusFilters: StatusFilter[] = ['all', 'Open', 'Scheduled', 'Past due', 'Archived']
 
 export type ListState = {
   query: string
-  status: StatusFilter
+  status: 'all' | AssignmentStatus
+  unit?: number
   descending: boolean
   page: number
 }
@@ -23,26 +21,47 @@ export function assignmentStatus(release: Pick<TeacherRelease, 'releaseAt' | 'du
   return 'Open'
 }
 
+export function assignmentUnit(release: TeacherRelease) {
+  return release.unitIds?.length === 1 ? release.unitIds[0] : release.unitIds?.length ? 'multiple' : 'unknown'
+}
+
+export function groupAssignmentRows(releases: TeacherRelease[]) {
+  const groups = new Map<ReturnType<typeof assignmentUnit>, TeacherRelease[]>()
+  for (const release of releases) {
+    const unit = assignmentUnit(release)
+    const group = groups.get(unit)
+    if (group) group.push(release)
+    else groups.set(unit, [release])
+  }
+  const order = (unit: ReturnType<typeof assignmentUnit>) => typeof unit === 'number' ? unit : unit === 'multiple' ? 100 : 101
+  return [...groups].sort(([a], [b]) => order(a) - order(b))
+}
+
 /** Scoped to one period, then searched, filtered, sorted by due date and paged. */
-export function assignmentPage(releases: TeacherRelease[], classId: string, state: ListState, now: number) {
+export function assignmentPage(releases: TeacherRelease[], classId: string, state: ListState, now = Date.now()) {
   const scoped = releases.filter(item => item.classId === classId)
   const query = state.query.trim().toLowerCase()
-  const matches = scoped
-    .filter(item => {
-      const status = assignmentStatus(item, now)
-      return (!query || item.title.toLowerCase().includes(query))
-        && (state.status === 'all' ? status !== 'Archived' : status === state.status)
-    })
+  const archivedCount = scoped.filter(item => item.archivedAt).length
+  const showingArchive = state.status === 'Archived' && archivedCount > 0
+  const pool = scoped.filter(item => Boolean(item.archivedAt) === showingArchive)
+  const units = [...new Set(pool.flatMap(item => item.unitIds ?? []))].sort((a, b) => a - b)
+  const sorted = pool
+    .filter(item => (!query || item.title.toLowerCase().includes(query))
+      && (state.unit === undefined || item.unitIds?.includes(state.unit))
+      && (state.status === 'all' || state.status === 'Archived' || assignmentStatus(item, now) === state.status))
     .sort((a, b) => {
       const order = Date.parse(a.dueAt) - Date.parse(b.dueAt)
       return (state.descending ? -order : order) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id)
     })
+  const matches = groupAssignmentRows(sorted).flatMap(([, group]) => group)
   const pages = Math.max(1, Math.ceil(matches.length / ASSIGNMENT_PAGE_SIZE))
   const page = Math.min(Math.max(0, state.page), pages - 1)
   const offset = page * ASSIGNMENT_PAGE_SIZE
   return {
     scopedCount: scoped.length,
-    archivedCount: scoped.filter(item => item.archivedAt).length,
+    archivedCount,
+    showingArchive,
+    units,
     total: matches.length,
     page,
     pages,
@@ -101,7 +120,8 @@ export function takeListState(classId: string): { state: ListState; releaseId: s
       releaseId: value.releaseId,
       state: {
         query: typeof state.query === 'string' ? state.query.slice(0, 120) : '',
-        status: statusFilters.includes(state.status) ? state.status : 'all',
+        status: ['Open', 'Scheduled', 'Past due', 'Archived'].includes(state.status) ? state.status : 'all',
+        unit: Number.isInteger(state.unit) && state.unit > 0 ? state.unit : undefined,
         descending: state.descending !== false,
         page: Number.isSafeInteger(state.page) && state.page >= 0 ? state.page : 0,
       },

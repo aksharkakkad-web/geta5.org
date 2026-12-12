@@ -1,4 +1,5 @@
 import outline from '@/docs/design/screens/course/course-data.js'
+import { courseUnitTitle } from './course-unit-titles'
 import { getServerStudyPackages } from './study-server'
 
 export type Topic = { id: string; title: string }
@@ -6,17 +7,6 @@ export type Unit = { id: number; title: string; period: string; topics: Topic[] 
 
 export const worldOutline: Unit[] = outline
 export const worldTopics = worldOutline.flatMap(unit => unit.topics)
-
-const calcUnitTitles = [
-  'Limits and Continuity',
-  'Differentiation: Definition and Fundamental Properties',
-  'Differentiation: Composite, Implicit, and Inverse Functions',
-  'Contextual Applications of Differentiation',
-  'Analytical Applications of Differentiation',
-  'Integration and Accumulation of Change',
-  'Differential Equations',
-  'Applications of Integration',
-]
 
 export function selectWorldTopics(value: unknown): string[] {
   const selected = new Set(typeof value === 'string' ? value.split(',') : [])
@@ -29,7 +19,7 @@ export async function getV2CourseOutline(course: string): Promise<Unit[]> {
   for (const packet of await getServerStudyPackages()) {
     if (packet.course !== course) continue
     const unitId = Number(packet.topic.split('.')[0])
-    const title = course === 'calc-ab' ? calcUnitTitles[unitId - 1] : undefined
+    const title = courseUnitTitle(course, unitId)
     const unit = units.get(unitId) ?? { id: unitId, title: title ?? 'Unit ' + unitId, period: '', topics: [] }
     unit.topics.push({ id: packet.topic, title: packet.title })
     units.set(unitId, unit)
