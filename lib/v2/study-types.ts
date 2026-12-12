@@ -26,7 +26,7 @@ export type McqContent = {
     choices: { id: string; text: string; is_correct: boolean; explanation: string; image?: StimulusImage }[]
   }[]
 }
-export type VocabContent = { practiceIds: string[]; cards: { id: string; prompt: string; answer: string; kind?: 'formula' | 'concept' }[] }
+export type VocabContent = { practiceIds: string[]; cards: { id: string; prompt: string; answer: string; kind?: 'formula' | 'concept'; aliases?: string[] }[] }
 export type NumericContent = {
   questions: Array<{
     id: string
@@ -199,12 +199,15 @@ function normalizeRecall(value: string) {
   return value.toLowerCase().trim().replace(/[-‐‑–—]/g, ' ').replace(/\s+/g, ' ')
 }
 
-export function checkRecall(value: string, canonical: string): boolean {
-  const answer = normalizeRecall(canonical)
-  const input = normalizeRecall(value)
-  if (!input || !answer) return false
-  if (input === answer) return true
-  const maxDistance = answer.length <= 5 ? 1 : answer.length <= 10 ? 2 : 3
+function normalizeVocabTerm(value: string) {
+  return normalizeRecall(value.normalize('NFD').replace(/\p{M}/gu, '').replace(/\p{White_Space}/gu, ' '))
+    .replace(/['‘’ʼ＇]/g, '')
+    .replace(/[.!?…]+$/, '')
+    .trim()
+    .replace(/^the /, '')
+}
+
+function withinRecallDistance(input: string, answer: string, maxDistance: number) {
   if (Math.abs(input.length - answer.length) > maxDistance) return false
   let previous = Array.from({ length: answer.length + 1 }, (_, index) => index)
   for (let i = 1; i <= input.length; i += 1) {
@@ -216,6 +219,42 @@ export function checkRecall(value: string, canonical: string): boolean {
     previous = row
   }
   return previous[answer.length] <= maxDistance
+}
+
+function matchesVocabTerm(input: string, answer: string) {
+  if (input === answer) return true
+  const words = input.split(' ')
+  const expected = answer.split(' ')
+  if (words.length !== expected.length) return false
+  const different = expected.flatMap((word, index) => word === words[index] ? [] : [[word, words[index]]])
+  if (different.length !== 1) return false
+  const [word, typed] = different[0]
+  // Keep dates, short abbreviations, and terms like realignment and dealignment distinct.
+  if (word.length < 5 || word[0] !== typed[0] || !/^\p{L}+$/u.test(word) ||
+    !/^\p{L}+$/u.test(typed) || /^[ivxlcdm]+$/.test(word)) return false
+  if (withinRecallDistance(typed, word, 1)) return true
+  if (word.length !== typed.length) return false
+  const index = word.split('').findIndex((letter, position) => letter !== typed[position])
+  return word[index] === typed[index + 1] && word[index + 1] === typed[index] &&
+    word.slice(index + 2) === typed.slice(index + 2)
+}
+
+// The existing World catalog writes alternate names inline for these terms.
+const worldVocabAliases: Record<string, string[]> = {
+  'whist-u1-d076': ['Mexica', 'Aztec', 'Aztecs'],
+  'whist-u2-d038': ['Genghis Khan', 'Chinggis Khan', 'Chinggis Khaan'],
+  'whist-u8-d012': ['Mohandas Karamchand Gandhi', 'Mohandas K Gandhi', 'Mohandas K. Gandhi', 'Mahatma Gandhi'],
+  'wh81-wc-vocab-005': ['UN Security Council', 'UNSC'],
+}
+
+export function checkRecall(value: string, canonical: string, aliases: readonly string[] = []): boolean {
+  const input = normalizeVocabTerm(value)
+  return !!input && [canonical, ...aliases].some(term => matchesVocabTerm(input, normalizeVocabTerm(term)))
+}
+
+export function checkVocabCard(course: string, answer: string, card: VocabContent['cards'][number]) {
+  const alternateNames = course === 'world' ? worldVocabAliases[card.id] ?? [] : []
+  return checkRecall(answer, card.answer, [...(card.aliases ?? []), ...alternateNames])
 }
 
 function requireText(value: unknown, max: number) {
@@ -260,7 +299,7 @@ export function findStudyItem(packet: StudyPackage, id: string): {
   const vocab = packet.activities.vocab
   const card = vocab?.cards.find((entry) => entry.id === id)
   if (card && vocab?.practiceIds.includes(id)) {
-    return { ...base, activity: 'vocab', check: (answer) => checkRecall(requireText(answer, 240), card.answer) }
+    return { ...base, activity: 'vocab', check: (answer) => checkVocabCard(packet.course, requireText(answer, 240), card) }
   }
   for (const activity of ['saq', 'dbq', 'leq'] as const) {
     const writing = packet.activities[activity]
