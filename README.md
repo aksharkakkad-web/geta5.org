@@ -32,6 +32,8 @@ A web app that helps high school students prepare for AP exams with drills, mult
 
 **Progress Tracking** -- Per-unit mastery, accuracy tracking, streak counter. All stored locally.
 
+**Teacher classroom** -- Choose courses and name classes, then sign in to create them and get join codes. Create classes for launched courses, share a join code, and assign AP World or Calculus AB practice when the course is enabled. The class dashboard groups assignments by their saved units and supports search and unit and status filters. Use the Class progress tab for results across assignments. Open an assignment to see student and question results, or use its three-dot menu to edit the assignment settings. Review questions and their source material, remove questions from the draft, and preview the assignment as a student before publishing. Teachers can also paste a formatted reply to bring in worksheet questions or questions based on a passage. Archived assignments are accessible from the class assignment list.
+
 ## Tech Stack
 
 - **Framework:** Next.js 14, App Router, TypeScript

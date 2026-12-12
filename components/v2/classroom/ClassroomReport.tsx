@@ -7,8 +7,10 @@ import { V2Loading } from '@/components/v2/V2Loading'
 import { classroomError, classroomRequest, courseName, localDate } from '@/lib/v2/classroom-client'
 import { csvCell, datedSlug } from './ClassroomOverview'
 import type { Answers, TeacherRelease, WrittenAnswer, classroomReport } from '@/lib/v2/classroom-model'
+import { ClassroomChoiceContent, ClassroomMathContext, ClassroomMathText } from './ClassroomMath'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
+import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 import { submissionLabels, submissionState } from './teacher-list'
@@ -265,7 +267,7 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
         </p>
       </div>
       <div className="v2-actions">
-        {!archivedAt && <a className="g5-button" href={v2Route(`/v2/classroom?teacher=1&edit=${encodeURIComponent(id)}`)}>Edit assignment</a>}
+        {!archivedAt && <Link className="g5-button" scroll={false} href={v2Route(`/v2/classroom?teacher=1&edit=${encodeURIComponent(id)}`)}>Edit assignment</Link>}
         <button className="g5-button" type="button" onClick={() => exportSummary(report)}>Export summary</button>
         <ArchiveControl id={id} className={report.className} archivedAt={archivedAt} onChanged={value => {
           setReport(previous => previous && { ...previous, archivedAt: value })
@@ -348,10 +350,12 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
         {!!report.writing.length && <h3>Written responses</h3>}
         {reviewError && <p role="alert" className="v2-classroom-alert">{reviewError}</p>}
         {report.writing.map(item => <div key={item.id}>
-          <h3>{item.prompt}</h3>
+          <h3><ClassroomMathText text={item.mathPractice?.blocks ? 'Solve the problem' : item.prompt} calc={release?.course === 'calc-ab'} /></h3>
+          <ClassroomMathContext practice={item.mathPractice} />
           {item.passage
             ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>
             : item.stimulus && <p className="v2-classroom-stimulus">{item.stimulus}</p>}
+          <ClassroomQuestionSource source={item.source} />
           <ClassroomDocuments documents={item.documents} />
           {item.parts.map(part => {
             const text = (student.answers[item.id] as WrittenAnswer | undefined)?.[part.id]
@@ -360,7 +364,7 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
             const reviewed = student.reviewedShortParts.includes(key)
             const short = !!words && words <= 2 && part.reviewIfShort
             return <div key={part.id} className="v2-classroom-written-part">
-              <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</strong>
+              <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}<ClassroomMathText text={part.prompt} calc={release?.course === 'calc-ab'} /></strong>
               <p>{text || 'No answer'}</p>
               {short && <div className="v2-actions">
                 <span className="v2-classroom-tag">{reviewed ? 'Reviewed' : `Very short response · ${words} ${words === 1 ? 'word' : 'words'}`}</span>
@@ -396,11 +400,11 @@ export default function ClassroomReport({ id, release, backHref = v2Route('/v2/c
           {question.stimulusImage && <StimulusImage key={question.id} image={question.stimulusImage} />}
           {question.stimulusTable
             ? <StimulusTable key={question.id} table={question.stimulusTable} />
-            : question.stimulus && <p>{question.stimulus}</p>}</details>}
-        <p>{question.prompt}</p>
+            : question.stimulus && <p><ClassroomMathText text={question.stimulus} calc={release?.course === 'calc-ab'} /></p>}</details>}
+        <p><ClassroomMathText text={question.prompt} calc={release?.course === 'calc-ab'} /></p>
         <div className="v2-classroom-list">
           {question.options.map(option => <div className="v2-classroom-row" key={option.id}>
-            <span><strong>{option.id}. </strong>{option.text}{option.id === question.correctChoiceId && <span className="v2-classroom-tag">Correct answer</span>}</span>
+            <span><strong>{option.id}. </strong><ClassroomChoiceContent choice={option} calc={release?.course === 'calc-ab'} />{option.id === question.correctChoiceId && <span className="v2-classroom-tag">Correct answer</span>}</span>
             <span>{question.choices[option.id]} {question.choices[option.id] === 1 ? 'response' : 'responses'}</span>
           </div>)}
         </div>

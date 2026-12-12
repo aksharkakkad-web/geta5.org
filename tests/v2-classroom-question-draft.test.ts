@@ -1,12 +1,14 @@
 import { NextRequest } from 'next/server'
-import { POST } from '@/app/api/v2/classroom/route'
-import { buildAssignmentSnapshot, type ClassroomQuestion } from '@/lib/v2/classroom-model'
+import { GET, POST } from '@/app/api/v2/classroom/route'
+import { buildAssignmentSnapshot, readTopics, type ClassroomQuestion } from '@/lib/v2/classroom-model'
 import { getProgressSession } from '@/lib/v2/progress-server'
 import { getServerStudyPackages } from '@/lib/v2/study-server'
 import type { StudyPackage } from '@/lib/v2/study-types'
+import { loadUnitWrittenPractice, type ReleasedEntry } from '@/lib/v2/unit-written'
 
 jest.mock('@/lib/v2/progress-server', () => ({ getProgressSession: jest.fn() }))
 jest.mock('@/lib/v2/study-server', () => ({ getServerStudyPackages: jest.fn() }))
+jest.mock('@/lib/v2/unit-written', () => ({ loadUnitWrittenPractice: jest.fn() }))
 
 const origin = 'https://www.geta5.app'
 const teacherId = '00000000-0000-4000-8000-000000000501'
@@ -26,6 +28,16 @@ const content = (topic: string, ids: string[]) => ({
 
 const bank = { kind: 'bank', id: 'bank-three', version: 'reviewed-v1' }
 const custom = { kind: 'custom', id: customId, topic: '1.1', prompt: 'Teacher question', choices: ['A response', 'B response'], correctIndex: 1 }
+const dbq: ReleasedEntry = {
+  kind: 'released',
+  id: 'world-2023-set1-dbq-1',
+  activity: 'dbq',
+  label: 'Released DBQ',
+  maxPoints: 7,
+  questionUrl: 'https://apcentral.collegeboard.org/media/pdf/ap23-frq-world-history-modern-set-1.pdf',
+  questionPage: 7,
+  rubricUrl: 'https://apcentral.collegeboard.org/media/pdf/ap23-sg-world-history-set-1.pdf',
+}
 
 function request(payload: object) {
   return new NextRequest(origin + '/api/v2/classroom', {
@@ -48,6 +60,7 @@ beforeEach(() => {
   jest.mocked(getServerStudyPackages).mockResolvedValue([
     content('1.1', ['bank-one', 'bank-two', 'bank-three']), content('1.2', ['other-topic']),
   ])
+  jest.mocked(loadUnitWrittenPractice).mockResolvedValue(null)
 })
 
 test('freezes the exact edited draft and rejects changes made after the preview', async () => {
@@ -138,4 +151,86 @@ test('rejects a class outside the teacher’s account when using an explicit dra
   }))
   expect(result.status).toBe(400)
   expect(await result.json()).toMatchObject({ error: 'invalid_period' })
+})
+
+test('approved AP World released writing is listed once at unit scope and freezes its official source', async () => {
+  jest.mocked(loadUnitWrittenPractice).mockResolvedValue({
+    staging: false,
+    units: [{ unit: '1', entries: [dbq, { ...dbq, id: 'world-2024-set1-dbq-1',
+      questionUrl: 'https://apcentral.collegeboard.org/media/pdf/ap24-frq-world-history-set-1.pdf' }] }],
+  })
+  const catalog = await GET(new NextRequest(origin + '/api/v2/classroom?view=catalog&course=world'))
+  expect(catalog.status).toBe(200)
+  const { units } = await catalog.json()
+  expect(units[0].topics).toEqual([
+    expect.objectContaining({ id: '1.1', counts: { mcq: 3, vocab: 0, saq: 0, dbq: 0, leq: 0 } }),
+    expect.objectContaining({ id: '1.2', counts: { mcq: 1, vocab: 0, saq: 0, dbq: 0, leq: 0 } }),
+    { id: '1.0', title: 'Released writing', counts: { mcq: 0, vocab: 0, saq: 0, dbq: 2, leq: 0 } },
+  ])
+
+  const draft = { ...input, topics: ['1.0'], count: 0, dbqCount: 2 }
+  const preview = await POST(request({ action: 'preview', ...draft }))
+  expect(preview.status).toBe(200)
+  const data = await preview.json()
+  expect(data.questions).toHaveLength(2)
+  expect(data.questions[0]).toMatchObject({
+    id: dbq.id, activity: 'dbq', topic: '1.0',
+    parts: [{ id: 'Essay', prompt: expect.any(String), reviewIfShort: true }],
+    source: { label: 'Read the documents', url: dbq.questionUrl + '#page=7' },
+  })
+  expect(data.questions[0]).not.toHaveProperty('correctChoiceId')
+  expect(data.questions[0]).not.toHaveProperty('rubricUrl')
+
+  const edited = await POST(request({ action: 'preview', ...draft,
+    questionDraft: [{ kind: 'bank', id: dbq.id, version: data.questions[0].version,
+      edit: { prompt: 'Teacher label', source: { url: 'https://untrusted.invalid' } } }] }))
+  const editedData = await edited.json()
+  expect(editedData.questions[0].source).toEqual(data.questions[0].source)
+  const publish = await POST(request({ action: 'publish', ...draft, version: data.version, publishKey }))
+  expect(publish.status).toBe(200)
+  expect(rpc).toHaveBeenCalledWith('v2_classroom_request', {
+    p_actor: teacherId, p_action: 'publish', p_data: expect.objectContaining({ questions: data.questions }),
+  })
+  const subtopicOnly = await POST(request({ action: 'preview', ...draft, topics: ['1.1'] }))
+  expect(subtopicOnly.status).toBe(400)
+})
+
+test.each([
+  { staging: true, entry: dbq },
+  { staging: false, entry: { ...dbq, questionPage: 8 } },
+])('a staged or source-mismatched writing task stays out of the teacher catalog', async ({ staging, entry }) => {
+  jest.mocked(loadUnitWrittenPractice).mockResolvedValue({ staging, units: [{ unit: '1', entries: [entry] }] })
+  const response = await GET(new NextRequest(origin + '/api/v2/classroom?view=catalog&course=world'))
+  const { units } = await response.json()
+  expect(units[0].topics.some(({ id }: { id: string }) => id === '1.0')).toBe(false)
+  const preview = await POST(request({ action: 'preview', ...input, topics: ['1.0'], count: 0, dbqCount: 1 }))
+  expect(preview.status).toBe(400)
+})
+
+test('shared vocabulary is exposed only as counts and repeated IDs and is assigned once', async () => {
+  const shared = { id: 'shared', prompt: 'Shared prompt', answer: 'Private answer' }
+  const packets = [content('1.1', ['bank-one']), content('1.2', ['bank-two'])]
+  packets.forEach(item => { item.activities.vocab = { practiceIds: [shared.id], cards: [shared] } })
+  jest.mocked(getServerStudyPackages).mockResolvedValue(packets)
+  const response = await GET(new NextRequest(origin + '/api/v2/classroom?view=catalog&course=world'))
+  const result = await response.json()
+  expect(result.units[0].topics).toEqual([
+    expect.objectContaining({ id: '1.1', counts: expect.objectContaining({ vocab: 1 }), sharedVocabIds: ['shared'] }),
+    expect.objectContaining({ id: '1.2', counts: expect.objectContaining({ vocab: 1 }), sharedVocabIds: ['shared'] }),
+  ])
+  expect(JSON.stringify(result)).not.toContain(shared.answer)
+  const draft = { ...input, topics: ['1.1', '1.2'], count: 0 }
+  const preview = await POST(request({ action: 'preview', ...draft, vocabCount: 1 }))
+  const data = await preview.json()
+  expect(data.questions).toEqual([expect.objectContaining({ id: 'shared', topic: '1.1' })])
+  const duplicate = await POST(request({ action: 'preview', ...draft, vocabCount: 2 }))
+  expect(duplicate.status).toBe(400)
+  const second = await POST(request({ action: 'preview', ...draft, topics: ['1.2'], vocabCount: 1 }))
+  expect((await second.json()).questions).toEqual([expect.objectContaining({ id: 'shared', topic: '1.2' })])
+})
+
+test('selecting 71 subtopics and nine unit writing rows fits the topic limit', () => {
+  const topics = Array.from({ length: 80 }, (_, index) => `${1 + Math.floor(index / 9)}.${index % 9}`)
+  expect(readTopics(topics)).toEqual(topics)
+  expect(() => readTopics([...topics, ...Array(21).fill('1.1')])).toThrow()
 })

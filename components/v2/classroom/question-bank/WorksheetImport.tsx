@@ -1,19 +1,25 @@
 'use client'
 
 import { Clipboard } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { QuestionContent, QuestionDialog } from './QuestionDialog'
 import { choiceLetters, type ChoiceLetter, type QuestionBody } from './model'
 import { extractionPrompt, maxWorksheetLength, parseWorksheet, passagePrompt } from './worksheet'
 
-type Source = 'worksheet' | 'passage'
+export type WorksheetSource = 'worksheet' | 'passage'
 
-export function WorksheetImport({ remaining, onClose, onImport }: {
+export function WorksheetImport({ remaining, initialSource, course, reviewFields, pending, importError, onWrite, onClose, onImport }: {
   remaining: number
+  initialSource?: WorksheetSource
+  course?: string
+  reviewFields?: ReactNode
+  pending?: boolean
+  importError?: string
+  onWrite?: () => void
   onClose: () => void
   onImport: (title: string, questions: QuestionBody[]) => void
 }) {
-  const [source, setSource] = useState<Source>('worksheet')
+  const [source, setSource] = useState<WorksheetSource>(initialSource ?? 'worksheet')
   const [replies, setReplies] = useState({ worksheet: '', passage: '' })
   const [preview, setPreview] = useState<NonNullable<ReturnType<typeof parseWorksheet>['worksheet']> | null>(null)
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle')
@@ -25,7 +31,7 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
   const previewHeading = useRef<HTMLHeadingElement>(null)
   const missing = preview?.questions.filter(question => question.kind === 'mcq' && question.answer === null).length ?? 0
   const fromPassage = source === 'passage'
-  const instructions = fromPassage ? passagePrompt(remaining) : extractionPrompt
+  const instructions = fromPassage ? passagePrompt(remaining, course) : extractionPrompt
   const input = replies[source]
   const copyMessage = copyState === 'copied' ? 'Copied'
     : copyState === 'manual' ? 'Use your device’s Copy command.' : ''
@@ -66,24 +72,25 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
     })
   }
 
-  return <QuestionDialog title={preview ? 'Review imported questions' : 'Use a quiz or reading'}
-    illustration={preview ? undefined : '/v2-assets/system/panda-scenes/static-states/images/tutor-invite-v1.png'}
-    onClose={onClose} footer={preview ? <>
-      <button className="g5-button" type="button" onClick={() => {
+  return <QuestionDialog title={preview ? (fromPassage ? 'Check the new questions' : 'Check imported questions')
+    : initialSource ? (fromPassage ? 'Generate from a passage' : 'Import your own questions') : 'Use a quiz or reading'}
+    illustration={preview || initialSource ? undefined : '/v2-assets/system/panda-scenes/static-states/images/tutor-invite-v1.png'}
+    onClose={() => { if (!pending) onClose() }} footer={preview ? <>
+      <button className="g5-button" type="button" disabled={pending} onClick={() => {
         setPreview(null)
         requestAnimationFrame(() => inputField.current?.focus())
       }}>Back to paste</button>
-      <button className="g5-button g5-button--primary" type="button" disabled={missing > 0 || preview.questions.length > remaining}
-        onClick={() => onImport(preview.title, preview.questions)}>Add {preview.questions.length} {preview.questions.length === 1 ? 'question' : 'questions'} to draft</button>
+      <button className="g5-button g5-button--primary" type="button" disabled={pending || missing > 0 || preview.questions.length > remaining}
+        onClick={() => onImport(preview.title, preview.questions)}>{pending ? 'Adding questions…' : `Add ${preview.questions.length} ${preview.questions.length === 1 ? 'question' : 'questions'} to draft`}</button>
     </> : <>
-      <button className="g5-button" type="button" onClick={onClose}>Cancel</button>
+      <button className="g5-button" type="button" onClick={onClose}>{initialSource ? 'Back' : 'Cancel'}</button>
       <button className="g5-button g5-button--primary" type="button" onClick={validate} disabled={!input.trim()}>Preview questions</button>
     </>}>
     {!preview ? <>
-      <label className="g5-field">
+      {!initialSource && <label className="g5-field">
         <span className="g5-label">Source material</span>
         <select className="g5-input" value={source} onChange={event => {
-          setSource(event.target.value as Source)
+          setSource(event.target.value as WorksheetSource)
           setCopyState('idle')
           setError('')
           if (promptDisclosure.current) promptDisclosure.current.open = false
@@ -91,7 +98,7 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
           <option value="worksheet">Quiz or worksheet</option>
           <option value="passage">Reading passage</option>
         </select>
-      </label>
+      </label>}
       <ol className="v2-question-import-steps" role="list">
         <li className="v2-question-import-step">
           <span className="v2-question-step-number" aria-hidden="true">1</span>
@@ -99,7 +106,7 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
             <h3>{fromPassage ? 'Open the reading' : 'Upload the quiz or worksheet'}</h3>
             <p>{fromPassage
               ? <>In <strong>ChatGPT, Claude, or Gemini</strong>, attach the file or paste the passage.</>
-              : <>Attach your quiz or handout in <strong>ChatGPT, Claude, or Gemini</strong>.</>}</p>
+              : <>Attach your worksheet or quiz PDF in <strong>ChatGPT, Claude, or Gemini</strong>.</>}</p>
           </div>
         </li>
         <li className="v2-question-import-step">
@@ -133,7 +140,10 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
           </div>
         </li>
       </ol>
+      {!fromPassage && onWrite && <button className="g5-button g5-button--quiet" type="button" onClick={onWrite}>Type a question instead</button>}
     </> : <>
+      {importError && <p className="g5-notice g5-notice--error" role="alert">{importError}</p>}
+      {reviewFields}
       <div>
         <h3 tabIndex={-1} ref={previewHeading}>{preview.title}</h3>
         <p className="g5-caption g5-muted">{preview.questions.length} {preview.questions.length === 1 ? 'question' : 'questions'}</p>
@@ -154,7 +164,7 @@ export function WorksheetImport({ remaining, onClose, onImport }: {
         <QuestionContent question={question} />
         {question.kind === 'mcq' && <label className="g5-field">
           <span className="g5-label">Answer key for question {index + 1}</span>
-          <select className="g5-input" value={question.answer ?? ''}
+          <select className="g5-input" disabled={pending} value={question.answer ?? ''}
             onChange={event => setAnswer(index, (event.target.value || null) as ChoiceLetter | null)}>
             <option value="">Missing answer key</option>
             {question.choices.map((_, i) => <option key={i} value={choiceLetters[i]}>{choiceLetters[i]}</option>)}

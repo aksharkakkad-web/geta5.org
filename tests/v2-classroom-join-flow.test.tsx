@@ -8,6 +8,12 @@ import type { ClassroomSnapshot } from '@/lib/v2/classroom-model'
 const mockClassroomRequest = jest.fn()
 let mockAuthenticated = true
 
+jest.mock('@/components/v2/study/CalcMath', () => ({
+  CalcMath: ({ children }: { children: string }) => children,
+  CalcBlocks: () => null,
+  CalcFigure: () => null,
+}))
+
 jest.mock('@/components/v2/V2Provider', () => ({
   useV2: () => ({ ready: true, configured: true, authenticated: mockAuthenticated }),
   V2AuthGate: ({ href }: { href: string }) => <a href={href}>Return after signing in</a>,
@@ -132,21 +138,21 @@ test('a teacher sees the pending count and decides requests from the roster', as
   await act(async () => root.render(<ClassroomWorkspace teacherView join={false} builder={false} />))
   expect(host.querySelector('nav[aria-label="Classroom"]')).toBeNull()
   expect(host.textContent).not.toContain('Pilot checks')
-  const studentLink = Array.from(host.querySelectorAll('a')).find(link => link.textContent === 'My student assignments')
-  expect(studentLink?.href).toMatch(/\/classroom$/)
-  await act(async () => button('Roster & requests (2)').click())
+  expect(host.textContent).not.toContain('My student assignments')
+  expect(host.querySelector('a[href*="new=1"]')?.getAttribute('href')).toContain('period=class-1')
+  await act(async () => button('Students · 2 requests').click())
   const dialog = host.querySelector('dialog[open]')!
   const decline = dialog.querySelector<HTMLButtonElement>('[aria-label="Decline Student 9"]')!
   await act(async () => decline.click())
   expect(mockClassroomRequest).toHaveBeenCalledWith('', { action: 'decide-join', classId: classroom.id, requestId: 'request-2', approve: false })
-  expect(button('Roster & requests (1)')).toBeTruthy()
+  expect(button('Students · 1 request')).toBeTruthy()
   expect(dialog.querySelector('[aria-label="Remove Student 9"]')).toBeNull()
 
   const approve = dialog.querySelector<HTMLButtonElement>('[aria-label="Approve Student 7"]')!
   await act(async () => approve.click())
 
   expect(mockClassroomRequest).toHaveBeenCalledWith('', { action: 'decide-join', classId: classroom.id, requestId: 'request-1', approve: true })
-  expect(button('Roster & requests')).toBeTruthy()
+  expect(button('Students')).toBeTruthy()
   expect(dialog.textContent).toContain('No pending join requests.')
   expect(dialog.querySelector('[aria-label="Remove Student 7"]')).toBeTruthy()
   expect(dialog.querySelector('[role="status"]')?.textContent).toContain('Student 7 can now see this class’s assignments.')
@@ -157,7 +163,7 @@ test('the student assignment header offers a return to the workspace for an enab
     query === '?view=pending-joins' ? { requests: [] } : { ...empty, teacher: true })
 
   await act(async () => root.render(<ClassroomWorkspace join={false} teacherView={false} builder={false} />))
-  const teacherLink = Array.from(host.querySelectorAll<HTMLAnchorElement>('header a')).find(link => link.textContent === 'Teacher workspace')
+  const teacherLink = Array.from(host.querySelectorAll<HTMLAnchorElement>('header a')).find(link => link.textContent === 'My classes')
   expect(teacherLink?.href).toMatch(/\/classroom\?teacher=1$/)
   expect(button('Join a class')).toBeTruthy()
 })

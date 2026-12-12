@@ -7,8 +7,10 @@ import { V2Loading } from '@/components/v2/V2Loading'
 import { handlePracticeEnter } from '@/components/v2/study/practice-enter'
 import { classroomError, classroomRequest, ClassroomRequestError, localDate } from '@/lib/v2/classroom-client'
 import { answerComplete, isWrittenQuestion, type Answers, type AssignmentWork, type WrittenAnswer } from '@/lib/v2/classroom-model'
+import { ClassroomChoiceContent, ClassroomMathContext, ClassroomMathText } from './ClassroomMath'
 import ClassroomDocuments from './ClassroomDocuments'
 import ClassroomPassage from './ClassroomPassage'
+import ClassroomQuestionSource from './ClassroomQuestionSource'
 import StimulusTable from '@/components/v2/study/StimulusTable'
 import StimulusImage from '@/components/v2/study/StimulusImage'
 
@@ -20,6 +22,7 @@ function responsesMatch(a: Answers[string], b: Answers[string] | undefined) {
 export default function StudentWork({ id }: { id: string }) {
   const [work, setWork] = useState<AssignmentWork | null>(null)
   const [loadError, setLoadError] = useState('')
+  const calc = work?.course === 'calc-ab'
   const [answers, setAnswers] = useState<Answers>({})
   const [current, setCurrent] = useState(0)
   const [pending, setPending] = useState(false)
@@ -130,13 +133,15 @@ export default function StudentWork({ id }: { id: string }) {
       <p>Received {localDate(work.receivedAt)}{work.scoredCount > 0 && ` · ${work.correct} of ${work.scoredCount} auto-scored answers correct`}</p>
       <details className="v2-classroom-detail"><summary>Review answers</summary>
         <ol>{work.questions.map(item => <li key={item.id}>
-          <strong>{item.prompt}</strong>
+          <strong><ClassroomMathText calc={calc} text={isWrittenQuestion(item) && item.mathPractice?.blocks ? 'Solve the problem' : item.prompt} /></strong>
           {isWrittenQuestion(item)
             ? <>{item.passage ? <div className="v2-classroom-stimulus"><ClassroomPassage passage={item.passage} /></div>
               : item.stimulus && <p className="v2-classroom-stimulus">{item.stimulus}</p>}
+              <ClassroomMathContext practice={item.mathPractice} />
+              <ClassroomQuestionSource source={item.source} />
               <ClassroomDocuments documents={item.documents} />{item.parts.map(part => <div key={part.id} className="v2-classroom-written-part">
                 {item.activity === 'saq' || item.parts.length !== 1 || part.prompt !== item.prompt
-                  ? <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}{part.prompt}</strong> : null}
+                  ? <strong>{item.activity === 'saq' ? part.id.toUpperCase() + '. ' : ''}<ClassroomMathText text={part.prompt} calc={calc} /></strong> : null}
                 <p>{(work.answers[item.id] as WrittenAnswer)?.[part.id] || 'No answer'}</p>
               </div>)}</>
             : item.activity === 'vocab' ? <>
@@ -197,14 +202,18 @@ export default function StudentWork({ id }: { id: string }) {
             onClick={() => setCurrent(index)}
           >{index + 1}</button>)}
         </div>
-        <div className="v2-classroom-question" data-with-source={('stimulus' in question && !!question.stimulus) || ('stimulusImage' in question && !!question.stimulusImage) || (isWrittenQuestion(question) && !!question.documents?.length)}>
+        <div className="v2-classroom-question" data-with-source={('stimulus' in question && !!question.stimulus) || ('stimulusImage' in question && !!question.stimulusImage) || (isWrittenQuestion(question) && (!!question.documents?.length || !!question.source))}>
           {(('stimulus' in question && question.stimulus) || ('stimulusImage' in question && question.stimulusImage)) && <div className="v2-classroom-stimulus">
             {'stimulusImage' in question && question.stimulusImage && <StimulusImage key={question.id} image={question.stimulusImage} />}
             {'stimulusTable' in question && question.stimulusTable
               ? <StimulusTable key={question.id} table={question.stimulusTable} />
               : isWrittenQuestion(question) && question.passage ? <ClassroomPassage key={question.id} passage={question.passage} />
-                : 'stimulus' in question && question.stimulus && <p>{question.stimulus}</p>}</div>}
-          {isWrittenQuestion(question) && <ClassroomDocuments documents={question.documents} />}
+                : 'stimulus' in question && question.stimulus && <p><ClassroomMathText text={question.stimulus} calc={calc} /></p>}</div>}
+          {isWrittenQuestion(question) && <>
+            <ClassroomMathContext practice={question.mathPractice} />
+            <ClassroomQuestionSource source={question.source} />
+            <ClassroomDocuments documents={question.documents} />
+          </>}
           <fieldset onKeyDown={event => {
             const target = event.target
             if (!(target instanceof HTMLInputElement) && target !== questionHeading.current) return
@@ -216,11 +225,11 @@ export default function StudentWork({ id }: { id: string }) {
               } else if (selectedCount === work.questions.length && !pending) setReview(true)
             })
           }}>
-            <legend ref={questionHeading} tabIndex={-1}>{question.prompt}</legend>
+            <legend ref={questionHeading} tabIndex={-1}><ClassroomMathText calc={calc} text={isWrittenQuestion(question) && question.mathPractice?.blocks ? 'Solve the problem' : question.prompt} /></legend>
             {isWrittenQuestion(question)
               ? question.parts.map(part => <label className="v2-classroom-written-part" key={part.id}>
-                <span>{question.activity === 'saq' ? `${part.id.toUpperCase()}. ${part.prompt}`
-                  : question.parts.length === 1 && part.prompt === question.prompt ? 'Your response' : part.prompt}</span>
+                <span><ClassroomMathText calc={calc} text={question.activity === 'saq' ? `${part.id.toUpperCase()}. ${part.prompt}`
+                  : question.parts.length === 1 && part.prompt === question.prompt ? 'Your response' : part.prompt} /></span>
                 <textarea className="g5-input" rows={question.activity === 'saq' ? 5 : 12} maxLength={question.activity === 'saq' ? 12000 : 20000}
                   value={(answers[question.id] as WrittenAnswer | undefined)?.[part.id] || ''}
                   onChange={event => {
@@ -248,7 +257,7 @@ export default function StudentWork({ id }: { id: string }) {
               : question.choices.map(choice => <label className="v2-classroom-choice" key={choice.id}>
                 <input type="radio" name={question.id} checked={answers[question.id] === choice.id}
                   onChange={() => setAnswers(existing => ({ ...existing, [question.id]: choice.id }))} />
-                <span>{choice.id}</span>{choice.text}
+                <span>{choice.id}</span><ClassroomChoiceContent choice={choice} calc={calc} />
               </label>)}
           </fieldset>
         </div>

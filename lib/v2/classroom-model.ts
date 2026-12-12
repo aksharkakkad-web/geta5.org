@@ -1,7 +1,7 @@
 import { v2Courses } from './shell'
-import type { McqStimulusTable, StimulusImage, WrittenPassage } from './study-types'
+import type { CalcFigure, GuideBlock, McqStimulusTable, StimulusImage, WrittenPassage } from './study-types'
 
-export type Choice = { id: string; text: string }
+export type Choice = { id: string; text: string; image?: StimulusImage }
 export type AssignmentQuestion = {
   id: string
   version: string
@@ -23,6 +23,9 @@ export type WrittenQuestion = {
   prompt: string
   stimulus: string | null
   activity: 'saq' | 'dbq' | 'leq'
+  mathPractice?: { kind: 'problem' | 'formula'; blocks?: GuideBlock[]; figure?: CalcFigure }
+  /** Official question PDF for released writing, frozen with the assignment. */
+  source?: { url: string; label: string }
   /** Frozen SAQ source with a title, table, image, note or references; rendered instead of the raw `stimulus` text. */
   passage?: WrittenPassage
   parts: { id: string; prompt: string; reviewIfShort: boolean }[]
@@ -46,20 +49,31 @@ export type AssignmentDraftQuestion =
   }
 type WorkQuestion = (PublicQuestion & { correctChoiceId?: string })
   | WrittenQuestion | (Omit<VocabQuestion, 'correctTerm'> & { correctTerm?: string })
-export const classroomFormats = ['mcq', 'vocab', 'saq', 'dbq', 'leq'] as const
+export const classroomFormats = ['mcq', 'vocab', 'saq', 'dbq', 'leq', 'calcPractice', 'calcFormula', 'calcFrq'] as const
 export type ClassroomFormat = typeof classroomFormats[number]
 export const classroomLabels: Record<ClassroomFormat, string> = {
   mcq: 'MCQs', vocab: 'Vocab terms', saq: 'SAQs', dbq: 'DBQs', leq: 'LEQs',
+  calcPractice: 'Math problems', calcFormula: 'Formulas & concepts', calcFrq: 'Released FRQs',
 }
 export const classroomFormatLimits: Record<ClassroomFormat, number> = {
-  mcq: 100, vocab: 100, saq: 1, dbq: 1, leq: 1,
+  mcq: 100, vocab: 100, saq: 100, dbq: 100, leq: 100, calcPractice: 100, calcFormula: 100, calcFrq: 100,
 }
 export type ClassroomInventory = {
-  units: { id: number; title: string; topics: { id: string; title: string; counts: Record<ClassroomFormat, number> }[] }[]
+  units: { id: number; title: string; topics: {
+    id: string; title: string; counts: Partial<Record<ClassroomFormat, number>>; sharedVocabIds?: string[]; sharedWritingIds?: string[]
+  }[] }[]
 }
 export function isWrittenQuestion(question: WorkQuestion): question is WrittenQuestion {
   return question.activity === 'saq' || question.activity === 'dbq' || question.activity === 'leq'
 }
+export function assignmentFormat(question: ClassroomQuestion, course: string): ClassroomFormat {
+  if (course === 'calc-ab' && isWrittenQuestion(question)) {
+    if (question.mathPractice) return question.mathPractice.kind === 'formula' ? 'calcFormula' : 'calcPractice'
+    if (question.source) return 'calcFrq'
+  }
+  return question.activity ?? 'mcq'
+}
+
 export type PublicQuestion = Omit<AssignmentQuestion, 'correctChoiceId'>
 export type Schedule = { classId: string; releaseAt: string; dueAt: string; dashboardFrom?: string }
 export type WrittenAnswer = Record<string, string>
@@ -91,7 +105,7 @@ export type ClassRelease = {
   questionCount: number
 }
 /** `archivedAt` is set while a teacher has archived this period's release. */
-export type TeacherRelease = ClassRelease & { eligible: number; submitted: number; archivedAt?: string | null }
+export type TeacherRelease = ClassRelease & { eligible: number; submitted: number; archivedAt?: string | null; unitIds?: number[] }
 export type RosterStudent = { id: string; name: string; joinedAt: string }
 export type RemovedStudent = RosterStudent & { removedAt: string }
 export type ClassRoster = { id: string; name: string; students: RosterStudent[]; removed?: RemovedStudent[] }
@@ -164,7 +178,7 @@ export function readSchedule(value: unknown): Schedule {
 }
 
 export function readTopics(value: unknown): string[] {
-  if (!Array.isArray(value) || !value.length || value.length > 64
+  if (!Array.isArray(value) || !value.length || value.length > 100
     || value.some(topic => typeof topic !== 'string' || !/^\d{1,2}\.\d{1,2}$/.test(topic))) {
     throw new ClassroomInputError('Choose at least one available subunit.')
   }
@@ -179,7 +193,7 @@ function readDraftChoices(value: unknown, originals?: Choice[]): Choice[] {
   const texts = value.map(text => readText(text, 'Answer choice', 1200))
   if (new Set(texts).size !== texts.length) throw new ClassroomInputError('Enter different answer choices.')
   return texts.map((text, index) => ({
-    id: originals?.length === texts.length ? originals[index].id : choiceIds[index],
+    ...(originals?.length === texts.length ? originals[index] : { id: choiceIds[index] }),
     text,
   }))
 }
@@ -283,9 +297,13 @@ export function buildAssignmentSnapshot(input: unknown, inventory: ClassroomQues
   const requests = {
     mcq: data.count ?? 0, vocab: data.vocabCount ?? 0,
     saq: data.saqCount ?? data.writtenCount ?? 0, dbq: data.dbqCount ?? 0, leq: data.leqCount ?? 0,
+    calcPractice: data.calcPracticeCount ?? 0, calcFormula: data.calcFormulaCount ?? 0, calcFrq: data.calcFrqCount ?? 0,
   }
+  // A reused vocabulary card stays selectable in either topic and appears once in the assignment.
+  const unique = new Map<string, ClassroomQuestion>()
+  for (const question of eligible) if (!unique.has(question.id)) unique.set(question.id, question)
   const questions = classroomFormats.flatMap(activity => {
-    const items = eligible.filter(question => (question.activity ?? 'mcq') === activity)
+    const items = [...unique.values()].filter(question => assignmentFormat(question, course) === activity)
     const count = requests[activity]
     const max = Math.min(items.length, classroomFormatLimits[activity])
     if (typeof count !== 'number' || !Number.isInteger(count) || count < 0 || count > max) {

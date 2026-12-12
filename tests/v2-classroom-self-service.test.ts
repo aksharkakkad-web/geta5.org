@@ -52,3 +52,25 @@ test('returns a sign-in error when the database rejects a stale account', async 
   expect(response.status).toBe(401)
   expect(await response.json()).toMatchObject({ error: 'unauthorized' })
 })
+
+test('rejects new classes for courses that have not launched', async () => {
+  const rpc = jest.fn()
+  session(actor, rpc)
+  jest.replaceProperty(process, 'env', {
+    ...process.env, GETA5_V2_FULL_SWITCH: '0', GETA5_V2_CALC_AB_ROUTES: '0',
+  })
+  try {
+    for (const course of ['calc-ab', 'chem']) {
+      const response = await POST(new NextRequest(origin + '/api/v2/classroom', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin },
+        body: JSON.stringify({ action: 'create-class', course, name: 'Period 2' }),
+      }))
+      expect(response.status).toBe(400)
+      expect(await response.json()).toMatchObject({ error: 'course_unavailable' })
+    }
+    expect(rpc).not.toHaveBeenCalled()
+  } finally {
+    jest.restoreAllMocks()
+  }
+})

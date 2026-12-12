@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { v2Route } from '@/lib/v2/routes'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { V2Loading } from '@/components/v2/V2Loading'
@@ -38,13 +39,12 @@ function historyDescription(entry: Settings['history'][number]) {
   return details
 }
 
-export default function AssignmentEditor({ id }: { id: string }) {
+export default function AssignmentEditor({ id, onSaved }: { id: string; onSaved?: () => void }) {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [title, setTitle] = useState('')
   const [instructions, setInstructions] = useState('')
   const [release, setRelease] = useState('')
   const [due, setDue] = useState('')
-  const [dashboard, setDashboard] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
@@ -60,7 +60,6 @@ export default function AssignmentEditor({ id }: { id: string }) {
       setInstructions(data.instructions)
       setRelease(localInput(data.releaseAt))
       setDue(localInput(data.dueAt))
-      setDashboard(localInput(data.dashboardFrom))
     } catch (cause) {
       setError(classroomError(cause))
     } finally {
@@ -80,9 +79,7 @@ export default function AssignmentEditor({ id }: { id: string }) {
       // Preserve seconds and the original UTC offset for unchanged fields.
       const releaseAt = release === localInput(settings.releaseAt) ? new Date(settings.releaseAt).toISOString() : toInstant(release)
       const dueAt = due === localInput(settings.dueAt) ? new Date(settings.dueAt).toISOString() : toInstant(due)
-      const dashboardFrom = dashboard === localInput(settings.dashboardFrom)
-        ? settings.dashboardFrom && new Date(settings.dashboardFrom).toISOString()
-        : dashboard ? toInstant(dashboard) : null
+      const dashboardFrom = settings.dashboardFrom && new Date(settings.dashboardFrom).toISOString()
       const data = await classroomRequest<Settings>('', {
         action: 'edit-assignment', releaseId: id, title, instructions,
         releaseAt, dueAt, dashboardFrom,
@@ -92,6 +89,7 @@ export default function AssignmentEditor({ id }: { id: string }) {
       setTitle(data.title)
       setInstructions(data.instructions)
       setSaved(true)
+      onSaved?.()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : classroomError(cause))
     } finally {
@@ -102,7 +100,7 @@ export default function AssignmentEditor({ id }: { id: string }) {
   return <>
     <header className="v2-classroom-heading">
       <div>
-        <a className="g5-link" href={v2Route(`/v2/classroom?teacher=1&report=${id}`)}>Assignment results</a>
+        <Link className="g5-link" scroll={false} href={v2Route(`/v2/classroom?teacher=1&report=${id}`)}>Assignment results</Link>
         <h1>Edit assignment</h1>
         {settings && <p>{settings.className}</p>}
       </div>
@@ -131,7 +129,6 @@ export default function AssignmentEditor({ id }: { id: string }) {
             {!settings.canEditRelease && <small className="g5-muted">Students already have access.</small>}
           </label>
           <label>Due<input type="datetime-local" className="g5-input" required value={due} onChange={event => setDue(event.target.value)} /></label>
-          <label>Show in To do earlier<input type="datetime-local" className="g5-input" value={dashboard} onChange={event => setDashboard(event.target.value)} /></label>
         </div>
       </section>
       <p className="g5-muted">Students who already submitted keep their original receipt.</p>

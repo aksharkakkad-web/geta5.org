@@ -8,12 +8,14 @@ import { openV2Dialog, useV2RejectionShake, V2ConfirmedMark } from '@/components
 import { classroomError, classroomRequest, ClassroomRequestError, localDate } from '@/lib/v2/classroom-client'
 import type { ClassroomSnapshot, StudentRelease } from '@/lib/v2/classroom-model'
 import AssignmentBuilder from './AssignmentBuilder'
-import AssignmentEditor from './AssignmentEditor'
 import StudentWork from './StudentWork'
+import TeacherOnboarding from './TeacherOnboarding'
 import TeacherWorkspace from './TeacherWorkspace'
+import { readTeacherSetup, type TeacherSetupDraft } from './teacher-setup-draft'
 
 type Props = {
   teacherView: boolean
+  setup?: string
   join: boolean
   builder: boolean
   published?: boolean
@@ -129,11 +131,18 @@ function JoinClass({ trigger, onClosed, onJoined }: {
 }
 
 export default function ClassroomWorkspace(props: Props) {
-  const { authenticated, configured, ready } = useV2()
+  const [builderNavigation, setBuilderNavigation] = useState({ active: props.builder, returning: false })
+  if (builderNavigation.active !== props.builder) {
+    setBuilderNavigation({ active: props.builder, returning: builderNavigation.active })
+  }
+  const { authenticated, configured, ready, accountContext } = useV2()
+  const [savedSetup, setSavedSetup] = useState<{ id: string; draft: TeacherSetupDraft | null } | null>(null)
   const [snapshot, setSnapshot] = useState<ClassroomSnapshot | null>(null)
   const [loadError, setLoadError] = useState('')
   const [enablingTeacher, setEnablingTeacher] = useState(false)
   const [teacherError, setTeacherError] = useState('')
+  const teacherEnabled = useRef<{ account: typeof accountContext } | null>(null)
+  const onboardingSnapshot = useRef<Promise<ClassroomSnapshot> | null>(null)
   const [joined, setJoined] = useState<(JoinResult & { sequence: number }) | null>(null)
   const [pendingJoins, setPendingJoins] = useState<PendingJoin[]>([])
   const [refreshingJoins, setRefreshingJoins] = useState(false)
@@ -148,6 +157,14 @@ export default function ClassroomWorkspace(props: Props) {
   const [classFilter, setClassFilter] = useState('')
   const teacherMode = props.teacherView || !!props.period || props.builder || !!props.report || !!props.edit || !!props.overview
   const studentAssignments = !teacherMode && !props.work
+  const teacherHome = props.teacherView && !props.period && !props.builder && !props.report && !props.edit && !props.overview && !props.work
+
+  const checkingSetup = teacherHome && !!props.setup && savedSetup?.id !== props.setup
+  const setupDraft = teacherHome && props.setup && savedSetup?.id === props.setup ? savedSetup.draft : null
+
+  useEffect(() => {
+    if (teacherHome && props.setup) setSavedSetup({ id: props.setup, draft: readTeacherSetup(props.setup) })
+  }, [teacherHome, props.setup])
 
   const loadSnapshot = useCallback(async () => {
     setLoadError('')
@@ -225,6 +242,37 @@ export default function ClassroomWorkspace(props: Props) {
     }
   }
 
+  async function createFirstClass(course: string, name: string) {
+    const enabledHere = teacherEnabled.current && teacherEnabled.current.account === accountContext
+    if (!snapshot?.teacher && !enabledHere) {
+      await classroomRequest('', { action: 'enable-teacher' })
+      teacherEnabled.current = { account: accountContext }
+    }
+    try {
+      const created = await classroomRequest<{ id: string }>('', { action: 'create-class', course, name })
+      return created.id
+    } catch (cause) {
+      // A retry after a lost response can recover the class without creating another.
+      if (!(cause instanceof ClassroomRequestError) || cause.code !== 'duplicate_class') throw cause
+      const current = await classroomRequest<ClassroomSnapshot>()
+      const existing = current.classes.find(period => period.course === course && period.name.toLowerCase() === name.toLowerCase())
+      if (!existing) throw cause
+      return existing.id
+    }
+  }
+
+  async function loadFirstClass(classId: string) {
+    const request = onboardingSnapshot.current ??= classroomRequest<ClassroomSnapshot>()
+    try {
+      const current = await request
+      const period = current.classes.find(item => item.id === classId)
+      if (!period?.code) throw new ClassroomRequestError('Could not load the class code. Try again or open your class.', 'class_code_unavailable')
+      return period
+    } finally {
+      if (onboardingSnapshot.current === request) onboardingSnapshot.current = null
+    }
+  }
+
   const returnQuery = new URLSearchParams()
   if (teacherMode) returnQuery.set('teacher', '1')
   if (props.builder) returnQuery.set('new', '1')
@@ -236,31 +284,40 @@ export default function ClassroomWorkspace(props: Props) {
   if (props.work) returnQuery.set('work', props.work)
   const returnHref = v2Route('/v2/classroom' + (returnQuery.size ? '?' + returnQuery : ''))
 
+  const showTeacherOnboarding = teacherHome && (!authenticated || (snapshot && (setupDraft || !snapshot.teacher || !snapshot.classes.length)))
+  const loadingClassroom = teacherMode
+    ? <p className="v2-teacher-dashboard-loading" role="status">Loading classes…</p>
+    : <V2Loading message="Loading classroom…" />
+
   return <div className="v2-main v2-classroom">
-    {!ready ? <V2Loading message="Loading classroom…" />
+    {teacherMode && (!ready || !showTeacherOnboarding) &&
+      <div className="v2-teacher-dashboard-backdrop" aria-hidden="true" />}
+    {!ready ? loadingClassroom
     : !configured ? <section className="v2-panel"><h1>Classroom unavailable</h1><p>Account access is unavailable in this environment.</p><a className="g5-button" href={v2Route('/v2/dashboard')}>Back to dashboard</a></section>
+    : checkingSetup ? <V2Loading message="Loading class setup…" />
+    : showTeacherOnboarding
+      ? <TeacherOnboarding key={setupDraft?.id} authenticated={authenticated} initialDraft={setupDraft}
+        onCreate={createFirstClass} onLoadClass={loadFirstClass} />
     : !authenticated ? teacherMode
-      ? <V2AuthGate href={returnHref} heading="Teacher workspace" description="Log in or create an account to manage your classes and assignments." />
+      ? <V2AuthGate href={returnHref} heading="My classes" description="Sign in or create an account to manage your classes and assignments." />
       : <V2AuthGate href={returnHref} />
     : loadError ? <div className="v2-panel"><p role="alert">{loadError}</p><button className="g5-button" type="button" onClick={() => void loadSnapshot()}>Try again</button></div>
-    : !snapshot ? <V2Loading message="Loading classroom…" />
+    : !snapshot ? loadingClassroom
     : teacherMode && !snapshot.teacher ? <section className="v2-panel v2-classroom-form">
-      <h1>Teacher workspace</h1>
+      <h1>Set up your classes</h1>
       <p>Create a class, share its join code, and assign practice to your students.</p>
       {teacherError && <p className="v2-classroom-alert" role="alert">{teacherError}</p>}
       <div className="v2-actions"><button className="g5-button g5-button--primary" type="button" disabled={enablingTeacher}
-        onClick={() => void enableTeacherWorkspace()}>{enablingTeacher ? 'Opening workspace…' : 'Open teacher workspace'}</button></div>
+        onClick={() => void enableTeacherWorkspace()}>{enablingTeacher ? 'Getting things ready…' : 'Continue'}</button></div>
     </section>
-    : props.edit ? <AssignmentEditor key={props.edit} id={props.edit} />
-    : props.report ? <TeacherWorkspace snapshot={snapshot} reportId={props.report} onRefresh={refreshSnapshot} />
     : props.work ? <StudentWork key={props.work} id={props.work} />
-    : props.builder ? <AssignmentBuilder classes={snapshot.classes} />
-    : teacherMode ? <TeacherWorkspace snapshot={snapshot} periodId={props.period} reportId={props.report} overviewId={props.overview} published={props.published} onRefresh={refreshSnapshot} />
+    : props.builder ? <AssignmentBuilder key={props.period} classes={snapshot.classes} periodId={props.period} />
+    : teacherMode ? <TeacherWorkspace snapshot={snapshot} periodId={props.period} reportId={props.report} editId={props.edit} overviewId={props.overview} published={props.published} returningFromBuilder={builderNavigation.returning} onRefresh={refreshSnapshot} />
     : <>
       <header className="v2-classroom-heading">
         <div><a className="g5-link" href={v2Route('/v2/dashboard')}>My courses</a><h1 ref={studentHeading} tabIndex={-1}>Assignments</h1></div>
         <div className="v2-actions">
-          {snapshot.teacher && <a className="g5-button g5-button--quiet" href={v2Route('/v2/classroom?teacher=1')}>Teacher workspace</a>}
+          {snapshot.teacher && <a className="g5-button g5-button--quiet" href={v2Route('/v2/classroom?teacher=1')}>My classes</a>}
           <button ref={joinButton} className="g5-button" type="button" aria-haspopup="dialog" onClick={() => setShowJoin(true)}>Join a class</button>
         </div>
       </header>

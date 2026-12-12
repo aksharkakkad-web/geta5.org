@@ -67,6 +67,12 @@ export const v2Courses = [
   { id: 'csp', name: 'AP Computer Science Principles', legacy: 'ap-csp', art: 'csp-desktop-v2.png' },
 ] as const
 
+export const v2TeacherCourses = v2Courses.filter(course => course.id !== 'comp-gov')
+
+export function v2TeacherCourseAvailable(course: string) {
+  return course === 'world' || (course === 'calc-ab' && usesCalcAbCourse())
+}
+
 export const v2Art = '/v2-assets/system/panda-scenes/pose-studies/'
 
 export function v2CourseComingSoon(courseId: string, worldOnly: boolean) {

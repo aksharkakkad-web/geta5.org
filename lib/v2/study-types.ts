@@ -378,8 +378,6 @@ export function writtenGradingPrompt(activity: WrittenActivity, content: Written
 }
 
 export function assignableMcqs(packet: StudyPackage) {
-  // Classroom snapshots cannot yet preserve Calc choice graphics or render its math.
-  if (packet.course === 'calc-ab') return []
   return (packet.activities.mcq?.questions ?? []).map((question) => ({
     id: question.id,
     version: packet.version,
@@ -388,7 +386,7 @@ export function assignableMcqs(packet: StudyPackage) {
     stimulus: question.stimulus?.content ?? null,
     ...(question.stimulus?.table ? { stimulusTable: question.stimulus.table } : {}),
     ...(question.stimulus?.image ? { stimulusImage: frozenStimulusImage(question.stimulus.image) } : {}),
-    choices: question.choices.map(({ id, text }) => ({ id, text })),
+    choices: question.choices.map(({ id, text, image }) => ({ id, text, ...(image ? { image: frozenStimulusImage(image) } : {}) })),
     correctChoiceId: question.choices.find((choice) => choice.is_correct)!.id,
   }))
 }
