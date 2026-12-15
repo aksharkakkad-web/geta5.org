@@ -2,25 +2,31 @@
 
 import { useEffect, useState } from 'react'
 import { v2AccountHeaders } from '@/lib/v2/account-context-client'
+import { isHistoryReleaseCourse, usesHistoryCourses } from '@/lib/v2/routes'
 import type { WorldTopicProgress } from '@/lib/v2/topic-progress'
 import { useV2 } from './V2Provider'
 
 const empty: Record<string, WorldTopicProgress> = {}
-const updated = 'geta5-world-topic-progress'
+const updated = 'geta5-topic-progress'
 
-export function refreshWorldTopicProgress() {
+export function refreshStudyTopicProgress() {
   window.dispatchEvent(new Event(updated))
 }
 
-export function useWorldTopicProgress(unit: string | null | undefined) {
+export function supportsStudyTopicProgress(course: string) {
+  return course === 'world' || (usesHistoryCourses() && isHistoryReleaseCourse(course))
+}
+
+export function useStudyTopicProgress(course: string, unit: string | null | undefined) {
   const { accountContext, authenticated, configured, ready } = useV2()
-  const scope = ready && configured && authenticated && accountContext && unit ? accountContext + ':' + unit : null
+  const scope = ready && configured && authenticated && accountContext && unit && supportsStudyTopicProgress(course)
+    ? [accountContext, course, unit].join(':') : null
   const [response, setResponse] = useState<{ scope: string; topics: Record<string, WorldTopicProgress> }>()
 
   useEffect(() => {
     if (!scope || !unit) return
     const activeScope = scope
-    const query = new URLSearchParams({ unit })
+    const query = new URLSearchParams({ course, unit })
     let active = true
     let request: AbortController | undefined
 
@@ -44,7 +50,7 @@ export function useWorldTopicProgress(unit: string | null | undefined) {
       request?.abort()
       window.removeEventListener(updated, load)
     }
-  }, [scope, unit])
+  }, [course, scope, unit])
 
   return response && response.scope === scope ? response.topics : empty
 }

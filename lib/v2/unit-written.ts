@@ -12,6 +12,7 @@ export type ReleasedEntry = {
   activity: WrittenActivity | 'frq'
   label: string
   maxPoints: number
+  formatLabel?: string
   formatNote?: string
   questionUrl: string
   rubricUrl: string
@@ -19,7 +20,7 @@ export type ReleasedEntry = {
   rubricPage?: number
 }
 
-type OriginalEntry = { kind: 'original'; id: string; activity: 'saq'; label: string; topic: string; revision: string }
+type OriginalEntry = { kind: 'original'; id: string; activity: WrittenActivity; label: string; topic: string; revision: string }
 export type UnitWrittenEntry = ReleasedEntry | OriginalEntry
 export type UnitWrittenPractice = {
   units: { unit: string; entries: UnitWrittenEntry[] }[]

@@ -1,5 +1,7 @@
 import outline from '@/docs/design/screens/course/course-data.js'
 import { courseUnitTitle } from './course-unit-titles'
+import { readHistoryReleaseUnit } from './course-release'
+import { isHistoryReleaseCourse } from './routes'
 import { getServerStudyPackages } from './study-server'
 
 export type Topic = { id: string; title: string }
@@ -24,7 +26,14 @@ export async function getV2CourseOutline(course: string): Promise<Unit[]> {
     unit.topics.push({ id: packet.topic, title: packet.title })
     units.set(unitId, unit)
   }
-  return [...units.values()].sort((a, b) => a.id - b.id).map(unit => course === 'calc-ab'
+  const ordered = [...units.values()].sort((a, b) => a.id - b.id)
+  if (isHistoryReleaseCourse(course)) {
+    const metadata = await Promise.all(ordered.map(unit => readHistoryReleaseUnit(course, unit.id)))
+    return ordered.flatMap((unit, index) => metadata[index] ? [{
+      ...unit, title: metadata[index]!.title, topics: unit.topics.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })),
+    }] : [])
+  }
+  return ordered.map(unit => course === 'calc-ab'
     ? { ...unit, topics: unit.topics.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })) }
     : unit)
 }

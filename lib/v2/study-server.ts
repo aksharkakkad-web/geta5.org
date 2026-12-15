@@ -5,7 +5,7 @@ import calcExpressionCatalog from '@/content/v2-study-keys/calc-ab-expressions.j
 import type { AlgebraicAnswerKey } from './algebraic-answers'
 import { stagingStudyPackage } from './study-catalog'
 import { isNumericAnswer } from './numeric-answers'
-import { usesCalcAbCourse } from './routes'
+import { isHistoryReleaseCourse, usesCalcAbCourse, usesHistoryCourses } from './routes'
 import { assignableMcqs, courseKey, findStudyItem, isHttpsUrl, isLabeledStimulusImage, isOfficialReferenceUrl, isStudyActivity, topicKey, type MixedVocab, type StudyActivity, type StudyActivities, type StudyPackage, type StudyScope, type StudyTopic, type VocabContent } from './study-types'
 
 const contentRoot = path.join(process.cwd(), 'content', 'v2-study')
@@ -286,14 +286,17 @@ export function stagingContentRoot(env: Record<string, string | undefined> = pro
 
 let published: ReturnType<typeof readApprovedStudyPackages> | undefined
 let staged: { root: string; packets: Promise<StudyPackage[]> } | undefined
+const courseEnabled = (course: string) => course === 'calc-ab' ? usesCalcAbCourse()
+  : !isHistoryReleaseCourse(course) || usesHistoryCourses()
+
 export async function getServerStudyPackages() {
   const development = process.env.NODE_ENV === 'development'
   const catalog = await (development ? readApprovedStudyPackages() : (published ??= readApprovedStudyPackages()))
-  const enabled = (packet: StudyPackage) => packet.course !== 'calc-ab' || usesCalcAbCourse()
-  const approved = catalog.filter(enabled)
+  const approved = catalog.filter(packet => courseEnabled(packet.course))
   const root = stagingContentRoot()
   if (root && (development || staged?.root !== root)) staged = { root, packets: readStagedStudyPackages(root, approved) }
-  const packets = root ? [...approved, ...(await staged!.packets).filter(enabled)] : approved
+  const packets = root ? [...approved, ...(await staged!.packets)
+    .filter(packet => !isHistoryReleaseCourse(packet.course) && courseEnabled(packet.course))] : approved
   if ((process.env.NODE_ENV === 'production' && process.env.GETA5_V2_STAGING_CONTENT !== '1') || packets.some((packet) =>
     (packet.course === 'world' && packet.topic === '1.1') ||
     packageIds(packet).some((key) => packageIds(stagingStudyPackage).includes(key)))) return packets
@@ -354,8 +357,7 @@ export async function resolveVersionedStudyItem(
 }
 
 export async function getServerStudyItem(itemId: string, version?: string) {
-  return resolveVersionedStudyItem(itemId, version, await getServerStudyPackages(), archiveRoot,
-    course => course !== 'calc-ab' || usesCalcAbCourse())
+  return resolveVersionedStudyItem(itemId, version, await getServerStudyPackages(), archiveRoot, courseEnabled)
 }
 
 export async function resolveStudyMaterial(scope: StudyScope, activity: StudyActivity, requestedTopic?: string, revision?: string | null, preferredTopic?: string) {
@@ -363,7 +365,7 @@ export async function resolveStudyMaterial(scope: StudyScope, activity: StudyAct
   if (revision === undefined) return { ...active, archived: false }
   if (revision && active.current?.version === revision) return { ...active, archived: false }
   const topic = requestedTopic ?? (scope.topics.length === 1 ? scope.topics[0] : undefined)
-  const packet = revision && topic && scope.topics.includes(topic)
+  const packet = revision && topic && scope.topics.includes(topic) && courseEnabled(scope.course)
     ? await readApprovedStudyRevision(scope.course, topic, revision) : null
   if (!packet?.activities[activity]) return { ...active, current: null, archived: false }
   return { ...active, current: packet, archived: true, unavailable: active.unavailable.filter((entry) => entry !== packet.topic) }

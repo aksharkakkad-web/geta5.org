@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { V2Backdrop, V2Header } from '@/components/v2/V2Chrome'
 import { isFullSwitch } from '@/lib/v2/full-switch'
 import { usesCleanV2Routes, v2Route } from '@/lib/v2/routes'
-import { v2Art, v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
+import { v2Art, v2CourseComingSoon, v2OrderedCourses } from '@/lib/v2/shell'
 
 export function generateMetadata(): Metadata {
   return {
@@ -26,7 +26,7 @@ export default function CoursesPage() {
         <h1 className="g5-title">Browse all AP courses</h1>
       </div>
       <div className="v2-course-grid">
-        {v2Courses.map(course => {
+        {v2OrderedCourses(worldOnly).map(course => {
           const comingSoon = v2CourseComingSoon(course.id, worldOnly)
           const artwork = <img src={v2Art + course.art} width={102} height={102} alt="" loading={comingSoon ? 'lazy' : 'eager'} />
           return comingSoon

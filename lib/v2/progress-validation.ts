@@ -2,6 +2,7 @@ import { v2RequestOrigin } from '@/lib/v2/http'
 import calcReleased from '@/docs/content/ap-calculus-ab/released-frq/catalog.json'
 import { v2Courses } from './shell'
 import { isReleasedScore, releasedQuestionPoints, type ReleasedScoreLimits } from './released-frq-score'
+import { isHistoryReleaseCourse, usesHistoryCourses } from './routes'
 
 const COURSES = new Set<string>(v2Courses.map(course => course.id))
 const ACTIVITIES = new Set(['mcq', 'vocab', 'saq', 'dbq', 'leq', 'guide', 'numeric'])
@@ -96,7 +97,9 @@ export function parseDraftScope(params: URLSearchParams) {
   if (activity === 'material' && version === null && rawTopics) {
     const releasedId = rawTopics.startsWith('released:') ? rawTopics.slice('released:'.length) : null
     if ((course === 'world' && (/^written:[1-9]$/.test(rawTopics) || (releasedId?.startsWith('world-') && ITEM_ID.test(releasedId)))) ||
-        (course === 'calc-ab' && (rawTopics === 'written:all' || (releasedId && Object.hasOwn(calcReleasedScoreLimits, releasedId))))) {
+        (course === 'calc-ab' && (rawTopics === 'written:all' || (releasedId && Object.hasOwn(calcReleasedScoreLimits, releasedId)))) ||
+        (isHistoryReleaseCourse(course) && usesHistoryCourses() &&
+          (/^written:[1-9]$/.test(rawTopics) || (releasedId?.startsWith(course + '-') && ITEM_ID.test(releasedId))))) {
       return { course, activity, topics: rawTopics }
     }
   }

@@ -19,7 +19,9 @@ function readSnapshot(data: { revision?: unknown; draft?: unknown }, limits: Rel
   return { revision: data.revision, marks: readReleasedMarks(data.draft, limits) }
 }
 
-function UnitMarks({ course, unit, limits, children }: { course: 'world' | 'calc-ab'; unit: string; limits: ReleasedScoreLimits; children: ReactNode }) {
+type ReleasedCourse = 'world' | 'calc-ab' | 'gov' | 'apush'
+
+function UnitMarks({ course, unit, limits, children }: { course: ReleasedCourse; unit: string; limits: ReleasedScoreLimits; children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [pending, setPending] = useState<string | null>(null)
   const saving = useRef(false)
@@ -78,7 +80,7 @@ function UnitMarks({ course, unit, limits, children }: { course: 'world' | 'calc
 }
 
 export function ReleasedMarks({ course = 'world', unit, limits, children }: {
-  course?: 'world' | 'calc-ab'; unit: string; limits: ReleasedScoreLimits; children: ReactNode
+  course?: ReleasedCourse; unit: string; limits: ReleasedScoreLimits; children: ReactNode
 }) {
   const { accountContext, demo } = useV2()
   if (demo) return <DemoMarks key={course + ':' + unit} course={course} unit={unit} limits={limits}>{children}</DemoMarks>

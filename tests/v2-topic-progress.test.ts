@@ -5,6 +5,7 @@ import { ProgressError } from '@/lib/v2/progress-validation'
 import { getServerStudyPackages } from '@/lib/v2/study-server'
 import type { StudyPackage } from '@/lib/v2/study-types'
 import { loadUnitWrittenPractice } from '@/lib/v2/unit-written'
+import { loadHistoryReleasedPractice } from '@/lib/v2/course-release'
 
 jest.mock('@/lib/v2/progress-server', () => ({
   ...jest.requireActual('@/lib/v2/progress-server'),
@@ -12,6 +13,7 @@ jest.mock('@/lib/v2/progress-server', () => ({
 }))
 jest.mock('@/lib/v2/study-server', () => ({ getServerStudyPackages: jest.fn() }))
 jest.mock('@/lib/v2/unit-written', () => ({ loadUnitWrittenPractice: jest.fn() }))
+jest.mock('@/lib/v2/course-release', () => ({ loadHistoryReleasedPractice: jest.fn() }))
 
 const owner = '00000000-0000-4000-8000-000000000001'
 const endpoint = 'https://geta5.test/api/v2/progress/topics'
@@ -138,4 +140,31 @@ test('reports failed receipt reads as unavailable without sending incomplete cou
   const response = await GET(new Request(endpoint + '?unit=1'))
   expect(response.status).toBe(503)
   expect(await response.json()).toEqual({ error: 'persistence_unavailable' })
+})
+
+test('scopes APUSH topic badges to its active MCQs and authored writing receipts', async () => {
+  jest.replaceProperty(process, 'env', { ...process.env, GETA5_V2_HISTORY_COURSES_ROUTES: '1' })
+  try {
+    const history = packet('1.2', ['apush-one', 'apush-two'], 'apush-saq', 'apush')
+    history.activities.leq = { id: 'apush-essay', label: 'Essay', parts: [], criteria: [] }
+    jest.mocked(getServerStudyPackages).mockResolvedValue([history, packet('1.2', ['world-one'], 'world-saq')])
+    jest.mocked(loadHistoryReleasedPractice).mockResolvedValue({ staging: false, units: [{ unit: '1', entries: [
+      { kind: 'original', id: 'apush-saq', activity: 'saq', label: 'Original SAQ', topic: '1.2', revision: history.version },
+      { kind: 'original', id: 'apush-essay', activity: 'leq', label: 'Original LEQ', topic: '1.2', revision: history.version },
+      { kind: 'released', id: 'apush-released', activity: 'leq', label: 'Released', maxPoints: 6, questionUrl: '', rubricUrl: '' },
+    ] }] })
+    databaseFetch.mockResolvedValueOnce(Response.json([
+      receipt('apush-one', history.version),
+      receipt('apush-saq', history.version, 'saq'),
+      receipt('apush-essay', 'old-catalog-version', 'leq'),
+    ]))
+    const response = await GET(new Request(endpoint + '?unit=1&course=apush'))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ topics: { '1.2': { mcq: { answered: 1, total: 2 }, written: 'incomplete' } } })
+    const [first] = databaseFetch.mock.calls
+    expect(new URL(first[0]).searchParams.get('or')).toMatch(/apush-one.*apush-saq.*apush-essay/)
+    expect(new URL(first[0]).searchParams.get('or')).not.toMatch(/world-one|world-saq|apush-released/)
+  } finally {
+    jest.restoreAllMocks()
+  }
 })

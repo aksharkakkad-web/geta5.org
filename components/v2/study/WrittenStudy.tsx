@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Clipboard, FileText } from 'lucide-react'
 import { useStudyDraft, useV2 } from '@/components/v2/V2Provider'
-import { refreshWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
+import { refreshStudyTopicProgress, supportsStudyTopicProgress } from '@/components/v2/useStudyTopicProgress'
 import { openV2Dialog, V2ConfirmedMark } from '@/components/v2/V2Interaction'
 import { writtenCriterionDetails, writtenGradingPrompt, type WrittenContent } from '@/lib/v2/study-types'
 import { SourcePassage, SourceReferences, SourceTable } from './PassageParts'
@@ -58,16 +58,21 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
   const { id, parts, criteria, label, passage, questionUrl, rubricUrl } = content
   const documents = content.documents ?? []
   const documentEntry = documents[draft.document] ?? documents[0]
+  const documentImageAlt = (course === 'apush' && documentEntry?.content) ||
+    'Primary source image for document ' + documentEntry?.number
   const partIndex = Math.min(Math.max(0, draft.part), parts.length - 1)
   const part = parts[partIndex]
   const field = part.letter
   const prompt = part.prompt
+  const essayParagraphs = course === 'apush' && activity === 'leq'
+    ? prompt.trim().split(/\r?\n(?:[ \t]*\r?\n)+/)
+    : []
   const response = draft.responses[field] ?? ''
   const answered = parts.filter(({ letter }) => draft.responses[letter]?.trim()).length
   const max = criteria.reduce((total, criterion) => total + criterion.max, 0)
   const timer = draft.timer
   const secondsLeft = timer?.mode === 'timed' ? remaining(timer, now) : null
-  const gradingPrompt = writtenGradingPrompt(activity, content, draft.responses)
+  const gradingPrompt = writtenGradingPrompt(activity, content, draft.responses, course === 'apush' ? 'AP U.S. History' : undefined)
   const rubricNotes = content.rubric?.notes ?? []
 
   useEffect(() => {
@@ -156,7 +161,7 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
     try {
       const answer = isSaq ? Object.fromEntries(parts.map(({ letter }) => [letter, draft.responses[letter]])) : response
       await submitAttempt({ id: attemptId, itemId: id, sessionId, itemVersion: version, answer, correct: null })
-      if (course === 'world' && activity === 'saq') refreshWorldTopicProgress()
+      if (supportsStudyTopicProgress(course) && (course !== 'world' || activity === 'saq')) refreshStudyTopicProgress()
       detailDialog.current?.close()
       setRevealResults(true)
       setDraft((previous) => ({ ...previous, score, stage: 'done' }))
@@ -196,7 +201,13 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
         </div>
       </header>
       {secondsLeft === 0 && <p className="study-status" role="status">Time is up. You can keep writing.</p>}
-      {!isSaq && <div className={isDbq ? 'dbq-prompt-bar' : 'leq-prompt-bar'}><h2 className="g5-heading leq-prompt-copy" id="written-prompt">{prompt}</h2></div>}
+      {!isSaq && <div className={isDbq ? 'dbq-prompt-bar' : 'leq-prompt-bar'}>
+        {essayParagraphs.length > 1 ? <div className="g5-stack leq-prompt-copy" id="written-prompt">
+          <p className="g5-body">{essayParagraphs[0]}</p>
+          <h2 className="g5-heading">{essayParagraphs[1]}</h2>
+          {essayParagraphs.slice(2).map((paragraph, index) => <p className="g5-body" key={index}>{paragraph}</p>)}
+        </div> : <h2 className="g5-heading leq-prompt-copy" id="written-prompt">{prompt}</h2>}
+      </div>}
       {withSource && <div className="frq-pane-switch" role="group" aria-label="Workspace view">
         <button className="g5-button" aria-pressed={pane === 'source'} onClick={() => setPane('source')}>{isSaq ? 'Source' : 'Documents'}</button>
         <button className="g5-button" aria-pressed={pane === 'response'} onClick={() => setPane('response')}>Response</button>
@@ -224,7 +235,7 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
             data-enter={documentSwitched || undefined} onScroll={(event) => documentPositions.current.set(documentEntry.number, event.currentTarget.scrollTop)}>
             <p className="dbq-document-source">{documentEntry.source}</p>
             {documentEntry.image ? <>
-              <img className="dbq-document-image" src={documentEntry.image} alt={'Primary source image for document ' + documentEntry.number} />
+              <img className="dbq-document-image" src={documentEntry.image} alt={documentImageAlt} />
               <button className="g5-button dbq-image-zoom" aria-haspopup="dialog" onClick={event => openV2Dialog(zoomDialog.current, event.currentTarget)}>Enlarge image</button>
             </> : documentEntry.content && (
               <blockquote className="dbq-document-body"><SourcePassage text={documentEntry.content} /></blockquote>
@@ -326,7 +337,7 @@ export function WrittenStudy({ activity, course, topics, activities, version, co
       <header><h2 className="g5-heading" id="study-dbq-zoom">Document {documentEntry.number}</h2>
         <button className="g5-icon-button" aria-label="Close image" onClick={() => zoomDialog.current?.close()}>×</button></header>
       <div className="study-dialog-body">
-        <img className="dbq-zoom-image" src={documentEntry.image} alt={'Primary source image for document ' + documentEntry.number} />
+        <img className="dbq-zoom-image" src={documentEntry.image} alt={documentImageAlt} />
         <p className="g5-caption dbq-zoom-caption">{documentEntry.source}</p>
       </div>
     </dialog>}

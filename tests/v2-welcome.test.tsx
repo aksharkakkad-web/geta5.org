@@ -26,7 +26,9 @@ jest.mock('@/components/v2/V2Provider', () => ({
 }))
 
 beforeEach(() => {
-  jest.replaceProperty(process, 'env', { ...process.env, GETA5_V2_WORLD_ROUTES: '1' })
+  jest.replaceProperty(process, 'env', {
+    ...process.env, GETA5_V2_WORLD_ROUTES: '1', GETA5_V2_CALC_AB_ROUTES: '0', GETA5_V2_HISTORY_COURSES_ROUTES: '0',
+  })
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
   window.matchMedia = jest.fn(() => ({
     matches: reducedMotion, addEventListener: jest.fn(), removeEventListener: jest.fn(),
@@ -110,7 +112,11 @@ test('reduced motion shows the original checkbox picker and Continue saves the s
   await withWelcome(async (host, rerender) => {
     expect(host.querySelector('.v2-splash')).toBeNull()
     expect(mockScriptLoaded.mock.calls.flat().some(src => src.includes('zipline-entry'))).toBe(false)
-    expect(host.querySelectorAll('.v2-picker-unavailable')).toHaveLength(8)
+    const unavailable = [...host.querySelectorAll<HTMLButtonElement>('.v2-picker-unavailable')]
+    expect(unavailable).toHaveLength(9)
+    const apush = unavailable.find(option => option.firstElementChild?.textContent === 'AP U.S. History')
+    expect(apush?.getAttribute('aria-disabled')).toBe('true')
+    expect(apush?.lastElementChild?.textContent).toBe('Coming soon')
     const upcoming = host.querySelector<HTMLButtonElement>('.v2-picker-unavailable')!
     expect(upcoming.getAttribute('aria-disabled')).toBe('true')
     expect(host.querySelector('a[href="/onboarding"], a[href="/courses"]')).toBeNull()

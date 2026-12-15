@@ -6,7 +6,8 @@ import Script from 'next/script'
 import { useRef, useState } from 'react'
 import { Check, ChevronDown, Shuffle, Volume2, VolumeX } from 'lucide-react'
 import { useV2, V2AuthGate } from '@/components/v2/V2Provider'
-import { useWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
+import { useStudyTopicProgress } from '@/components/v2/useStudyTopicProgress'
+import { v2Courses } from '@/lib/v2/shell'
 import type { GuideResources } from '@/lib/v2/guide-resources'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
 import type { AlgebraicAnswerKey } from '@/lib/v2/algebraic-answers'
@@ -14,7 +15,7 @@ import { STAGING_FIXTURE_VERSION as STAGING_VERSION, STUDY_LABELS, type MixedVoc
 import { McqStudy } from './McqStudy'
 import { VocabStudy } from './VocabStudy'
 import { GuideStudy } from './GuideStudy'
-import { UnitGuideStudy, type CalcUnitGuide } from './UnitGuideStudy'
+import { UnitGuideStudy, type CalcUnitGuide, type HistoryUnitGuide } from './UnitGuideStudy'
 import { WrittenStudy } from './WrittenStudy'
 import { CalcPractice } from './CalcPractice'
 
@@ -46,11 +47,12 @@ export type StudyScreenProps = {
   localNumericKeys?: StudyPackage['numericAnswers']
   localExpressionKeys?: Record<string, AlgebraicAnswerKey>
   guideResources?: GuideResources
-  unitGuide?: UnitGuide | CalcUnitGuide
+  unitGuide?: UnitGuide | CalcUnitGuide | HistoryUnitGuide
   unitGuideStart?: string
   guideReturnHref?: string
   initialVocabMode?: 'recall' | 'flashcards' | 'bank'
   mixedVocab?: MixedVocab
+  writingReturnHref?: string
 }
 
 function studyTopicTitle({ topic, title }: StudyTopic) {
@@ -58,7 +60,7 @@ function studyTopicTitle({ topic, title }: StudyTopic) {
   return titleNumber === topic ? title : topic + ' · ' + title
 }
 
-export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, expressionQuestionIds, localNumericKeys, localExpressionKeys, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab }: StudyScreenProps) {
+export function StudyScreen({ activity, scope, currentTopic, preferredTopic, archived, revisionUnavailable, availableTopics, unavailableTopics, content, expressionQuestionIds, localNumericKeys, localExpressionKeys, guideResources, unitGuide, unitGuideStart, guideReturnHref, initialVocabMode = 'recall', mixedVocab, writingReturnHref }: StudyScreenProps) {
   const { ready, authenticated } = useV2()
   const backdrop = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(true)
@@ -66,6 +68,8 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
   const vocab = activity === 'vocab'
   const course = scope?.course ?? 'world'
   const calc = course === 'calc-ab'
+  const historyGuide = unitGuide && 'course' in unitGuide && unitGuide.course !== 'calc-ab'
+  const courseName = course === 'world' ? 'AP World History' : v2Courses.find(entry => entry.id === course)?.name
   const topics = scope?.topics.join(',') ?? ''
   const query = new URLSearchParams({ course, topics }).toString()
   const activityQuery = new URLSearchParams(query)
@@ -90,7 +94,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     : studyLink(currentTopic?.topic, currentTopic?.version, false, false)
   const activityTitle = vocab && calc ? 'Formulas & Concepts' : activity === 'mcq' ? 'Multiple-choice questions' : STUDY_LABELS[activity]
   const written = activity === 'saq' || activity === 'dbq' || activity === 'leq'
-  const progress = useWorldTopicProgress(course === 'world' && (activity === 'mcq' || written) ? currentTopic?.topic.split('.')[0] : null)
+  const progress = useStudyTopicProgress(course, activity === 'mcq' || written ? currentTopic?.topic.split('.')[0] : null)
   const authOnly = activity !== 'mcq' && (activity !== 'vocab' || calc)
   const topicIndex = availableTopics.findIndex(entry => entry.topic === currentTopic?.topic)
   const nextTopic = topicIndex >= 0 ? availableTopics[topicIndex + 1] : undefined
@@ -130,7 +134,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     </nav>
   </details>
 
-  return <div className={'course-screen g5-learning study-screen ' + (activity === 'guide' ? 'guide-screen' : activity + '-screen') + (unitGuide ? ' unit-guide-screen' : '') + (calc ? ' calc-study' : '')}>
+  return <div className={'course-screen g5-learning study-screen ' + (activity === 'guide' ? 'guide-screen' : activity + '-screen') + (unitGuide ? ' unit-guide-screen' : '') + (calc ? ' calc-study' : '') + (historyGuide ? ' history-unit-guide' : '')}>
     {[...sharedStyles, ...workspaceStyles[activity]].map((path) =>
       <link key={path} rel="stylesheet" href={asset(path)} />)}
     <Script src={asset('screens/dashboard/dashboard-breeze.js')} strategy="afterInteractive"
@@ -145,7 +149,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     <header className="g5-app-header"><div className="g5-page g5-page--wide g5-app-header-inner course-header">
       <Link className="g5-wordmark" href={v2Route('/v2/dashboard')} aria-label="GetA5 dashboard">GetA<span className="g5-wordmark-five">5</span></Link>
       <div className="g5-cluster">
-        <StudyBackLink href={activities} />
+        <StudyBackLink href={writingReturnHref ?? activities} label={writingReturnHref ? 'Back to questions' : undefined} />
         {activity !== 'guide' && <button type="button" className="g5-icon-button study-sound-toggle" aria-label="Sound effects" aria-pressed={sound} onClick={() => {
           const controller = (window as StudyWindow).GetA5LearningSounds
           controller?.setEnabled(!sound)
@@ -156,7 +160,7 @@ export function StudyScreen({ activity, scope, currentTopic, preferredTopic, arc
     <main id="study-main" tabIndex={-1} className={'g5-page g5-page--wide study-main ' + (activity === 'guide' ? 'guide-main' : activity === 'vocab' ? 'vocab-main' : activity === 'mcq' || activity === 'numeric' ? 'mcq-main' : activity === 'leq' ? 'frq-main leq-main' : 'frq-main')}>
       {currentTopic && <header className={activity === 'guide' ? 'guide-hero' : vocab ? 'study-vocab-heading' : 'study-scope'}>
         {unitGuide ? <div className="unit-guide-hero">
-          <p className="g5-caption g5-muted">{calc ? 'AP Calculus AB' : 'AP World History'} <span aria-hidden>·</span> Unit {unitGuide.unit}</p>
+          <p className="g5-caption g5-muted">{courseName} <span aria-hidden>·</span> Unit {unitGuide.unit}</p>
           <h1 className="g5-title">{unitGuide.title}</h1>
           {'period' in unitGuide && <p className="g5-muted">{unitGuide.period}</p>}
         </div> : activity === 'guide' ? <h1 className="g5-title">{studyTopicTitle(currentTopic)}</h1> : <div className="study-scope-copy">

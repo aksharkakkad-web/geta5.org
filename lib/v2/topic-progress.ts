@@ -2,6 +2,8 @@ import type { requireProgressSession } from './progress-server'
 import { ProgressError } from './progress-validation'
 import { getServerStudyPackages } from './study-server'
 import { loadUnitWrittenPractice } from './unit-written'
+import { loadHistoryReleasedPractice, type HistoryReleaseCourse } from './course-release'
+import type { WrittenActivity } from './study-types'
 
 export type WorldTopicProgress = {
   mcq: { answered: number; total: number } | null
@@ -9,7 +11,7 @@ export type WorldTopicProgress = {
 }
 
 type ProgressDb = Awaited<ReturnType<typeof requireProgressSession>>['db']
-type ReceiptItem = { item_id: string; item_version: string; activity: 'mcq' | 'saq' }
+type ReceiptItem = { item_id: string; item_version: string; activity: 'mcq' | WrittenActivity }
 
 function itemKey({ activity, item_id, item_version }: ReceiptItem) {
   return `${activity}/${item_version}/${item_id}`
@@ -58,24 +60,27 @@ async function readAcceptedItems(db: ProgressDb, userId: string, items: ReceiptI
   }
 }
 
-export async function getWorldTopicProgress(db: ProgressDb, userId: string, unit: string): Promise<Record<string, WorldTopicProgress>> {
-  const [packages, written] = await Promise.all([getServerStudyPackages(), loadUnitWrittenPractice()])
+export async function getTopicProgress(db: ProgressDb, userId: string, unit: string, course: 'world' | HistoryReleaseCourse): Promise<Record<string, WorldTopicProgress>> {
+  const [packages, written] = await Promise.all([getServerStudyPackages(),
+    course === 'world' ? loadUnitWrittenPractice() : loadHistoryReleasedPractice(course)])
+  if (course !== 'world' && !written) throw new ProgressError(503, 'persistence_unavailable')
+  if (course !== 'world' && !written?.units.some(({ unit: id }) => id === unit)) throw new ProgressError(400, 'invalid_unit')
   const entries = written?.units.find(({ unit: id }) => id === unit)?.entries ?? []
-  const topics = packages.filter(packet => packet.course === 'world' && packet.topic.startsWith(unit + '.')).map(packet => {
+  const topics = packages.filter(packet => packet.course === course && packet.topic.startsWith(unit + '.')).map(packet => {
     const mcqs: ReceiptItem[] = packet.activities.mcq?.questions.map(({ id }) => ({
       item_id: id, item_version: packet.version, activity: 'mcq',
     })) ?? []
-    const original = entries.find(entry => entry.kind === 'original' && entry.topic === packet.topic &&
-      entry.revision === packet.version && entry.id === packet.activities.saq?.id)
-    const submission: ReceiptItem | null = original ? { item_id: original.id, item_version: packet.version, activity: 'saq' } : null
-    return { topic: packet.topic, mcqs, submission }
+    const submissions: ReceiptItem[] = entries.flatMap(entry => entry.kind === 'original' && entry.topic === packet.topic &&
+      entry.revision === packet.version && entry.id === packet.activities[entry.activity]?.id
+      ? [{ item_id: entry.id, item_version: packet.version, activity: entry.activity }] : [])
+    return { topic: packet.topic, mcqs, submissions }
   })
-  const items = topics.flatMap(({ mcqs, submission }) => submission ? [...mcqs, submission] : mcqs)
+  const items = topics.flatMap(({ mcqs, submissions }) => [...mcqs, ...submissions])
   const accepted = new Set<string>()
   await readAcceptedItems(db, userId, items, accepted)
 
-  return Object.fromEntries(topics.map(({ topic, mcqs, submission }) => [topic, {
+  return Object.fromEntries(topics.map(({ topic, mcqs, submissions }) => [topic, {
     mcq: mcqs.length ? { answered: mcqs.filter(item => accepted.has(itemKey(item))).length, total: mcqs.length } : null,
-    written: submission ? (accepted.has(itemKey(submission)) ? 'completed' : 'incomplete') : null,
+    written: submissions.length ? (submissions.every(item => accepted.has(itemKey(item))) ? 'completed' : 'incomplete') : null,
   }]))
 }

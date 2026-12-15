@@ -146,7 +146,9 @@ test('retrying multi-course setup keeps the first class and fetches both join co
 
   await openTeacherHome()
   expect([...host.querySelectorAll<HTMLInputElement>('input[name=course]:enabled')].map(input => input.value)).toEqual(['calc-ab', 'world'])
-  expect(host.querySelectorAll('input[name=course]:disabled')).toHaveLength(6)
+  const unavailable = [...host.querySelectorAll<HTMLInputElement>('input[name=course]:disabled')]
+  expect(unavailable.map(input => input.value)).toEqual(['gov', 'apush', 'psych', 'chem', 'calc-bc', 'precalc', 'csp'])
+  expect(unavailable.find(input => input.value === 'apush')?.labels?.[0].textContent).toContain('Coming soon')
   await enterClassDetails([period, secondPeriod])
   await act(async () => button('Create classes').click())
   expect(host.querySelector('[role=alert]')?.textContent).toContain('Connection lost.')

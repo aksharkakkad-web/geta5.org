@@ -399,12 +399,12 @@ export function writtenCriterionDetails(criterion: WrittenCriterion) {
 }
 
 /** The complete copy-out grading prompt: every criterion, example, boundary and scoring note the package carries. */
-export function writtenGradingPrompt(activity: WrittenActivity, content: WrittenContent, responses: Record<string, string>): string {
+export function writtenGradingPrompt(activity: WrittenActivity, content: WrittenContent, responses: Record<string, string>, courseTitle = 'AP World History'): string {
   const max = content.criteria.reduce((total, criterion) => total + criterion.max, 0)
   const source = writtenSourceText(activity, content)
   const notes = content.rubric?.notes ?? []
   return [
-    'Review my AP World History ' + activity.toUpperCase() + ' response using the criteria below. Award at most ' + max + ' points. Explain which criteria were met and what to improve. State any uncertainty.',
+    'Review my ' + courseTitle + ' ' + activity.toUpperCase() + ' response using the criteria below. Award at most ' + max + ' points. Explain which criteria were met and what to improve. State any uncertainty.',
     content.instructions ? 'Instructions:\n' + content.instructions : '',
     source ? 'Source material:\n' + source : '',
     content.parts.map((entry) => entry.prompt + '\nMy response:\n' + (responses[entry.letter] ?? '')).join('\n\n'),
