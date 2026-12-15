@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
-import { v2Route } from '@/lib/v2/routes'
+import { isHistoryReleaseCourse, usesHistoryCourses, v2Route } from '@/lib/v2/routes'
 import { redirect } from 'next/navigation'
 import { V2Header } from '@/components/v2/V2Chrome'
 import { V2SceneBackdrop } from '@/components/v2/V2Interaction'
@@ -9,6 +9,7 @@ import { isFullSwitch } from '@/lib/v2/full-switch'
 import { v2Art, v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
 import { loadCalcReleasedPractice, loadUnitWrittenPractice } from '@/lib/v2/unit-written'
 import { getServerStudyPackages } from '@/lib/v2/study-server'
+import { loadHistoryReleasedPractice } from '@/lib/v2/course-release'
 import { unitWrittenHref } from '../study/written/paths'
 
 const courseAssets = '/v2-assets/screens/course/assets/'
@@ -31,9 +32,11 @@ export default async function ActivitiesPage({ searchParams }: {
   const { course = 'world', topics, view, preferredTopic } = await searchParams
   if (v2CourseComingSoon(course, !isFullSwitch())) redirect(v2Route('/v2/course?course=' + encodeURIComponent(course)))
   const calc = course === 'calc-ab'
+  const history = isHistoryReleaseCourse(course) && usesHistoryCourses() ? course : undefined
   const [outline, writing, packets] = await Promise.all([
     getV2CourseOutline(course),
-    calc ? loadCalcReleasedPractice() : course === 'world' && view !== 'written' ? loadUnitWrittenPractice() : null,
+    history ? loadHistoryReleasedPractice(history) : calc ? loadCalcReleasedPractice()
+      : course === 'world' && view !== 'written' ? loadUnitWrittenPractice() : null,
     calc ? getServerStudyPackages() : [],
   ])
   const selection = selectV2Topics(topics, outline)
@@ -45,14 +48,14 @@ export default async function ActivitiesPage({ searchParams }: {
   const firstWrittenUnit = selectedGroups.find(unit => writing?.units.some(entry => entry.unit === String(unit.id) && entry.entries.length > 0))
   const writtenScope = { topics: selection.join(','), from: 'activities' as const, preferredTopic: activityScope.get('preferredTopic') ?? undefined }
   const written = firstWrittenUnit
-    ? unitWrittenHref(String(firstWrittenUnit.id), { ...writtenScope, course: calc ? 'calc-ab' : undefined })
+    ? unitWrittenHref(String(firstWrittenUnit.id), { ...writtenScope, course: history ?? (calc ? 'calc-ab' : undefined) })
     : calc ? unitWrittenHref('all', { ...writtenScope, course: 'calc-ab' }) : v2Route('/v2/activities?' + activityScope + '&view=written')
-  const writtenFormats = !calc && view === 'written'
+  const writtenFormats = !history && !calc && view === 'written'
   const hasCalcMcqs = calc && packets.some(packet => packet.course === course && selection.includes(packet.topic) && packet.activities.mcq)
   const options = calc ? calcActivities.filter(option => option.slug !== 'mcq' || hasCalcMcqs)
     : writtenFormats ? ['saq', 'dbq', 'leq'].map(slug => ({
     title: slug.toUpperCase(), slug, art: courseAssets + 'panda-frq-v1.png',
-  })) : activities
+  })) : activities.filter(option => option.slug !== 'written' || !history || Boolean(firstWrittenUnit))
   const change = v2Route('/v2/course?' + activityScope + '&from=activities')
   const courseName = v2Courses.find(item => item.id === course)?.name
   return <>

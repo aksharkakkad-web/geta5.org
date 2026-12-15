@@ -1,4 +1,4 @@
-import { v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
+import { v2CourseComingSoon, v2OrderedCourses } from '@/lib/v2/shell'
 
 export function V2CourseOptions({ picks, onChange, disabled, worldOnly, comparative = false }: {
   picks: string[]
@@ -7,7 +7,7 @@ export function V2CourseOptions({ picks, onChange, disabled, worldOnly, comparat
   worldOnly: boolean
   comparative?: boolean
 }) {
-  const visible = v2Courses.filter(course => worldOnly || course.id !== 'comp-gov' || comparative || picks.includes(course.id))
+  const visible = v2OrderedCourses(worldOnly).filter(course => worldOnly || course.id !== 'comp-gov' || comparative || picks.includes(course.id))
 
   return <fieldset className="v2-picker-options" disabled={disabled} aria-label="Your AP classes">
     {visible.map(course => v2CourseComingSoon(course.id, worldOnly)

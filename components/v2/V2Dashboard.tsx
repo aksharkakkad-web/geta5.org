@@ -5,7 +5,7 @@ import { usesCleanV2Routes, v2Route } from '@/lib/v2/routes'
 import { useEffect, useState } from 'react'
 import { v2AccountHeaders } from '@/lib/v2/account-context-client'
 import type { ClassroomSnapshot } from '@/lib/v2/classroom-model'
-import { v2Art, v2CourseComingSoon, v2Courses } from '@/lib/v2/shell'
+import { v2Art, v2CourseComingSoon, v2OrderedCourses, type v2Courses } from '@/lib/v2/shell'
 import type { ChangelogEntry } from '@/utils/changelog'
 import { V2DashboardFeedback } from './V2DashboardFeedback'
 import { V2ReleaseUpdates } from './V2ReleaseUpdates'
@@ -70,7 +70,7 @@ export function V2Dashboard({ worldOnly = false, updates = [] }: { worldOnly?: b
   }, [ready, authenticated, configured])
 
   const memberships = authenticated && configured ? snapshot?.memberships ?? [] : []
-  const selected = v2Courses.filter(course => courses?.includes(course.id) || memberships.some(item => item.course === course.id))
+  const selected = v2OrderedCourses(worldOnly).filter(course => courses?.includes(course.id) || memberships.some(item => item.course === course.id))
   const courseLayout = selected.length >= 5 ? 'grid' : selected.length >= 3 ? 'list' : selected.length === 1 ? 'single' : 'pair'
   const pending = (snapshot?.studentReleases ?? []).filter(assignment => {
     const due = Date.parse(assignment.dueAt)

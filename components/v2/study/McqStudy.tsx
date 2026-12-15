@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useStudyDraft, useV2, V2AuthGate } from '@/components/v2/V2Provider'
-import { refreshWorldTopicProgress } from '@/components/v2/useWorldTopicProgress'
+import { refreshStudyTopicProgress, supportsStudyTopicProgress } from '@/components/v2/useStudyTopicProgress'
 import { V2ChangingCount, V2Reveal } from '@/components/v2/V2Interaction'
 import { usesCleanV2Routes } from '@/lib/v2/routes'
 import type { McqContent } from '@/lib/v2/study-types'
@@ -104,7 +104,7 @@ export function McqStudy({ course, topics, href, activities, version, milestone,
       const correct = receipt.correct
       focusTarget.current = 'feedback'
       setDraft((previous) => ({ ...previous, checked: { ...previous.checked, [question.id]: correct } }))
-      if (course === 'world' && authenticated && submitted === questions.length - 1) refreshWorldTopicProgress()
+      if (supportsStudyTopicProgress(course) && authenticated && submitted === questions.length - 1) refreshStudyTopicProgress()
       playStudySound(correct ? 'correct' : 'incorrect')
     } catch {
       focusTarget.current = 'retry'

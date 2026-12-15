@@ -1,29 +1,46 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, List } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, ExternalLink, List } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { UnitGuide } from '@/lib/v2/unit-guide'
 import type { GuideContent } from '@/lib/v2/study-types'
-import { CalcGuideSections } from './GuideStudy'
+import { CalcGuideSections, PreparedGuideSections } from './GuideStudy'
 import { GuideTakeaways, GuideVideo, guideTakeawaysLabel, guideVideoLabel } from './GuideExtras'
 import { CalcMath } from './CalcMath'
 
 const overview = 'unit-overview'
 const topicAnchor = (id: string) => 'topic-' + id.replace('.', '-')
 
-export type CalcUnitGuide = {
-  course: 'calc-ab'
+type NativeUnitGuide = {
   unit: number
   title: string
   intro: string
-  synthesis: string
-  sources: { title: string; url: string }[]
   topics: { id: string; title: string; content: GuideContent; practiceHref: string }[]
 }
 
-export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcUnitGuide; startTopic?: string }) {
-  const calcGuide = 'course' in guide ? guide : null
+export type CalcUnitGuide = NativeUnitGuide & {
+  course: 'calc-ab'
+  synthesis: string
+  sources: { title: string; url: string }[]
+}
+
+export type HistoryUnitGuide = NativeUnitGuide & {
+  course: 'gov' | 'apush'
+  released: {
+    id: string; label: string; href: string; rubricUrl: string; points: number
+    activity?: 'saq' | 'dbq' | 'leq'
+    topics?: string[]; prerequisiteTopics?: string[]
+  }[]
+  videoProviders?: Record<string, string>
+}
+
+const releasedAnchor = 'released-frqs'
+
+export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcUnitGuide | HistoryUnitGuide; startTopic?: string }) {
+  const calcGuide = 'course' in guide && guide.course === 'calc-ab' ? guide : null
+  const historyGuide = 'course' in guide && guide.course !== 'calc-ab' ? guide : null
+  const released = historyGuide?.released ?? []
   const firstAnchor = startTopic ? topicAnchor(startTopic) : overview
   const [active, setActive] = useState(firstAnchor)
   const contents = useRef<HTMLDetailsElement>(null)
@@ -69,6 +86,8 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
               <span className="unit-guide-nav-number">{id}</span><span>{title}</span>
             </a>
           })}
+          {released.length > 0 && <a href={'#' + releasedAnchor} onClick={() => setActive(releasedAnchor)}
+            aria-current={active === releasedAnchor ? 'location' : undefined}>Released FRQs</a>}
         </nav>
       </details>
     </aside>
@@ -82,7 +101,7 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
         {guide.topics.map((topic, index) => {
           const anchor = topicAnchor(topic.id)
           const next = guide.topics[index + 1]
-          const nextTopicLink = next && <a className={'g5-button unit-guide-next' + (calcGuide ? '' : ' g5-button--quiet')} href={'#' + topicAnchor(next.id)}>
+          const nextTopicLink = next && <a className={'g5-button unit-guide-next' + (calcGuide || historyGuide ? '' : ' g5-button--quiet')} href={'#' + topicAnchor(next.id)}>
             Next topic <span>{next.id}</span> <ArrowDown size={16} aria-hidden />
           </a>
           const video = 'video' in topic ? topic.video : undefined
@@ -96,9 +115,10 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
               </a>
             </header>
             {'content' in topic ? <>
-              {topic.content.youtubeId && <GuideVideo id={anchor + '-video'} heading="h3" provider="FlippedMath"
+              {topic.content.youtubeId && <GuideVideo id={anchor + '-video'} heading="h3"
+                provider={calcGuide ? 'FlippedMath' : historyGuide?.videoProviders?.[topic.id]}
                 videoId={topic.content.youtubeId} scope="topic" heimler={false} topicTitle={topic.id + ' ' + topic.title} />}
-              <CalcGuideSections content={topic.content} />
+              {historyGuide ? <PreparedGuideSections content={topic.content} /> : <CalcGuideSections content={topic.content} />}
               <div className="g5-cluster unit-guide-topic-actions">
                 <a className="g5-button g5-button--primary" href={topic.practiceHref}>Practice {topic.id}</a>
                 {nextTopicLink}
@@ -131,6 +151,21 @@ export function UnitGuideStudy({ guide, startTopic }: { guide: UnitGuide | CalcU
             <ul>{calcGuide.sources.map(({ url, title }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title}</a></li>)}</ul>
           </details>
         </>}
+        {released.length > 0 && <section id={releasedAnchor} className="unit-guide-topic" data-unit-section tabIndex={-1}>
+          <h2>Released FRQs</h2>
+          {released.map(entry => <section className="guide-section" key={entry.id}>
+            <h3>{entry.label}</h3>
+            <p className="g5-caption g5-muted">{entry.activity && entry.activity.toUpperCase() + ' · '}{entry.points} {entry.points === 1 ? 'point' : 'points'}
+              {entry.topics?.length ? ' · Topics ' + entry.topics.join(', ') : ''}
+              {!!entry.prerequisiteTopics?.length && <><br />Review {entry.prerequisiteTopics.length === 1 ? 'Topic' : 'Topics'} {entry.prerequisiteTopics.join(', ')} first.</>}
+            </p>
+            <div className="g5-cluster unit-guide-topic-actions">
+              <a className="g5-button" href={entry.href} aria-label={'Practice ' + entry.label}>Practice FRQ</a>
+              <a className="g5-button" href={entry.rubricUrl} target="_blank" rel="noopener noreferrer"
+                aria-label={'Open scoring guidelines for ' + entry.label}>Scoring guidelines <ExternalLink size={16} aria-hidden /></a>
+            </div>
+          </section>)}
+        </section>}
       </div>
       <footer className="g5-learning-footer guide-reading-footer">
         <a className="g5-button g5-button--quiet" href={'#' + overview}><ArrowUp size={16} aria-hidden /> Back to overview</a>

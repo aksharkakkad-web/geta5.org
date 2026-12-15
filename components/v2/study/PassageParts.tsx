@@ -1,5 +1,10 @@
 import { isHttpsUrl, type WrittenPassage } from '@/lib/v2/study-types'
 
+function sourceEmphasis(text: string) {
+  return text.split(/(\*\*[^*\r\n]+\*\*)/).map((part, index) =>
+    index % 2 === 0 ? part : <strong key={index}>{part.slice(2, -2)}</strong>)
+}
+
 export function SourcePassage({ text }: { text: string }) {
   // Numbered source labels sometimes start on a single newline within one stimulus.
   const paragraphs = text.trim().split(/\r?\n(?:[ \t]*\r?\n)+|\r?\n(?=(?:Source|Passage|Note|Document) [A-Z0-9]+[.: —–])/)
@@ -10,8 +15,8 @@ export function SourcePassage({ text }: { text: string }) {
         /^(?:Source|Passage|Note|Document) [A-Z0-9]+[.: —–]/.test(first) || first.endsWith(':')
       )
       return <div className="study-source-paragraph" key={index}>
-        {provenance && <p className="study-source-byline">{first}</p>}
-        {(!provenance || rest.length > 0) && <p>{provenance ? rest.join('\n') : paragraph}</p>}
+        {provenance && <p className="study-source-byline">{sourceEmphasis(first)}</p>}
+        {(!provenance || rest.length > 0) && <p>{sourceEmphasis(provenance ? rest.join('\n') : paragraph)}</p>}
       </div>
     })}
   </div>

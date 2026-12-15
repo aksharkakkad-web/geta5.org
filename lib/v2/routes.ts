@@ -18,6 +18,18 @@ export function usesCalcAbCourse() {
   return process.env.GETA5_V2_CALC_AB_ROUTES === '1'
 }
 
+export function isHistoryCoursesLaunch(env: RouteEnv = process.env) {
+  return env.GETA5_V2_ENABLED === '1' && env.GETA5_V2_HISTORY_COURSES === '1'
+}
+
+export function usesHistoryCourses() {
+  return process.env.GETA5_V2_HISTORY_COURSES_ROUTES === '1'
+}
+
+export function isHistoryReleaseCourse(course: unknown): course is 'gov' | 'apush' {
+  return course === 'gov' || course === 'apush'
+}
+
 export const legacyRootAuthKeys = ['code', 'token_hash', 'error', 'error_code']
 export const legacyV2AccountPath = '/v2/account'
 export const v2AccountCallback = legacyV2AccountPath + '/callback'

@@ -1,7 +1,11 @@
 import type { CalcFigure, GuideBlock } from './study-types'
 
+export type ReleasedStimulus = GuideBlock | { type: 'figure'; figure: CalcFigure & { description?: string } }
+
 export type ReleasedQuestion = {
   title: string
+  instructions?: string
+  stimulus?: ReleasedStimulus[]
   context?: GuideBlock[]
   figures?: CalcFigure[]
   parts: { label: string; prompt: string }[]
@@ -11,12 +15,12 @@ export type ReleasedQuestion = {
 type ResponseDraft = string | Record<string, string>
 
 export function releasedGradingPrompt({
-  label, questionHref, rubricHref, draft, question, course, maxPoints,
+  label, questionHref, rubricHref, draft, question, course, maxPoints, includeQuestionText = true,
 }: {
   label: string; questionHref: string; rubricHref: string; draft: ResponseDraft
-  question?: ReleasedQuestion; course: string; maxPoints: number
+  question?: ReleasedQuestion; course: string; maxPoints: number; includeQuestionText?: boolean
 }) {
-  const source = question && [
+  const source = includeQuestionText && question && [
     question.title,
     ...(question.context ?? []).map(block => block.type === 'markdown' ? block.markdown
       : [block.columns, ...block.rows].map(row => row.join(' | ')).join('\n')),

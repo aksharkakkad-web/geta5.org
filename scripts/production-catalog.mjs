@@ -11,6 +11,38 @@ const releaseRoots = ['content/v2-study', 'content/v2-study-archive', 'public/st
 const activePackage = /^content\/v2-study\/([a-z][a-z0-9-]{0,31})\/([1-9]\d?\.[1-9]\d?)\.json$/
 const archivedPackage = /^content\/v2-study-archive\/([a-z][a-z0-9-]{0,31})\/([1-9]\d?\.[1-9]\d?)\/([a-zA-Z0-9._-]{1,120})\.json$/
 const media = /^public\/study-media\/([a-f0-9]{64})\.(jpg|png|gif)$/
+const historyMetadata = /^content\/v2-study\/(gov|apush)\/(unit-[1-9]|released-questions)\.json$/
+const historyFigure = /^content\/v2-study\/(gov|apush)\/frq-figures\/(gov|apush)-[a-z0-9-]+\.png$/
+const pngSignature = Buffer.from('89504e470d0a1a0a', 'hex')
+
+function validateHistoryCourse(files, course, units) {
+  const root = 'content/v2-study/' + course
+  const native = files.get(root + '/released-questions.json')
+  if (!native) throw new Error('Released FRQ content is missing for ' + course)
+  const questions = parseJson(native.toString('utf8'))
+  const used = new Set()
+  for (let unit = 1; unit <= units; unit++) {
+    const metadata = files.get(root + '/unit-' + unit + '.json')
+    if (!metadata) throw new Error('Unit metadata is missing for ' + course + ' ' + unit)
+    const packet = parseJson(metadata.toString('utf8'))
+    if (!packet?.title || !packet?.intro || !Array.isArray(packet.released)) throw new Error('Invalid unit metadata for ' + course + ' ' + unit)
+    for (const reference of packet.released) {
+      const question = Object.hasOwn(questions, reference.id) && questions[reference.id]
+      if (used.has(reference.id) || !question || question.questionUrl !== reference.questionUrl || !question.parts?.length) {
+        throw new Error('Released FRQ does not match its index for ' + course)
+      }
+      used.add(reference.id)
+      for (const block of question.stimulus ?? []) {
+        if (block.type !== 'figure') continue
+        const src = /^\/v2\/study\/written\/stimulus\/((gov|apush)-[a-z0-9-]+\.png)$/.exec(block.figure?.src)
+        if (!src || src[2] !== course || !files.has(root + '/frq-figures/' + src[1])) {
+          throw new Error('Released FRQ references an invalid or missing stimulus figure for ' + course)
+        }
+      }
+    }
+  }
+  if (used.size !== Object.keys(questions).length) throw new Error('Unindexed released FRQ for ' + course)
+}
 
 function hash(bytes) {
   return createHash('sha256').update(bytes).digest('hex')
@@ -24,7 +56,7 @@ function parseJson(source) {
   }
 }
 
-function validateFiles(files) {
+function validateFiles(files, requireHistory = false) {
   if (!files.has('content/v2-study/world/1.1.json') || !files.has('content/v2-study/unit-written-links.json')) {
     throw new Error('The AP World catalog or written-question links are missing.')
   }
@@ -35,8 +67,15 @@ function validateFiles(files) {
       if (hash(bytes) !== image[1]) throw new Error('A study image does not match its recorded digest.')
       continue
     }
+    const privateFigure = historyFigure.exec(path)
+    if (privateFigure) {
+      if (privateFigure[1] !== privateFigure[2] || !bytes.subarray(0, 8).equals(pngSignature)) {
+        throw new Error('An FRQ stimulus is invalid or belongs to a different course.')
+      }
+      continue
+    }
     const topic = activePackage.exec(path) ?? archivedPackage.exec(path)
-    if (!topic && path !== 'content/v2-study/unit-written-links.json') {
+    if (!topic && !historyMetadata.test(path) && path !== 'content/v2-study/unit-written-links.json') {
       throw new Error('The catalog contains a file outside the release directories.')
     }
     const source = bytes.toString('utf8')
@@ -47,6 +86,11 @@ function validateFiles(files) {
     }
     for (const [reference] of source.matchAll(/\/study-media\/[a-f0-9]{64}\.(?:jpg|png|gif)/g)) {
       if (!files.has('public' + reference)) throw new Error('The catalog is missing a referenced study image.')
+    }
+  }
+  for (const [course, units] of [['gov', 5], ['apush', 9]]) {
+    if (requireHistory || [...files.keys()].some(path => path.startsWith('content/v2-study/' + course + '/'))) {
+      validateHistoryCourse(files, course, units)
     }
   }
 }
@@ -121,7 +165,7 @@ async function prepare(env) {
     if (files.has(path)) throw new Error('A catalog file appears twice.')
     files.set(path, Buffer.from(body, 'base64'))
   }
-  validateFiles(files)
+  validateFiles(files, env.GETA5_V2_HISTORY_COURSES === '1')
   for (const [path, body] of files) {
     await mkdir(dirname(path), { recursive: true })
     try {

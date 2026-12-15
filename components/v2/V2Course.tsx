@@ -9,14 +9,14 @@ import { v2Art, v2Courses } from '@/lib/v2/shell'
 import { V2Header } from './V2Chrome'
 import { V2ChangingCount, V2SceneBackdrop } from './V2Interaction'
 import { V2UnitPickerRow } from './V2UnitPickerRow'
-import { useWorldTopicProgress } from './useWorldTopicProgress'
+import { useStudyTopicProgress } from './useStudyTopicProgress'
 
-function UnitRow({ unit, selected, defaultOpen, world, preferredTopic, onChange }: {
-  unit: Unit; selected: string[]; defaultOpen: boolean; world: boolean; preferredTopic?: string; onChange: (topics: string[]) => void
+function UnitRow({ unit, selected, defaultOpen, course, preferredTopic, onChange }: {
+  unit: Unit; selected: string[]; defaultOpen: boolean; course: string; preferredTopic?: string; onChange: (topics: string[]) => void
 }) {
   const [expanded, setExpanded] = useState<boolean | null>(null)
   const open = expanded ?? defaultOpen
-  const progress = useWorldTopicProgress(open && world ? String(unit.id) : null)
+  const progress = useStudyTopicProgress(course, open ? String(unit.id) : null)
   return <V2UnitPickerRow unit={unit} selected={selected} open={open} onOpenChange={setExpanded}
     onToggle={(ids, checked) => onChange(checked ? [...new Set([...selected, ...ids])] : selected.filter(id => !ids.includes(id)))}
     topicStatus={id => {
@@ -85,7 +85,9 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
       {units.length === 0 ? <section className="v2-panel">
         <h2>V2 material is still being prepared</h2>
         {/* Under the full switch the legacy page redirects back here, so it is not offered. */}
-        {course && !fullSwitch ? <a className="g5-button g5-button--primary" href={'/' + course.legacy}>Open the current course</a> : <Link className="g5-button g5-button--primary" href={v2Route('/v2/dashboard')}>My courses</Link>}
+        {course && course.id !== 'apush' && !fullSwitch
+          ? <a className="g5-button g5-button--primary" href={'/' + course.legacy}>Open the current course</a>
+          : <Link className="g5-button g5-button--primary" href={v2Route('/v2/dashboard')}>My courses</Link>}
       </section> : <>
         <section className="v2-panel v2-units" aria-labelledby="v2-units-title" onFocusCapture={revealFocusedTopic}>
           <header className="v2-section-title v2-units-header">
@@ -93,7 +95,7 @@ export function V2Course({ courseId, units, initial, fromActivity, preferredTopi
             <p className="g5-caption g5-muted">Select a unit or individual topics.</p>
             <button className="g5-button g5-button--quiet" type="button" disabled={!selected.length} onClick={() => setSelected([])}>Clear</button>
           </header>
-          {units.map((unit, index) => <UnitRow key={unit.id} unit={unit} selected={selected} onChange={setSelected} world={courseId === 'world'}
+          {units.map((unit, index) => <UnitRow key={unit.id} unit={unit} selected={selected} onChange={setSelected} course={courseId}
             preferredTopic={preferredTopic}
             defaultOpen={(!initial.length && index === 0) || unit.topics.some(topic => topic.id === visibleTopic)} />)}
         </section>

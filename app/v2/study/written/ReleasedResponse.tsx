@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { Clipboard, ExternalLink } from 'lucide-react'
 import { useStudyDraft } from '@/components/v2/V2Provider'
 import { CalcBlocks, CalcFigure, CalcMath } from '@/components/v2/study/CalcMath'
@@ -9,10 +9,10 @@ import { releasedGradingPrompt, type ReleasedQuestion } from '@/lib/v2/released-
 type Draft = string | Record<string, string>
 const responseLimit = 10000
 
-export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, maxPoints, formatNote, questionHref, rubricHref, question, children }: {
-  course: 'world' | 'calc-ab'; courseTitle: string; id: string; label: string; typeLabel: string; maxPoints: number
+export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, maxPoints, formatNote, questionHref, rubricHref, question, useOfficialSourceLinks, children }: {
+  course: 'world' | 'calc-ab' | 'apush' | 'gov'; courseTitle: string; id: string; label: string; typeLabel: string; maxPoints: number
   formatNote?: string; questionHref: string; rubricHref: string
-  question?: ReleasedQuestion; children: ReactNode
+  question?: ReleasedQuestion; useOfficialSourceLinks?: boolean; children: ReactNode
 }) {
   const { draft, setDraft, ready, saveError } = useStudyDraft<Draft>({
     course, activity: 'material', topics: 'released:' + id,
@@ -26,12 +26,16 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
   const totalLength = Object.values(responses).reduce((total, response) => total + response.length, 0)
   const gradingPrompt = releasedGradingPrompt({
     label, questionHref, rubricHref, draft: combined ? responses.previous ?? '' : responses,
-    question, course: courseTitle, maxPoints,
+    question, course: courseTitle, maxPoints, includeQuestionText: !useOfficialSourceLinks,
   })
   const sourceLinkLabel = question ? question.sourceLinkLabel : 'Read the official question'
   const context = question?.context ?? []
   const figures = question?.figures ?? []
-  const hasContext = context.length > 0 || figures.length > 0
+  const stimulus = question?.stimulus ?? []
+  const instructions = question?.instructions
+  const hasContext = context.length > 0 || figures.length > 0 || stimulus.length > 0 || Boolean(instructions)
+  const essayAboveContext = (stimulus.length > 0 || Boolean(instructions)) &&
+    question?.parts.length === 1 && question.parts[0].label === 'Essay'
 
   function edit(part: string, value: string) {
     setCopiedPrompt('')
@@ -67,15 +71,35 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
   }
 
   return <section className="v2-panel calc-released-workspace g5-learning" aria-label={typeLabel + " workspace"}>
+    {essayAboveContext && <div className="calc-frq-part-text"><CalcMath>{question.parts[0].prompt}</CalcMath></div>}
     {(formatNote || sourceLinkLabel || hasContext) ? <div className="calc-released-context">
       {formatNote && <p className="g5-caption g5-muted">{formatNote}</p>}
-      {hasContext && <div className="calc-frq-context-copy">
+      {instructions && <div className="calc-frq-context-copy"><CalcMath>{instructions}</CalcMath></div>}
+      {stimulus.length > 0 && <div className="calc-frq-context-copy v2-released-stimulus">
+        {stimulus.map((block, index) => block.type === 'figure'
+          ? <Fragment key={index}>
+            <CalcFigure figure={block.figure} />
+            {block.figure.description && <details className="calc-released-prompt">
+              <summary>Data as text</summary>
+              <CalcMath>{block.figure.description}</CalcMath>
+            </details>}
+          </Fragment>
+          : <CalcBlocks key={index} blocks={[block]} />)}
+      </div>}
+      {(context.length > 0 || figures.length > 0) && <div className="calc-frq-context-copy">
         <CalcBlocks blocks={context} />
         {figures.length > 0 && <div className="calc-frq-figures">
           {figures.map(figure => <CalcFigure key={figure.src} figure={figure} />)}
         </div>}
       </div>}
-      {sourceLinkLabel && <a className="g5-button" href={questionHref} target="_blank" rel="noopener noreferrer">
+      {!question || useOfficialSourceLinks ? <div className="v2-actions">
+        <a className="g5-button" href={questionHref} target="_blank" rel="noopener noreferrer">
+          {sourceLinkLabel ?? 'Official question'} <ExternalLink size={14} aria-hidden />
+        </a>
+        <a className="g5-button" href={rubricHref} target="_blank" rel="noopener noreferrer">
+          Scoring guidelines <ExternalLink size={14} aria-hidden />
+        </a>
+      </div> : sourceLinkLabel && <a className="g5-button" href={questionHref} target="_blank" rel="noopener noreferrer">
         {sourceLinkLabel} <ExternalLink size={14} aria-hidden />
       </a>}
     </div> : null}
@@ -93,7 +117,7 @@ export function ReleasedResponse({ course, courseTitle, id, label, typeLabel, ma
         {responseField(part.label, 'Response for part ' + part.label)}
       </section>)}
     </> : <div className="calc-frq-single-response">
-      {question && <div className="calc-frq-part-text"><CalcMath>{question.parts[0].prompt}</CalcMath></div>}
+      {question && !essayAboveContext && <div className="calc-frq-part-text"><CalcMath>{question.parts[0].prompt}</CalcMath></div>}
       {responseField('previous', 'Your response', 10)}
     </div>}
     {saveError && <p className="study-error" role="alert">{saveError}</p>}

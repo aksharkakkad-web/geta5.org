@@ -1,4 +1,4 @@
-import { isV2PagePathname, legacyRootAuthKeys, usesCalcAbCourse, usesCleanV2Routes, v2InternalPathname, v2Route } from './routes'
+import { isHistoryReleaseCourse, isV2PagePathname, legacyRootAuthKeys, usesCalcAbCourse, usesCleanV2Routes, usesHistoryCourses, v2InternalPathname, v2Route } from './routes'
 
 export const TRIAL_LIMIT = 3
 
@@ -57,11 +57,12 @@ export function recordGuestAttempt(entries: StudyAttempt[], attempt: StudyAttemp
 
 export const v2Courses = [
   { id: 'world', name: 'AP World History: Modern', legacy: 'ap-world-history', art: 'world-history-belly-down-v3-tucked-legs.png' },
+  { id: 'calc-ab', name: 'AP Calculus AB', legacy: 'ap-calculus-ab', art: 'calculus-ab-straightedge-v1.png' },
   { id: 'gov', name: 'AP U.S. Government & Politics', legacy: 'ap-government', art: 'government-ballot-v1.png' },
+  { id: 'apush', name: 'AP U.S. History', legacy: 'ap-us-history', art: 'world-history-belly-down-v3-tucked-legs.png' },
   { id: 'comp-gov', name: 'AP Comparative Government & Politics', legacy: 'ap-comparative-government', art: 'government-ballot-v1.png' },
   { id: 'psych', name: 'AP Psychology', legacy: 'ap-psychology', art: 'psychology-brain-v2.png' },
   { id: 'chem', name: 'AP Chemistry', legacy: 'ap-chemistry', art: 'chemistry-experiment-v2.png' },
-  { id: 'calc-ab', name: 'AP Calculus AB', legacy: 'ap-calculus-ab', art: 'calculus-ab-straightedge-v1.png' },
   { id: 'calc-bc', name: 'AP Calculus BC', legacy: 'ap-calculus-bc', art: 'calculus-bc-blackboard-v2.png' },
   { id: 'precalc', name: 'AP Precalculus', legacy: 'ap-precalculus', art: 'precalculus-blackboard-v2.png' },
   { id: 'csp', name: 'AP Computer Science Principles', legacy: 'ap-csp', art: 'csp-desktop-v2.png' },
@@ -77,5 +78,11 @@ export const v2Art = '/v2-assets/system/panda-scenes/pose-studies/'
 
 export function v2CourseComingSoon(courseId: string, worldOnly: boolean) {
   if (courseId === 'calc-ab') return !usesCalcAbCourse()
+  if (isHistoryReleaseCourse(courseId)) return !usesHistoryCourses()
   return worldOnly && courseId !== 'world' && v2Courses.some(course => course.id === courseId)
+}
+
+export function v2OrderedCourses(worldOnly: boolean) {
+  return [...v2Courses].sort((left, right) =>
+    Number(v2CourseComingSoon(left.id, worldOnly)) - Number(v2CourseComingSoon(right.id, worldOnly)))
 }

@@ -57,6 +57,13 @@ export function CalcGuideSections({ content }: { content: GuideContent }) {
   </section>)}</>
 }
 
+export function PreparedGuideSections({ content }: { content: GuideContent }) {
+  return <>{content.sections.map(section => <section className="guide-section" key={section.id}>
+    <h3>{section.title}</h3>
+    <SectionContent section={section} />
+  </section>)}</>
+}
+
 export function GuideStudy({ content, resources, calc = false }: { content: GuideContent; resources?: GuideResources; calc?: boolean }) {
   const { sections, youtubeId } = content
   const summary = sections.filter(part => summaryTitle.test(part.title)).at(-1)
